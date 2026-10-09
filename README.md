@@ -11202,42 +11202,49 @@ La interfaz de suscripciones está integrada en Configuración y no dispone de u
 
 En esta sección representamos una estructura funcional preliminar que organiza los principales bloques de contenido sin detalles visuales para la plataforma ResQ. Su objetivo es definir la jerarquía informativa y el flujo de navegación del visitante, estructurando la propuesta de valor, beneficios, funcionamiento y opciones de contacto sin aplicar aún la línea gráfica final.
 
-![LandingWireframe1](/assets/styles/LandingPage/LandingWireframe1.png)
+![LandingWireframe1](assets/styles/LandingPage/LandingWireframe1.png)
 
 <p align="center">
   <strong>Figura 109. LandingWireframe1.</strong>
 </p>
-![LandingWireframe2](/assets/styles/LandingPage/LandingWireframe2.png)
+
+![LandingWireframe2](assets/styles/LandingPage/LandingWireframe2.png)
 
 <p align="center">
   <strong>Figura 110. LandingWireframe2.</strong>
 </p>
-![LandingWireframe3](/assets/styles/LandingPage/LandingWireframe3.png)
+
+![LandingWireframe3](assets/styles/LandingPage/LandingWireframe3.png)
 
 <p align="center">
   <strong>Figura 111. LandingWireframe3.</strong>
 </p>
-![LandingWireframe4](/assets/styles/LandingPage/LandingWireframe4.png)
+
+![LandingWireframe4](assets/styles/LandingPage/LandingWireframe4.png)
 
 <p align="center">
   <strong>Figura 112. LandingWireframe4.</strong>
 </p>
-![LandingWireframe5](/assets/styles/LandingPage/LandingWireframe5.png)
+
+![LandingWireframe5](assets/styles/LandingPage/LandingWireframe5.png)
 
 <p align="center">
   <strong>Figura 113. LandingWireframe5.</strong>
 </p>
-![LandingWireframe6](/assets/styles/LandingPage/LandingWireframe6.png)
+
+![LandingWireframe6](assets/styles/LandingPage/LandingWireframe6.png)
 
 <p align="center">
   <strong>Figura 114. LandingWireframe6.</strong>
 </p>
-![LandingWireframe7](/assets/styles/LandingPage/LandingWireframe7.png)
+
+![LandingWireframe7](assets/styles/LandingPage/LandingWireframe7.png)
 
 <p align="center">
   <strong>Figura 115. LandingWireframe7.</strong>
 </p>
-![LandingWireframe8](/assets/styles/LandingPage/LandingWireframe8.png)
+
+![LandingWireframe8](assets/styles/LandingPage/LandingWireframe8.png)
 
 <p align="center">
   <strong>Figura 116. LandingWireframe8.</strong>
@@ -11248,42 +11255,49 @@ En esta sección representamos una estructura funcional preliminar que organiza 
 
 El mockup de la landing page de ResQ muestra la versión visual refinada y final del diseño. El contenido está organizado de manera clara y profesional, destacando el valor principal de ResQ: permitir a los usuarios gestionar infraestructuras, detectar riesgos con sensores IoT y responder con confianza. Las secciones detallan el funcionamiento de la plataforma en la detección y respuesta, los beneficios centrados en la seguridad y el control, las características para edificios inteligentes, y los planes adaptados para administradores o empresas integradoras. Este mockup transmite una experiencia tecnológica, segura y confiable.
 
-![LandingMockup1](/assets/styles/LandingPage/LandingMockup1.png)
+![LandingMockup1](assets/styles/LandingPage/LandingMockup1.png)
 
 <p align="center">
   <strong>Figura 117. LandingMockup1.</strong>
 </p>
-![LandingMockup2](/assets/styles/LandingPage/LandingMockup2.png)
+
+![LandingMockup2](assets/styles/LandingPage/LandingMockup2.png)
 
 <p align="center">
   <strong>Figura 118. LandingMockup2.</strong>
 </p>
-![LandingMockup3](/assets/styles/LandingPage/LandingMockup3.png)
+
+![LandingMockup3](assets/styles/LandingPage/LandingMockup3.png)
 
 <p align="center">
   <strong>Figura 119. LandingMockup3.</strong>
 </p>
-![LandingMockup4](/assets/styles/LandingPage/LandingMockup4.png)
+
+![LandingMockup4](assets/styles/LandingPage/LandingMockup4.png)
 
 <p align="center">
   <strong>Figura 120. LandingMockup4.</strong>
 </p>
-![LandingMockup5](/assets/styles/LandingPage/LandingMockup5.png)
+
+![LandingMockup5](assets/styles/LandingPage/LandingMockup5.png)
 
 <p align="center">
   <strong>Figura 121. LandingMockup5.</strong>
 </p>
-![LandingMockup6](/assets/styles/LandingPage/LandingMockup6.png)
+
+![LandingMockup6](assets/styles/LandingPage/LandingMockup6.png)
 
 <p align="center">
   <strong>Figura 122. LandingMockup6.</strong>
 </p>
-![LandingMockup7](/assets/styles/LandingPage/LandingMockup7.png)
+
+![LandingMockup7](assets/styles/LandingPage/LandingMockup7.png)
 
 <p align="center">
   <strong>Figura 123. LandingMockup7.</strong>
 </p>
-![LandingMockup8](/assets/styles/LandingPage/LandingMockup8.png)
+
+![LandingMockup8](assets/styles/LandingPage/LandingMockup8.png)
 
 <p align="center">
   <strong>Figura 124. LandingMockup8.</strong>
@@ -11299,215 +11313,244 @@ Esta sección presenta los wireframes de la aplicación web y móvil de ResQ, or
 **Versión Web**
 
 * **Iniciar Sesión**
-![WireframeWeb1](/assets/styles/Web/WireframeWeb1.png)
+![WireframeWeb1](assets/styles/Web/WireframeWeb1.png)
 
 <p align="center">
   <strong>Figura 125. WireframeWeb1.</strong>
 </p>
 
 * **Panel Principal**
-![WireframeWeb21](/assets/styles/Web/WireframeWeb21.png)
+![WireframeWeb21](assets/styles/Web/WireframeWeb21.png)
 
 <p align="center">
   <strong>Figura 126. WireframeWeb21.</strong>
 </p>
-![WireframeWeb22](/assets/styles/Web/WireframeWeb22.png)
+
+![WireframeWeb22](assets/styles/Web/WireframeWeb22.png)
 
 <p align="center">
   <strong>Figura 127. WireframeWeb22.</strong>
 </p>
 
 * **Edificios**
-![WireframeWeb31](/assets/styles/Web/WireframeWeb31.png)
+![WireframeWeb31](assets/styles/Web/WireframeWeb31.png)
 
 <p align="center">
   <strong>Figura 128. WireframeWeb31.</strong>
 </p>
-![WireframeWeb32](/assets/styles/Web/WireframeWeb32.png)
+
+![WireframeWeb32](assets/styles/Web/WireframeWeb32.png)
 
 <p align="center">
   <strong>Figura 129. WireframeWeb32.</strong>
 </p>
-![WireframeWeb33](/assets/styles/Web/WireframeWeb33.png)
+
+![WireframeWeb33](assets/styles/Web/WireframeWeb33.png)
 
 <p align="center">
   <strong>Figura 130. WireframeWeb33.</strong>
 </p>
-![WireframeWeb34](/assets/styles/Web/WireframeWeb34.png)
+
+![WireframeWeb34](assets/styles/Web/WireframeWeb34.png)
 
 <p align="center">
   <strong>Figura 131. WireframeWeb34.</strong>
 </p>
-![WireframeWeb35](/assets/styles/Web/WireframeWeb35.png)
+
+![WireframeWeb35](assets/styles/Web/WireframeWeb35.png)
 
 <p align="center">
   <strong>Figura 132. WireframeWeb35.</strong>
 </p>
-![WireframeWeb36](/assets/styles/Web/WireframeWeb36.png)
+
+![WireframeWeb36](assets/styles/Web/WireframeWeb36.png)
 
 <p align="center">
   <strong>Figura 133. WireframeWeb36.</strong>
 </p>
-![WireframeWeb37](/assets/styles/Web/WireframeWeb37.png)
+
+![WireframeWeb37](assets/styles/Web/WireframeWeb37.png)
 
 <p align="center">
   <strong>Figura 134. WireframeWeb37.</strong>
 </p>
-![WireframeWeb38](/assets/styles/Web/WireframeWeb38.png)
+
+![WireframeWeb38](assets/styles/Web/WireframeWeb38.png)
 
 <p align="center">
   <strong>Figura 135. WireframeWeb38.</strong>
 </p>
-![WireframeWeb39](/assets/styles/Web/WireframeWeb39.png)
+
+![WireframeWeb39](assets/styles/Web/WireframeWeb39.png)
 
 <p align="center">
   <strong>Figura 136. WireframeWeb39.</strong>
 </p>
 
 * **Monitoreo de Pisos**
-![WireframeWeb41](/assets/styles/Web/WireframeWeb41.png)
+![WireframeWeb41](assets/styles/Web/WireframeWeb41.png)
 
 <p align="center">
   <strong>Figura 137. WireframeWeb41.</strong>
 </p>
-![WireframeWeb42](/assets/styles/Web/WireframeWeb42.png)
+
+![WireframeWeb42](assets/styles/Web/WireframeWeb42.png)
 
 <p align="center">
   <strong>Figura 138. WireframeWeb42.</strong>
 </p>
 
 * **Espacios**
-![WireframeWeb51](/assets/styles/Web/WireframeWeb51.png)
+![WireframeWeb51](assets/styles/Web/WireframeWeb51.png)
 
 <p align="center">
   <strong>Figura 139. WireframeWeb51.</strong>
 </p>
-![WireframeWeb52](/assets/styles/Web/WireframeWeb52.png)
+
+![WireframeWeb52](assets/styles/Web/WireframeWeb52.png)
 
 <p align="center">
   <strong>Figura 140. WireframeWeb52.</strong>
 </p>
-![WireframeWeb53](/assets/styles/Web/WireframeWeb53.png)
+
+![WireframeWeb53](assets/styles/Web/WireframeWeb53.png)
 
 <p align="center">
   <strong>Figura 141. WireframeWeb53.</strong>
 </p>
-![WireframeWeb54](/assets/styles/Web/WireframeWeb54.png)
+
+![WireframeWeb54](assets/styles/Web/WireframeWeb54.png)
 
 <p align="center">
   <strong>Figura 142. WireframeWeb54.</strong>
 </p>
-![WireframeWeb55](/assets/styles/Web/WireframeWeb55.png)
+
+![WireframeWeb55](assets/styles/Web/WireframeWeb55.png)
 
 <p align="center">
   <strong>Figura 143. WireframeWeb55.</strong>
 </p>
-![WireframeWeb56](/assets/styles/Web/WireframeWeb56.png)
+
+![WireframeWeb56](assets/styles/Web/WireframeWeb56.png)
 
 <p align="center">
   <strong>Figura 144. WireframeWeb56.</strong>
 </p>
-![WireframeWeb57](/assets/styles/Web/WireframeWeb57.png)
+
+![WireframeWeb57](assets/styles/Web/WireframeWeb57.png)
 
 <p align="center">
   <strong>Figura 145. WireframeWeb57.</strong>
 </p>
 
 * **Dispositivos**
-![WireframeWeb61](/assets/styles/Web/WireframeWeb61.png)
+![WireframeWeb61](assets/styles/Web/WireframeWeb61.png)
 
 <p align="center">
   <strong>Figura 146. WireframeWeb61.</strong>
 </p>
-![WireframeWeb62](/assets/styles/Web/WireframeWeb62.png)
+
+![WireframeWeb62](assets/styles/Web/WireframeWeb62.png)
 
 <p align="center">
   <strong>Figura 147. WireframeWeb62.</strong>
 </p>
-![WireframeWeb63](/assets/styles/Web/WireframeWeb63.png)
+
+![WireframeWeb63](assets/styles/Web/WireframeWeb63.png)
 
 <p align="center">
   <strong>Figura 148. WireframeWeb63.</strong>
 </p>
-![WireframeWeb64](/assets/styles/Web/WireframeWeb64.png)
+
+![WireframeWeb64](assets/styles/Web/WireframeWeb64.png)
 
 <p align="center">
   <strong>Figura 149. WireframeWeb64.</strong>
 </p>
-![WireframeWeb65](/assets/styles/Web/WireframeWeb65.png)
+
+![WireframeWeb65](assets/styles/Web/WireframeWeb65.png)
 
 <p align="center">
   <strong>Figura 150. WireframeWeb65.</strong>
 </p>
-![WireframeWeb66](/assets/styles/Web/WireframeWeb66.png)
+
+![WireframeWeb66](assets/styles/Web/WireframeWeb66.png)
 
 <p align="center">
   <strong>Figura 151. WireframeWeb66.</strong>
 </p>
 
 * **Alertas**
-![WireframeWeb71](/assets/styles/Web/WireframeWeb71.png)
+![WireframeWeb71](assets/styles/Web/WireframeWeb71.png)
 
 <p align="center">
   <strong>Figura 152. WireframeWeb71.</strong>
 </p>
-![WireframeWeb72](/assets/styles/Web/WireframeWeb72.png)
+
+![WireframeWeb72](assets/styles/Web/WireframeWeb72.png)
 
 <p align="center">
   <strong>Figura 153. WireframeWeb72.</strong>
 </p>
 
 * **Incidentes**
-![WireframeWeb81](/assets/styles/Web/WireframeWeb81.png)
+![WireframeWeb81](assets/styles/Web/WireframeWeb81.png)
 
 <p align="center">
   <strong>Figura 154. WireframeWeb81.</strong>
 </p>
-![WireframeWeb82](/assets/styles/Web/WireframeWeb82.png)
+
+![WireframeWeb82](assets/styles/Web/WireframeWeb82.png)
 
 <p align="center">
   <strong>Figura 155. WireframeWeb82.</strong>
 </p>
-![WireframeWeb83](/assets/styles/Web/WireframeWeb83.png)
+
+![WireframeWeb83](assets/styles/Web/WireframeWeb83.png)
 
 <p align="center">
   <strong>Figura 156. WireframeWeb83.</strong>
 </p>
-![WireframeWeb84](/assets/styles/Web/WireframeWeb84.png)
+
+![WireframeWeb84](assets/styles/Web/WireframeWeb84.png)
 
 <p align="center">
   <strong>Figura 157. WireframeWeb84.</strong>
 </p>
-![WireframeWeb85](/assets/styles/Web/WireframeWeb85.png)
+
+![WireframeWeb85](assets/styles/Web/WireframeWeb85.png)
 
 <p align="center">
   <strong>Figura 158. WireframeWeb85.</strong>
 </p>
-![WireframeWeb86](/assets/styles/Web/WireframeWeb86.png)
+
+![WireframeWeb86](assets/styles/Web/WireframeWeb86.png)
 
 <p align="center">
   <strong>Figura 159. WireframeWeb86.</strong>
 </p>
 
 * **Configuración y Perfil**
-![WireframeWeb91](/assets/styles/Web/WireframeWeb91.png)
+![WireframeWeb91](assets/styles/Web/WireframeWeb91.png)
 
 <p align="center">
   <strong>Figura 160. WireframeWeb91.</strong>
 </p>
-![WireframeWeb92](/assets/styles/Web/WireframeWeb92.png)
+
+![WireframeWeb92](assets/styles/Web/WireframeWeb92.png)
 
 <p align="center">
   <strong>Figura 161. WireframeWeb92.</strong>
 </p>
-![WireframeWeb93](/assets/styles/Web/WireframeWeb93.png)
+
+![WireframeWeb93](assets/styles/Web/WireframeWeb93.png)
 
 <p align="center">
   <strong>Figura 162. WireframeWeb93.</strong>
 </p>
 
 * **Notificaciones**
-![WireframeWebNotificaciones](/assets/styles/Web/WireframeWebNotificaciones.png)
+![WireframeWebNotificaciones](assets/styles/Web/WireframeWebNotificaciones.png)
 
 <p align="center">
   <strong>Figura 163. WireframeWebNotificaciones.</strong>
@@ -11517,100 +11560,106 @@ Esta sección presenta los wireframes de la aplicación web y móvil de ResQ, or
 **Versión Móvil**
 
 * **Iniciar Sesión**
-![WireframeMobiel1](/assets/styles/Mobiel/WireframeMobiel1.png)
+![WireframeMobiel1](assets/styles/Mobiel/WireframeMobiel1.png)
 
 <p align="center">
   <strong>Figura 164. WireframeMobiel1.</strong>
 </p>
 
 * **Panel Principal**
-![WireframeMobiel2](/assets/styles/Mobiel/WireframeMobiel2.png)
+![WireframeMobiel2](assets/styles/Mobiel/WireframeMobiel2.png)
 
 <p align="center">
   <strong>Figura 165. WireframeMobiel2.</strong>
 </p>
 
 * **Edificios**
-![WireframeMobiel31](/assets/styles/Mobiel/WireframeMobiel31.png)
+![WireframeMobiel31](assets/styles/Mobiel/WireframeMobiel31.png)
 
 <p align="center">
   <strong>Figura 166. WireframeMobiel31.</strong>
 </p>
-![WireframeMobiel32](/assets/styles/Mobiel/WireframeMobiel32.png)
+
+![WireframeMobiel32](assets/styles/Mobiel/WireframeMobiel32.png)
 
 <p align="center">
   <strong>Figura 167. WireframeMobiel32.</strong>
 </p>
-![WireframeMobiel33](/assets/styles/Mobiel/WireframeMobiel33.png)
+
+![WireframeMobiel33](assets/styles/Mobiel/WireframeMobiel33.png)
 
 <p align="center">
   <strong>Figura 168. WireframeMobiel33.</strong>
 </p>
 
 * **Monitoreo de Pisos**
-![WireframeMobiel4](/assets/styles/Mobiel/WireframeMobiel4.png)
+![WireframeMobiel4](assets/styles/Mobiel/WireframeMobiel4.png)
 
 <p align="center">
   <strong>Figura 169. WireframeMobiel4.</strong>
 </p>
 
 * **Espacios**
-![WireframeMobiel51](/assets/styles/Mobiel/WireframeMobiel51.png)
+![WireframeMobiel51](assets/styles/Mobiel/WireframeMobiel51.png)
 
 <p align="center">
   <strong>Figura 170. WireframeMobiel51.</strong>
 </p>
-![WireframeMobiel52](/assets/styles/Mobiel/WireframeMobiel52.png)
+
+![WireframeMobiel52](assets/styles/Mobiel/WireframeMobiel52.png)
 
 <p align="center">
   <strong>Figura 171. WireframeMobiel52.</strong>
 </p>
 
 * **Dispositivos**
-![WireframeMobiel61](/assets/styles/Mobiel/WireframeMobiel61.png)
+![WireframeMobiel61](assets/styles/Mobiel/WireframeMobiel61.png)
 
 <p align="center">
   <strong>Figura 172. WireframeMobiel61.</strong>
 </p>
-![WireframeMobiel62](/assets/styles/Mobiel/WireframeMobiel62.png)
+
+![WireframeMobiel62](assets/styles/Mobiel/WireframeMobiel62.png)
 
 <p align="center">
   <strong>Figura 173. WireframeMobiel62.</strong>
 </p>
-![WireframeMobiel63](/assets/styles/Mobiel/WireframeMobiel63.png)
+
+![WireframeMobiel63](assets/styles/Mobiel/WireframeMobiel63.png)
 
 <p align="center">
   <strong>Figura 174. WireframeMobiel63.</strong>
 </p>
 
 * **Alertas**
-![WireframeMobiel7](/assets/styles/Mobiel/WireframeMobiel7.png)
+![WireframeMobiel7](assets/styles/Mobiel/WireframeMobiel7.png)
 
 <p align="center">
   <strong>Figura 175. WireframeMobiel7.</strong>
 </p>
 
 * **Incidentes**
-![WireframeMobiel81](/assets/styles/Mobiel/WireframeMobiel81.png)
+![WireframeMobiel81](assets/styles/Mobiel/WireframeMobiel81.png)
 
 <p align="center">
   <strong>Figura 176. WireframeMobiel81.</strong>
 </p>
-![WireframeMobiel82](/assets/styles/Mobiel/WireframeMobiel82.png)
+
+![WireframeMobiel82](assets/styles/Mobiel/WireframeMobiel82.png)
 
 <p align="center">
   <strong>Figura 177. WireframeMobiel82.</strong>
 </p>
 
 * **Configuración y Perfil**
-![WireframeMobiel9](/assets/styles/Mobiel/WireframeMobiel9.png)
+![WireframeMobiel9](assets/styles/Mobiel/WireframeMobiel9.png)
 
 <p align="center">
   <strong>Figura 178. WireframeMobiel9.</strong>
 </p>
 
 * **Notificaciones**
-![WireframeMobielNotificaciones](/assets/styles/Mobiel/WireframeMobielNotificaciones.png)
+![WireframeMobielNotificaciones](assets/styles/Mobiel/WireframeMobielNotificaciones.png)
 
 <p align="center">
   <strong>Figura 179. WireframeMobielNotificaciones.</strong>
@@ -11623,12 +11672,13 @@ Los diagramas de Wireflow desarrollados para ResQ permiten visualizar de manera 
 
 **Wireflows Web**
 
-![WebbWireFlow1](/assets/styles/Flow/WebbWireFlow1.png)
+![WebbWireFlow1](assets/styles/Flow/WebbWireFlow1.png)
 
 <p align="center">
   <strong>Figura 180. WebbWireFlow1.</strong>
 </p>
-![WebbWireFlow2](/assets/styles/Flow/WebbWireFlow2.png)
+
+![WebbWireFlow2](assets/styles/Flow/WebbWireFlow2.png)
 
 <p align="center">
   <strong>Figura 181. WebbWireFlow2.</strong>
@@ -11636,12 +11686,13 @@ Los diagramas de Wireflow desarrollados para ResQ permiten visualizar de manera 
 
 **Wireflows Móvil**
 
-![MobielWireFlow1](/assets/styles/Flow/MobielWireFlow1.png)
+![MobielWireFlow1](assets/styles/Flow/MobielWireFlow1.png)
 
 <p align="center">
   <strong>Figura 182. MobielWireFlow1.</strong>
 </p>
-![MobielWireFlow2](/assets/styles/Flow/MobielWireFlow2.png)
+
+![MobielWireFlow2](assets/styles/Flow/MobielWireFlow2.png)
 
 <p align="center">
   <strong>Figura 183. MobielWireFlow2.</strong>
@@ -11655,240 +11706,274 @@ Esta subsección presenta las pantallas a todo color y con alto nivel de fidelid
 **Versión Web**
 
 * **Iniciar Sesión**
-![MockupWeb1](/assets/styles/Web/MockupWeb1.png)
+![MockupWeb1](assets/styles/Web/MockupWeb1.png)
 
 <p align="center">
   <strong>Figura 184. MockupWeb1.</strong>
 </p>
 
 * **Panel Principal**
-![MockupWeb21](/assets/styles/Web/MockupWeb21.png)
+![MockupWeb21](assets/styles/Web/MockupWeb21.png)
 
 <p align="center">
   <strong>Figura 185. MockupWeb21.</strong>
 </p>
-![MockupWeb22](/assets/styles/Web/MockupWeb22.png)
+
+![MockupWeb22](assets/styles/Web/MockupWeb22.png)
 
 <p align="center">
   <strong>Figura 186. MockupWeb22.</strong>
 </p>
 
 * **Edificios**
-![MockupWeb31](/assets/styles/Web/MockupWeb31.png)
+![MockupWeb31](assets/styles/Web/MockupWeb31.png)
 
 <p align="center">
   <strong>Figura 187. MockupWeb31.</strong>
 </p>
-![MockupWeb32](/assets/styles/Web/MockupWeb32.png)
+
+![MockupWeb32](assets/styles/Web/MockupWeb32.png)
 
 <p align="center">
   <strong>Figura 188. MockupWeb32.</strong>
 </p>
-![MockupWeb33](/assets/styles/Web/MockupWeb33.png)
+
+![MockupWeb33](assets/styles/Web/MockupWeb33.png)
 
 <p align="center">
   <strong>Figura 189. MockupWeb33.</strong>
 </p>
-![MockupWeb34](/assets/styles/Web/MockupWeb34.png)
+
+![MockupWeb34](assets/styles/Web/MockupWeb34.png)
 
 <p align="center">
   <strong>Figura 190. MockupWeb34.</strong>
 </p>
-![MockupWeb35](/assets/styles/Web/MockupWeb35.png)
+
+![MockupWeb35](assets/styles/Web/MockupWeb35.png)
 
 <p align="center">
   <strong>Figura 191. MockupWeb35.</strong>
 </p>
-![MockupWeb36](/assets/styles/Web/MockupWeb36.png)
+
+![MockupWeb36](assets/styles/Web/MockupWeb36.png)
 
 <p align="center">
   <strong>Figura 192. MockupWeb36.</strong>
 </p>
-![MockupWeb37](/assets/styles/Web/MockupWeb37.png)
+
+![MockupWeb37](assets/styles/Web/MockupWeb37.png)
 
 <p align="center">
   <strong>Figura 193. MockupWeb37.</strong>
 </p>
-![MockupWeb38](/assets/styles/Web/MockupWeb38.png)
+
+![MockupWeb38](assets/styles/Web/MockupWeb38.png)
 
 <p align="center">
   <strong>Figura 194. MockupWeb38.</strong>
 </p>
-![MockupWeb39](/assets/styles/Web/MockupWeb39.png)
+
+![MockupWeb39](assets/styles/Web/MockupWeb39.png)
 
 <p align="center">
   <strong>Figura 195. MockupWeb39.</strong>
 </p>
-![MockupWeb310](/assets/styles/Web/MockupWeb310.png)
+
+![MockupWeb310](assets/styles/Web/MockupWeb310.png)
 
 <p align="center">
   <strong>Figura 196. MockupWeb310.</strong>
 </p>
 
 * **Monitoreo de Pisos**
-![MockupWeb41](/assets/styles/Web/MockupWeb41.png)
+![MockupWeb41](assets/styles/Web/MockupWeb41.png)
 
 <p align="center">
   <strong>Figura 197. MockupWeb41.</strong>
 </p>
-![MockupWeb42](/assets/styles/Web/MockupWeb42.png)
+
+![MockupWeb42](assets/styles/Web/MockupWeb42.png)
 
 <p align="center">
   <strong>Figura 198. MockupWeb42.</strong>
 </p>
 
 * **Espacios**
-![MockupWeb51](/assets/styles/Web/MockupWeb51.png)
+![MockupWeb51](assets/styles/Web/MockupWeb51.png)
 
 <p align="center">
   <strong>Figura 199. MockupWeb51.</strong>
 </p>
-![MockupWeb52](/assets/styles/Web/MockupWeb52.png)
+
+![MockupWeb52](assets/styles/Web/MockupWeb52.png)
 
 <p align="center">
   <strong>Figura 200. MockupWeb52.</strong>
 </p>
-![MockupWeb53](/assets/styles/Web/MockupWeb53.png)
+
+![MockupWeb53](assets/styles/Web/MockupWeb53.png)
 
 <p align="center">
   <strong>Figura 201. MockupWeb53.</strong>
 </p>
-![MockupWeb54](/assets/styles/Web/MockupWeb54.png)
+
+![MockupWeb54](assets/styles/Web/MockupWeb54.png)
 
 <p align="center">
   <strong>Figura 202. MockupWeb54.</strong>
 </p>
-![MockupWeb55](/assets/styles/Web/MockupWeb55.png)
+
+![MockupWeb55](assets/styles/Web/MockupWeb55.png)
 
 <p align="center">
   <strong>Figura 203. MockupWeb55.</strong>
 </p>
-![MockupWeb56](/assets/styles/Web/MockupWeb56.png)
+
+![MockupWeb56](assets/styles/Web/MockupWeb56.png)
 
 <p align="center">
   <strong>Figura 204. MockupWeb56.</strong>
 </p>
-![MockupWeb57](/assets/styles/Web/MockupWeb57.png)
+
+![MockupWeb57](assets/styles/Web/MockupWeb57.png)
 
 <p align="center">
   <strong>Figura 205. MockupWeb57.</strong>
 </p>
 
 * **Dispositivos**
-![MockupWeb61](/assets/styles/Web/MockupWeb61.png)
+![MockupWeb61](assets/styles/Web/MockupWeb61.png)
 
 <p align="center">
   <strong>Figura 206. MockupWeb61.</strong>
 </p>
-![MockupWeb62](/assets/styles/Web/MockupWeb62.png)
+
+![MockupWeb62](assets/styles/Web/MockupWeb62.png)
 
 <p align="center">
   <strong>Figura 207. MockupWeb62.</strong>
 </p>
-![MockupWeb63](/assets/styles/Web/MockupWeb63.png)
+
+![MockupWeb63](assets/styles/Web/MockupWeb63.png)
 
 <p align="center">
   <strong>Figura 208. MockupWeb63.</strong>
 </p>
-![MockupWeb64](/assets/styles/Web/MockupWeb64.png)
+
+![MockupWeb64](assets/styles/Web/MockupWeb64.png)
 
 <p align="center">
   <strong>Figura 209. MockupWeb64.</strong>
 </p>
-![MockupWeb65](/assets/styles/Web/MockupWeb65.png)
+
+![MockupWeb65](assets/styles/Web/MockupWeb65.png)
 
 <p align="center">
   <strong>Figura 210. MockupWeb65.</strong>
 </p>
-![MockupWeb66](/assets/styles/Web/MockupWeb66.png)
+
+![MockupWeb66](assets/styles/Web/MockupWeb66.png)
 
 <p align="center">
   <strong>Figura 211. MockupWeb66.</strong>
 </p>
-![MockupWeb67](/assets/styles/Web/MockupWeb67.png)
+
+![MockupWeb67](assets/styles/Web/MockupWeb67.png)
 
 <p align="center">
   <strong>Figura 212. MockupWeb67.</strong>
 </p>
-![MockupWeb68](/assets/styles/Web/MockupWeb68.png)
+
+![MockupWeb68](assets/styles/Web/MockupWeb68.png)
 
 <p align="center">
   <strong>Figura 213. MockupWeb68.</strong>
 </p>
-![MockupWeb69](/assets/styles/Web/MockupWeb69.png)
+
+![MockupWeb69](assets/styles/Web/MockupWeb69.png)
 
 <p align="center">
   <strong>Figura 214. MockupWeb69.</strong>
 </p>
 
 * **Alertas**
-![MockupWeb71](/assets/styles/Web/MockupWeb71.png)
+![MockupWeb71](assets/styles/Web/MockupWeb71.png)
 
 <p align="center">
   <strong>Figura 215. MockupWeb71.</strong>
 </p>
-![MockupWeb72](/assets/styles/Web/MockupWeb72.png)
+
+![MockupWeb72](assets/styles/Web/MockupWeb72.png)
 
 <p align="center">
   <strong>Figura 216. MockupWeb72.</strong>
 </p>
-![MockupWeb73](/assets/styles/Web/MockupWeb73.png)
+
+![MockupWeb73](assets/styles/Web/MockupWeb73.png)
 
 <p align="center">
   <strong>Figura 217. MockupWeb73.</strong>
 </p>
 
 * **Incidentes**
-![MockupWeb81](/assets/styles/Web/MockupWeb81.png)
+![MockupWeb81](assets/styles/Web/MockupWeb81.png)
 
 <p align="center">
   <strong>Figura 218. MockupWeb81.</strong>
 </p>
-![MockupWeb82](/assets/styles/Web/MockupWeb82.png)
+
+![MockupWeb82](assets/styles/Web/MockupWeb82.png)
 
 <p align="center">
   <strong>Figura 219. MockupWeb82.</strong>
 </p>
-![MockupWeb83](/assets/styles/Web/MockupWeb83.png)
+
+![MockupWeb83](assets/styles/Web/MockupWeb83.png)
 
 <p align="center">
   <strong>Figura 220. MockupWeb83.</strong>
 </p>
-![MockupWeb84](/assets/styles/Web/MockupWeb84.png)
+
+![MockupWeb84](assets/styles/Web/MockupWeb84.png)
 
 <p align="center">
   <strong>Figura 221. MockupWeb84.</strong>
 </p>
-![MockupWeb85](/assets/styles/Web/MockupWeb85.png)
+
+![MockupWeb85](assets/styles/Web/MockupWeb85.png)
 
 <p align="center">
   <strong>Figura 222. MockupWeb85.</strong>
 </p>
-![MockupWeb86](/assets/styles/Web/MockupWeb86.png)
+
+![MockupWeb86](assets/styles/Web/MockupWeb86.png)
 
 <p align="center">
   <strong>Figura 223. MockupWeb86.</strong>
 </p>
 
 * **Configuración y Perfil**
-![MockupWeb91](/assets/styles/Web/MockupWeb91.png)
+![MockupWeb91](assets/styles/Web/MockupWeb91.png)
 
 <p align="center">
   <strong>Figura 224. MockupWeb91.</strong>
 </p>
-![MockupWeb92](/assets/styles/Web/MockupWeb92.png)
+
+![MockupWeb92](assets/styles/Web/MockupWeb92.png)
 
 <p align="center">
   <strong>Figura 225. MockupWeb92.</strong>
 </p>
-![MockupWeb93](/assets/styles/Web/MockupWeb93.png)
+
+![MockupWeb93](assets/styles/Web/MockupWeb93.png)
 
 <p align="center">
   <strong>Figura 226. MockupWeb93.</strong>
 </p>
 
 * **Notificaciones**
-![MockupWebNotificaciones](/assets/styles/Web/MockupWebNotificaciones.png)
+![MockupWebNotificaciones](assets/styles/Web/MockupWebNotificaciones.png)
 
 <p align="center">
   <strong>Figura 227. MockupWebNotificaciones.</strong>
@@ -11898,110 +11983,118 @@ Esta subsección presenta las pantallas a todo color y con alto nivel de fidelid
 **Versión Móvil**
 
 * **Iniciar Sesión**
-![MockupMobiel1](/assets/styles/Mobiel/MockupMobiel1.png)
+![MockupMobiel1](assets/styles/Mobiel/MockupMobiel1.png)
 
 <p align="center">
   <strong>Figura 228. MockupMobiel1.</strong>
 </p>
 
 * **Panel Principal**
-![MockupMobiel2](/assets/styles/Mobiel/MockupMobiel2.png)
+![MockupMobiel2](assets/styles/Mobiel/MockupMobiel2.png)
 
 <p align="center">
   <strong>Figura 229. MockupMobiel2.</strong>
 </p>
 
 * **Edificios**
-![MockupMobiel31](/assets/styles/Mobiel/MockupMobiel31.png)
+![MockupMobiel31](assets/styles/Mobiel/MockupMobiel31.png)
 
 <p align="center">
   <strong>Figura 230. MockupMobiel31.</strong>
 </p>
-![MockupMobiel32](/assets/styles/Mobiel/MockupMobiel32.png)
+
+![MockupMobiel32](assets/styles/Mobiel/MockupMobiel32.png)
 
 <p align="center">
   <strong>Figura 231. MockupMobiel32.</strong>
 </p>
-![MockupMobiel33](/assets/styles/Mobiel/MockupMobiel33.png)
+
+![MockupMobiel33](assets/styles/Mobiel/MockupMobiel33.png)
 
 <p align="center">
   <strong>Figura 232. MockupMobiel33.</strong>
 </p>
-![MockupMobiel34](/assets/styles/Mobiel/MockupMobiel34.png)
+
+![MockupMobiel34](assets/styles/Mobiel/MockupMobiel34.png)
 
 <p align="center">
   <strong>Figura 233. MockupMobiel34.</strong>
 </p>
 
 * **Monitoreo de Pisos**
-![MockupMobiel41](/assets/styles/Mobiel/MockupMobiel41.png)
+![MockupMobiel41](assets/styles/Mobiel/MockupMobiel41.png)
 
 <p align="center">
   <strong>Figura 234. MockupMobiel41.</strong>
 </p>
-![MockupMobiel42](/assets/styles/Mobiel/MockupMobiel42.png)
+
+![MockupMobiel42](assets/styles/Mobiel/MockupMobiel42.png)
 
 <p align="center">
   <strong>Figura 235. MockupMobiel42.</strong>
 </p>
 
 * **Espacios**
-![MockupMobiel51](/assets/styles/Mobiel/MockupMobiel51.png)
+![MockupMobiel51](assets/styles/Mobiel/MockupMobiel51.png)
 
 <p align="center">
   <strong>Figura 236. MockupMobiel51.</strong>
 </p>
-![MockupMobiel52](/assets/styles/Mobiel/MockupMobiel52.png)
+
+![MockupMobiel52](assets/styles/Mobiel/MockupMobiel52.png)
 
 <p align="center">
   <strong>Figura 237. MockupMobiel52.</strong>
 </p>
 
 * **Dispositivos**
-![MockupMobiel61](/assets/styles/Mobiel/MockupMobiel61.png)
+![MockupMobiel61](assets/styles/Mobiel/MockupMobiel61.png)
 
 <p align="center">
   <strong>Figura 238. MockupMobiel61.</strong>
 </p>
-![MockupMobiel62](/assets/styles/Mobiel/MockupMobiel62.png)
+
+![MockupMobiel62](assets/styles/Mobiel/MockupMobiel62.png)
 
 <p align="center">
   <strong>Figura 239. MockupMobiel62.</strong>
 </p>
-![MockupMobiel63](/assets/styles/Mobiel/MockupMobiel63.png)
+
+![MockupMobiel63](assets/styles/Mobiel/MockupMobiel63.png)
 
 <p align="center">
   <strong>Figura 240. MockupMobiel63.</strong>
 </p>
 
 * **Alertas**
-![MockupMobiel7](/assets/styles/Mobiel/MockupMobiel7.png)
+![MockupMobiel7](assets/styles/Mobiel/MockupMobiel7.png)
 
 <p align="center">
   <strong>Figura 241. MockupMobiel7.</strong>
 </p>
 
 * **Incidentes**
-![MockupMobiel81](/assets/styles/Mobiel/MockupMobiel81.png)
+![MockupMobiel81](assets/styles/Mobiel/MockupMobiel81.png)
 
 <p align="center">
   <strong>Figura 242. MockupMobiel81.</strong>
 </p>
-![MockupMobiel82](/assets/styles/Mobiel/MockupMobiel82.png)
+
+![MockupMobiel82](assets/styles/Mobiel/MockupMobiel82.png)
 
 <p align="center">
   <strong>Figura 243. MockupMobiel82.</strong>
 </p>
 
 * **Configuración y Perfil**
-![MockupMobiel9](/assets/styles/Mobiel/MockupMobiel9.png)
+![MockupMobiel9](assets/styles/Mobiel/MockupMobiel9.png)
 
 <p align="center">
   <strong>Figura 244. MockupMobiel9.</strong>
 </p>
 
 * **Notificaciones**
-![MockupMobielNotificaciones](/assets/styles/Mobiel/MockupMobielNotificaciones.png)
+![MockupMobielNotificaciones](assets/styles/Mobiel/MockupMobielNotificaciones.png)
 
 <p align="center">
   <strong>Figura 245. MockupMobielNotificaciones.</strong>
@@ -12014,12 +12107,13 @@ Los diagramas de flujo de usuario (implementados con mockups de alta fidelidad) 
 
 **User Flows Web**
 
-![WebbMockup1](/assets/styles/Flow/WebbMockup1.png)
+![WebbMockup1](assets/styles/Flow/WebbMockup1.png)
 
 <p align="center">
   <strong>Figura 246. WebbMockup1.</strong>
 </p>
-![WebbMockup2](/assets/styles/Flow/WebbMockup2.png)
+
+![WebbMockup2](assets/styles/Flow/WebbMockup2.png)
 
 <p align="center">
   <strong>Figura 247. WebbMockup2.</strong>
@@ -12027,12 +12121,13 @@ Los diagramas de flujo de usuario (implementados con mockups de alta fidelidad) 
 
 **User Flows Móvil**
 
-![MobielMockup1](/assets/styles/Flow/MobielMockup1.png)
+![MobielMockup1](assets/styles/Flow/MobielMockup1.png)
 
 <p align="center">
   <strong>Figura 248. MobielMockup1.</strong>
 </p>
-![MobielMockup2](/assets/styles/Flow/MobielMockup2.png)
+
+![MobielMockup2](assets/styles/Flow/MobielMockup2.png)
 
 <p align="center">
   <strong>Figura 249. MobielMockup2.</strong>
@@ -12809,7 +12904,7 @@ El Sprint se documenta mediante Sprint Planning 1, Aspect Leaders and Collaborat
 #### 6.2.1.1. Sprint Planning 1
 
 <p align="justify">
-La planificación de Sprint 1 relaciona el Product Backlog con un incremento conjunto y verificable orientado al MVP. La reunión se realizó al inicio del Sprint para alinear el valor esperado de la Landing Page, la Web Application, los Web Services y el prototipo IoT. La información administrativa definida por el equipo se registra en la siguiente tabla; únicamente las métricas de Story Points permanecen pendientes porque no existe evidencia suficiente de la selección formal de historias asignadas al Sprint.
+La planificación de Sprint 1 relaciona el Product Backlog con un incremento conjunto y verificable orientado al MVP. La reunión se realizó al inicio del Sprint para alinear el valor esperado de la Landing Page, la Web Application, los Web Services y el prototipo IoT. La información administrativa definida por el equipo se registra en la siguiente tabla; las métricas distinguen los Story Points comprometidos de la velocidad real, que permanece pendiente de validación porque no existe evidencia de aceptación formal de las historias.
 </p>
 
 | Campo | Detalle |
@@ -12825,11 +12920,11 @@ La planificación de Sprint 1 relaciona el Product Backlog con un incremento con
 | Sprint 0 Review Summary / Previous Iteration Review Summary | No formal previous sprint review applies because Sprint 1 corresponds to the first implementation sprint of the project. |
 | Sprint 0 Retrospective Summary / Previous Iteration Retrospective Summary | No formal previous sprint retrospective applies because Sprint 1 corresponds to the first implementation sprint of the project. |
 | Sprint 1 Goal | Entregar la primera versión funcional del MVP de ResQ, de modo que los segmentos objetivo puedan comprender la propuesta mediante la Landing Page version 1 y que el equipo pueda demostrar un flujo inicial de monitoreo y respuesta mediante la Frontend Web Application version 1, los Backend / Web Services base y el prototipo IoT de gas/humo con procesamiento y alertamiento local. |
-| Sprint 1 Velocity | 34 Story Points |
-| Sum of Story Points | 34 Story Points |
+| Sprint 1 Velocity | 53 Story Points |
+| Sum of Story Points | 53 Story Points comprometidos |
 
 <p align="justify">
-El Sprint Goal expresa un único resultado de valor: disponer de un MVP demostrable que conecte comunicación, operación digital, servicios base y validación física local. La Landing Page comunica el problema y la propuesta de ResQ; la Web Application representa los flujos iniciales de supervisión y gestión; el backend establece servicios para los recursos que ya cuentan con implementación comprobable; y el nodo IoT valida el recorrido local desde la lectura del MQ-2 hasta la OLED, los LEDs y el buzzer. Aunque el Product Backlog contiene Story Points, no existe en el README ni en los repositorios una asignación formal de historias a Sprint 1 que permita sumar puntos o calcular Velocity sin especular.
+El Sprint Goal expresa un único resultado de valor: disponer de un MVP demostrable que conecte comunicación, operación digital, servicios base y validación física local. La Landing Page comunica el problema y la propuesta de ResQ; la Web Application representa los flujos iniciales de supervisión y gestión; el backend establece servicios para los recursos que ya cuentan con implementación comprobable; y el nodo IoT valida el recorrido local desde la lectura del MQ-2 hasta la OLED, los LEDs y el buzzer. La evidencia del tablero al cierre del Sprint registra 13 historias seleccionadas que suman 53 Story Points: 9 historias, equivalentes a 32 Story Points, se encuentran en la lista Done, y 4 historias, equivalentes a 21 Story Points, permanecen en In Progress. La ubicación en Done no equivale por sí sola a aceptación formal; por ello, la Sprint Velocity queda pendiente hasta validar los Acceptance Criteria de dichas historias.
 </p>
 
 #### 6.2.1.2. Aspect Leaders and Collaborators
@@ -12857,7 +12952,7 @@ La organización de las actividades toma como referencia el Sprint Goal establec
 </p>
 
 <p align="justify">
-Para gestionar el avance del Sprint se utiliza Trello, mediante las listas Product Backlog, Sprint Backlog, In Progress, Review y Done. Esta organización permite visualizar las historias seleccionadas, las actividades en desarrollo, las funcionalidades que requieren revisión y aquellas que han completado su proceso de implementación y validación.
+Para gestionar el avance del Sprint se utiliza Trello, mediante las listas Product Backlog, Sprint Backlog, In Progress, Review y Done. Esta organización permite visualizar las historias seleccionadas, las actividades en desarrollo, las funcionalidades que requieren revisión y aquellas que el equipo ha ubicado en la lista Done.
 </p>
 
 <p align="justify">
@@ -12871,7 +12966,7 @@ Para gestionar el avance del Sprint se utiliza Trello, mediante las listas Produ
 ##### User Stories y Technical Stories del Sprint 1
 
 <p align="justify">
-La siguiente tabla presenta las historias relacionadas con el desarrollo del MVP durante el Sprint 1. La distribución de estados corresponde a la clasificación propuesta para el cierre de las actividades de software y la continuidad de las actividades de integración del prototipo IoT.
+La siguiente tabla presenta las historias relacionadas con el desarrollo del MVP durante el Sprint 1. La distribución de estados corresponde a la evidencia del tablero registrada al cierre del Sprint, el 8 de octubre de 2026.
 </p>
 
 | Story ID | Story Title | Story Points | Status |
@@ -12885,11 +12980,11 @@ La siguiente tabla presenta las historias relacionadas con el desarrollo del MVP
 | US22 | Definir zonas de una edificación | 3 | Done |
 | US23 | Asociar un dispositivo con una zona | 5 | Done |
 | TS06 | Proveer servicios mediante RESTful API | 8 | Done |
-| US10 | Recibir una alerta de riesgo | 5 | Done |
-| US27 | Acceder de forma autenticada | 3 | Done |
+| US10 | Recibir una alerta de riesgo | 5 | In Progress |
+| US27 | Acceder de forma autenticada | 3 | In Progress |
 | TS01 | Capturar mediciones desde los Embedded Systems | 5 | In Progress |
 | TS03 | Procesar reglas de detección localmente | 8 | In Progress |
-| **Total** | **13 historias** | **53** | **Distribución propuesta** |
+| **Total** | **13 historias** | **53** | **9 Done / 4 In Progress** |
 
 <p align="justify">
 Las historias relacionadas con el Landing Page comprenden las funcionalidades necesarias para comunicar la propuesta de valor de ResQ y facilitar el acceso a sus productos digitales. Las historias de la Frontend Web Application y los Backend Web Services abarcan capacidades iniciales de monitoreo, administración de edificaciones, gestión de dispositivos, autenticación y alertas.
@@ -12900,7 +12995,7 @@ Las Technical Stories TS01 y TS03 están relacionadas con la adquisición de med
 </p>
 
 <p align="justify">
-Las 13 historias representan 53 Story Points asociados provisionalmente al alcance identificado. Esta cifra difiere de los 34 Story Points registrados en Sprint Planning 1, por lo que deberá conciliarse con la selección formal de historias realizada por el equipo. El total de Story Points asociados no equivale automáticamente a la Sprint Velocity.
+Las 13 historias representan 53 Story Points comprometidos para el Sprint 1. Al cierre, las 9 historias ubicadas en Done suman 32 Story Points y las 4 historias que permanecen en In Progress suman 21 Story Points. Los 32 Story Points de la lista Done no equivalen automáticamente a la Sprint Velocity, ya que la evidencia disponible no acredita la aceptación formal de todos sus Acceptance Criteria.
 </p>
 
 ##### Work-items del Sprint 1
