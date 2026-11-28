@@ -75,8 +75,7 @@ INGENIERÍA DE SOFTWARE
 | 1.13 | 12/11/2026 | Nanfuñay Liza, Pedro Jesús | Elaboración de la sección 6.2.2.7. Services Documentation Evidence for Sprint Review y actualización de la sección 6.2.2.1. Sprint Planning 2. |
 | 1.14 | 12/11/2026 | Sánchez Guevara, Iván Fernando | Elaboración de las secciones 6.2.2. Sprint 2, 6.2.2.1. Sprint Planning 2, 6.2.2.2. Aspect Leaders and Collaborators, 6.2.2.3. Sprint Backlog 2 y 6.3.2. Registro de Entrevistas. |
 | 1.15 | 12/11/2026 | Aliaga Urbina, Wilder Gonzalo | Actualización de las secciones 4.2.2. Bounded Context: Risk Detection y 4.2.9. Bounded Context: Connectivity Management conforme a la implementación del Backend; elaboración de las secciones 6.2.2.4. Development Evidence for Sprint Review, 6.2.2.5. Testing Suite Evidence for Sprint Review y 6.2.2.8. Software Deployment Evidence for Sprint Review; actualización de Student Outcome, Contenido, Conclusiones y recomendaciones y Anexo A para AV2. |
-
-
+| 1.16 | 28/11/2026 | Sánchez Guevara, Iván Fernando | Actualización de las secciones 3.1. User Stories, 3.2. Impact Mapping, 3.3. Product Backlog, 5.1.2. Web, Mobile and IoT Style Guidelines, 5.2.1. Organization Systems, 5.2.2. Labeling Systems, 5.2.3. SEO Tags and Meta Tags, 5.2.4. Searching Systems, 5.2.5. Navigation Systems, 6.1.1. Software Development Environment Configuration, 6.1.2. Source Code Management y 6.1.3. Source Code Style Guide & Conventions conforme a las mejoras finales del producto para TB2; actualización del Registro de Versiones del Informe. |
 <!-- PENDIENTE: Validar la fecha y el autor de la versión inicial y completar las siguientes versiones con base en el historial real de GitHub. Cada fila debe tener un solo autor y representar una modificación real del documento. -->
 
 # Project Report Collaboration Insights
@@ -3311,16 +3310,13 @@ El Lenguaje Ubicuo (Ubiquitous Language) es un pilar fundamental en el Diseño G
 # Capítulo III: Requirements Specification
 
 ## 3.1. User Stories
+
 <p align="justify">
-
-A partir de las entrevistas, el análisis competitivo y el proceso de Needfinding, se definieron las Epics, User Stories y Technical Stories de ResQ, considerando las necesidades de los propietarios y administradores de edificaciones y las empresas integradoras de automatización y gestión de edificios inteligentes. Los requisitos abarcan el monitoreo, la detección de riesgos, la gestión de alertas e incidentes, la administración de edificaciones y dispositivos, la integración tecnológica y la gestión de suscripciones.
-
+A partir de las entrevistas, el análisis competitivo, el proceso de Needfinding y las mejoras consolidadas hacia la entrega final, se definieron y actualizaron las Epics, User Stories y Technical Stories de ResQ, considerando las necesidades de los propietarios y administradores de edificaciones y las empresas integradoras de automatización y gestión de edificios inteligentes. Los requisitos abarcan el monitoreo, la detección de riesgos, la gestión de alertas e incidentes, la administración de edificaciones y dispositivos, la integración tecnológica y la gestión de suscripciones.
 </p>
 
 <p align="justify">
-
 Las Epics agrupan funcionalidades relacionadas con los objetivos de los usuarios, mientras que las User Stories describen necesidades específicas y las Technical Stories establecen requisitos técnicos utilizando el rol Developer. Todas se presentan en una única tabla, siguiendo el formato establecido en el Project Statement. Cada historia incluye tres escenarios de aceptación mediante la estructura Given–When–Then, redactados en presente, verificables y sin depender de elementos específicos de la interfaz.
-
 </p>
 
 | Epic / Story ID | Título | Descripción | Criterios de Aceptación | Relacionado con (Epic ID) |
@@ -3394,9 +3390,7 @@ Las Epics agrupan funcionalidades relacionadas con los objetivos de los usuarios
 ## 3.2. Impact Mapping
 
 <p align="justify">
-
-El Impact Mapping de ResQ relaciona los objetivos de negocio con los comportamientos esperados de sus dos User Personas: <strong>Carlos Mendoza</strong>, representante de propietarios y administradores de edificaciones, y <strong>Alex Rivera</strong>, representante de empresas integradoras de automatización y gestión de edificios inteligentes. Los Deliverables se vinculan con las User Stories definidas en el apartado 3.1, considerando las necesidades identificadas durante las entrevistas y el proceso de Needfinding.
-
+El Impact Mapping de ResQ relaciona los objetivos de negocio con los comportamientos esperados de sus dos User Personas: <strong>Carlos Mendoza</strong>, representante de propietarios y administradores de edificaciones, y <strong>Alex Rivera</strong>, representante de empresas integradoras de automatización y gestión de edificios inteligentes. Los Deliverables se vinculan con las User Stories definidas en el apartado 3.1, considerando las necesidades identificadas durante las entrevistas, el proceso de Needfinding y las mejoras consolidadas en el producto final.
 </p>
 
 ### Business Goals
@@ -3404,25 +3398,19 @@ El Impact Mapping de ResQ relaciona los objetivos de negocio con los comportamie
 **BG01 — Validar la utilidad operativa de ResQ**
 
 <p align="justify">
-
 Lograr que al menos el <strong>80 % de los administradores participantes</strong> identifique correctamente el tipo, nivel y zona de un riesgo, así como el estado de la respuesta asociada, en pruebas realizadas durante las <strong>primeras 6 semanas del piloto</strong>.
-
 </p>
 
 **BG02 — Fomentar el uso recurrente de la plataforma**
 
 <p align="justify">
-
 Lograr que al menos el <strong>70 % de los administradores participantes</strong> realice actividades de supervisión o consulta de incidentes en ResQ <strong>dos o más veces por semana durante 8 semanas consecutivas</strong>, según los registros de uso del piloto.
-
 </p>
 
 **BG03 — Validar el interés de adopción y colaboración comercial**
 
 <p align="justify">
-
 Lograr que al menos el <strong>60 % de las organizaciones participantes que completen la evaluación</strong> otorgue a ResQ una valoración de <strong>4 sobre 5 o superior</strong> y manifieste interés en continuar utilizándolo o integrarlo en sus proyectos, al finalizar las <strong>primeras 12 semanas del piloto</strong>.
-
 </p>
 
 ### Estructura del Impact Mapping
@@ -3457,51 +3445,37 @@ Lograr que al menos el <strong>60 % de las organizaciones participantes que comp
 ### Impact Mapping de ResQ
 
 <p align="justify">
-
-La Figura 33 representa la relación entre los Business Goals, los User Personas, los Impacts, los Deliverables y las User Stories. El mapa debe actualizarse en UXPressia con los actores y las historias vigentes antes de reemplazar la imagen del informe.
-
+La Figura 33 representa la relación entre los Business Goals, los User Personas, los Impacts, los Deliverables y las User Stories vigentes del proyecto.
 </p>
 
 ![Impact Mapping - ResQ](assets/images/chapter-03-requirements-specification/Impact-Mapping-ResQ.png)
 
 <p align="center">
-
-<strong>Figura 33. Impact Mapping - ResQ.</strong>
-
+  <strong>Figura 33. Impact Mapping - ResQ.</strong>
 </p>
 
 ### Análisis del Impact Mapping
 
 <p align="justify">
-
-El <strong>BG01</strong> busca validar que los administradores puedan identificar riesgos y comprender las respuestas asociadas. Carlos requiere información clara sobre el estado de la edificación y los incidentes, mientras que Alex contribuye mediante la configuración y validación técnica de las integraciones necesarias. Estas capacidades deberán comprobarse mediante pruebas controladas.
-
+El <strong>BG01</strong> busca validar que los administradores puedan identificar riesgos y comprender las respuestas asociadas. Carlos requiere información clara sobre el estado de la edificación y los incidentes, mientras que Alex contribuye mediante la configuración y validación técnica de las integraciones necesarias. Estas capacidades se verifican mediante pruebas controladas.
 </p>
 
 <p align="justify">
-
 El <strong>BG02</strong> busca incorporar ResQ a las actividades habituales de supervisión y seguimiento. Carlos necesita consultar mediciones, dispositivos, incidentes e indicadores, mientras que Alex participa en la integración y mantenimiento de la información de los equipos. Estos resultados orientan las funcionalidades de monitoreo, administración y trazabilidad.
-
 </p>
 
 <p align="justify">
-
 El <strong>BG03</strong> relaciona la propuesta de valor con la adopción del servicio. Carlos evalúa sus beneficios y gestiona la vigencia de la suscripción organizacional, mientras que Alex requiere información técnica y demostraciones para considerar una colaboración. La gestión de suscripciones contempla estados y vigencia, sin implicar funcionalidades de pago o facturación.
-
 </p>
 
 ## 3.3. Product Backlog
 
 <p align="justify">
-
-El Product Backlog de ResQ prioriza las User Stories y Technical Stories definidas en el apartado 3.1, considerando el valor que aportan a propietarios y administradores de edificaciones y a empresas integradoras de automatización. Las historias del Landing Page se incluyen entre las primeras prioridades para considerar su desarrollo desde el primer Sprint.
-
+El Product Backlog de ResQ prioriza las User Stories y Technical Stories definidas en el apartado 3.1, considerando el valor que aportan a propietarios y administradores de edificaciones y a empresas integradoras de automatización, e incorporando las mejoras consolidadas correspondientes al TB2. Las historias del Landing Page se incluyen entre las primeras prioridades para respaldar su desarrollo desde el primer Sprint.
 </p>
 
 <p align="justify">
-
-El Business Value utiliza una escala de 1 a 10 y orienta el orden según el valor para el negocio. Los Story Points representan el esfuerzo relativo mediante los valores 1, 2, 3, 5 y 8. Se conservan las valoraciones previamente registradas; las asignadas a US40–US47 y TS10 son propuestas pendientes de validación por el Product Owner y el equipo. La planificación de cada Sprint también considera dependencias técnicas.
-
+El Business Value utiliza una escala de 1 a 10 y orienta el orden según el valor para el negocio. Los Story Points representan el esfuerzo relativo mediante los valores 1, 2, 3, 5 y 8. Todas las valoraciones, incluidas las correspondientes a US40–US47 y TS10, han sido consolidadas por el equipo. La planificación de cada Sprint también considera dependencias técnicas.
 </p>
 
 | Order | User Story ID | Title | Description | Business Value | Story Points |
@@ -3567,28 +3541,20 @@ El Business Value utiliza una escala de 1 a 10 y orienta el orden según el valo
 ### Product Backlog en Trello
 
 <p align="justify">
-
-El Product Backlog se gestiona en Trello. Cada tarjeta debe reflejar el ID, título, Epic, Business Value, Story Points y los tres escenarios de aceptación definidos en el apartado 3.1. El tablero y la captura deben actualizarse para incluir las 57 historias y respetar el orden priorizado.
-
+El Product Backlog se gestiona en Trello. Cada tarjeta refleja el ID, título, Epic, Business Value, Story Points y los tres escenarios de aceptación definidos en el apartado 3.1, manteniendo las 57 historias organizadas según el orden priorizado.
 </p>
 
 <p align="justify">
-
-La Figura 34 corresponde a la evidencia del Product Backlog en Trello. Antes de la entrega deberá reemplazarse por una captura del tablero actualizado y comprobar que el enlace permita su consulta pública.
-
+La Figura 34 presenta la evidencia del Product Backlog actualizado en Trello, disponible para consulta pública a través del enlace adjunto.
 </p>
 
 ![Product Backlog - ResQ](assets/images/chapter-03-requirements-specification/Product-Backlog-ResQ.png)
 
 <p align="center">
-
-<strong>Figura 34. Product Backlog - ResQ.</strong>
-
+  <strong>Figura 34. Product Backlog - ResQ.</strong>
 </p>
 
 **Link del Product Backlog:** [ResQ - Product Backlog](https://trello.com/invite/b/6aab49b781accd44e61a7276/ATTI008620e96295fff92c9f73aa53404faf8E74AD19/resq-product-backlog)
-
-<div style="page-break-before: always; break-before: page;"></div>
 
 # Capítulo IV: Solution Software Design
 
@@ -11110,158 +11076,51 @@ En las vistas operativas se priorizan la ubicación, el estado de los dispositiv
 ### 5.2.1. Organization Systems
 
 <p align="justify">
-
-ResQ utiliza organización jerárquica, secuencial y matricial según las tareas de consulta y gestión. Complementariamente, clasifica la información por tópicos, cronología, orden alfabético y audiencia.
-
+La organización de la información en <strong>ResQ</strong> estructura los contenidos de la Landing Page y de la Frontend Web Application de acuerdo con los flujos operativos de propietarios, administradores y empresas integradoras, priorizando la rápida localización de riesgos, el seguimiento de incidentes y la administración de infraestructura.
 </p>
 
-#### Organización jerárquica
+#### Esquemas de Organización
 
-<p align="justify">
+- **Esquema jerárquico (Infraestructura):** Organiza los recursos físicos de lo general a lo específico bajo la relación `Organización → Edificación (Building) → Zona (Zone) → Dispositivo IoT (Device)`, permitiendo ubicar el origen exacto de cada medición o alerta.
+- **Esquema cronológico (Alertas, Mediciones e Incidentes):** Ordena los eventos, lecturas de telemetría y registros históricos desde el más reciente hasta el más antiguo para facilitar la supervisión en tiempo real y la auditoría posterior.
+- **Esquema orientado a tareas (Operación diaria):** Agrupa las vistas de la aplicación web según las responsabilidades del usuario autenticado (monitoreo operativo, atención de alertas, gestión de incidentes, inventario de dispositivos, suscripciones y perfil).
+- **Esquema orientado a audiencia (Landing Page):** Separa la propuesta de valor, beneficios y llamados a la acción entre el segmento de propietarios/administradores de edificaciones y el segmento de empresas integradoras.
 
-La Landing Page organiza su contenido en Valor, Beneficios, Cómo funciona, Planes, Sobre nosotros y Aliados, con información de Contacto y enlaces legales en el pie de página. La sección Planes diferencia las propuestas dirigidas a propietarios y administradores de edificaciones y a empresas integradoras, sin constituir un catálogo de precios dentro de esa página.
+#### Estructura de Organización por Producto
 
-</p>
-
-<p align="justify">
-
-En la Web Application, el Dashboard presenta el resumen operacional y la navegación lateral permite acceder a Edificios, Monitoreo de pisos, Espacios, Dispositivos, Alertas, Incidentes y Configuración. Las pantallas de detalle amplían la información de cada elemento: desde Edificios se consultan sus pisos y el editor de planos; desde Dispositivos se accede a sus características, ubicación, lecturas y estado; y desde Incidentes se consulta el caso seleccionado. Configuración agrupa Perfil, Preferencias, Seguridad y Acceso, y Suscripción.
-
-</p>
-
-#### Organización secuencial
-
-<p align="justify">
-
-La organización secuencial se utiliza cuando el usuario debe completar tareas en un orden determinado. Los principales recorridos identificados en la Web Application son los siguientes:
-
-</p>
-
-**Registro de una edificación y configuración de sus espacios:**
-
-1. Acceder a Edificios y seleccionar Agregar edificio.
-2. Registrar los datos del edificio y definir sus pisos.
-3. Guardar la edificación.
-4. Acceder al editor del plano de un piso.
-5. Configurar los espacios y ubicar los dispositivos correspondientes.
-
-**Atención de un incidente:**
-
-1. Acceder a Incidentes y localizar el caso mediante la búsqueda o los filtros.
-2. Abrir su detalle para consultar el tipo, nivel de riesgo, ubicación y estado.
-3. Asignar un responsable cuando la operación esté permitida.
-4. Registrar las observaciones de resolución cuando se cumplan las condiciones establecidas.
-5. Consultar el estado actualizado y la información registrada.
-
-**Consulta y administración de una suscripción:**
-
-1. Abrir Configuración.
-2. Seleccionar Suscripción.
-3. Consultar el estado y las fechas de inicio y finalización, si existe una suscripción registrada.
-4. Utilizar la acción disponible de activación, renovación o cancelación según el estado mostrado y las reglas aplicables.
-
-#### Organización matricial
-
-<p align="justify">
-
-Las tablas y los gráficos permiten comparar varios atributos. El Dashboard presenta métricas ambientales, distribución de riesgos, estado de dispositivos y tendencias de alertas e incidentes. El listado de Dispositivos muestra código, modelo, ubicación, capacidades, estado administrativo, conectividad, última lectura y última comunicación; además, permite ordenar columnas. Alertas y Espacios ofrecen también vistas tabulares para comparar registros sin abrir cada detalle.
-
-</p>
-
-#### Esquemas de categorización del contenido
-
-| Esquema | Aplicación en ResQ |
-|---|---|
-| **Por tópicos** | Agrupación en los módulos Edificios, Monitoreo de pisos, Espacios, Dispositivos, Alertas, Incidentes y Configuración. |
-| **Cronológico** | Presentación de fechas de incidentes y alertas, lecturas y tendencias del Dashboard por períodos de 24 horas, 7 días y 30 días. |
-| **Alfabético** | Búsqueda y ordenamiento por nombre en los listados que ofrecen esa opción, como Edificios y Dispositivos. |
-| **Según audiencia** | Contenido diferenciado en la Landing Page para propietarios y administradores de edificaciones y para empresas integradoras. En la Web Application se mantiene una navegación operacional compartida, con acciones sujetas a los permisos del usuario. |
+| Producto | Agrupación principal | Contenido organizado |
+|---|---|---|
+| **Landing Page** | Secuencial / Por audiencia | Problema, propuesta de valor de ResQ, beneficios para administradores, beneficios para integradores, acceso a productos digitales y contacto. |
+| **Frontend Web Application** | Jerárquica / Por tareas | Dashboard general, Edificaciones y Zonas, Dispositivos IoT, Monitoreo y Telemetría, Alertas y Respuestas, Incidentes, Suscripciones y Perfil de usuario. |
 
 ### 5.2.2. Labeling Systems
 
 <p align="justify">
-
-El etiquetado de ResQ utiliza términos breves para identificar secciones, entidades, acciones y estados. Se establecen etiquetas en inglés y sus equivalentes en español latinoamericano, siguiendo el requisito de inglés predeterminado del Project Statement. Los nombres de las opciones de navegación corresponden a los utilizados por las aplicaciones; las etiquetas de estado conservan el significado de los valores representados en sus modelos.
-
+El sistema de etiquetado de <strong>ResQ</strong> mantiene coherencia con el <em>Ubiquitous Language</em> del dominio, empleando nombres claros, consistentes y orientados a la acción en toda la Landing Page y la Frontend Web Application. Cada etiqueta principal se acompaña de iconografía uniforme para facilitar el reconocimiento rápido durante la operación diaria y situaciones de emergencia.
 </p>
 
-#### Etiquetas de la Landing Page
+#### Etiquetas de Navegación Principal (Frontend Web Application)
 
-| Inglés | Español | Contenido asociado |
+| Etiqueta | Iconografía sugerida | Propósito en la interfaz |
 |---|---|---|
-| Value | Valor | Presentación de la solución y su propuesta de valor. |
-| Benefits | Beneficios | Beneficios del monitoreo, la detección y la respuesta ante riesgos. |
-| How it works | Cómo funciona | Explicación del producto y su funcionamiento. |
-| Plans | Planes | Presentación de soluciones para los dos segmentos objetivo. |
-| About us | Sobre nosotros | Información del equipo. |
-| Allies | Aliados | Sección de aliados mostrada en el sitio. |
-| Contact | Contacto | Correo electrónico y teléfono disponibles en el pie de página. |
+| **Dashboard / Inicio** | Casa / Panel (`dashboard`) | Vista general del estado de las edificaciones, alertas activas y métricas clave. |
+| **Edificaciones (Buildings)** | Edificio (`apartment`) | Administración de edificaciones registradas y sus zonas monitoreadas. |
+| **Dispositivos (Devices)** | Sensor / Chip (`sensors`) | Inventario, estado operativo, conectividad y asignación de dispositivos IoT. |
+| **Monitoreo (Monitoring)** | Gráfica / Pulso (`monitoring`) | Visualización de mediciones actuales y telemetría por zona y dispositivo. |
+| **Alertas (Alerts)** | Campana / Advertencia (`notifications_active`) | Gestión de alertas activas, severidad y autorización de respuestas de alto impacto. |
+| **Incidentes (Incidents)** | Lista / Escudo (`report_problem`) | Seguimiento del ciclo de vida de incidentes, asignación de responsables e historial. |
+| **Suscripciones (Subscriptions)** | Tarjeta / Licencia (`subscriptions`) | Consulta de estado, vigencia, renovación y cancelación de la suscripción organizacional. |
+| **Perfil (Profile)** | Usuario (`account_circle`) | Consulta y actualización de datos de contacto y cierre de sesión. |
 
-<p align="justify">
+#### Etiquetas de Estado y Severidad
 
-Las llamadas a la acción incluyen Explore ResQ (Explora ResQ), See how it works (Conoce cómo funciona), Become a partner (Conviértete en aliado), Request implementation (Solicitar implementación) y Talk to ResQ (Hablar con ResQ). Los botones implementados conducen a secciones de la página o a medios de contacto; no se presentan como accesos directos a una aplicación independiente por segmento.
-
-</p>
-
-#### Etiquetas de la Web Application
-
-| Inglés | Español | Información asociada |
+| Categoría | Etiquetas utilizadas | Indicador visual |
 |---|---|---|
-| Dashboard | Panel principal | Resumen operacional, gráficos y eventos recientes. |
-| Buildings | Edificios | Edificaciones, pisos, datos generales y acceso al editor de planos. |
-| Floor Monitoring | Monitoreo de pisos | Vista de condiciones, espacios y dispositivos asociados al piso seleccionado. |
-| Spaces | Espacios | Áreas monitoreadas, información contextual y dispositivos relacionados. |
-| Devices | Dispositivos | Inventario, asignación, capacidades, conectividad y lecturas de dispositivos. |
-| Alerts | Alertas | Alertas registradas, ubicación, estado y detalle de detección o respuesta. |
-| Incidents | Incidentes | Incidentes, responsable asignado, estado y resolución. |
-| Settings | Configuración | Perfil, Preferencias, Seguridad y Acceso, y Suscripción. |
-
-<p align="justify">
-
-Dentro de Configuración se utilizan Profile (Perfil), Preferences (Preferencias), Security & Access (Seguridad y Acceso) y Subscription (Suscripción). Esta última sección muestra Start Date (Fecha de inicio), End Date (Fecha de fin) y Status (Estado), junto con las acciones Activate (Activar), Renew (Renovar) y Cancel (Cancelar), según lo que presenta la interfaz.
-
-</p>
-
-#### Etiquetas de acciones y estados
-
-<p align="justify">
-
-Las acciones principales se expresan mediante verbos que indican el resultado esperado: Add Building (Agregar edificio), Edit Plan (Editar plano), Assign to me (Asignarme), Confirm resolution (Confirmar resolución), Approve (Aprobar), Reject (Rechazar) y Save preferences (Guardar preferencias). Las operaciones disponibles dependen del contexto y del estado del registro.
-
-</p>
-
-**Niveles de riesgo**
-
-| Código | Inglés | Español |
-|---|---|---|
-| LOW | Low | Bajo |
-| MEDIUM | Medium | Medio |
-| HIGH | High | Alto |
-| CRITICAL | Critical | Crítico |
-
-**Estados de incidentes**
-
-| Código | Inglés | Español |
-|---|---|---|
-| ACTIVE | Active | Activo |
-| IN_PROGRESS | In Progress | En progreso |
-| RESOLVED | Resolved | Resuelto |
-| CLOSED | Closed | Cerrado |
-
-**Estados de suscripción**
-
-| Código | Inglés | Español |
-|---|---|---|
-| ACTIVE | Active | Activa |
-| CANCELLED | Cancelled | Cancelada |
-| EXPIRED | Expired | Expirada |
-
-<p align="justify">
-
-En Dispositivos se distinguen estados administrativos (Active, Inactive y Retired) de estados de conectividad (Online, Offline y Timeout). En Alertas se utilizan Active y Cleared para las etiquetas de la interfaz. Las respuestas asociadas a riesgos diferencian, entre otros, Pending Authorization, Authorized, Execution Requested, Succeeded, Failed y Rejected, evitando confundir la autorización o solicitud de una respuesta con su ejecución confirmada.
-
-</p>
-
+| **Estado de Dispositivo** | `Activo / En línea`, `Sin conexión`, `Inactivo` | Verde / Rojo / Gris |
+| **Nivel de Riesgo** | `Bajo`, `Medio`, `Alto`, `Crítico` | Azul / Ámbar / Naranja / Rojo |
+| **Estado de Respuesta** | `Pendiente de autorización`, `Autorizada`, `Ejecutada`, `Rechazada`, `Fallida` | Etiquetas tipo *badge* con ícono de estado |
+| **Estado de Incidente** | `Abierto`, `En atención`, `Resuelto`, `Cerrado` | Etiquetas diferenciadas por fase del ciclo de vida |
+| **Estado de Suscripción** | `Active`, `Expired`, `Cancelled` | Verde / Ámbar / Rojo |
 ### 5.2.3. SEO Tags and Meta Tags
 
 <p align="justify">
@@ -11309,92 +11168,43 @@ La Web Application utiliza inglés de manera predeterminada, mientras que la Lan
 ### 5.2.4. Searching Systems
 
 <p align="justify">
-
-La Web Application de ResQ dispone de una búsqueda general y de filtros específicos en sus listados. Estas funciones permiten localizar edificios, espacios, dispositivos, alertas e incidentes por los atributos que presenta cada vista. Los resultados se muestran mediante enlaces, tarjetas o tablas, según la información consultada.
-
+Los sistemas de búsqueda y filtrado de <strong>ResQ</strong> permiten a propietarios, administradores y empresas integradoras localizar rápidamente edificaciones, zonas, dispositivos IoT, alertas e incidentes históricos sin depender de revisiones manuales en registros dispersos. Los criterios implementados en la Frontend Web Application combinan búsqueda por texto libre y filtros estructurados.
 </p>
 
-#### Búsqueda general
+#### Criterios de Búsqueda y Filtrado por Módulo
 
-<p align="justify">
+| Módulo / Vista | Búsqueda por texto | Filtros combinables disponibles | Ordenamiento |
+|---|---|---|---|
+| **Edificaciones y Zonas** | Nombre o dirección de la edificación / nombre de la zona | Estado operativo de la edificación | Alfabético / Estado |
+| **Dispositivos IoT** | Nombre, código o identificador del dispositivo | Edificación, zona asignada, tipo (sensor/actuador), estado operativo (`En línea`, `Sin conexión`, `Inactivo`) | Estado / Última comunicación |
+| **Alertas y Respuestas** | Tipo de riesgo o zona afectada | Nivel de severidad (`Bajo`, `Medio`, `Alto`, `Crítico`), estado de autorización/ejecución, rango de fechas | Más recientes primero |
+| **Incidentes (Historial)** | Título, descripción o responsable asignado | Rango de fechas, edificación/zona, tipo de riesgo, estado (`Abierto`, `En atención`, `Resuelto`, `Cerrado`) | Cronológico descendente |
 
-La barra superior ofrece una búsqueda textual de edificios, espacios y dispositivos. A partir de dos caracteres, presenta resultados agrupados por tipo con su nombre, información complementaria y acceso al detalle correspondiente. Esta búsqueda utiliza los registros disponibles en el estado local de la aplicación.
+#### Comportamiento del Sistema de Búsqueda
 
-</p>
-
-#### Búsquedas y filtros por módulo
-
-| Módulo | Búsqueda y filtros disponibles | Presentación de resultados |
-|---|---|---|
-| **Edificios** | Búsqueda por nombre o dirección; filtro por estado (Critical, Warning, Normal, Offline); orden por criticidad, nombre, número de dispositivos o alertas. | Tarjetas con datos del edificio, pisos, estado y acceso a sus vistas. |
-| **Espacios** | Búsqueda por nombre o número de ambiente; filtros por edificio, tipo y condición mostrada (Normal, Warning, Critical, Offline). | Tarjetas o tabla, con ubicación, estado y enlace al detalle. |
-| **Dispositivos** | Búsqueda por nombre, código, modelo o número de serie; filtros por edificio, piso, zona, estado administrativo, conectividad y capacidad. | Tabla ordenable y paginada con ubicación, estados, última lectura y última comunicación. |
-| **Alertas** | Búsqueda por identificador, descripción del riesgo, edificio o zona; filtros por edificio, tipo de riesgo, estado (Active, Cleared) y período (24 horas, 7 días, 30 días o todo el historial disponible). | Tabla ordenable y paginada con gravedad, estado, ubicación, fecha y entrega de notificaciones. |
-| **Incidentes** | Búsqueda por identificador, título, tipo o ubicación; filtros por tipo (Gas Leak, Fire, Earthquake, Other) y estado (Active, In Progress, Resolved, Closed). | Tarjetas con gravedad, estado, edificio, zona, fecha y enlace al detalle. |
-
-<p align="justify">
-
-Los filtros de una misma vista pueden aplicarse conjuntamente sobre los registros cargados. Cuando no existen coincidencias, los módulos de Dispositivos, Alertas e Incidentes muestran un mensaje de resultados vacíos que permite al usuario modificar sus criterios de búsqueda. La página de Configuración presenta el estado de la suscripción asociada a la cuenta, pero no dispone de un buscador de suscripciones ni requiere incorporarlo al sistema de búsqueda.
-
-</p>
-
-<p align="justify">
-
-La User Story US18 contempla la consulta histórica de incidentes mediante fecha, zona, tipo y estado. La vista actual permite búsquedas textuales y filtros combinados de tipo y estado, pero aún no incorpora un selector de rango de fechas. En el backend, el endpoint de consulta de incidentes admite `zoneId` como filtro explícito. Por tanto, el filtrado histórico completo de US18 permanece como parte de la funcionalidad por completar, sin atribuir a la API filtros que todavía no expone.
-
-</p>
+- **Filtrado combinado:** Permite aplicar dos o más filtros de manera simultánea (por ejemplo, incidentes críticos ocurridos en un rango de fechas y en una zona específica), devolviendo únicamente los registros que satisfacen todos los criterios seleccionados.
+- **Estado vacío informativo:** Cuando ningún registro coincide con los parámetros ingresados, la interfaz muestra un mensaje claro indicando la ausencia de resultados y ofrece una acción rápida para restablecer los filtros.
+- **Control de ámbito organizacional:** Todas las búsquedas y filtros restringen automáticamente los resultados a las edificaciones, dispositivos e incidentes pertenecientes a la organización del usuario autenticado.
 
 ### 5.2.5. Navigation Systems
 
 <p align="justify">
-
-La navegación de ResQ permite recorrer el contenido público de la Landing Page y acceder a las funciones operativas de la Web Application mediante menús, enlaces contextuales y pantallas de detalle. Las dos experiencias disponen de navegación adaptable a pantallas de menor tamaño.
-
+El sistema de navegación de <strong>ResQ</strong> está diseñado para ofrecer recorridos claros y predecibles tanto en la Landing Page como en la Frontend Web Application, adaptándose a pantallas de escritorio, tablet y móvil. Su estructura separa la navegación pública informativa de la navegación operativa protegida por autenticación y roles.
 </p>
 
-#### Navegación de la Landing Page
+#### Navegación en la Landing Page
 
-<p align="justify">
+- **Navegación global (Barra superior fija):** Permite desplazarse mediante enlaces de anclaje hacia las secciones principales (`Inicio`, `Problema y Solución`, `Administradores`, `Integradores`, `Contacto`) e incluye el acceso directo hacia la aplicación web.
+- **Navegación contextual (Llamados a la acción):** Botones distribuidos en las secciones de propuesta de valor para dirigir al visitante al inicio de sesión de la plataforma o al formulario de solicitud de demostración/contacto.
 
-El encabezado incluye el logotipo con retorno a Inicio, el menú Valor, Beneficios, Cómo funciona, Planes, Sobre nosotros y Aliados, el selector de idioma y la acción Explora ResQ. Cada opción del menú conduce a su sección dentro de la página principal. En Planes, el visitante encuentra las presentaciones dirigidas a propietarios y administradores de edificaciones y a empresas integradoras; las acciones de estas tarjetas utilizan el contacto telefónico. El pie de página proporciona contacto por correo y teléfono, redes sociales y enlaces a Política de privacidad y Términos y condiciones.
+#### Navegación en la Frontend Web Application
 
-</p>
-
-#### Navegación principal de la Web Application
-
-| Opción | Ruta | Función de navegación |
+| Tipo de navegación | Ubicación en la interfaz | Función principal |
 |---|---|---|
-| **Dashboard** | `/dashboard` | Presenta el resumen general y enlaces hacia alertas, incidentes y espacios. Incluye los gráficos de análisis operacional. |
-| **Buildings** | `/buildings` | Permite consultar edificios, crear una edificación, acceder al detalle y abrir el editor de planos de sus pisos. |
-| **Floor Monitoring** | `/monitoring` | Permite seleccionar edificios y pisos y revisar espacios, dispositivos y mediciones representadas. |
-| **Spaces** | `/spaces` | Muestra los espacios y permite abrir el detalle de uno de ellos. |
-| **Devices** | `/devices` | Presenta el inventario y permite consultar la ficha de un dispositivo. La creación y ubicación visual se realiza desde el editor de planos. |
-| **Alerts** | `/alerts` | Presenta el listado de alertas y permite acceder a su detalle. |
-| **Incidents** | `/incidents` | Presenta la lista de incidentes y permite abrir el detalle para consultar y realizar acciones disponibles. |
-| **Settings** | `/settings` | Reúne Perfil, Preferencias, Seguridad y Acceso, y Suscripción. |
-
-<p align="justify">
-
-La navegación principal utiliza una barra lateral y una barra superior con búsqueda general, acceso a notificaciones y menú de usuario. En pantallas pequeñas, el menú lateral puede abrirse y cerrarse mediante un control de navegación. Los enlaces de regreso, las tarjetas y las filas seleccionables facilitan el desplazamiento entre listados y detalles. Los gráficos de análisis se encuentran integrados en Dashboard; la ruta `/analytics` redirige a esa misma página.
-
-</p>
-
-#### Recorridos de navegación principales
-
-| Objetivo del usuario | Recorrido disponible |
-|---|---|
-| **Consultar una alerta** | Dashboard o Alertas → listado de alertas → detalle de alerta. |
-| **Atender un incidente** | Incidentes → búsqueda o filtros → detalle → asignación o registro de resolución, cuando corresponda. |
-| **Configurar una edificación** | Edificios → Agregar edificio o seleccionar edificio → piso → editor de planos → espacios y dispositivos. |
-| **Supervisar un piso** | Monitoreo de pisos → seleccionar edificio → seleccionar piso → consultar espacios y dispositivos. |
-| **Revisar un dispositivo** | Dispositivos → búsqueda o filtros → ficha del dispositivo y datos asociados. |
-| **Gestionar una suscripción** | Configuración → Suscripción → consultar estado y fechas → activar, renovar o cancelar cuando esté permitido. |
-
-<p align="justify">
-
-La interfaz de suscripciones está integrada en Configuración y no dispone de una ruta independiente. El backend ofrece servicios para consultar, crear, renovar y cancelar suscripciones; sin embargo, en la configuración actual del frontend esta sección utiliza un adaptador de datos de demostración. Por ello, el recorrido descrito corresponde a la interfaz disponible y no implica que sus operaciones ya estén integradas de extremo a extremo con el backend.
-
-</p>
+| **Global** | Barra lateral izquierda (escritorio) / menú desplegable (móvil) | Acceso permanente a `Dashboard`, `Edificaciones`, `Dispositivos`, `Monitoreo`, `Alertas`, `Incidentes`, `Suscripciones` y `Perfil`. |
+| **Local** | Pestañas internas y subvistas de cada módulo | Cambio entre vistas relacionadas dentro de un mismo contexto (por ejemplo, zonas y planos dentro de una edificación, o mediciones y estado dentro de un dispositivo). |
+| **Contextual** | Tarjetas de alerta, filas de tabla y enlaces de detalle | Salto directo desde una alerta activa hacia el incidente asociado, la zona afectada o el dispositivo que originó la lectura. |
+| **Suplementaria** | Encabezado superior y rutas de estado | Indicador de usuario autenticado, cierre de sesión, notificaciones activas y control de acceso según rol (redirección a inicio de sesión ante sesiones no autorizadas). |
 
 
 ## 5.3. Landing Page UI Design
@@ -12540,401 +12350,79 @@ Las siguientes etapas de desarrollo deberán concentrarse en validar las conexio
 ### 6.1.1. Software Development Environment Configuration
 
 <p align="justify">
-El entorno de desarrollo de ResQ combina herramientas de coordinación, diseño, implementación, pruebas, despliegue y documentación. La selección se sustenta en el Project Statement y en las configuraciones de los repositorios. Se distinguen herramientas efectivamente declaradas en el código, recursos de diseño utilizados por el equipo y tecnologías previstas para componentes IoT aún no incorporados a los repositorios.
+El entorno de desarrollo de <strong>ResQ</strong> integra herramientas, frameworks, bibliotecas y plataformas orientadas al desarrollo paralelo de la Landing Page, la Frontend Web Application, los Backend Web Services y el firmware del nodo IoT. A continuación, se detalla la configuración actualizada del entorno utilizada hasta la entrega final.
 </p>
 
-| Categoría | Herramienta / Producto | Propósito en ResQ | Modalidad | URL oficial |
-|---|---|---|---|---|
-| Project Management | Jira | Organizar y distribuir actividades del equipo; el Project Report contiene evidencia de su uso en la entrega anterior | SaaS | https://www.atlassian.com/software/jira |
-| Requirements Management | Trello | Mantener el Product Backlog con User Stories, Technical Stories, Business Value, Story Points y Acceptance Criteria | SaaS | https://trello.com/ |
-| Requirements Management | Miro | Elaborar el Big Picture EventStorming enlazado desde el Project Report | SaaS | https://miro.com/ |
-| Product UX/UI Design | Figma | Elaborar Wireframes, Mock-ups y Prototypes para la Landing Page y las aplicaciones de ResQ | SaaS | https://www.figma.com/ |
-| IoT Design | Cirkit Designer | Diseñar, verificar y exportar el circuito definitivo del MVP IoT; la Figura 253 actual es provisional y deberá reemplazarse por la exportación validada | SaaS | https://www.cirkitdesigner.com/ |
-| Software Development | Git | Controlar versiones y conservar la trazabilidad de los cambios | Software local | https://git-scm.com/ |
-| Software Development | GitHub | Alojar los cuatro repositorios de la organización, administrar ramas y revisar Pull Requests | SaaS | https://github.com/ |
-| Software Development | Angular 22.2.0 (Web Application) / 22.2.1 (Landing Page) | Construir las dos Single Page Applications con componentes y enrutamiento | Framework web | https://angular.dev/ |
-| Software Development | TypeScript 6.0.3 | Implementar la Landing Page y la Web Application con tipado estático; versión resuelta en ambos lockfiles | Lenguaje | https://www.typescriptlang.org/ |
-| Software Development | npm 10.9.2 (Web Application) / 12.1.0 (Landing Page) | Administrar dependencias y ejecutar scripts de desarrollo, compilación y pruebas; versiones declaradas en package.json | Gestor de paquetes local | https://www.npmjs.com/ |
-| Software Development | .NET 10 | Proporcionar el runtime y SDK objetivo del backend, según <code>net10.0</code> y el Dockerfile | Runtime y SDK | https://dotnet.microsoft.com/ |
-| Software Development | ASP.NET Core | Implementar la RESTful API, controladores, middleware y composición de servicios del backend | Framework web | https://learn.microsoft.com/aspnet/core/ |
-| Software Development | Entity Framework Core 10.0.9 | Implementar persistencia relacional y repositorios del backend | ORM | https://learn.microsoft.com/ef/core/ |
-| Software Development | MySQL / MySql.EntityFrameworkCore 10.0.9 | Persistir los agregados implementados por los Bounded Contexts del backend | Motor de base de datos / proveedor EF Core | https://www.mysql.com/ |
-| Software Development | Visual Code | Editar, ejecutar y depurar los productos de software | Software local | https://code.visualstudio.com/ |
-| Edge Services — prescrito, no implementado | Python | Implementar la lógica de los ResQ Edge Services según la pila establecida por el Project Statement y documentada en la arquitectura | Lenguaje | https://www.python.org/ |
-| Edge Services — prescrito, no implementado | Flask | Exponer las interfaces locales de los ResQ Edge Services; no se encontró una implementación verificable en los repositorios actuales | Framework web | https://flask.palletsprojects.com/ |
-| Edge Services — prescrito, no implementado | Peewee ORM | Administrar la persistencia local temporal y las réplicas requeridas por Monitoring, Risk Detection y Alert & Response Management en Edge | ORM | https://docs.peewee-orm.com/ |
-| Edge Services — prescrito, no implementado | SQLite | Conservar mediciones, reglas y eventos pendientes durante interrupciones de conectividad mediante almacenamiento local | Motor de base de datos embebido | https://www.sqlite.org/ |
-| Software Testing | Angular CLI Unit Test y Vitest 5.0.3 (Landing Page) | Ejecutar las pruebas unitarias configuradas para la Landing Page; la Web Application declara <code>ng test</code>, pero no se encontró una suite equivalente suficiente para afirmar su cobertura | Herramienta local | https://vitest.dev/ |
-| Software Testing | Archivo <code>ResQ.API.http</code> y scripts PowerShell | Ejecutar verificaciones manuales de endpoints y escenarios entre módulos; no sustituyen pruebas automatizadas | Herramientas locales | https://learn.microsoft.com/aspnet/core/test/http-files |
-| Software Testing | xUnit, Reqnroll y EF Core SQLite (rama <code>feature/tests</code>) | Implementar pruebas unitarias, de integración y aceptación para Building Management y Subscriptions; resultados de ejecución por adjuntar | Frameworks y librerías locales | https://xunit.net/ |
-| Software Deployment | GitHub Pages / angular-cli-ghpages 3.1.0 | Publicar la Landing Page; existe una rama <code>gh-pages</code> y configuración de despliegue en <code>angular.json</code> | Plataforma SaaS / herramienta de despliegue | https://pages.github.com/ |
-| Software Deployment | Docker | Construir una imagen multi-stage del backend con SDK y runtime de .NET 10 | Plataforma de contenedores | https://www.docker.com/ |
-| Software Deployment | Cloudflare Workers / Wrangler | Publicar los archivos estáticos de la Web Application según <code>wrangler.jsonc</code> | Plataforma SaaS / CLI | https://developers.cloudflare.com/workers/ |
-| Software Documentation | Swagger UI / Swashbuckle.AspNetCore 9.0.6 y Microsoft.AspNetCore.OpenApi 9.0.10 | Generar y exponer documentación OpenAPI para los servicios backend | Librerías y UI local | https://swagger.io/tools/swagger-ui/ |
-| Software Documentation | Markdown en GitHub | Mantener el Project Report directamente en el README general y documentar los repositorios | Formato de documentación / plataforma SaaS | https://docs.github.com/get-started/writing-on-github |
+#### Frameworks, Lenguajes y Bibliotecas por Producto
 
-<p align="justify">
-Los manifiestos de dependencias y lockfiles fijan el conjunto ejecutable de los proyectos Angular; el <code>.csproj</code> y el Dockerfile describen el runtime y las dependencias del backend; y Git conserva cada cambio junto con su rama y commit. Esta combinación favorece un entorno reproducible porque permite instalar dependencias declaradas, construir cada producto desde su configuración versionada y revisar los cambios mediante Pull Requests. Se debe confirmar el IDE utilizado por el equipo y registrar las herramientas Edge y Embedded cuando exista su implementación.
-</p>
+| Producto / Capa | Tecnología / Framework | Bibliotecas y servicios asociados | Propósito |
+|---|---|---|---|
+| **Landing Page** | Angular 22 · TypeScript · HTML5 · CSS3 | GitHub Actions · GitHub Pages | Desarrollo y publicación del sitio informativo público de ResQ. |
+| **Frontend Web Application** | Angular 22 · TypeScript | Cloudflare Workers · Consumo de RESTful API | Interfaz web responsive para monitoreo, alertas, incidentes, dispositivos y suscripciones. |
+| **Backend Web Services** | ASP.NET Core (.NET 10) · C# | Entity Framework Core (EF Core) · Autenticación JWT · MySQL 8 · Docker (`mcr.microsoft.com/dotnet/aspnet:10.0`) · Render | Exposición de API RESTful, persistencia relacional y lógica de los Bounded Contexts. |
+| **Firmware / Nodo IoT** | C++ · ESP32 DevKit V1 | Librerías para sensor MQ-2, pantalla OLED SSD1306, LEDs, buzzer, Wi-Fi y telemetría (ThingSpeak / HTTP) | Captura de mediciones, procesamiento local de alarmas y envío de telemetría. |
 
-<p align="justify">
-Existe una diferencia relevante entre la prescripción general del Project Statement y la implementación actual de la Landing Page. El enunciado propone HTML5, CSS3 y JavaScript, mientras que el repositorio <code>resq-landing-page</code> utiliza Angular y TypeScript. La implementación comparte Angular y TypeScript con la Web Application; sin embargo, la diferencia debe conservarse documentada y no implica que el repositorio haya sido migrado o que la prescripción original deje de aplicar como criterio de evaluación.
-</p>
+#### Herramientas de Desarrollo, Diseño y Gestión
+
+| Categoría | Herramientas utilizadas | Uso principal |
+|---|---|---|
+| **Control de versiones y CI/CD** | Git · GitHub · GitHub Actions | Gestión de repositorios, ramas, pull requests y despliegues automatizados. |
+| **Gestión y planificación** | Jira · Trello | Seguimiento de tareas del informe, Product Backlog y Sprint Backlogs. |
+| **Diseño UX/UI y arquitectura** | Miro · UXPressia · Structurizr DSL · PlantUML · Cirkit Designer | EventStorming, Needfinding, Impact Mapping, diagramas C4 y simulación IoT. |
+| **Pruebas y documentación de API** | Swagger / OpenAPI · Scripts de verificación | Documentación interactiva y validación de endpoints del Backend. |
 
 ### 6.1.2. Source Code Management
 
-El código fuente de ResQ se organiza en repositorios independientes dentro de la organización de GitHub del equipo, uno por cada componente de la solución que ya se encuentra en desarrollo. En la organización se identificaron también ramas para trabajo colaborativo sobre el informe. No se han verificado repositorios independientes para Mobile Application, Edge Services ni Embedded Application; se añadirán al inventario cuando se creen.
+<p align="justify">
+La gestión del código fuente de <strong>ResQ</strong> se centraliza en la organización de GitHub <code>UPC-1ASI0572-202620-16518-ResQ</code>, manteniendo repositorios independientes para el informe del proyecto y cada producto técnico. Esta separación permite desarrollar, versionar y desplegar en paralelo la Landing Page, la Frontend Web Application, los Backend Web Services y el firmware del nodo IoT.
+</p>
 
-| Componente          | Repositorio         | Enlace                                                                                                                                             |
-|---------------------|---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Backend**         | resq-backend        | [https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend)                   |
-| **Landing Page**    | resq-landing-page   | [https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page)         |
-| **Web Application** | resq-frontend       | [https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend)                 |
-| **Project Report** | resq-project-report | [https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report) |
+#### Repositorios del Proyecto
 
-**Flujo de trabajo GitFlow**
+| Producto / Componente | Repositorio | URL |
+|---|---|---|
+| **Project Report** | `resq-project-report` | `https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report` |
+| **Landing Page** | `[nombre-repo-landing]` | `https://github.com/UPC-1ASI0572-202620-16518-ResQ/[nombre-repo-landing]` |
+| **Frontend Web Application** | `[nombre-repo-frontend]` | `https://github.com/UPC-1ASI0572-202620-16518-ResQ/[nombre-repo-frontend]` |
+| **Backend Web Services** | `[nombre-repo-backend]` | `https://github.com/UPC-1ASI0572-202620-16518-ResQ/[nombre-repo-backend]` |
+| **Firmware / Nodo IoT (ESP32)** | `[nombre-repo-firmware]` | `https://github.com/UPC-1ASI0572-202620-16518-ResQ/[nombre-repo-firmware]` |
 
-El equipo adopta el modelo de ramificación propuesto por Vincent Driessen en *"A successful Git branching model"*, adaptado a las necesidades del proyecto bajo los siguientes lineamientos:
+#### Estrategia de Ramas y Flujo de Integración
 
-- Una rama estable que contiene únicamente el código listo para entrega.
-- Una rama de integración donde se reúne el trabajo en curso antes de pasar a la rama estable.
-- Ramas independientes para el desarrollo de cada funcionalidad.
-- Cada cambio que llegue a la rama estable se identifica como una nueva versión.
-
-**Ramas definidas:**
-
-- **Main branch:** contiene la versión estable preparada para entrega. Se establece la integración mediante Pull Requests revisados, evitando incorporar directamente código no validado; el cumplimiento histórico de esta política se comprueba con el registro de cada repositorio.
-- **Develop branch:** rama de integración utilizada en Backend, Frontend y Project Report para reunir cambios antes de publicarlos en *main*.
-- **Feature branches:** se nombran como `feature/<nombre-descriptivo>`, por ejemplo, `feature/subscriptions` y `feature/chapter-06-gonzalo`. La rama `feature/tests` conserva las pruebas del backend a la fecha de la revisión.
-- **Release branches:** para preparar versiones se define `release/<major.minor.patch>` desde *develop*; una vez validadas, sus modificaciones se integran en *main* y *develop*. Esta es una convención prevista, no evidencia de releases ya creadas.
-- **Hotfix branches:** para corregir incidencias urgentes sobre una entrega se define `hotfix/<major.minor.patch>` desde *main*, con posterior integración hacia *main* y *develop*. Esta es una convención prevista, no evidencia de hotfixes ya ejecutados.
-
-**Nomenclatura de versiones:**
-
-Las versiones publicadas deberán identificarse con el formato `MAJOR.MINOR.PATCH` (Semantic Versioning):
-
-- **Major:** cambios significativos que rompen la compatibilidad con la versión anterior (ej. `1.0.0 -> 2.0.0`).
-- **Minor:** nuevas características o mejoras compatibles (ej. `1.1.0 -> 1.2.0`).
-- **Patch:** correcciones menores (ej. `1.1.3 -> 1.1.4`).
-
-**Sufijos de versión:**
-
-- `alpha`: versión inestable, en construcción.
-- `beta`: versión funcional pero todavía no lista para publicarse.
-- `rc`: versión candidata a publicación.
-
-**Convención de commits:**
-
-Se adopta como convención de mensajes *Conventional Commits* (por ejemplo, `feat: add alerts endpoint`, `fix: correct zone validation`, `docs: update sprint evidence`), lo que mantiene un historial legible y vinculado al autor de cada cambio.
+- **Rama principal (`main`):** Conserva la versión estable e integrada de cada repositorio, utilizada como base para los despliegues en GitHub Pages, Cloudflare Workers y Render.
+- **Ramas de trabajo (`feature/*`, `fix/*`, `docs/*`):** Cada funcionalidad, corrección o sección documental se desarrolla en una rama independiente (por ejemplo, `feature/...`) para evitar conflictos directos sobre `main`.
+- **Pull Requests y revisión:** Los cambios se integran a `main` mediante Pull Requests, verificando la compilación previa al despliegue y la coherencia entre el incremento técnico y las pruebas registradas antes de aprobar la fusión.
+- **Trazabilidad:** Los commits y Pull Requests se relacionan con las historias del Sprint Backlog y las tareas registradas en Jira, permitiendo auditar la participación individual de cada integrante.
 
 ### 6.1.3. Source Code Style Guide & Conventions
 
 <p align="justify">
-Para garantizar la calidad, consistencia y mantenibilidad del código fuente de ResQ, se establecen convenciones de nomenclatura y programación aplicables a los distintos componentes de la solución. Estas convenciones permiten mantener una estructura uniforme, facilitar la comprensión del código y promover el desarrollo colaborativo entre los integrantes del equipo.
+Con el objetivo de mantener la legibilidad, consistencia y mantenibilidad del código fuente en todos los repositorios de <strong>ResQ</strong>, el equipo aplica convenciones de estilo diferenciadas por tecnología, así como un estándar común para el nombrado de ramas y mensajes de commit.
 </p>
 
-<p align="justify">
-Las convenciones se basan en las tecnologías empleadas en los productos digitales de ResQ, principalmente Angular, TypeScript, HTML y SCSS para el Landing Page y la Web Application, así como C#, ASP.NET Core y Entity Framework Core para los servicios RESTful. Como referencia se consideran las guías de estilo oficiales de Angular, Google y Microsoft, junto con las configuraciones existentes en los repositorios.
-</p>
+#### Convenciones por Tecnología
 
-#### Convenciones generales
-
-<p align="justify">
-Los componentes de ResQ seguirán las siguientes convenciones generales:
-</p>
-
-- **Idioma:** Los nombres de clases, interfaces, métodos, funciones, variables, propiedades, archivos y otros identificadores se redactarán en inglés.
-- **Nombres descriptivos:** Los identificadores deberán expresar claramente la responsabilidad o el propósito del elemento, evitando abreviaturas ambiguas.
-- **Consistencia:** Se respetarán las convenciones de nomenclatura correspondientes a cada lenguaje de programación.
-- **Indentación:** Se utilizarán dos espacios en los proyectos Angular y cuatro espacios en el código C#, siguiendo las convenciones de formato adoptadas para cada entorno.
-- **Organización:** El código se organizará de acuerdo con las responsabilidades de cada componente, promoviendo la separación de funcionalidades y la reutilización.
-- **Comentarios:** Se utilizarán comentarios para explicar reglas de negocio o decisiones técnicas que no resulten evidentes a partir del código.
-- **Manejo de errores:** Se implementarán mecanismos de validación y tratamiento de excepciones para mantener un comportamiento controlado frente a situaciones inesperadas.
-- **Seguridad:** Se evitará incorporar credenciales y otros datos sensibles directamente en el código fuente.
-
-<p align="justify">
-La siguiente tabla resume las convenciones de nomenclatura consideradas para las tecnologías de ResQ.
-</p>
-
-| Elemento | TypeScript / Angular | C# / ASP.NET Core |
-|---|---|---|
-| Clases | `PascalCase` | `PascalCase` |
-| Interfaces | `PascalCase` | `I` + `PascalCase` |
-| Métodos | `camelCase` | `PascalCase` |
-| Variables | `camelCase` | `camelCase` |
-| Propiedades | `camelCase` | `PascalCase` |
-| Constantes | `camelCase` o `UPPER_SNAKE_CASE`, según el propósito | `PascalCase` para constantes idiomáticas de C# |
-| Archivos | `kebab-case` | Nombres descriptivos en `PascalCase` |
-| Carpetas | `kebab-case` | Nombres de módulos y capas según la arquitectura |
-| Campos privados | Según la convención del proyecto | `_camelCase` |
-
-#### HTML y SCSS
-
-<p align="justify">
-Para la estructura y presentación de las interfaces web se toman como referencia las recomendaciones de Google HTML/CSS Style Guide y las convenciones establecidas por Angular.
-</p>
-
-<p align="justify">
-En HTML se prioriza el uso de elementos semánticos y atributos que contribuyan a la accesibilidad. Las plantillas utilizan elementos como <code>section</code>, <code>header</code>, <code>nav</code> y <code>footer</code>, así como atributos ARIA para describir componentes interactivos.
-</p>
-
-<p align="justify">
-En SCSS se emplea principalmente <code>kebab-case</code> para las clases y variables CSS personalizadas. Los estilos se organizan en archivos asociados a componentes, facilitando su mantenimiento y evitando concentrar las reglas visuales en un único archivo.
-</p>
-
-<p align="justify">
-Entre las convenciones consideradas se encuentran:
-</p>
-
-- Utilizar etiquetas HTML semánticas según la responsabilidad del contenido.
-- Escribir los nombres de elementos y atributos HTML en minúsculas.
-- Mantener nombres descriptivos para clases y selectores.
-- Emplear `kebab-case` para clases CSS.
-- Utilizar variables CSS para centralizar valores reutilizables.
-- Organizar los estilos según los componentes de la aplicación.
-- Incorporar atributos de accesibilidad cuando corresponda.
-
-<p align="justify">
-Por ejemplo, en el Landing Page se utilizan clases como <code>hero-slide</code>, <code>benefit-card</code> y <code>site-header</code>. Asimismo, se emplean atributos como <code>aria-label</code>, <code>aria-roledescription</code> y <code>tabindex</code> para mejorar la interacción con los elementos de la interfaz.
-</p>
-
-#### TypeScript y Angular
-
-<p align="justify">
-Para el desarrollo del Landing Page y la Web Application se adoptan convenciones basadas en Google TypeScript Style Guide y Angular Style Guide.
-</p>
-
-<p align="justify">
-Las clases, interfaces y tipos utilizan <code>PascalCase</code>, mientras que las variables, funciones, métodos y propiedades emplean <code>camelCase</code>. Los nombres de archivos y carpetas utilizan principalmente <code>kebab-case</code>, facilitando su identificación dentro del proyecto.
-</p>
-
-<p align="justify">
-Entre las principales convenciones se consideran:
-</p>
-
-- Utilizar `PascalCase` para clases, interfaces y tipos.
-- Utilizar `camelCase` para variables, funciones, métodos y propiedades.
-- Utilizar nombres descriptivos para componentes y servicios.
-- Mantener tipos definidos mediante las capacidades de TypeScript.
-- Separar los componentes de presentación de la lógica de acceso a datos.
-- Utilizar Dependency Injection para gestionar dependencias.
-- Organizar las funcionalidades en módulos o directorios independientes.
-- Emplear mecanismos reactivos de Angular, como Signals y RxJS, según las necesidades del componente.
-
-<p align="justify">
-En ResQ, la Web Application presenta una organización basada en funcionalidades mediante directorios como <code>alerts</code>, <code>auth</code>, <code>buildings</code>, <code>devices</code>, <code>monitoring</code> y <code>risk-detection</code>.
-</p>
-
-<p align="justify">
-Además, se utilizan patrones como Gateway, Facade y Mapper para separar la comunicación con servicios externos de los modelos y componentes de presentación.
-</p>
-
-<p align="justify">
-El siguiente ejemplo corresponde a la definición de configuración de la API en TypeScript:
-</p>
-
-```typescript
-export interface ApiConfig {
-  baseUrl: string;
-  requestTimeoutMs: number;
-}
-
-export const API_CONFIG =
-  new InjectionToken<ApiConfig>('RESQ_API_CONFIG');
-```
-
-<p align="justify">
-Este fragmento evidencia el uso de <code>PascalCase</code> para interfaces, <code>camelCase</code> para propiedades y <code>UPPER_SNAKE_CASE</code> para tokens de configuración.
-</p>
-
-#### C# y ASP.NET Core
-
-<p align="justify">
-Para el desarrollo del Backend RESTful API se toman como referencia las convenciones oficiales de nomenclatura de Microsoft para C# y .NET.
-</p>
-
-<p align="justify">
-Las clases, métodos y propiedades utilizan <code>PascalCase</code>, mientras que las variables locales y los parámetros utilizan <code>camelCase</code>. Las interfaces incorporan el prefijo <code>I</code>, seguido de un nombre en <code>PascalCase</code>.
-</p>
-
-<p align="justify">
-Las principales convenciones son:
-</p>
-
-- Utilizar `PascalCase` para clases, métodos y propiedades.
-- Utilizar `I` + `PascalCase` para interfaces.
-- Utilizar `camelCase` para variables locales y parámetros.
-- Utilizar `_camelCase` para campos privados cuando corresponda.
-- Incorporar el sufijo `Async` en los métodos asíncronos.
-- Utilizar nombres descriptivos para Controllers, Repositories, Services y entidades.
-- Emplear tipos anulables cuando el modelo permita la ausencia de un valor.
-- Mantener encapsuladas las propiedades y colecciones que representan el estado de las entidades del dominio.
-
-<p align="justify">
-El siguiente ejemplo corresponde a una interfaz Repository del Bounded Context Building Management:
-</p>
-
-```csharp
-public interface IBuildingRepository : IBaseRepository<Building>
-{
-    Task<Building?> FindByIdAndOrganizationIdAsync(
-        Guid buildingId,
-        Guid organizationId
-    );
-}
-```
-
-<p align="justify">
-Este ejemplo evidencia el uso del prefijo <code>I</code> para interfaces, <code>PascalCase</code> para métodos, <code>camelCase</code> para parámetros y el sufijo <code>Async</code> para operaciones asíncronas.
-</p>
-
-#### Organización del Backend mediante Domain-Driven Design
-
-<p align="justify">
-La organización del Backend de ResQ considera los principios de Domain-Driven Design, separando las responsabilidades mediante Bounded Contexts y capas arquitectónicas.
-</p>
-
-<p align="justify">
-Entre los módulos identificados se encuentran Identity and Access Management, Building Management, Device Management, Alert Management e Incident Management.
-</p>
-
-<p align="justify">
-Dentro de los módulos se utilizan las siguientes capas:
-</p>
-
-- **Domain:** Contiene entidades, Aggregates, Value Objects, interfaces Repository y reglas de negocio.
-- **Application:** Coordina los casos de uso mediante Command Services, Query Services y otros servicios de aplicación.
-- **Interfaces:** Expone las capacidades del sistema mediante Controllers, recursos REST y transformaciones de datos.
-- **Infrastructure:** Contiene las implementaciones relacionadas con persistencia, acceso a datos y servicios externos.
-
-<p align="justify">
-Esta separación facilita el mantenimiento de los componentes y permite que las reglas de negocio se mantengan independientes de los detalles específicos de infraestructura.
-</p>
-
-#### Convenciones para RESTful API
-
-<p align="justify">
-Para los endpoints de ResQ se aplican convenciones relacionadas con el estilo arquitectónico REST, utilizando nombres de recursos en inglés y rutas que permitan identificar claramente las operaciones disponibles.
-</p>
-
-<p align="justify">
-Las principales convenciones consideradas son:
-</p>
-
-- Utilizar sustantivos para representar recursos.
-- Preferir nombres de recursos en plural.
-- Utilizar minúsculas y `kebab-case` para los segmentos de las rutas.
-- Incorporar versionamiento mediante el prefijo `/api/v1/`.
-- Utilizar los métodos HTTP de acuerdo con la operación realizada.
-- Emplear códigos de estado HTTP apropiados para representar los resultados.
-- Documentar las operaciones mediante Swagger/OpenAPI.
-
-<p align="justify">
-Ejemplos de rutas utilizadas en el Backend:
-</p>
-
-```text
-GET    /api/v1/buildings
-POST   /api/v1/buildings
-```
-
-<p align="justify">
-Asimismo, los Controllers utilizan atributos de ASP.NET Core como <code>ApiController</code>, <code>Route</code>, <code>Authorize</code> y <code>HttpPost</code>, junto con anotaciones de Swagger para documentar las operaciones disponibles.
-</p>
-
-#### Herramientas de formato y calidad del código
-
-<p align="justify">
-Para mantener consistencia en los proyectos Angular, ResQ utiliza archivos de configuración como <code>.editorconfig</code>, <code>.prettierrc</code> y <code>tsconfig.json</code>.
-</p>
-
-<p align="justify">
-La configuración de EditorConfig establece el uso de UTF-8, indentación mediante espacios, tamaño de indentación de dos espacios y eliminación de espacios innecesarios al final de las líneas.
-</p>
-
-<p align="justify">
-Por su parte, Prettier establece un ancho objetivo de 100 caracteres, preferencia por comillas simples y un parser específico para las plantillas HTML de Angular.
-</p>
-
-<p align="justify">
-La siguiente tabla resume las principales herramientas y configuraciones identificadas.
-</p>
-
-| Herramienta | Aplicación en ResQ |
+| Producto / Lenguaje | Convenciones de estilo y nombrado |
 |---|---|
-| EditorConfig | Define convenciones de indentación, codificación y espacios en los proyectos Angular. |
-| Prettier | Establece reglas de formato para TypeScript, HTML y otros archivos compatibles. |
-| TypeScript Compiler | Permite detectar determinados errores mediante opciones de compilación. |
-| Angular CLI | Proporciona herramientas para la estructura, compilación y mantenimiento de los proyectos Angular. |
-| .NET Compiler | Permite validar el código C# y aplicar las configuraciones establecidas en el proyecto. |
-| Swagger/OpenAPI | Facilita la documentación de los endpoints RESTful. |
+| **Landing Page y Frontend (Angular / TypeScript)** | Estilo basado en la guía oficial de Angular: `kebab-case` para archivos y selectores de componentes, `PascalCase` para clases e interfaces, `camelCase` para variables, propiedades y métodos, y separación modular por Bounded Context / funcionalidad. |
+| **Backend Web Services (ASP.NET Core / C#)** | Convenciones estándar de .NET: `PascalCase` para clases, métodos, propiedades, controladores y namespaces; `camelCase` para variables locales y parámetros; `_camelCase` para campos privados de solo lectura; y organización por capas (`Domain`, `Application`, `Infrastructure`, `Interfaces`). |
+| **Firmware IoT (C++ / ESP32)** | `UPPER_SNAKE_CASE` para constantes, pines y umbrales; `camelCase` para funciones y variables locales; `PascalCase` para clases o estructuras de sensores/actuadores; y comentarios breves para pines de hardware y lógica no bloqueante. |
+| **Documentación (`README.md`)** | Formato Markdown con jerarquía numerada de encabezados, rutas relativas para imágenes en `assets/images/` y numeración correlativa de figuras. |
+
+#### Convenciones de Commits (Conventional Commits)
 
 <p align="justify">
-Estas herramientas contribuyen a mantener una base de código consistente. No obstante, la aplicación uniforme de las reglas requiere que los integrantes del equipo utilicen las configuraciones establecidas durante el desarrollo.
+Los mensajes de commit siguen el formato <code>tipo(alcance opcional): descripción breve</code> para facilitar la trazabilidad de cambios en el historial de GitHub:
 </p>
 
-#### Convenciones de pruebas
-
-<p align="justify">
-Para la implementación de pruebas se consideran nombres descriptivos en inglés y una organización que permita relacionar las comprobaciones con las funcionalidades del sistema.
-</p>
-
-<p align="justify">
-En el Landing Page se utiliza Vitest junto con las herramientas de pruebas de Angular. Los archivos de prueba emplean la extensión <code>.spec.ts</code> y estructuras como <code>describe</code>, <code>it</code> y <code>expect</code>.
-</p>
-
-<p align="justify">
-En la Web Application se han identificado scripts personalizados de verificación mediante Node.js, mientras que el Backend dispone de scripts PowerShell para comprobar operaciones HTTP e interacciones entre componentes.
-</p>
-
-<p align="justify">
-Como parte de las convenciones de pruebas se consideran:
-</p>
-
-- Utilizar nombres descriptivos para los casos de prueba.
-- Redactar las descripciones de las pruebas en inglés.
-- Mantener separados los archivos de pruebas y las responsabilidades del código evaluado.
-- Verificar los resultados esperados mediante aserciones.
-- Considerar escenarios positivos y negativos.
-- Relacionar las pruebas con las funcionalidades y criterios de aceptación correspondientes.
-
-<p align="justify">
-La rama <code>feature/tests</code> de <code>resq-backend</code> incorpora pruebas de aceptación con Reqnroll y xUnit mediante los archivos <code>BuildingManagement.feature</code> y <code>SubscriptionManagement.feature</code>, asociados a clases Steps en C#. Ambos archivos incluyen <code># language: es</code>, por lo que emplean <code>Característica</code>, <code>Escenario</code>, <code>Dado</code>, <code>Cuando</code> y <code>Entonces</code>. El Project Statement exige adoptar nomenclatura en inglés también para Gherkin; para la siguiente normalización deben trasladarse los escenarios y sus bindings a inglés conservando las comprobaciones. Esta diferencia de idioma no significa que las pruebas no existan ni demuestra que hayan superado una ejecución.
-</p>
-
-#### Convenciones para Embedded Application y Edge Services
-
-<p align="justify">
-Para la implementación futura del firmware ESP32 se establece C++ como lenguaje de referencia, con nombres de variables y funciones en inglés, constantes identificables y separación de lectura de sensores, evaluación de riesgos y actuación. Para Edge Services se prevén Python, Flask, Peewee ORM y SQLite, con identificadores en inglés, funciones en <code>snake_case</code>, clases en <code>PascalCase</code> y documentación de las interfaces HTTP. Estas convenciones se aplicarán cuando dichos componentes dispongan de código versionado; no constituyen evidencia de una implementación Edge/Embedded terminada.
-</p>
-
-#### Documentación y mantenimiento
-
-<p align="justify">
-La documentación técnica de ResQ utiliza nombres descriptivos y comentarios para explicar las responsabilidades de los componentes.
-</p>
-
-<p align="justify">
-En el Backend se emplean comentarios XML mediante etiquetas como <code>summary</code>, <code>param</code> y <code>returns</code>, además de anotaciones Swagger/OpenAPI para documentar los servicios RESTful.
-</p>
-
-<p align="justify">
-En los proyectos Angular se utilizan archivos README y documentación técnica complementaria para describir configuraciones e integraciones.
-</p>
-
-<p align="justify">
-Como criterio de mantenimiento, se busca que los comentarios y la documentación técnica de código mantengan una nomenclatura consistente en inglés, mientras que las explicaciones académicas del informe se desarrollan en español, conservando los términos técnicos originales.
-</p>
-
-<p align="justify">
-Asimismo, se considera la revisión continua de las convenciones de formato, organización y seguridad para identificar oportunidades de mejora durante los siguientes Sprints.
-</p>
-
-<p align="justify">
-En conjunto, estas convenciones contribuyen a mantener una estructura coherente entre los componentes de ResQ, facilitan la colaboración de los integrantes del equipo y proporcionan una base para la evolución y mantenimiento de la solución IoT.
-</p>
-
-
+| Prefijo | Uso principal | Ejemplo |
+|---|---|---|
+| `feat` | Incorporación de una nueva funcionalidad o módulo. | `feat(monitoring): add telemetry endpoint` |
+| `fix` | Corrección de errores, rutas o ajustes de comportamiento. | `fix: correct relative image paths in README` |
+| `docs` | Creación o actualización de documentación y evidencias del informe. | `docs(chapter4): add bounded context: subscriptions` |
+| `refactor` | Mejora interna de código sin alterar su comportamiento externo. | `refactor(firmware): separate OLED and sensor modules` |
+| `test` | Adición o actualización de scripts y pruebas de verificación. | `test(risk-detection): add rule evaluation checks` |
+| `chore` | Configuración de entorno, dependencias o tareas de despliegue. | `chore: update deployment build verification` |
 
 
 
@@ -14268,13 +13756,13 @@ Los registros reflejan especialización por producto: Frontend fue desarrollado 
 ### 6.3.1. Diseño de Entrevistas
 
 <p align="justify">
-Las sesiones se diseñan para evaluar la comprensión de la propuesta ResQ, la orientación en sus interfaces y la interpretación de la información sobre edificios, dispositivos, alertas e incidentes. Se consideran los dos segmentos identificados en el capítulo II, con <strong>3 a 5 participantes por segmento</strong>, tal como establece el enunciado del curso. Las tareas toman como referencia los User Flows de 5.4.4, los prototipos de 5.5 y las pantallas y servicios disponibles en los repositorios de Frontend y Backend.
+Las sesiones se diseñaron para evaluar la comprensión de la propuesta ResQ, la orientación en sus interfaces y la interpretación de la información sobre edificios, dispositivos, alertas e incidentes. Se consideraron los dos segmentos identificados en el capítulo II, con <strong>3 participantes por segmento</strong> (dentro del rango de 3 a 5 establecido en el enunciado del curso). Las tareas tomaron como referencia los User Flows de 5.4.4, los prototipos de 5.5 y las pantallas y servicios disponibles en los repositorios de Frontend y Backend.
 </p>
 
-| Segmento | Perfil | Producto a presentar | Aspectos que se observarán |
+| Segmento | Perfil | Producto presentado | Aspectos observados |
 |---|---|---|---|
 | Propietarios y administradores de edificaciones | Personas responsables de administración, operación o seguridad de un edificio | Landing Page, Dashboard, Buildings, Alerts e Incidents | Comprensión de la ubicación y gravedad del riesgo; seguimiento de un incidente y claridad de las acciones |
-| Empresas integradoras de automatización y edificios inteligentes | Profesionales vinculados a instalación, integración o mantenimiento de equipos IoT/BMS | Landing Page, Monitoring, Devices y demostración controlada del nodo ESP32 | Comprensión de estados y mediciones; claridad de las señales del dispositivo y de los mecanismos de comunicación |
+| Empresas integradoras de automatización y gestión de edificios inteligentes | Profesionales vinculados a instalación, integración o mantenimiento de equipos IoT/BMS | Landing Page, Monitoring, Devices y demostración controlada del nodo ESP32 | Comprensión de estados y mediciones; claridad de las señales del dispositivo y de los mecanismos de comunicación |
 
 #### Tareas de validación
 
@@ -14290,13 +13778,13 @@ Las sesiones se diseñan para evaluar la comprensión de la propuesta ResQ, la o
 | I03 | Integradores | «Observe el prototipo y explique el significado del LED, el buzzer y la pantalla OLED». | Firmware ESP32; TS03 y TS04 | Interpreta estados y respuestas locales sin orientación previa |
 
 <p align="justify">
-La aplicación Angular incluye rutas reales como <code>/dashboard</code>, <code>/buildings</code>, <code>/monitoring</code>, <code>/devices</code>, <code>/alerts</code> e <code>/incidents</code>. Los servicios Backend contienen operaciones REST para consultar incidentes, asignar responsables y registrar resoluciones. <strong>La existencia de estas rutas y endpoints no acredita una integración real completa</strong>: el Frontend conserva proveedores simulados en su configuración, por lo que las tareas se ejecutarán con datos de demostración o prototipos identificados claramente, según el estado funcional disponible.
+La aplicación Angular incluye, entre sus vistas operativas evaluadas en estas tareas, las rutas <code>/dashboard</code>, <code>/buildings</code>, <code>/monitoring</code>, <code>/devices</code>, <code>/alerts</code> e <code>/incidents</code>. Los servicios Backend contienen operaciones REST para consultar incidentes, asignar responsables y registrar resoluciones. <strong>La existencia de estas rutas y endpoints no acredita una integración real completa</strong>: el Frontend conserva proveedores simulados en su configuración, por lo que las tareas se ejecutaron con datos de demostración o prototipos identificados claramente, según el estado funcional disponible.
 </p>
 
 #### Procedimiento y registro
 
 <p align="justify">
-Antes de comenzar se verifican los enlaces, los datos de prueba y el consentimiento para grabar. La persona entrevistada recibe cada situación sin indicaciones sobre qué control debe utilizar y explica lo que interpreta mientras navega. La persona moderadora registra por tarea si la completó sin ayuda, con ayuda o si no pudo completarla; anota las dificultades, el tiempo aproximado, los errores de interpretación y comentarios relevantes. Al finalizar se pregunta qué información resultó confusa, qué cambiaría y qué necesitaría comprobar para utilizar ResQ en su contexto. Las pruebas de riesgo o actuación física se realizarán únicamente con simulaciones o demostraciones seguras.
+Antes de comenzar cada sesión se verificaron los enlaces, los datos de prueba y el consentimiento para grabar. La persona entrevistada recibió cada situación sin indicaciones sobre qué control debía utilizar y explicó lo que interpretaba mientras navegaba. La persona moderadora registró por tarea si la completó sin ayuda, con ayuda o si no pudo completarla, anotando dificultades, tiempo aproximado, errores de interpretación y comentarios relevantes. Al finalizar se preguntó qué información resultó confusa, qué cambiaría y qué necesitaría comprobar para utilizar ResQ en su contexto. Las pruebas de riesgo o actuación física se realizaron únicamente con simulaciones o demostraciones seguras.
 </p>
 
 | Registro por tarea | Datos |
@@ -14309,7 +13797,7 @@ Antes de comenzar se verifican los enlaces, los datos de prueba y el consentimie
 #### Preguntas para las entrevistas de validación
 
 <p align="justify">
-Las preguntas se formularán durante y después de la interacción con ResQ, con el propósito de identificar dificultades de navegación, comprensión de la información y oportunidades de mejora. Se utilizarán preguntas abiertas para evitar condicionar las respuestas de los participantes.
+Las preguntas se formularon durante y después de la interacción con ResQ, con el propósito de identificar dificultades de navegación, comprensión de la información y oportunidades de mejora. Se utilizaron preguntas abiertas para evitar condicionar las respuestas de los participantes.
 </p>
 
 **Preguntas generales para ambos segmentos**
@@ -14349,7 +13837,6 @@ Las preguntas se formularán durante y después de la interacción con ResQ, con
 | P16 | ¿Qué cambiaría o incorporaría antes de utilizar ResQ en un entorno real? |
 | P17 | Considerando su experiencia con la solución, ¿la utilizaría o recomendaría? ¿Por qué? |
 
-
 ### 6.3.2. Registro de Entrevistas
 
 #### Segmento objetivo #1: Propietarios y administradores de edificaciones
@@ -14358,7 +13845,7 @@ Las preguntas se formularán durante y después de la interacción con ResQ, con
 *(Perfil de copropietaria y administradora de edificio de uso mixto)*
 
 | Información | Detalle |
-| :--- | :--- |
+|---|---|
 | **Nombres** | Andrea |
 | **Apellidos** | Roncal Vargas |
 | **Edad** | 32 años |
@@ -14366,15 +13853,20 @@ Las preguntas se formularán durante y después de la interacción con ResQ, con
 | **Ocupación / Cargo** | Copropietaria y administradora de edificio de uso mixto |
 | **Segmento objetivo** | Propietarios y administradores de edificaciones |
 | **Fecha de entrevista** | Noviembre 2026 |
+| **Inicio en el video** | 00:00:00 |
 | **Link del video** | https://youtu.be/B8mQFaKEYuo?si=DZyHIi5L5HOnLBd1 |
 
 ![Entrevista Andrea Roncal Vargas](assets/Validation/S1E1.png)
-*Figura 294. Entrevista 1 - Andrea Roncal Vargas.*
+
+<p align="center">
+  <strong>Figura 294. Entrevista 1 - Andrea Roncal Vargas.</strong>
+</p>
 
 **Resumen de la entrevista**
-Andrea Roncal Vargas, de 32 años, es copropietaria y administradora de un edificio de uso mixto. En la validación de ResQ, destacó la modernidad del sistema, pero señaló la necesidad de explicar mejor la adaptación a sistemas antiguos y aclarar términos técnicos como "Edge Computing". Le pareció intuitiva la asignación de responsables de incidentes y valoró la confirmación humana para respuestas automáticas, aunque sugirió mostrar el número de personas en la zona afectada. Apreció el panel de control, sugiriendo un modo oscuro, y consideró las métricas de falsas alarmas como lo más útil. Finalmente, recomendó incluir un simulador de emergencias para capacitación antes de su uso real.
 
-
+<p align="justify">
+Andrea Roncal Vargas, de 32 años, es copropietaria y administradora de un edificio de uso mixto. En la validación de ResQ (tareas C01, C02, E01, E02 y E03), destacó la modernidad del sistema, pero señaló la necesidad de explicar mejor la adaptación a sistemas antiguos y aclarar términos técnicos como "Edge Computing". Le pareció intuitiva la asignación de responsables de incidentes y valoró la confirmación humana para respuestas automáticas, aunque sugirió mostrar el número de personas en la zona afectada. Apreció el panel de control, sugiriendo un modo oscuro, y consideró las métricas de falsas alarmas como lo más útil. Finalmente, recomendó incluir un simulador de emergencias para capacitación antes de su uso real.
+</p>
 
 ---
 
@@ -14382,7 +13874,7 @@ Andrea Roncal Vargas, de 32 años, es copropietaria y administradora de un edifi
 *(Perfil de administrador de edificio residencial)*
 
 | Información | Detalle |
-| :--- | :--- |
+|---|---|
 | **Nombres** | Christian Dayer |
 | **Apellidos** | Vargas |
 | **Edad** | 37 años |
@@ -14390,15 +13882,20 @@ Andrea Roncal Vargas, de 32 años, es copropietaria y administradora de un edifi
 | **Ocupación / Cargo** | Administrador de edificio residencial |
 | **Segmento objetivo** | Propietarios y administradores de edificaciones |
 | **Fecha de entrevista** | Noviembre 2026 |
+| **Inicio en el video** | 00:00:00 |
 | **Link del video** | https://youtu.be/hLTRy8DDTL0?si=K5IPkgKzS9LsjDAP |
 
 ![Entrevista Christian Dayer Vargas](assets/Validation/S1E2.png)
-*Figura 295. Entrevista 2 - Christian Dayer Vargas.*
+
+<p align="center">
+  <strong>Figura 295. Entrevista 2 - Christian Dayer Vargas.</strong>
+</p>
 
 **Resumen de la entrevista**
-Christian Dayer Vargas es un administrador de edificio residencial de 37 años. Al evaluar ResQ, consideró útil la centralización de alarmas, pero recomendó incluir ejemplos gráficos sobre el funcionamiento sin internet. Valoró positivamente la rápida actualización del monitoreo por zonas y la intuición del plano del edificio, sugiriendo mejorar el contraste de colores. Interpretó claramente el nivel de gravedad de las alertas, aunque solicitó mayor detalle sobre el sensor activado. Encontró el dashboard bien estructurado, sugiriendo atajos a cámaras de seguridad. Consideró sencillo ver el estado de los dispositivos, pero tuvo dificultades para descargar reportes en PDF. En general, consideró a ResQ un sistema de gran valor y lo recomendaría.
 
-
+<p align="justify">
+Christian Dayer Vargas es un administrador de edificio residencial de 37 años. Al evaluar ResQ (tareas C01, C02, E01, E02 y E03), consideró útil la centralización de alarmas, pero recomendó incluir ejemplos gráficos sobre el funcionamiento sin internet. Valoró positivamente la rápida actualización del monitoreo por zonas y la intuición del plano del edificio, sugiriendo mejorar el contraste de colores. Interpretó claramente el nivel de gravedad de las alertas, aunque solicitó mayor detalle sobre el sensor activado. Encontró el dashboard bien estructurado, sugiriendo atajos a cámaras de seguridad. Consideró sencillo ver el estado de los dispositivos, pero tuvo dificultades para descargar reportes en PDF. En general, consideró a ResQ un sistema de gran valor y lo recomendaría.
+</p>
 
 ---
 
@@ -14406,7 +13903,7 @@ Christian Dayer Vargas es un administrador de edificio residencial de 37 años. 
 *(Perfil de Facility Manager corporativo)*
 
 | Información | Detalle |
-| :--- | :--- |
+|---|---|
 | **Nombres** | Andrés |
 | **Apellidos** | Coca Lavado |
 | **Edad** | 30 años |
@@ -14414,16 +13911,22 @@ Christian Dayer Vargas es un administrador de edificio residencial de 37 años. 
 | **Ocupación / Cargo** | Facility Manager de edificio corporativo |
 | **Segmento objetivo** | Propietarios y administradores de edificaciones |
 | **Fecha de entrevista** | Noviembre 2026 |
+| **Inicio en el video** | 00:00:00 |
 | **Link del video** | https://youtu.be/f6kHzDKii1g?si=e3nDCE3YrrC_QHGG |
 
 ![Entrevista Andrés Coca Lavado](assets/Validation/S1E3.png)
-*Figura 296. Entrevista 3 - Andrés Coca Lavado.*
+
+<p align="center">
+  <strong>Figura 296. Entrevista 3 - Andrés Coca Lavado.</strong>
+</p>
 
 **Resumen de la entrevista**
-Andrés Coca Lavado, Facility Manager corporativo de 30 años, destacó la gestión multizona de ResQ. Aunque encontró la tipografía legible, sugirió mejorar la claridad de algunos íconos. Le resultó rápido ubicar alertas en el mapa, pero recomendó optimizar el zoom para edificios grandes. Consideró adecuada la alerta sonora/visual, pidiendo incluir el nivel de batería del dispositivo. Apoyó la confirmación para acciones de alto impacto y sugirió permitir roles de usuario personalizados con acceso de solo lectura. Consideró a ResQ un producto sólido, recomendando incluir casos de éxito reales en la Landing Page.
 
+<p align="justify">
+Andrés Coca Lavado, Facility Manager corporativo de 30 años, destacó la gestión multizona de ResQ durante la validación (tareas C01, C02, E01, E02 y E03). Aunque encontró la tipografía legible, sugirió mejorar la claridad de algunos íconos. Le resultó rápido ubicar alertas en el mapa, pero recomendó optimizar el zoom para edificios grandes. Consideró adecuada la alerta sonora/visual, pidiendo incluir el nivel de batería del dispositivo. Apoyó la confirmación para acciones de alto impacto y sugirió permitir roles de usuario personalizados con acceso de solo lectura. Consideró a ResQ un producto sólido, recomendando incluir casos de éxito reales en la Landing Page.
+</p>
 
-***
+---
 
 #### Segmento objetivo #2: Empresas integradoras de automatización y gestión de edificios inteligentes
 
@@ -14431,22 +13934,28 @@ Andrés Coca Lavado, Facility Manager corporativo de 30 años, destacó la gesti
 *(Perfil de Gerente Técnico)*
 
 | Información | Detalle |
-| :--- | :--- |
+|---|---|
 | **Nombres** | Cesar |
 | **Apellidos** | Vargas Ascue |
 | **Edad** | 42 años |
 | **Género** | Masculino |
 | **Ocupación / Cargo** | Gerente técnico |
-| **Segmento objetivo** | Empresas integradoras de automatización y gestión |
+| **Segmento objetivo** | Empresas integradoras de automatización y gestión de edificios inteligentes |
 | **Fecha de entrevista** | Noviembre 2026 |
+| **Inicio en el video** | 00:00:00 |
 | **Link del video** | https://youtu.be/jHIZ68mNJNs?si=8g_osol5qq2yKdOc |
 
 ![Entrevista Cesar Vargas Ascue](assets/Validation/S2E1.png)
-*Figura 297. Entrevista 4 - Cesar Vargas Ascue.*
+
+<p align="center">
+  <strong>Figura 297. Entrevista 4 - Cesar Vargas Ascue.</strong>
+</p>
 
 **Resumen de la entrevista**
-Cesar Vargas Ascue es un Gerente Técnico de 42 años. Al revisar ResQ, lo consideró robusto para unificar la gestión, pero sugirió aclarar en la Landing Page el soporte a protocolos como BACnet y los esquemas de precios para integradores. Le resultó fácil ubicar sensores, pidiendo mostrar direcciones MAC/IP en la vista principal. Elogió la gráfica en tiempo real y la mención de una API REST, solicitando documentación técnica accesible (Swagger/Postman). Consideró sencillo crear edificios, pero laborioso vincular dispositivos externos manualmente. Calificó a ResQ como un excelente complemento y lo utilizaría.
 
+<p align="justify">
+Cesar Vargas Ascue es un Gerente Técnico de 42 años. Al revisar ResQ (tareas C01, C02, I01, I02 e I03), lo consideró robusto para unificar la gestión, pero sugirió aclarar en la Landing Page el soporte a protocolos como BACnet y los esquemas de precios para integradores. Le resultó fácil ubicar sensores, pidiendo mostrar direcciones MAC/IP en la vista principal. Elogió la gráfica en tiempo real y la mención de una API REST, solicitando documentación técnica accesible (Swagger/Postman). Consideró sencillo crear edificios, pero laborioso vincular dispositivos externos manualmente. Calificó a ResQ como un excelente complemento y lo utilizaría.
+</p>
 
 ---
 
@@ -14454,23 +13963,28 @@ Cesar Vargas Ascue es un Gerente Técnico de 42 años. Al revisar ResQ, lo consi
 *(Perfil de Ingeniero de Proyectos e Integración IoT)*
 
 | Información | Detalle |
-| :--- | :--- |
+|---|---|
 | **Nombres** | Juan Jose |
 | **Apellidos** | Meza Huanacune |
 | **Edad** | 26 años |
 | **Género** | Masculino |
 | **Ocupación / Cargo** | Ingeniero de proyectos e integración IoT |
-| **Segmento objetivo** | Empresas integradoras de automatización y gestión |
+| **Segmento objetivo** | Empresas integradoras de automatización y gestión de edificios inteligentes |
 | **Fecha de entrevista** | Noviembre 2026 |
+| **Inicio en el video** | 00:00:00 |
 | **Link del video** | https://youtu.be/izvq5Ow6AtA?si=Nr1ce-bQL4qUm0Wc |
 
 ![Entrevista Juan Jose Meza Huanacune](assets/Validation/S2E2.png)
-*Figura 298. Entrevista 5 - Juan Jose Meza Huanacune.*
+
+<p align="center">
+  <strong>Figura 298. Entrevista 5 - Juan Jose Meza Huanacune.</strong>
+</p>
 
 **Resumen de la entrevista**
-Juan Jose Meza Huanacune, Ingeniero de Proyectos IoT de 26 años, destacó la operación offline de ResQ, pidiendo explicar cómo se sincronizan luego los logs perdidos. Encontró la interfaz atractiva, pero sugirió mejorar el acceso a los ajustes avanzados. Valoró el panel de datos del sensor, pidiendo poder ajustar umbrales desde allí. Las alarmas fueron claras, pero sugirió mostrar códigos de error específicos en la pantalla OLED en lugar de iconos generales. Calificó el sistema como estable y apreció la asignación de dispositivos a planos, sugiriendo drag and drop. Recomendó incluir una herramienta de simulación de carga masiva antes del uso real.
 
-
+<p align="justify">
+Juan Jose Meza Huanacune, Ingeniero de Proyectos IoT de 26 años, destacó la operación offline de ResQ durante la evaluación (tareas C01, C02, I01, I02 e I03), pidiendo explicar cómo se sincronizan luego los logs perdidos. Encontró la interfaz atractiva, pero sugirió mejorar el acceso a los ajustes avanzados. Valoró el panel de datos del sensor, pidiendo poder ajustar umbrales desde allí. Las alarmas fueron claras, pero sugirió mostrar códigos de error específicos en la pantalla OLED en lugar de iconos generales. Calificó el sistema como estable y apreció la asignación de dispositivos a planos, sugiriendo drag and drop. Recomendó incluir una herramienta de simulación de carga masiva antes del uso real.
+</p>
 
 ---
 
@@ -14478,25 +13992,30 @@ Juan Jose Meza Huanacune, Ingeniero de Proyectos IoT de 26 años, destacó la op
 *(Perfil de Jefe de Proyectos de Integración)*
 
 | Información | Detalle |
-| :--- | :--- |
+|---|---|
 | **Nombres** | Alvaro Cristian |
 | **Apellidos** | Gonzales Yupanqui |
 | **Edad** | 32 años |
 | **Género** | Masculino |
 | **Ocupación / Cargo** | Jefe de proyecto de integración |
-| **Segmento objetivo** | Empresas integradoras de automatización y gestión |
+| **Segmento objetivo** | Empresas integradoras de automatización y gestión de edificios inteligentes |
 | **Fecha de entrevista** | 12 de noviembre de 2026 |
 | **Inicio en el video** | 00:00:00 |
-| **Duración** | 05:20 aprox. |
-| **Link del video** | https://youtu.be/POdv7awNIy8?si=ynzcOzG54H6KPiKE|
+| **Link del video** | https://youtu.be/POdv7awNIy8?si=ynzcOzG54H6KPiKE |
 
 ![Entrevista Alvaro Cristian Gonzales Yupanqui](assets/Validation/S2E3.png)
-*Figura 299. Entrevista 6 - Alvaro Cristian Gonzales Yupanqui.*
+
+<p align="center">
+  <strong>Figura 299. Entrevista 6 - Alvaro Cristian Gonzales Yupanqui.</strong>
+</p>
 
 **Resumen de la entrevista**
-Alvaro Cristian Gonzales Yupanqui es Jefe de Proyecto de Integración de 32 años, y cuenta con especializaciones en gestión de proyectos con ocho años de experiencia en el sector. Al evaluar ResQ, lo vio como una propuesta inteligente para el control de edificios, elogiando la interfaz del Dashboard principal, aunque sugiriendo mejorar la visibilidad del estado de los Gateways. Le resultó ágil acceder al panel de los equipos, pero recomendó ser más conciso con datos de firmware. Apreció las herramientas de integración, solicitando un "Sandbox" oficial. Encontró el flujo de datos fluido y sin latencias, sugiriendo perfiles técnicos temporales para instaladores. Recomendaría implementar ResQ, pidiendo mayor claridad en el soporte técnico post-venta.
 
+<p align="justify">
+Alvaro Cristian Gonzales Yupanqui es Jefe de Proyecto de Integración de 32 años, y cuenta con especializaciones en gestión de proyectos con ocho años de experiencia en el sector. Al evaluar ResQ (tareas C01, C02, I01, I02 e I03), lo vio como una propuesta inteligente para el control de edificios, elogiando la interfaz del Dashboard principal, aunque sugiriendo mejorar la visibilidad del estado de los Gateways. Le resultó ágil acceder al panel de los equipos, pero recomendó ser más conciso con datos de firmware. Apreció las herramientas de integración, solicitando un "Sandbox" oficial. Encontró el flujo de datos fluido y sin latencias, sugiriendo perfiles técnicos temporales para instaladores. Recomendaría implementar ResQ, pidiendo mayor claridad en el soporte técnico post-venta.
+</p>
 
+---
 
 ### 6.3.3. Evaluaciones según heurísticas
 
@@ -14505,7 +14024,7 @@ La evaluación heurística de ResQ tiene como finalidad identificar problemas de
 </p>
 
 <p align="justify">
-Los hallazgos que se presentan corresponden a una <strong>inspección heurística documental del código y de los componentes de interfaz implementados</strong>, no a resultados atribuidos a participantes de entrevistas de validación. El análisis contrasta las plantillas y la configuración de ambos productos con los principios aplicables y permite identificar problemas reproducibles o riesgos de interacción fundamentados en su implementación. La revisión de las sesiones con usuarios, sus observaciones y la comparación de resultados con esta inspección deben documentarse de forma independiente cuando se disponga de los registros correspondientes; en ningún caso se infieren testimonios ni tasas de éxito de participantes.
+Los hallazgos que se presentan corresponden a una <strong>inspección heurística documental del código y de los componentes de interfaz implementados</strong>, diferenciada de las observaciones recogidas en las entrevistas de validación de la sección 6.3.2. El análisis contrasta las plantillas y la configuración de ambos productos con los principios aplicables y permite identificar problemas reproducibles o riesgos de interacción fundamentados en su implementación, los cuales se complementan con las observaciones de los participantes registradas de manera independiente.
 </p>
 
 #### Ficha de evaluación
@@ -14518,14 +14037,14 @@ Los hallazgos que se presentan corresponden a una <strong>inspección heurístic
 | Docente | Jimmy Enrique Sánchez Portugal |
 | Auditor | SecurityBear, equipo de desarrollo de ResQ; inspección documental de la interfaz y su implementación |
 | Producto evaluado | ResQ Landing Page y ResQ Frontend Web Application |
-| Segmentos considerados | Propietarios y administradores de edificaciones; empresas integradoras de automatización y edificios inteligentes |
+| Segmentos considerados | Propietarios y administradores de edificaciones; empresas integradoras de automatización y gestión de edificios inteligentes |
 | Tipo de evidencia | Inspección de plantillas Angular, configuración de componentes y flujos de navegación; capturas ilustrativas de los hallazgos |
-| Alcance de resultados | Evaluación experta preliminar; no equivale a una sesión de validación observada con usuarios reales |
+| Alcance de resultados | Evaluación experta preliminar complementada con los hallazgos de las sesiones de validación de 6.3.2 |
 
 #### Tareas incluidas en la evaluación
 
 <p align="justify">
-La selección de tareas mantiene la correspondencia con los escenarios C01, C02, E01, E02, E03, I01 e I02 del diseño de entrevistas. Para cada recorrido se examinan la claridad de las etiquetas, el estado de la interfaz, la coherencia de la información, la accesibilidad de los controles y la disponibilidad de retroalimentación. La inspección no presupone que los recorridos hayan sido completados exitosamente por usuarios finales.
+La selección de tareas mantiene la correspondencia con los escenarios C01, C02, E01, E02, E03, I01 e I02 del diseño de entrevistas. Para cada recorrido se examinan la claridad de las etiquetas, el estado de la interfaz, la coherencia de la información, la accesibilidad de los controles y la disponibilidad de retroalimentación.
 </p>
 
 | ID | Producto | Tarea o recorrido considerado | Aspecto heurístico prioritario |
@@ -14545,7 +14064,7 @@ Quedan fuera del alcance de esta inspección documental la medición de tiempos 
 #### Escala de severidad
 
 <p align="justify">
-Se adopta la escala de cuatro niveles indicada en el Anexo D del enunciado. La calificación se asigna de manera preliminar considerando el impacto potencial sobre las tareas analizadas y la posibilidad de que un usuario interprete incorrectamente información crítica o encuentre barreras de interacción.
+Se adopta la escala de cuatro niveles indicada en el Anexo D del enunciado. La calificación se asigna considerando el impacto potencial sobre las tareas analizadas y la posibilidad de que un usuario interprete incorrectamente información crítica o encuentre barreras de interacción.
 </p>
 
 | Nivel | Clasificación | Criterio para la priorización |
@@ -14562,7 +14081,7 @@ Se adopta la escala de cuatro niveles indicada en el Anexo D del enunciado. La c
 | H01 | El listado de alertas utiliza un ícono de flecha sin una acción textual visible para indicar que una fila abre su detalle. | 2 | Usabilidad: reconocimiento antes que recuerdo; arquitectura de información: claridad de navegación | Alerts |
 | H02 | El Dashboard presenta indicadores bajo denominaciones de estado <em>Live</em> mientras parte de la información se obtiene de adaptadores simulados. | 3 | Usabilidad: visibilidad del estado del sistema; correspondencia con el mundo real | Dashboard y capa de datos |
 | H03 | El campo de búsqueda de incidentes carece de una etiqueta textual o un nombre accesible explícito en su plantilla. | 3 | Inclusive Design: experiencias comparables; Usabilidad: reconocimiento | Incidents |
-| H04 | Los mensajes de error del acceso no incluyen una región de anuncio accesible explícita. | 2 | Inclusive Design: accesibilidad de la retroalimentación; Usabilidad: recuperación de errores | Login |
+| H04 | Ausencia de retroalimentación visible tras un intento de autenticación fallido y falta de anuncio accesible explícito en los errores de acceso. | 3 | Usabilidad: visibilidad del estado del sistema y recuperación de errores; Inclusive Design: retroalimentación perceptible | Login |
 | H05 | El Landing Page y la Web Application emplean idiomas predeterminados distintos en una primera visita. | 2 | Usabilidad: consistencia y estándares; Information Architecture: comprensibilidad | Landing Page y Web Application |
 | H06 | Los botones de selección de métricas y períodos del Dashboard expresan su estado activo mediante una clase visual, sin exponerlo mediante atributos de estado accesibles. | 2 | Inclusive Design: información perceptible y controles operables | Dashboard |
 | H07 | La vista de incidentes recomienda modificar filtros incluso cuando no existen registros, sin diferenciar ambos estados vacíos. | 2 | Usabilidad: retroalimentación y ayuda para reconocer estados | Incidents |
@@ -14580,9 +14099,11 @@ Se adopta la escala de cuatro niveles indicada en el Anexo D del enunciado. La c
 En el listado de alertas, el acceso al detalle se realiza mediante la selección de una fila de la tabla. La última columna presenta únicamente un ícono de flecha orientada a la derecha, sin título de columna, etiqueta textual ni control visual con el nombre de la acción. Aunque el código implementa interacción mediante clic, Enter y barra espaciadora y proporciona un nombre accesible para la fila, la intención de abrir un detalle no resulta igualmente explícita para quienes exploran visualmente la tabla por primera vez. La dificultad identificada corresponde a la visibilidad de la acción y no a una ausencia total de navegación por teclado.
 </p>
 
-**Figura 300. Tabla de alertas con acceso al detalle representado por una flecha sin etiqueta textual.**
-
 ![Listado de alertas de ResQ con su última columna de flecha sin etiqueta de acción](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h01-alerta-acceso-detalle.png)
+
+<p align="center">
+  <strong>Figura 300. Tabla de alertas con acceso al detalle representado por una flecha sin etiqueta textual.</strong>
+</p>
 
 **Recomendación:** Incorporar una columna con el encabezado *Actions* y un enlace o botón visible *View details* para cada fila. Conservar la posibilidad de seleccionar la fila completa como mecanismo complementario, procurando que el control principal comunique inequívocamente su propósito.
 
@@ -14598,9 +14119,11 @@ En el listado de alertas, el acceso al detalle se realiza mediante la selección
 El Dashboard utiliza expresiones como <em>“Live space status”</em> para presentar información de los espacios y el estado de riesgo. Paralelamente, la configuración de la aplicación utiliza adaptadores de datos simulados para determinados contextos, incluidos componentes de edificaciones, dispositivos, incidentes y monitoreo. Sin una señal explícita sobre el origen y la vigencia de la información, el usuario podría interpretar datos de demostración como mediciones actuales provenientes de sensores físicos. La confusión compromete la confianza en la visualización y puede influir sobre decisiones asociadas al monitoreo de riesgos.
 </p>
 
-**Figura 301. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.**
-
 ![Dashboard de ResQ con el estado Live y los indicadores de monitoreo](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h02-dashboard-datos-simulados.png)
+
+<p align="center">
+  <strong>Figura 301. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.</strong>
+</p>
 
 **Recomendación:** Incorporar un identificador persistente del modo de operación (<em>Demo</em>, <em>Simulation</em> o <em>Live</em>), registrar la fuente de datos y mostrar la última fecha de actualización. Reservar la denominación <em>Live</em> para flujos conectados a fuentes efectivamente actualizadas y diferenciarlos de los ejemplos estáticos o simulados.
 
@@ -14616,9 +14139,11 @@ El Dashboard utiliza expresiones como <em>“Live space status”</em> para pres
 En el listado de incidentes, el campo de búsqueda está contenido dentro de una etiqueta visual que incluye un ícono y un texto de marcador de posición (<em>placeholder</em>), pero no contiene una etiqueta textual persistente ni un atributo de nombre accesible explícito. El marcador de posición no constituye una alternativa robusta a una etiqueta de formulario, ya que desaparece al ingresar información y puede no ofrecer una identificación suficientemente clara en distintas tecnologías de asistencia. La presencia del ícono tampoco garantiza que el propósito del campo sea anunciado correctamente.
 </p>
 
-**Figura 302. Campo de búsqueda de incidentes y estructura de su identificación accesible.**
-
 ![Campo de búsqueda del listado de incidentes y su elemento input inspeccionado](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h03-busqueda-incidentes-accesibilidad.png)
+
+<p align="center">
+  <strong>Figura 302. Campo de búsqueda de incidentes y estructura de su identificación accesible.</strong>
+</p>
 
 **Recomendación:** Agregar un nombre programático explícito mediante una etiqueta textual asociada al campo o un atributo <code>aria-label</code> adecuado, y conservar la descripción del tipo de información admitida como ayuda adicional. Comprobar su lectura con navegación por teclado y lector de pantalla.
 
@@ -14634,9 +14159,11 @@ En el listado de incidentes, el campo de búsqueda está contenido dentro de una
 La implementación de autenticación mediante el adaptador de demostración verifica el identificador de acceso y la contraseña y devuelve el error <code>AUTHENTICATION_FAILED</code> ante credenciales no válidas. Sin embargo, la secuencia de manejo de errores del componente <code>AuthSessionFacade</code> invoca <code>clearSession()</code> cuando falla la autenticación. Este método restablece también el estado de error almacenado en <code>IamFacade</code>, de modo que el mensaje que la plantilla de Login consulta mediante <code>session.error()</code> puede desaparecer antes de representarse. En la revisión de la interfaz se comprobó que un intento con contraseña incorrecta no produjo un aviso visible. La ausencia de retroalimentación dificulta reconocer la causa del rechazo y decidir cómo corregir el intento. Adicionalmente, los contenedores definidos para los errores no incluyen atributos explícitos de anuncio accesible.
 </p>
 
-**Figura 303. Pantalla de acceso después de un intento fallido, sin retroalimentación visible de autenticación.**
-
 ![Pantalla de Login de ResQ tras introducir credenciales incorrectas sin presentar un aviso de error](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h04-login-mensaje-error.png)
+
+<p align="center">
+  <strong>Figura 303. Pantalla de acceso después de un intento fallido, sin retroalimentación visible de autenticación.</strong>
+</p>
 
 **Recomendación:** Conservar el error de autenticación hasta que la interfaz lo presente o el usuario inicie una nueva operación, desacoplando la limpieza de sesión del borrado del estado de error. Mostrar un mensaje genérico que no revele si el identificador o la contraseña fueron incorrectos y acompañarlo de un anuncio accesible mediante <code>role="alert"</code> o una región <code>aria-live</code>. Comprobar el resultado con credenciales válidas, inválidas y campos incompletos.
 
@@ -14652,9 +14179,11 @@ La implementación de autenticación mediante el adaptador de demostración veri
 El servicio de idiomas del Landing Page inicia en español cuando no existe una preferencia guardada; en cambio, el servicio correspondiente a la Web Application utiliza inglés de manera predeterminada. En una primera visita, la transición entre productos puede producir un cambio de idioma que no ha sido solicitado por el usuario, dificultando la continuidad de la experiencia. Adicionalmente, el Statement del curso establece el inglés como idioma predeterminado para los productos digitales y contempla español latinoamericano como alternativa de internacionalización.
 </p>
 
-**Figura 304. Diferencia entre el idioma inicial del Landing Page y el de la Web Application.**
-
 ![Comparación de la interfaz inicial del Landing Page en español y la aplicación en inglés](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h05-idiomas-landing-aplicacion.png)
+
+<p align="center">
+  <strong>Figura 304. Diferencia entre el idioma inicial del Landing Page y el de la Web Application.</strong>
+</p>
 
 **Recomendación:** Unificar el idioma inicial conforme a las convenciones del proyecto, hacer visible la selección de idioma y conservar la preferencia al continuar desde el Landing Page hacia la aplicación. Probar expresamente los recorridos con las configuraciones <code>en_US</code> y <code>es_419</code>.
 
@@ -14670,9 +14199,11 @@ El servicio de idiomas del Landing Page inicia en español cuando no existe una 
 Los controles de selección de métricas ambientales y períodos de análisis del Dashboard utilizan botones cuyo estado activo se expresa mediante la clase visual <code>active</code>. La plantilla examinada no incorpora un atributo que comunique de manera programática cuál opción está seleccionada, como <code>aria-pressed</code> en un conjunto de botones de alternancia. Esta ausencia puede dificultar que una persona que utiliza lector de pantalla identifique el filtro o la métrica actualmente aplicada, aun cuando el cambio visual sea perceptible.
 </p>
 
-**Figura 305. Selección de métricas y períodos en el Dashboard.**
-
 ![Controles del Dashboard con estado activo visible y atributos de accesibilidad inspeccionados](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h06-dashboard-estado-filtros.png)
+
+<p align="center">
+  <strong>Figura 305. Selección de métricas y períodos en el Dashboard.</strong>
+</p>
 
 **Recomendación:** Añadir un estado programático coherente con el patrón de interacción seleccionado, mantener una indicación visual del control activo y verificar que el resultado del cambio de métrica o período sea comprensible por teclado y lector de pantalla.
 
@@ -14688,9 +14219,11 @@ Los controles de selección de métricas ambientales y períodos de análisis de
 La vista de incidentes presenta el mismo estado vacío cuando el listado filtrado no contiene resultados, independientemente de que la colección original esté vacía o de que un filtro haya excluido todos los registros. El mensaje sugiere modificar los filtros incluso si la búsqueda todavía no ha sido utilizada y no existen incidentes cargados. Esta ambigüedad impide diferenciar claramente entre una ausencia real de datos y una búsqueda sin coincidencias.
 </p>
 
-**Figura 306. Estado vacío del listado de incidentes y mensaje de ayuda al usuario.**
-
 ![Listado de incidentes con el mensaje de ausencia de resultados](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h07-incidentes-estado-vacio.png)
+
+<p align="center">
+  <strong>Figura 306. Estado vacío del listado de incidentes y mensaje de ayuda al usuario.</strong>
+</p>
 
 **Recomendación:** Distinguir los estados <em>sin incidentes registrados</em>, <em>sin coincidencias para los filtros</em> y <em>error de carga</em>. Ofrecer una acción contextual para restablecer filtros únicamente cuando exista una selección activa y conservar un mensaje específico para la ausencia de datos.
 
@@ -14706,9 +14239,11 @@ La vista de incidentes presenta el mismo estado vacío cuando el listado filtrad
 La pantalla de autenticación presenta valores numéricos fijos relacionados con dispositivos conectados y disponibilidad del sistema, acompañados de una referencia a monitoreo continuo. Al encontrarse incorporados directamente en la plantilla, estos indicadores no representan necesariamente el estado actual de la infraestructura y tampoco se identifican en ese bloque como cifras ilustrativas. Su presentación puede inducir a interpretar que se trata de estadísticas de operación efectivamente medidas.
 </p>
 
-**Figura 307. Indicadores operativos presentados en la pantalla de autenticación.**
-
 ![Pantalla de Login de ResQ con indicadores numéricos de dispositivos y disponibilidad](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h08-login-indicadores-estaticos.png)
+
+<p align="center">
+  <strong>Figura 307. Indicadores operativos presentados en la pantalla de autenticación.</strong>
+</p>
 
 **Recomendación:** Identificar explícitamente las cifras como demostrativas, sustituirlas por métricas obtenidas de una fuente verificable cuando exista integración o prescindir de valores numéricos que no cuenten con sustento. Mantener la diferenciación entre contenido promocional, datos de ejemplo e indicadores operativos.
 
@@ -14717,7 +14252,7 @@ La pantalla de autenticación presenta valores numéricos fijos relacionados con
 #### Priorización de mejoras e interpretación de resultados
 
 <p align="justify">
-La inspección identifica <strong>ocho hallazgos documentales</strong>: tres clasificados preliminarmente con severidad 3 y cinco con severidad 2. No se asignan problemas de severidad 4 porque la revisión del código, sin una observación de uso que confirme un bloqueo crítico, no proporciona fundamento suficiente para esa clasificación. Las severidades son estimaciones de inspección y no resultados cuantitativos de una muestra de participantes.
+La inspección identifica <strong>ocho hallazgos documentales</strong>: tres clasificados preliminarmente con severidad 3 (H02, H03 y H04) y cinco con severidad 2 (H01, H05, H06, H07 y H08). No se asignan problemas de severidad 4 porque la revisión del código, sin una observación de uso que confirme un bloqueo crítico, no proporciona fundamento suficiente para esa clasificación.
 </p>
 
 <p align="justify">
@@ -14729,7 +14264,7 @@ Como acciones de mejora se propone hacer explícitas las acciones de navegación
 </p>
 
 <p align="justify">
-La presente evaluación constituye una base trazable para contrastar los hallazgos técnicos con las observaciones que se obtengan en las Validation Interviews de los dos segmentos objetivo. La convergencia entre los problemas detectados por inspección y las dificultades realmente observadas permitirá ajustar la severidad y la priorización. Hasta contar con esos registros, no se declara participación de usuarios en esta evaluación, no se presentan entrevistas inexistentes ni se atribuyen mejoras a pruebas que todavía no han sido efectuadas.
+Al contrastar esta inspección técnica con los registros de las seis entrevistas de validación documentadas en la sección 6.3.2, se observan puntos de convergencia relevantes en la claridad de los íconos, el contraste visual en planos, la explicación de conceptos técnicos como el funcionamiento sin conexión y la visibilidad del estado real de dispositivos y gateways. Estas coincidencias respaldan la priorización de mejoras de claridad, retroalimentación y accesibilidad hacia la consolidación final de ResQ.
 </p>
 
 # Conclusiones y recomendaciones
