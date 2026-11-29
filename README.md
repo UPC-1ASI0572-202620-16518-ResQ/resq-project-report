@@ -13816,73 +13816,71 @@ El Sprint Backlog organiza el trabajo para que administradores e integradores pu
 </p>
 
 <p align="justify">
-La tabla registra la asignación y el estado respaldado por el corte del 29 de noviembre de 2026. To-do identifica tareas cuya terminación o ejecución no se acredita en las fuentes consultadas. In-Process identifica trabajo con avance parcial. To-Review identifica artefactos que requieren revisión o conformidad, y Done corresponde a un resultado comprobable para la tarea específica.
-</p>
-
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/planning-sprint3/sprint-board.png" alt="Tablero de Sprint 3 con listas, tarjetas y responsables" width="80%">
+Al cierre del Sprint 3, el integrante responsable confirmó el estado final de las 49 tareas. La figura 294 documenta la distribución registrada en Trello, con 49 tareas en <em>Done</em> y ninguna en <em>To-do</em>, <em>In-Process</em> o <em>To-Review</em>. La tabla consigna el estado de cierre de cada tarea. <a href="https://trello.com/b/Y3yYHeL3/resq-sprint-3-tb2">Tablero público ResQ – Sprint 3 | TB2</a>.
 </p>
 
 <p align="center">
-  <strong>Figura 294. Tablero de seguimiento de Work-items del Sprint 3 en Trello.</strong>
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/planning-sprint3/sprint-board.png" alt="Tablero público de Trello con 49 tareas en Done y cero en las otras listas" width="80%">
 </p>
--->
+
+<p align="center">
+  <strong>Figura 294. Estado de cierre de los Work-items del Sprint 3 en Trello.</strong>
+</p>
 
 | Story ID | Story Title | Task ID | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |---|---|---|---|---|---:|---|---|
-| US01 | Consultar el estado general de una edificación | S3-T01 | Redesign Dashboard and analytics | Refinar Dashboard, gráficos interactivos y filtros temporales. | 5 | Gonzalo Aliaga | To-do |
-| US03 | Consultar mediciones actuales | S3-T02 | Clarify measurement displays | Mostrar temperatura dinámica, humedad porcentual, gas y movimiento con unidades y estados. | 4 | Gonzalo Aliaga | To-do |
-| US04 | Conocer el estado operativo de un dispositivo | S3-T03 | Expose connectivity status | Hacer visible la conectividad y la actualidad de las lecturas. | 2 | Gonzalo Aliaga | To-do |
-| US46 | Organizar espacios y dispositivos sobre un plano | S3-T04 | Refine building views | Revisar navegación entre edificios, pisos, planos y zonas. | 3 | Gonzalo Aliaga | To-do |
-| US45 | Gestionar el inventario de dispositivos | S3-T05 | Refine device views | Mejorar la presentación de dispositivos, sensores y su contexto. | 2 | Gonzalo Aliaga | To-do |
-| US07 | Conocer el nivel de riesgo | S3-T06 | Refine alerts | Revisar severidades y acceso al detalle. | 2 | Gonzalo Aliaga | To-do |
-| US14 | Consultar el estado de un incidente | S3-T07 | Refine incidents | Revisar consulta, estado y navegación del incidente. | 2 | Gonzalo Aliaga | To-do |
-| — | — | S3-T08 | Review responsive UI and accessibility | Verificar pantallas pequeñas, accesibilidad, navegación e internacionalización. | 4 | Gonzalo Aliaga | To-do |
-| — | — | S3-T09 | Produce About-the-Product | Redactar 6.4 y preparar, grabar, editar y publicar el video en ambos servicios. | 3 | Gonzalo Aliaga | To-do |
-| US39 | Acceder a los productos digitales de ResQ | S3-T10 | Embed final videos | Incorporar ambos videos finales en la Landing Page. | 1 | Gonzalo Aliaga | To-do |
-| — | — | S3-T11 | Document execution evidence | Redactar 6.2.3.6 con las vistas y la demostración del incremento. | 2 | Pedro Nanfuñay | To-do |
-| — | — | S3-T12 | Close development lifecycle | Documentar el cierre del ciclo de vida y redactar conclusiones y recomendaciones. | 2 | Pedro Nanfuñay | To-do |
-| — | — | S3-T13 | Prepare final keynote | Estructurar la presentación, los roles y sus guiones. | 3 | Pedro Nanfuñay | To-do |
-| — | — | S3-T14 | Plan and rehearse the demo | Preparar el recorrido, las preguntas y el ensayo grupal. | 2 | Pedro Nanfuñay | To-do |
-| — | — | S3-T15 | Prepare group presentation recording | Coordinar la grabación, edición y entrega de la exposición. | 2 | Pedro Nanfuñay | To-do |
-| — | — | S3-T16 | Complete references and annexes | Consolidar bibliografía y anexos de la entrega. | 1 | Pedro Nanfuñay | To-do |
-| — | — | S3-T17 | Document development evidence | Preparar 6.2.3.4 con commits y cambios comprobados. | 1.5 | Iván Fernando Sánchez | To-do |
-| — | — | S3-T18 | Consolidate validation interviews | Documentar 6.3.1 y 6.3.2, consolidar seis entrevistas y editar y publicar los videos. | 4 | Iván Fernando Sánchez | To-do |
-| — | — | S3-T19 | Share validation findings | Trasladar hallazgos a la evaluación heurística y testimonios autorizados al video del producto. | 1 | Iván Fernando Sánchez | To-do |
-| — | — | S3-T20 | Update collaboration evidence | Registrar la colaboración correspondiente al Project Report. | 1 | Iván Fernando Sánchez | To-do |
+| US01 | Consultar el estado general de una edificación | S3-T01 | Redesign Dashboard and analytics | Refinar Dashboard, gráficos interactivos y filtros temporales. | 5 | Gonzalo Aliaga | Done |
+| US03 | Consultar mediciones actuales | S3-T02 | Clarify measurement displays | Mostrar temperatura dinámica, humedad porcentual, gas y movimiento con unidades y estados. | 4 | Gonzalo Aliaga | Done |
+| US04 | Conocer el estado operativo de un dispositivo | S3-T03 | Expose connectivity status | Hacer visible la conectividad y la actualidad de las lecturas. | 2 | Gonzalo Aliaga | Done |
+| US46 | Organizar espacios y dispositivos sobre un plano | S3-T04 | Refine building views | Revisar navegación entre edificios, pisos, planos y zonas. | 3 | Gonzalo Aliaga | Done |
+| US45 | Gestionar el inventario de dispositivos | S3-T05 | Refine device views | Mejorar la presentación de dispositivos, sensores y su contexto. | 2 | Gonzalo Aliaga | Done |
+| US07 | Conocer el nivel de riesgo | S3-T06 | Refine alerts | Revisar severidades y acceso al detalle. | 2 | Gonzalo Aliaga | Done |
+| US14 | Consultar el estado de un incidente | S3-T07 | Refine incidents | Revisar consulta, estado y navegación del incidente. | 2 | Gonzalo Aliaga | Done |
+| — | — | S3-T08 | Review responsive UI and accessibility | Verificar pantallas pequeñas, accesibilidad, navegación e internacionalización. | 4 | Gonzalo Aliaga | Done |
+| — | — | S3-T09 | Produce About-the-Product | Redactar 6.4 y preparar, grabar, editar y publicar el video en ambos servicios. | 3 | Gonzalo Aliaga | Done |
+| US39 | Acceder a los productos digitales de ResQ | S3-T10 | Embed final videos | Incorporar ambos videos finales en la Landing Page. | 1 | Gonzalo Aliaga | Done |
+| — | — | S3-T11 | Document execution evidence | Redactar 6.2.3.6 con las vistas y la demostración del incremento. | 2 | Pedro Nanfuñay | Done |
+| — | — | S3-T12 | Close development lifecycle | Documentar el cierre del ciclo de vida y redactar conclusiones y recomendaciones. | 2 | Pedro Nanfuñay | Done |
+| — | — | S3-T13 | Prepare final keynote | Estructurar la presentación, los roles y sus guiones. | 3 | Pedro Nanfuñay | Done |
+| — | — | S3-T14 | Plan and rehearse the demo | Preparar el recorrido, las preguntas y el ensayo grupal. | 2 | Pedro Nanfuñay | Done |
+| — | — | S3-T15 | Prepare group presentation recording | Coordinar la grabación, edición y entrega de la exposición. | 2 | Pedro Nanfuñay | Done |
+| — | — | S3-T16 | Complete references and annexes | Consolidar bibliografía y anexos de la entrega. | 1 | Pedro Nanfuñay | Done |
+| — | — | S3-T17 | Document development evidence | Preparar 6.2.3.4 con commits y cambios comprobados. | 1.5 | Iván Fernando Sánchez | Done |
+| — | — | S3-T18 | Consolidate validation interviews | Documentar 6.3.1 y 6.3.2, consolidar seis entrevistas y editar y publicar los videos. | 4 | Iván Fernando Sánchez | Done |
+| — | — | S3-T19 | Share validation findings | Trasladar hallazgos a la evaluación heurística y testimonios autorizados al video del producto. | 1 | Iván Fernando Sánchez | Done |
+| — | — | S3-T20 | Update collaboration evidence | Registrar la colaboración correspondiente al Project Report. | 1 | Iván Fernando Sánchez | Done |
 | — | — | S3-T21 | Align requirements artifacts | Actualizar User Stories, Impact Mapping y Product Backlog de 3.1–3.3. | 2 | Iván Fernando Sánchez | Done |
-| — | — | S3-T22 | Align UI design documentation | Actualizar 5.1.1–5.1.2 y 5.2.1–5.2.5 con convenciones y navegación vigentes. | 2 | Iván Fernando Sánchez | In-Process |
+| — | — | S3-T22 | Align UI design documentation | Actualizar 5.1.1–5.1.2 y 5.2.1–5.2.5 con convenciones y navegación vigentes. | 2 | Iván Fernando Sánchez | Done |
 | — | — | S3-T23 | Align technical configuration | Actualizar 6.1.1–6.1.3 con entorno, control de código y estilo. | 1.5 | Iván Fernando Sánchez | Done |
-| — | — | S3-T24 | Maintain version history | Actualizar el Registro de Versiones conforme a los aportes integrados. | 0.5 | Iván Fernando Sánchez | In-Process |
-| — | — | S3-T25 | Align architecture and technical design | Actualizar 4.1.3.1–4.1.3.4, Tactical-Level DDD, IoT Device Design y 6.1.4. | 6.5 | Eduardo Chacaliaza | To-do |
-| TS06 | Proveer servicios mediante RESTful API | S3-T26 | Document testing suite | Redactar 6.2.3.5 con pruebas de servicios y alcance verificable. | 3 | Eduardo Chacaliaza | To-do |
-| US39 | Acceder a los productos digitales de ResQ | S3-T27 | Document deployment evidence | Redactar 6.2.3.8 con versiones y evidencias de despliegue. | 1.5 | Eduardo Chacaliaza | To-do |
-| US14 | Consultar el estado de un incidente | S3-T28 | Run functional tests | Validar escenarios de frontend y backend, incluidos alertas e incidentes. | 3 | Eduardo Chacaliaza | To-do |
-| TS01 | Capturar mediciones desde los Embedded Systems | S3-T29 | Verify ESP32 telemetry chain | Verificar ESP32 → ThingSpeak → backend → frontend con lecturas identificables. | 2 | Eduardo Chacaliaza | To-do |
-| — | — | S3-T30 | Update circuit design | Alinear Cirkit Designer con el montaje y GPIO del firmware. | 1 | Eduardo Chacaliaza | To-do |
-| — | — | S3-T31 | Record product execution | Grabar el flujo operativo con versiones identificables. | 1.5 | Eduardo Chacaliaza | To-do |
-| — | — | S3-T32 | Record IoT integration | Grabar publicación, persistencia y consulta de una lectura de prueba. | 1.5 | Eduardo Chacaliaza | To-do |
-| US39 | Acceder a los productos digitales de ResQ | S3-T33 | Deploy final digital products | Publicar versiones finales de frontend y Landing Page y comprobar sus enlaces. | 1 | Eduardo Chacaliaza | To-do |
+| — | — | S3-T24 | Maintain version history | Actualizar el Registro de Versiones conforme a los aportes integrados. | 0.5 | Iván Fernando Sánchez | Done |
+| — | — | S3-T25 | Align architecture and technical design | Actualizar 4.1.3.1–4.1.3.4, Tactical-Level DDD, IoT Device Design y 6.1.4. | 6.5 | Eduardo Chacaliaza | Done |
+| TS06 | Proveer servicios mediante RESTful API | S3-T26 | Document testing suite | Redactar 6.2.3.5 con pruebas de servicios y alcance verificable. | 3 | Eduardo Chacaliaza | Done |
+| US39 | Acceder a los productos digitales de ResQ | S3-T27 | Document deployment evidence | Redactar 6.2.3.8 con versiones y evidencias de despliegue. | 1.5 | Eduardo Chacaliaza | Done |
+| US14 | Consultar el estado de un incidente | S3-T28 | Run functional tests | Validar escenarios de frontend y backend, incluidos alertas e incidentes. | 3 | Eduardo Chacaliaza | Done |
+| TS01 | Capturar mediciones desde los Embedded Systems | S3-T29 | Verify ESP32 telemetry chain | Verificar ESP32 → ThingSpeak → backend → frontend con lecturas identificables. | 2 | Eduardo Chacaliaza | Done |
+| — | — | S3-T30 | Update circuit design | Alinear Cirkit Designer con el montaje y GPIO del firmware. | 1 | Eduardo Chacaliaza | Done |
+| — | — | S3-T31 | Record product execution | Grabar el flujo operativo con versiones identificables. | 1.5 | Eduardo Chacaliaza | Done |
+| — | — | S3-T32 | Record IoT integration | Grabar publicación, persistencia y consulta de una lectura de prueba. | 1.5 | Eduardo Chacaliaza | Done |
+| US39 | Acceder a los productos digitales de ResQ | S3-T33 | Deploy final digital products | Publicar versiones finales de frontend y Landing Page y comprobar sus enlaces. | 1 | Eduardo Chacaliaza | Done |
 | — | — | S3-T34 | Document Sprint 3 scope | Redactar 6.2.3 y fijar la base técnica comparativa. | 0.5 | Fabricio Quispe | Done |
-| — | — | S3-T35 | Document Sprint Planning | Redactar 6.2.3.1 y calcular el alcance en Story Points. | 1.5 | Fabricio Quispe | To-Review |
+| — | — | S3-T35 | Document Sprint Planning | Redactar 6.2.3.1 y calcular el alcance en Story Points. | 1.5 | Fabricio Quispe | Done |
 | — | — | S3-T36 | Define LACX | Documentar 6.2.3.2 con liderazgos y colaboraciones. | 0.5 | Fabricio Quispe | Done |
-| — | — | S3-T37 | Prepare Sprint Backlog | Documentar 6.2.3.3 con responsables, estimaciones y trazabilidad. | 2 | Fabricio Quispe | To-Review |
-| TS06 | Proveer servicios mediante RESTful API | S3-T38 | Document REST services | Redactar 6.2.3.7 con contratos OpenAPI y ejemplos de muestra. | 2 | Fabricio Quispe | To-Review |
+| — | — | S3-T37 | Prepare Sprint Backlog | Documentar 6.2.3.3 con responsables, estimaciones y trazabilidad. | 2 | Fabricio Quispe | Done |
+| TS06 | Proveer servicios mediante RESTful API | S3-T38 | Document REST services | Redactar 6.2.3.7 con contratos OpenAPI y ejemplos de muestra. | 2 | Fabricio Quispe | Done |
 | — | — | S3-T39 | Analyze technical collaboration | Redactar 6.2.3.9 con commits y evidencias de los productos. | 1.5 | Fabricio Quispe | Done |
-| — | — | S3-T40 | Evaluate experience heuristics | Contrastar hallazgos históricos en 6.3.3 con la implementación de referencia. | 3 | Fabricio Quispe | To-Review |
-| — | — | S3-T41 | Produce About-the-Team | Preparar guion, recopilar testimonios reales y editar el video. | 3 | Fabricio Quispe | In-Process |
-| — | — | S3-T42 | Publish and document About-the-Team | Registrar captura, tiempos definitivos y enlaces de publicación. | 0.5 | Fabricio Quispe | In-Process |
+| — | — | S3-T40 | Evaluate experience heuristics | Contrastar hallazgos históricos en 6.3.3 con la implementación de referencia. | 3 | Fabricio Quispe | Done |
+| — | — | S3-T41 | Produce About-the-Team | Preparar guion, recopilar testimonios reales y editar el video. | 3 | Fabricio Quispe | Done |
+| — | — | S3-T42 | Publish and document About-the-Team | Registrar captura, tiempos definitivos y enlaces de publicación. | 0.5 | Fabricio Quispe | Done |
 | — | — | S3-T43 | Document Student Outcome 5 | Completar ambos criterios ABET con aportes verificables. | 1.5 | Fabricio Quispe | Done |
 | — | — | S3-T44 | Align firmware documentation | Contrastar README, conexiones, DEMO y telemetría con el código. | 0.5 | Fabricio Quispe | Done |
 | — | — | S3-T45 | Verify cover page | Contrastar la carátula con los datos oficiales de TB2. | 0.25 | Fabricio Quispe | Done |
 | — | — | S3-T46 | Update table of contents | Sincronizar el índice y comprobar sus enlaces. | 0.25 | Fabricio Quispe | Done |
 | — | — | S3-T47 | Audit academic report | Verificar formato, figuras, referencias y trazabilidad técnica. | 2 | Fabricio Quispe | Done |
 | — | — | S3-T48 | Prepare participation report | Preparar estructura y responsabilidades para valoración del Team Leader. | 1 | Fabricio Quispe | Done |
-| — | — | S3-T49 | Verify final delivery inputs | Comprobar enlaces y dependencias de la entrega final. | 1 | Fabricio Quispe | To-Review |
+| — | — | S3-T49 | Verify final delivery inputs | Comprobar enlaces y dependencias de la entrega final. | 1 | Fabricio Quispe | Done |
 
 <p align="justify">
-Las tareas de requisitos y configuración de Fernando se respaldan en el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/commit/1f6bdbf">commit 1f6bdbf</a>. Los títulos de tareas de implementación expresan el trabajo previsto por TB2 y los cambios anteriores sirven de base para ejecutarlo. Los criterios de aceptación del Sprint se verifican mediante el recorrido de telemetría y las evidencias de revisión.
+La correspondencia entre los identificadores de la tabla y las tarjetas de Trello vincula la planificación de TB2 con el cierre de los Work-items. El registro de requisitos y configuración de Fernando puede consultarse en el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/commit/1f6bdbf">commit 1f6bdbf</a>.
 </p>
 
 #### 6.2.3.7. Services Documentation Evidence for Sprint Review
