@@ -14437,10 +14437,10 @@ El Dashboard utiliza expresiones como <em>“Live space status”</em> para pres
 En el listado de incidentes, el campo de búsqueda está contenido dentro de una etiqueta visual que incluye un ícono y un texto de marcador de posición (<em>placeholder</em>), pero no contiene una etiqueta textual persistente ni un atributo de nombre accesible explícito. El marcador de posición no constituye una alternativa robusta a una etiqueta de formulario, ya que desaparece al ingresar información y puede no ofrecer una identificación suficientemente clara en distintas tecnologías de asistencia. La presencia del ícono tampoco garantiza que el propósito del campo sea anunciado correctamente.
 </p>
 
-![Campo de búsqueda del listado de incidentes y su elemento input inspeccionado](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h03-busqueda-incidentes-accesibilidad.png)
+![Listado de incidentes cargado con icono y texto de ayuda en el campo de búsqueda](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h03-busqueda-incidentes-accesibilidad.png)
 
 <p align="center">
-  <strong>Figura 311. Campo de búsqueda de incidentes y estructura de su identificación accesible.</strong>
+  <strong>Figura 311. Captura histórica del listado de incidentes cargado, con el campo de búsqueda visible.</strong>
 </p>
 
 **Recomendación:** Agregar un nombre programático explícito mediante una etiqueta textual asociada al campo o un atributo <code>aria-label</code> adecuado, y conservar la descripción del tipo de información admitida como ayuda adicional. Comprobar su lectura con navegación por teclado y lector de pantalla.
@@ -14517,10 +14517,10 @@ Los controles de selección de métricas ambientales y períodos de análisis de
 La vista de incidentes presenta el mismo estado vacío cuando el listado filtrado no contiene resultados, independientemente de que la colección original esté vacía o de que un filtro haya excluido todos los registros. El mensaje sugiere modificar los filtros incluso si la búsqueda todavía no ha sido utilizada y no existen incidentes cargados. Esta ambigüedad impide diferenciar claramente entre una ausencia real de datos y una búsqueda sin coincidencias.
 </p>
 
-![Listado de incidentes con el mensaje de ausencia de resultados](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h07-incidentes-estado-vacio.png)
+![Búsqueda XYZ999 sin coincidencias, con contadores de incidentes visibles](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h07-incidentes-estado-vacio.png)
 
 <p align="center">
-  <strong>Figura 315. Estado vacío del listado de incidentes y mensaje de ayuda al usuario.</strong>
+  <strong>Figura 315. Captura histórica de una búsqueda de incidentes sin coincidencias para XYZ999.</strong>
 </p>
 
 **Recomendación:** Distinguir los estados <em>sin incidentes registrados</em>, <em>sin coincidencias para los filtros</em> y <em>error de carga</em>. Ofrecer una acción contextual para restablecer filtros únicamente cuando exista una selección activa y conservar un mensaje específico para la ausencia de datos.
@@ -14568,7 +14568,7 @@ Al contrastar esta inspección técnica con los registros de las seis entrevista
 #### UX Heuristics & Principles Evaluation — TB2
 
 <p align="justify">
-La inspección conserva los hallazgos H01–H08 como línea base y contrasta su evolución con <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/2240171">la revisión 2240171 del frontend</a> y <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/commit/7977f58">la revisión 7977f58 de la Landing Page</a>. Los recorridos públicos se comprobaron en Chrome el 29 de noviembre de 2026 y las vistas protegidas se analizaron mediante sus rutas, plantillas, traducciones y orígenes de datos. Se aplicaron Usability, Inclusive Design e Information Architecture. Las observaciones de entrevista de 6.3.2 aportan contexto independiente sobre claridad de iconos y estados.
+La inspección conserva los hallazgos H01–H08 como línea base y contrasta su evolución con <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/2240171">la revisión 2240171 del frontend</a> y <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/commit/7977f58">la revisión 7977f58 de la Landing Page</a>. Los recorridos públicos se comprobaron en Chrome el 29 de noviembre de 2026 y las vistas protegidas se analizaron mediante sus rutas, plantillas, traducciones y orígenes de datos. Las capturas recuperadas se incorporan como referencias históricas de la interfaz. El análisis de las interacciones y la semántica de los controles se sustenta en la revisión del código citado. Se aplicaron Usability, Inclusive Design e Information Architecture. Las observaciones de entrevista de 6.3.2 aportan contexto independiente sobre claridad de iconos y estados.
 </p>
 
 | Campo | Descripción |
@@ -14624,15 +14624,17 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 <strong>Recomendación.</strong> Ofrecer un enlace de detalle con nombre visible y mantener el acceso por teclado. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/alerts/alerts.pages.ts">Implementación de referencia</a>.
 </p>
 
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h01-alert-action.png" alt="Fila con alerta, flecha y foco de teclado" width="80%">
+<p align="justify">
+La figura 317 muestra la indicación visual en una vista local recuperada. El comportamiento de teclado descrito se verificó en la plantilla, que define el foco y los manejadores de Enter y Espacio.
 </p>
 
 <p align="center">
-  <strong>Figura 317. Indicación visual y foco en la acción de detalle de una alerta.</strong>
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h01-alert-action.png" alt="Tabla local con una alerta de sensor desconectado y una flecha al final de la fila" width="80%">
 </p>
--->
+
+<p align="center">
+  <strong>Figura 317. Captura histórica de Alerts en el entorno local, con una alerta de desconexión y una flecha sin texto al final de la fila.</strong>
+</p>
 
 ##### H02. Procedencia sintética de lecturas sin identificación en el Dashboard
 
@@ -14644,15 +14646,17 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 <strong>Recomendación.</strong> Exponer procedencia, unidad, marca temporal y vigencia en el flujo operativo. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/dashboard/dashboard.page.ts">Implementación de referencia</a>.
 </p>
 
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h02-dashboard-source.png" alt="Dashboard con historial de Monitoring y sin distinción de origen" width="80%">
+<p align="justify">
+La figura 318 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. La procedencia física o sintética se comprueba al correlacionar una muestra con el registro de una sesión DEMO.
 </p>
 
 <p align="center">
-  <strong>Figura 318. Historial persistido y procedencia de lecturas en el Dashboard.</strong>
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h02-dashboard-source.png" alt="Dashboard local con mediciones etiquetadas como almacenadas y gráfico de temperatura de Monitoring" width="80%">
 </p>
--->
+
+<p align="center">
+  <strong>Figura 318. Captura histórica del Dashboard local con actividad de respuesta y un resumen ambiental identificado como historial de Monitoring.</strong>
+</p>
 
 ##### H03. Buscador de incidentes con nombre accesible dependiente del marcado
 
@@ -14662,6 +14666,10 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 
 <p align="justify">
 <strong>Recomendación.</strong> Asociar una etiqueta descriptiva traducible y comprobar el nombre calculado con un lector de pantalla. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/incidents/incidents.pages.ts">Implementación de referencia</a>.
+</p>
+
+<p align="justify">
+La figura 311, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. La inspección de la plantilla sustenta el hallazgo de marcado. La comprobación del nombre calculado requiere el árbol de accesibilidad de la versión evaluada.
 </p>
 
 <!--
@@ -14728,15 +14736,17 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 <strong>Recomendación.</strong> Comunicar la selección en el control y nombrar los grupos de métricas y periodos. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/dashboard/dashboard.page.ts">Implementación de referencia</a>.
 </p>
 
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h06-dashboard-controls.png" alt="Selector activo y panel de accesibilidad" width="80%">
+<p align="justify">
+La figura 323 documenta la selección visual de Temperatura. La revisión de la plantilla sustenta el hallazgo sobre el estado accesible de las métricas y periodos.
 </p>
 
 <p align="center">
-  <strong>Figura 323. Estado que exponen los selectores de métricas y periodos.</strong>
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h06-dashboard-controls.png" alt="Dashboard desplegado con Temperatura resaltada, junto a Humedad y Gas MQ-2" width="80%">
 </p>
--->
+
+<p align="center">
+  <strong>Figura 323. Captura histórica del Dashboard desplegado con la métrica Temperatura resaltada en el resumen ambiental.</strong>
+</p>
 
 ##### H07. El estado vacío atribuye siempre la falta de incidentes a los filtros
 
@@ -14746,6 +14756,10 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 
 <p align="justify">
 <strong>Recomendación.</strong> Distinguir inventario vacío y resultado filtrado, con la acción pertinente en cada caso. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/incidents/incidents.pages.ts">Implementación de referencia</a>.
+</p>
+
+<p align="justify">
+La figura 315 documenta la búsqueda histórica de <code>XYZ999</code>, que muestra «No incidents found» mientras los contadores de incidentes activo, en progreso y resuelto mantienen registros. La plantilla actual muestra el mismo aviso cuando el resultado filtrado queda vacío. El caso de una organización sin incidentes requiere una comprobación independiente con los filtros limpios.
 </p>
 
 <!--
@@ -14789,6 +14803,36 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 <p align="justify">
 La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2. El acceso y la visita al prototipo aportan observaciones directas. Los componentes de la aplicación muestran mejoras en los estados parciales del Dashboard y en la distinción entre carga y error en Incidents. Quedan como criterios de verificación operativa la procedencia de las lecturas, la identificación del campo de búsqueda y la comunicación del estado de cada selector.
 </p>
+
+<!--
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h01-alert-keyboard.png" alt="Fila de alerta enfocada al navegar con Tab" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 326. Foco de teclado sobre una alerta en el entorno autenticado de prueba.</strong>
+</p>
+-->
+
+<!--
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h02-dashboard-origin-trace.png" alt="Lectura del Dashboard correlacionada con una sesión DEMO identificada" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 327. Trazabilidad de una lectura del Dashboard mediante dispositivo y marca temporal en una sesión DEMO controlada.</strong>
+</p>
+-->
+
+<!--
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h06-dashboard-accessibility.png" alt="Selector de Dashboard y estado calculado en el árbol de accesibilidad" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 328. Estado calculado del selector de métricas o periodos en una sesión autenticada de prueba.</strong>
+</p>
+-->
 
 # Conclusiones y recomendaciones
 
@@ -14968,7 +15012,7 @@ La distribución de responsabilidades muestra cómo los integrantes se complemen
 </p>
 
 <p align="center">
-  <strong>Figura 326. Video About-the-Team del equipo SecurityBear para TB2 – Release Review.</strong>
+  <strong>Figura 329. Video About-the-Team del equipo SecurityBear para TB2 – Release Review.</strong>
 </p>
 -->
 
@@ -14999,7 +15043,7 @@ Schwaber, K., & Sutherland, J. (2020). <em>The Scrum Guide</em>. https://scrumgu
 ![Video de exposición AV1](assets/images/general/collaboration/av1-sprint-review.png)
 
 <p align="center">
-  <strong>Figura 327. Video de exposición correspondiente a la entrega AV1.</strong>
+  <strong>Figura 330. Video de exposición correspondiente a la entrega AV1.</strong>
 </p>
 
 **URL:** [Video exposición AV1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
@@ -15017,7 +15061,7 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 ![Video Exposicion TB1](assets/images/annexes/tb1-video-exposicion.png)
 
 <p align="center">
-  <strong>Figura 328. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
+  <strong>Figura 331. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
 </p>
 
 <p align="justify">
