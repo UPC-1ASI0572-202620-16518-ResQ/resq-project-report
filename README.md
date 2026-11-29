@@ -78,14 +78,13 @@ INGENIERÍA DE SOFTWARE
 | 1.16 | 28/11/2026 | Sánchez Guevara, Iván Fernando | Actualización de las secciones 3.1. User Stories, 3.2. Impact Mapping, 3.3. Product Backlog, 5.1.2. Web, Mobile and IoT Style Guidelines, 5.2.1. Organization Systems, 5.2.2. Labeling Systems, 5.2.3. SEO Tags and Meta Tags, 5.2.4. Searching Systems, 5.2.5. Navigation Systems, 6.1.1. Software Development Environment Configuration, 6.1.2. Source Code Management y 6.1.3. Source Code Style Guide & Conventions conforme a las mejoras finales del producto para TB2; actualización del Registro de Versiones del Informe. |
 | 1.17 | 29/11/2026 | Quispe Barzola, Fabricio Fabian | Documentación del Sprint 3, Sprint Planning, matriz LACX, Sprint Backlog, servicios REST y colaboración técnica. Reevaluación heurística de TB2, actualización de Student Outcome 5 y síntesis de la retrospectiva del equipo. Sincronización del índice y la numeración global de figuras. |
 
-<!-- PENDIENTE: Validar la fecha y el autor de la versión inicial y completar las siguientes versiones con base en el historial real de GitHub. Cada fila debe tener un solo autor y representar una modificación real del documento. -->
 
 # Project Report Collaboration Insights
 
 ## AV1 — Sprint Review
 
 <p align="justify">
-Durante AV1, el equipo distribuyó la elaboración de los Capítulos I, II, III y IV entre sus integrantes, cubriendo Lean UX, UX Research / Needfinding, Requirements Specification, Strategic-Level DDD, Tactical-Level DDD y Software Architecture para ResQ, solución IoT orientada al monitoreo y respuesta coordinada ante emergencias en edificios. La asignación individual y los aportes realizados quedan pendientes de sustento mediante evidencias de Jira y GitHub.
+Durante AV1, el equipo distribuyó la elaboración de los Capítulos I, II, III y IV entre sus integrantes, cubriendo Lean UX, UX Research / Needfinding, Requirements Specification, Strategic-Level DDD, Tactical-Level DDD y Software Architecture para ResQ, solución IoT orientada al monitoreo y respuesta coordinada ante emergencias en edificios. La planificación y las contribuciones se documentan con las evidencias de Jira y GitHub que se presentan en los apartados siguientes.
 </p>
 
 **URL del repositorio público de GitHub:** [resq-project-report](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report.git)
@@ -175,7 +174,7 @@ GitHub permitió mantener repositorios independientes para el Project Report, la
 ### Evidencias de colaboración del Project Report durante TB1
 
 <p align="justify">
-Para evidenciar la participación de los integrantes durante TB1, se presentan los analíticos de contribuciones registrados en GitHub para el repositorio del Project Report. Estos permiten identificar la actividad desarrollada y relacionarla con las responsabilidades asumidas durante la elaboración y actualización del informe. La captura correspondiente queda pendiente de incorporación en la ruta preparada a continuación.
+Para evidenciar la participación de los integrantes durante TB1, se presentan los analíticos de contribuciones registrados en GitHub para el repositorio del Project Report. Estos permiten identificar la actividad desarrollada y relacionarla con las responsabilidades asumidas durante la elaboración y actualización del informe.
 </p>
 
 ![TB1 Project Report Contributions](assets/images/general/collaboration/tb1-project-report-contributions.png)
@@ -185,7 +184,7 @@ Para evidenciar la participación de los integrantes durante TB1, se presentan l
 </p>
 
 <p align="justify">
-El historial de commits permite observar la evolución del Project Report durante TB1 y proporciona evidencia de las modificaciones realizadas sobre el documento. Los registros permiten contrastar los aportes de los integrantes con las actividades documentadas en el Registro de Versiones del Informe. La captura correspondiente queda pendiente de incorporación en la ruta preparada a continuación.
+El historial de commits permite observar la evolución del Project Report durante TB1 y proporciona evidencia de las modificaciones realizadas sobre el documento. Los registros permiten contrastar los aportes de los integrantes con las actividades documentadas en el Registro de Versiones del Informe.
 </p>
 
 ![TB1 Project Report Commits](assets/images/general/collaboration/tb1-project-report-commits.png)
@@ -5827,7 +5826,7 @@ El detalle y la evidencia devuelven la detección con <code>location</code> (<co
 </p>
 
 <p align="justify">
-<code>POST /api/v1/risk-detections/evaluations</code> recibe <code>{ deviceId, variableType, value, measuredAt, measurementId? }</code>. Es el punto de entrada provisional de mediciones mientras no exista el Bounded Context Monitoring, que luego utilizará la fachada ACL <code>IRiskDetectionContextFacade.EvaluateMeasurementAsync(...)</code>. La respuesta indica las detecciones creadas o actualizadas y los identificadores de las alertas generadas.
+<code>POST /api/v1/risk-detections/evaluations</code> recibe <code>{ deviceId, variableType, value, measuredAt, measurementId? }</code>. Este endpoint permite evaluar mediciones directamente. El Bounded Context Monitoring ejecuta la evaluación mediante la fachada ACL <code>IRiskDetectionContextFacade.EvaluateMeasurementAsync(...)</code>. La respuesta indica las detecciones creadas o actualizadas y los identificadores de las alertas generadas.
 </p>
 
 <p align="justify">
@@ -13477,15 +13476,15 @@ El control de actuadores se relaciona con la historia técnica TS04 y con el pro
 </p>
 
 <p align="justify">
-El modo demostración permite simular una condición de peligro para observar la respuesta visual del prototipo.
+La prueba controlada simula una condición de peligro para observar la respuesta visual del prototipo.
 </p>
 
-**Figura 282. Alerta local de gas en modo demostración.**
+**Figura 282. Alerta local de gas durante una prueba simulada.**
 
-![Prototipo con LED rojo y alerta de gas en la pantalla OLED durante el modo demostración](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint2/iot-alarma-local.png)
+![Prototipo con LED rojo y alerta de gas en la pantalla OLED durante una prueba simulada](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint2/iot-alarma-local.png)
 
 <p align="justify">
-La Figura 282 muestra el LED rojo activo y la alerta de gas en la pantalla OLED durante el modo demostración. La prueba documenta la señalización visual de una condición simulada.
+La Figura 282 muestra el LED rojo activo y la alerta de gas en la pantalla OLED ante una condición simulada.
 </p>
 
 ##### Continuidad de las funciones críticas ante pérdida de conectividad
@@ -13752,11 +13751,11 @@ El Sprint 3 corresponde al incremento TB2 – Release Review de ResQ. El Sprint 
 </p>
 
 <p align="justify">
-El objetivo del incremento es que administradores e integradores puedan identificar qué condición requiere atención, ubicar su origen y distinguir una lectura reciente de una demostración o de un dispositivo sin datos. El trabajo planificado comprende el refinamiento del Dashboard y la analítica temporal de temperatura, humedad, gas y movimiento, la consulta de edificios, pisos, planos, zonas y dispositivos, y la revisión del recorrido de alertas e incidentes. La documentación OpenAPI, las pruebas funcionales, la evaluación de la experiencia de usuario y las evidencias de despliegue permiten contrastar ese objetivo con una configuración de prueba reproducible.
+El objetivo del incremento es que administradores e integradores puedan identificar qué condición requiere atención, ubicar su origen y distinguir una lectura reciente, un registro de prueba y la ausencia de datos de un dispositivo. El trabajo planificado comprende el refinamiento del Dashboard y la analítica temporal de temperatura, humedad, gas y movimiento, la consulta de edificios, pisos, planos, zonas y dispositivos, y la revisión del recorrido de alertas e incidentes. La documentación OpenAPI, las pruebas funcionales, la evaluación de la experiencia de usuario y las evidencias de despliegue permiten contrastar ese objetivo con una configuración de prueba reproducible.
 </p>
 
 <p align="justify">
-En las revisiones de producto consultadas al 29 de noviembre de 2026 se conserva la integración de telemetría de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/54929e1"><code>54929e1</code></a> y la configuración del importador de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/8b8f4b6"><code>8b8f4b6</code></a> como base del Sprint 2. En el periodo posterior se verificó en la rama principal del firmware <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f"><code>e34f72f</code></a>, que corrige el temporizado de la demostración y conserva las señales sonoras cuando coinciden condiciones reales y simuladas. El Sprint Backlog y la matriz LACX vinculan las mejoras de la interfaz, la validación, la integración y la comunicación del incremento con los responsables de cada aspecto.
+En las revisiones de producto consultadas al 29 de noviembre de 2026 se conserva la integración de telemetría de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/54929e1"><code>54929e1</code></a> y la configuración del importador de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/8b8f4b6"><code>8b8f4b6</code></a> como base del Sprint 2. En el periodo posterior se verificó en la rama principal del firmware <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f"><code>e34f72f</code></a>, que corrige la temporización del modo de simulación del firmware y conserva las señales sonoras cuando coinciden condiciones reales y simuladas. El Sprint Backlog y la matriz LACX vinculan las mejoras de la interfaz, la validación, la integración y la comunicación del incremento con los responsables de cada aspecto.
 </p>
 
 #### 6.2.3.1. Sprint Planning 3
@@ -13872,7 +13871,7 @@ Al cierre del Sprint 3, el integrante responsable confirmó el estado final de l
 | — | — | S3-T41 | Produce About-the-Team | Preparar guion, recopilar testimonios reales y editar el video. | 3 | Fabricio Quispe | Done |
 | — | — | S3-T42 | Publish and document About-the-Team | Registrar captura, tiempos definitivos y enlaces de publicación. | 0.5 | Fabricio Quispe | Done |
 | — | — | S3-T43 | Document Student Outcome 5 | Completar ambos criterios ABET con aportes verificables. | 1.5 | Fabricio Quispe | Done |
-| — | — | S3-T44 | Align firmware documentation | Contrastar README, conexiones, DEMO y telemetría con el código. | 0.5 | Fabricio Quispe | Done |
+| — | — | S3-T44 | Align firmware documentation | Contrastar README, conexiones, modo de simulación y telemetría con el código. | 0.5 | Fabricio Quispe | Done |
 | — | — | S3-T45 | Verify cover page | Contrastar la carátula con los datos oficiales de TB2. | 0.25 | Fabricio Quispe | Done |
 | — | — | S3-T46 | Update table of contents | Sincronizar el índice y comprobar sus enlaces. | 0.25 | Fabricio Quispe | Done |
 | — | — | S3-T47 | Audit academic report | Verificar formato, figuras, referencias y trazabilidad técnica. | 2 | Fabricio Quispe | Done |
@@ -13951,7 +13950,7 @@ Una respuesta 201 como la del ejemplo representa una lectura persistida que no g
 | [`251f53b`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/251f53b) | Validación de la sustitución de perfiles de Monitoring en la base de Sprint 2. |
 
 <p align="justify">
-La interacción de solo lectura en el Swagger desplegado devolvió 401 para <code>GET /api/v1/buildings</code> sin autenticación y 404 para <code>GET /api/v1/prototype/telemetry/latest</code> con la opción de demostración deshabilitada. Las respuestas fueron emitidas por el servidor. La ejecución de muestra con datos de una organización y la comprobación de la importación requieren un entorno autorizado con registros de prueba.
+La interacción de solo lectura en el Swagger desplegado devolvió 401 para <code>GET /api/v1/buildings</code> sin autenticación y 404 para <code>GET /api/v1/prototype/telemetry/latest</code> con la consulta pública de telemetría deshabilitada. Las respuestas fueron emitidas por el servidor. La ejecución de muestra con datos de una organización y la comprobación de la importación requieren un entorno autorizado con registros de prueba.
 </p>
 
 <p align="center">
@@ -14056,7 +14055,7 @@ El análisis examina los repositorios de la aplicación web, los servicios, el f
 |---|---|---:|---:|---:|---|
 | [`resq-frontend`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend) | [`2240171`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/2240171) | 0 | 0 | 0 | Interfaz Angular y acceso a telemetría persistida como base del Sprint 2. |
 | [`resq-backend`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend) | [`51197dd`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/51197dd) | 0 | 0 | 0 | Servicios REST, Monitoring e importación opcional como base del Sprint 2. |
-| [`resq-firmware`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware) | [`e34f72f`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f) | 1 | 0 | 0 | Ajuste del temporizado DEMO y la prioridad de las alarmas concurrentes. |
+| [`resq-firmware`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware) | [`e34f72f`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f) | 1 | 0 | 0 | Ajuste de la temporización del modo de simulación y de la prioridad de las alarmas concurrentes. |
 | [`resq-landing-page`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page) | [`7977f58`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/commit/7977f58) | 0 | 0 | 0 | Sitio informativo de referencia y publicación previa mediante GitHub Pages. |
 
 | Team Member | GitHub Username | Frontend | Backend | Firmware | Landing Page | Total |
@@ -14068,7 +14067,7 @@ El análisis examina los repositorios de la aplicación web, los servicios, el f
 | Quispe Barzola, Fabricio Fabian | `BrooklynKarmis` | 0 | 0 | 0 | 0 | 0 |
 
 <p align="justify">
-En <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f"><code>e34f72f</code></a>, Eduardo ajustó el control de la demostración y los patrones del buzzer para que el escenario mantenga su temporizado cuando coinciden eventos. El cambio conserva la prioridad de un peligro ambiental real. El resto de repositorios aporta la base para verificar la interfaz, los servicios y la comunicación del producto. Los conteos se limitan a los commits técnicos publicados en la ventana. La participación en entrevistas, coordinación, pruebas manuales o documentación se acredita con las fuentes de cada actividad.
+En <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f"><code>e34f72f</code></a>, Eduardo ajustó el control del modo de simulación y los patrones del buzzer para mantener la duración del escenario de prueba cuando coinciden eventos. El cambio conserva la prioridad de un peligro ambiental real. El resto de repositorios aporta la base para verificar la interfaz, los servicios y la comunicación del producto. Los conteos se limitan a los commits técnicos publicados en la ventana. La participación en entrevistas, coordinación, pruebas manuales o documentación se acredita con las fuentes de cada actividad.
 </p>
 
 <p align="justify">
@@ -14142,7 +14141,7 @@ Las sesiones se diseñaron para evaluar la comprensión de la propuesta ResQ, la
 | I03 | Integradores | «Observe el prototipo y explique el significado del LED, el buzzer y la pantalla OLED». | Firmware ESP32; TS03 y TS04 | Interpreta estados y respuestas locales sin orientación previa |
 
 <p align="justify">
-La aplicación Angular incluye, entre sus vistas operativas evaluadas en estas tareas, las rutas <code>/dashboard</code>, <code>/buildings</code>, <code>/monitoring</code>, <code>/devices</code>, <code>/alerts</code> e <code>/incidents</code>. Los servicios Backend contienen operaciones REST para consultar incidentes, asignar responsables y registrar resoluciones. <strong>La existencia de estas rutas y endpoints no acredita una integración real completa</strong>: el Frontend conserva proveedores simulados en su configuración, por lo que las tareas se ejecutaron con datos de demostración o prototipos identificados claramente, según el estado funcional disponible.
+La aplicación Angular incluye, entre sus vistas operativas evaluadas en estas tareas, las rutas <code>/dashboard</code>, <code>/buildings</code>, <code>/monitoring</code>, <code>/devices</code>, <code>/alerts</code> e <code>/incidents</code>. Los servicios Backend contienen operaciones REST para consultar incidentes, asignar responsables y registrar resoluciones. <strong>La existencia de estas rutas y endpoints no acredita una integración real completa</strong>: el Frontend conserva proveedores simulados en su configuración, por lo que las tareas se ejecutaron con datos de prueba o con prototipos identificados como tales, según el estado funcional disponible.
 </p>
 
 #### Procedimiento y registro
@@ -14206,7 +14205,6 @@ Las preguntas se formularon durante y después de la interacción con ResQ, con 
 #### Segmento objetivo #1: Propietarios y administradores de edificaciones
 
 ##### Entrevista 1 — Andrea Roncal Vargas
-*(Perfil de copropietaria y administradora de edificio de uso mixto)*
 
 | Información | Detalle |
 |---|---|
@@ -14235,7 +14233,6 @@ Andrea Roncal Vargas, de 32 años, es copropietaria y administradora de un edifi
 ---
 
 ##### Entrevista 2 — Christian Dayer Vargas
-*(Perfil de administrador de edificio residencial)*
 
 | Información | Detalle |
 |---|---|
@@ -14264,7 +14261,6 @@ Christian Dayer Vargas es un administrador de edificio residencial de 37 años. 
 ---
 
 ##### Entrevista 3 — Andrés Coca Lavado
-*(Perfil de Facility Manager corporativo)*
 
 | Información | Detalle |
 |---|---|
@@ -14295,7 +14291,6 @@ Andrés Coca Lavado, Facility Manager corporativo de 30 años, destacó la gesti
 #### Segmento objetivo #2: Empresas integradoras de automatización y gestión de edificios inteligentes
 
 ##### Entrevista 4 — Cesar Vargas Ascue
-*(Perfil de Gerente Técnico)*
 
 | Información | Detalle |
 |---|---|
@@ -14324,7 +14319,6 @@ Cesar Vargas Ascue es un Gerente Técnico de 42 años. Al revisar ResQ (tareas C
 ---
 
 ##### Entrevista 5 — Juan Jose Meza Huanacune
-*(Perfil de Ingeniero de Proyectos e Integración IoT)*
 
 | Información | Detalle |
 |---|---|
@@ -14353,7 +14347,6 @@ Juan Jose Meza Huanacune, Ingeniero de Proyectos IoT de 26 años, destacó la op
 ---
 
 ##### Entrevista 6 — Alvaro Cristian Gonzales Yupanqui
-*(Perfil de Jefe de Proyectos de Integración)*
 
 | Información | Detalle |
 |---|---|
@@ -14480,7 +14473,7 @@ En el listado de alertas, el acceso al detalle se realiza mediante la selección
 **Tareas relacionadas:** E01 e I02 — Interpretar indicadores de monitoreo y datos técnicos.
 
 <p align="justify">
-El Dashboard utiliza expresiones como <em>“Live space status”</em> para presentar información de los espacios y el estado de riesgo. Paralelamente, la configuración de la aplicación utiliza adaptadores de datos simulados para determinados contextos, incluidos componentes de edificaciones, dispositivos, incidentes y monitoreo. Sin una señal explícita sobre el origen y la vigencia de la información, el usuario podría interpretar datos de demostración como mediciones actuales provenientes de sensores físicos. La confusión compromete la confianza en la visualización y puede influir sobre decisiones asociadas al monitoreo de riesgos.
+El Dashboard utiliza expresiones como <em>“Live space status”</em> para presentar información de los espacios y el estado de riesgo. Paralelamente, la configuración de la aplicación utiliza adaptadores de datos simulados para determinados contextos, incluidos componentes de edificaciones, dispositivos, incidentes y monitoreo. Sin una señal explícita sobre el origen y la vigencia de la información, el usuario podría interpretar datos simulados como mediciones actuales provenientes de sensores físicos. La confusión compromete la confianza en la visualización y puede influir sobre decisiones asociadas al monitoreo de riesgos.
 </p>
 
 ![Dashboard de ResQ con el estado Live y los indicadores de monitoreo](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h02-dashboard-datos-simulados.png)
@@ -14489,7 +14482,7 @@ El Dashboard utiliza expresiones como <em>“Live space status”</em> para pres
   <strong>Figura 316. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.</strong>
 </p>
 
-**Recomendación:** Incorporar un identificador persistente del modo de operación (<em>Demo</em>, <em>Simulation</em> o <em>Live</em>), registrar la fuente de datos y mostrar la última fecha de actualización. Reservar la denominación <em>Live</em> para flujos conectados a fuentes efectivamente actualizadas y diferenciarlos de los ejemplos estáticos o simulados.
+**Recomendación:** Identificar de forma persistente el modo de operación, indicar si la fuente contiene datos simulados o lecturas actualizadas y mostrar la última fecha de actualización. Reservar la denominación <em>Live</em> para flujos conectados a fuentes efectivamente actualizadas y diferenciarlos de los ejemplos estáticos o simulados.
 
 **Sustento de implementación:** [Dashboard](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/main/src/app/features/dashboard/dashboard.page.ts) y [configuración de proveedores de datos](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/main/src/app/app.config.ts).
 
@@ -14520,7 +14513,7 @@ En el listado de incidentes, el campo de búsqueda está contenido dentro de una
 **Tarea relacionada:** Acceso a la aplicación web, necesario para ejecutar E01, E02, E03, I01 e I02.
 
 <p align="justify">
-La implementación de autenticación mediante el adaptador de demostración verifica el identificador de acceso y la contraseña y devuelve el error <code>AUTHENTICATION_FAILED</code> ante credenciales no válidas. Sin embargo, la secuencia de manejo de errores del componente <code>AuthSessionFacade</code> invoca <code>clearSession()</code> cuando falla la autenticación. Este método restablece también el estado de error almacenado en <code>IamFacade</code>, de modo que el mensaje que la plantilla de Login consulta mediante <code>session.error()</code> puede desaparecer antes de representarse. En la revisión de la interfaz se comprobó que un intento con contraseña incorrecta no produjo un aviso visible. La ausencia de retroalimentación dificulta reconocer la causa del rechazo y decidir cómo corregir el intento. Adicionalmente, los contenedores definidos para los errores no incluyen atributos explícitos de anuncio accesible.
+La implementación de autenticación mediante el adaptador simulado verifica el identificador de acceso y la contraseña y devuelve el error <code>AUTHENTICATION_FAILED</code> ante credenciales no válidas. Sin embargo, la secuencia de manejo de errores del componente <code>AuthSessionFacade</code> invoca <code>clearSession()</code> cuando falla la autenticación. Este método restablece también el estado de error almacenado en <code>IamFacade</code>, de modo que el mensaje que la plantilla de Login consulta mediante <code>session.error()</code> puede desaparecer antes de representarse. En la revisión de la interfaz se comprobó que un intento con contraseña incorrecta no produjo un aviso visible. La ausencia de retroalimentación dificulta reconocer la causa del rechazo y decidir cómo corregir el intento. Adicionalmente, los contenedores definidos para los errores no incluyen atributos explícitos de anuncio accesible.
 </p>
 
 ![Pantalla de Login de ResQ tras introducir credenciales incorrectas sin presentar un aviso de error](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h04-login-mensaje-error.png)
@@ -14531,7 +14524,7 @@ La implementación de autenticación mediante el adaptador de demostración veri
 
 **Recomendación:** Conservar el error de autenticación hasta que la interfaz lo presente o el usuario inicie una nueva operación, desacoplando la limpieza de sesión del borrado del estado de error. Mostrar un mensaje genérico que no revele si el identificador o la contraseña fueron incorrectos y acompañarlo de un anuncio accesible mediante <code>role="alert"</code> o una región <code>aria-live</code>. Comprobar el resultado con credenciales válidas, inválidas y campos incompletos.
 
-**Sustento de implementación:** [Adaptador de autenticación de demostración](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/main/src/app/features/auth/data-access/mock-iam.gateway.ts), [manejo de errores y limpieza de sesión](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/main/src/app/features/auth/auth-session.facade.ts), [estado de sesión IAM](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/main/src/app/features/auth/data-access/iam.facade.ts) y [pantalla de Login](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/main/src/app/features/auth/login.page.ts).
+**Sustento de implementación:** [Adaptador de autenticación simulada](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/main/src/app/features/auth/data-access/mock-iam.gateway.ts), [manejo de errores y limpieza de sesión](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/main/src/app/features/auth/auth-session.facade.ts), [estado de sesión IAM](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/main/src/app/features/auth/data-access/iam.facade.ts) y [pantalla de Login](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/main/src/app/features/auth/login.page.ts).
 
 ##### Problema H05. Inconsistencia del idioma predeterminado entre productos digitales
 
@@ -14624,7 +14617,7 @@ Los hallazgos de mayor prioridad se relacionan con la identificación del carác
 </p>
 
 <p align="justify">
-Como acciones de mejora se propone hacer explícitas las acciones de navegación hacia el detalle de las alertas, diferenciar los modos de demostración y operación conectada, proporcionar nombres accesibles a los controles, anunciar los mensajes de error, uniformizar el comportamiento de internacionalización y mejorar la retroalimentación de filtros y estados vacíos. Estas modificaciones deben verificarse mediante pruebas de interfaz y accesibilidad antes de considerarse resueltas, y los cambios aceptados deben registrarse en el Product Backlog y en el historial de versiones del producto.
+Como acciones de mejora se propone hacer explícitas las acciones de navegación hacia el detalle de las alertas, diferenciar la simulación y la operación conectada, proporcionar nombres accesibles a los controles, anunciar los mensajes de error, uniformizar el comportamiento de internacionalización y mejorar la retroalimentación de filtros y estados vacíos. Estas modificaciones deben verificarse mediante pruebas de interfaz y accesibilidad antes de considerarse resueltas, y los cambios aceptados deben registrarse en el Product Backlog y en el historial de versiones del producto.
 </p>
 
 <p align="justify">
@@ -14717,7 +14710,7 @@ En la prueba autenticada de la figura 333, las pulsaciones de Tab llevaron el fo
 ##### H02. Procedencia sintética de lecturas sin identificación en el Dashboard
 
 <p align="justify">
-<strong>Severidad 3.</strong> Usability · visibilidad y correspondencia con el mundo real. La versión anterior mostraba indicadores Live con adaptadores simulados. El Dashboard actual presenta historial de Monitoring, unidades, información parcial y mensajes cuando no hay registros. El firmware envía DEMO en los mismos campos y el recurso persistido carece de atributo de origen. Una lectura usada en una decisión puede corresponder a un escenario de demostración.
+<strong>Severidad 3.</strong> Usability · visibilidad y correspondencia con el mundo real. La versión anterior mostraba indicadores Live con adaptadores simulados. El Dashboard actual presenta historial de Monitoring, unidades, información parcial y mensajes cuando no hay registros. El firmware utiliza los mismos campos de telemetría para los escenarios simulados y las lecturas de sensores, y el recurso persistido carece de un atributo que distinga su origen.
 </p>
 
 <p align="justify">
@@ -14725,7 +14718,7 @@ En la prueba autenticada de la figura 333, las pulsaciones de Tab llevaron el fo
 </p>
 
 <p align="justify">
-La figura 325 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. En la prueba autenticada de la figura 334 se contrastaron diez entradas del Dashboard con Monitoring por dispositivo, variable, valor, unidad y hora visible. Para el ESP32 <code>b4dbe062-1236-4ff9-9ce4-eddd0e244f4d</code>, Monitoring devolvió <strong>26,2 °C</strong> a las <code>2026-11-24T19:58:06+00:00</code> y el panel mostró esa temperatura a las 14:58, hora de Lima. La atribución a una sesión DEMO o a un sensor físico requiere un registro independiente de la muestra.
+La figura 325 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. En la prueba autenticada de la figura 334 se contrastaron diez entradas del Dashboard con Monitoring por dispositivo, variable, valor, unidad y hora visible. Para el ESP32 <code>b4dbe062-1236-4ff9-9ce4-eddd0e244f4d</code>, Monitoring devolvió <strong>26,2 °C</strong> a las <code>2026-11-24T19:58:06+00:00</code> y el panel mostró esa temperatura a las 14:58, hora de Lima. La atribución a una prueba controlada o a un sensor físico requiere un registro independiente de la muestra.
 </p>
 
 <p align="center">
@@ -14873,7 +14866,7 @@ La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>, que mues
 </p>
 
 <p align="center">
-  <strong>Figura 332. Vista pública del prototipo con la demostración deshabilitada en el backend.</strong>
+  <strong>Figura 332. Vista del prototipo con la consulta pública de telemetría deshabilitada en el backend.</strong>
 </p>
 
 <p align="justify">
