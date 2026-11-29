@@ -14569,6 +14569,231 @@ Como acciones de mejora se propone hacer explícitas las acciones de navegación
 Al contrastar esta inspección técnica con los registros de las seis entrevistas de validación documentadas en la sección 6.3.2, se observan puntos de convergencia relevantes en la claridad de los íconos, el contraste visual en planos, la explicación de conceptos técnicos como el funcionamiento sin conexión y la visibilidad del estado real de dispositivos y gateways. Estas coincidencias respaldan la priorización de mejoras de claridad, retroalimentación y accesibilidad hacia la consolidación final de ResQ.
 </p>
 
+#### UX Heuristics & Principles Evaluation — TB2
+
+<p align="justify">
+La inspección conserva los hallazgos H01–H08 como línea base y contrasta su evolución con <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/2240171">la revisión 2240171 del frontend</a> y <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/commit/7977f58">la revisión 7977f58 de la Landing Page</a>. Los recorridos públicos se comprobaron en Chrome el 29 de noviembre de 2026 y las vistas protegidas se analizaron mediante sus rutas, plantillas, traducciones y orígenes de datos. Se aplicaron Usability, Inclusive Design e Information Architecture. Las observaciones de entrevista de 6.3.2 aportan contexto independiente sobre claridad de iconos y estados.
+</p>
+
+| Campo | Descripción |
+|---|---|
+| Carrera | Ingeniería de Software |
+| Curso | 1ASI0572 — Desarrollo de Soluciones IoT |
+| Sección | NRC 16518 |
+| Profesor | Jimmy Enrique Sánchez Portugal |
+| Auditor | Quispe Barzola, Fabricio Fabian — SecurityBear |
+| Cliente(s) o participantes | Inspección experta sin participantes externos, con recorridos basados en 6.3.1. |
+| Site o App | [Landing Page](https://upc-1asi0572-202620-16518-resq.github.io/resq-landing-page/) y [Frontend Web Application](https://resq-frontend.ffaaliceht2003.workers.dev/login). |
+
+| Tarea | Recorrido |
+|---|---|
+| C01 | Identificar la propuesta de valor y sus destinatarios en la Landing Page. |
+| C02 | Acceder a la aplicación o solicitar información. Revisar el acceso al prototipo público. |
+| E01 | Localizar un edificio o zona que requiere atención desde el Dashboard, analítica, edificios, pisos y planos. |
+| E02 | Consultar severidad, contexto y respuestas en el detalle de una alerta. |
+| E03 | Localizar un incidente y comprobar responsable, estado y resolución. |
+| I01 | Encontrar un dispositivo, su zona y los indicadores asociados. |
+| I02 | Interpretar el estado de conectividad, vigencia y origen de una lectura, incluidas las unidades de temperatura, humedad, gas y movimiento. |
+
+<p align="justify">
+I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, del buzzer y de la OLED. También quedan fuera las mediciones de tiempos, las operaciones autenticadas en producción y una sesión con lector de pantalla.
+</p>
+
+| Nivel | Clasificación | Criterio |
+|:---:|---|---|
+| 1 | Problema superficial | Se supera con facilidad o aparece con poca frecuencia. |
+| 2 | Problema menor | Aumenta el esfuerzo o dificulta parcialmente la tarea. |
+| 3 | Problema mayor | Persiste con frecuencia o resulta difícil de superar y requiere prioridad alta. |
+| 4 | Problema muy grave | Impide continuar utilizando el producto y exige corrección antes de la publicación. |
+
+| # | Problema | Escala de severidad | Heurística/Principio violada(o) | Tarea | Verificación TB2 |
+|:---:|---|:---:|---|---|---|
+| H01 | Acción de detalle poco visible en la tabla de alertas | 2 | Usability · reconocimiento. Information Architecture · facilidad de localización | E02 | Persiste en código |
+| H02 | Procedencia sintética de lecturas sin identificación en el Dashboard | 3 | Usability · visibilidad y correspondencia con el mundo real | E01, I02 | Mitigado en código |
+| H03 | Buscador de incidentes con nombre accesible dependiente del marcado | 3 | Inclusive Design · experiencias comparables | E03 | Persiste en código |
+| H04 | Formulario de acceso sin mensaje tras la respuesta 401 | 3 | Usability · recuperación. Inclusive Design · retroalimentación perceptible | Previo a E01–E03 | Reproducido en despliegue |
+| H05 | Cambio de idioma entre la Landing Page y el acceso | 2 | Information Architecture · comprensibilidad. Usability · consistencia | C02 | Reproducido en despliegue |
+| H06 | Métricas y periodos sin estado seleccionado accesible | 2 | Inclusive Design · información perceptible y controles operables | E01, I02 | Persiste en código |
+| H07 | El estado vacío atribuye siempre la falta de incidentes a los filtros | 2 | Usability · visibilidad y recuperación | E03 | Mitigado en código |
+| H08 | Cifras estáticas en el acceso que parecen métricas operativas | 2 | Usability · correspondencia con el mundo real | Previo a E01, I01 | Reproducido en despliegue |
+| H09 | Acceso al prototipo en vivo con telemetría deshabilitada | 3 | Information Architecture · facilidad de acceso. Usability · visibilidad | C02, I02 | Reproducido en despliegue |
+
+##### H01. Acción de detalle poco visible en la tabla de alertas
+
+<p align="justify">
+<strong>Severidad 2.</strong> Usability · reconocimiento. Information Architecture · facilidad de localización. La fila recibe foco, admite Enter y Espacio y expone un nombre dinámico. La última celda conserva una flecha sin texto visible. El acceso es operable por teclado, aunque la acción cuesta identificar en una primera consulta.
+</p>
+
+<p align="justify">
+<strong>Recomendación.</strong> Ofrecer un enlace de detalle con nombre visible y mantener el acceso por teclado. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/alerts/alerts.pages.ts">Implementación de referencia</a>.
+</p>
+
+<!--
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h01-alert-action.png" alt="Fila con alerta, flecha y foco de teclado" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 403. Indicación visual y foco en la acción de detalle de una alerta.</strong>
+</p>
+-->
+
+##### H02. Procedencia sintética de lecturas sin identificación en el Dashboard
+
+<p align="justify">
+<strong>Severidad 3.</strong> Usability · visibilidad y correspondencia con el mundo real. La versión anterior mostraba indicadores Live con adaptadores simulados. El Dashboard actual presenta historial de Monitoring, unidades, información parcial y mensajes cuando no hay registros. El firmware envía DEMO en los mismos campos y el recurso persistido carece de atributo de origen. Una lectura usada en una decisión puede corresponder a un escenario de demostración.
+</p>
+
+<p align="justify">
+<strong>Recomendación.</strong> Exponer procedencia, unidad, marca temporal y vigencia en el flujo operativo. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/dashboard/dashboard.page.ts">Implementación de referencia</a>.
+</p>
+
+<!--
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h02-dashboard-source.png" alt="Dashboard con historial de Monitoring y sin distinción de origen" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 404. Historial persistido y procedencia de lecturas en el Dashboard.</strong>
+</p>
+-->
+
+##### H03. Buscador de incidentes con nombre accesible dependiente del marcado
+
+<p align="justify">
+<strong>Severidad 3.</strong> Inclusive Design · experiencias comparables. El input tiene un label que contiene un icono y un placeholder como instrucción. Carece de etiqueta textual persistente y de nombre explícito. El texto desaparece al escribir y la identificación depende del cálculo de nombre del navegador.
+</p>
+
+<p align="justify">
+<strong>Recomendación.</strong> Asociar una etiqueta descriptiva traducible y comprobar el nombre calculado con un lector de pantalla. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/incidents/incidents.pages.ts">Implementación de referencia</a>.
+</p>
+
+<!--
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h03-incident-search.png" alt="Buscador y panel de accesibilidad del input" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 405. Nombre accesible del campo de búsqueda de incidentes.</strong>
+</p>
+-->
+
+##### H04. Formulario de acceso sin mensaje tras la respuesta 401
+
+<p align="justify">
+<strong>Severidad 3.</strong> Usability · recuperación. Inclusive Design · retroalimentación perceptible. El código contiene contenedores condicionales de error sin atributo de anuncio. En el despliegue, un intento con datos ficticios recibió 401 y el formulario quedó visible sin mensaje. El usuario carece de una indicación para corregir el acceso.
+</p>
+
+<p align="justify">
+<strong>Recomendación.</strong> Mostrar un error comprensible, anunciarlo en una región accesible y conservar el foco en el flujo de recuperación. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/auth/login.page.ts">Implementación de referencia</a>.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h04-login-error.png" alt="Formulario visible después de la respuesta 401" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 406. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
+</p>
+
+##### H05. Cambio de idioma entre la Landing Page y el acceso
+
+<p align="justify">
+<strong>Severidad 2.</strong> Information Architecture · comprensibilidad. Usability · consistencia. En una visita nueva, el sitio inicia en español y la aplicación en inglés, con el enlace al prototipo en español. Cada producto conserva su preferencia en su origen. Al pasar de un sitio al otro cambian las etiquetas, lo que dificulta reconocer el siguiente paso.
+</p>
+
+<p align="justify">
+<strong>Recomendación.</strong> Alinear el idioma inicial o conservar una preferencia explícita entre ambos orígenes y traducir el enlace al prototipo. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/core/services/language.service.ts">Implementación de referencia</a>.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h05-landing.png" alt="Landing Page en español" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 407. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h05-login.png" alt="Acceso inicial en inglés con cifras fijas" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 408. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
+</p>
+
+##### H06. Métricas y periodos sin estado seleccionado accesible
+
+<p align="justify">
+<strong>Severidad 2.</strong> Inclusive Design · información perceptible y controles operables. Los botones cambian su clase visual cuando se seleccionan. La plantilla no expone su estado con aria-pressed o una semántica equivalente. Quien navega por foco puede activarlos y carecer de confirmación accesible del filtro aplicado.
+</p>
+
+<p align="justify">
+<strong>Recomendación.</strong> Comunicar la selección en el control y nombrar los grupos de métricas y periodos. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/dashboard/dashboard.page.ts">Implementación de referencia</a>.
+</p>
+
+<!--
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h06-dashboard-controls.png" alt="Selector activo y panel de accesibilidad" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 409. Estado que exponen los selectores de métricas y periodos.</strong>
+</p>
+-->
+
+##### H07. El estado vacío atribuye siempre la falta de incidentes a los filtros
+
+<p align="justify">
+<strong>Severidad 2.</strong> Usability · visibilidad y recuperación. La vista distingue carga, error de servicio y lista vacía. El mensaje de lista vacía recomienda cambiar filtros tanto cuando la organización carece de incidentes como cuando el filtro excluye todos los registros.
+</p>
+
+<p align="justify">
+<strong>Recomendación.</strong> Distinguir inventario vacío y resultado filtrado, con la acción pertinente en cada caso. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/incidents/incidents.pages.ts">Implementación de referencia</a>.
+</p>
+
+<!--
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h07-incidents-empty.png" alt="Incidents en una organización sin registros y sin filtros" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 410. Estado vacío de Incidents en una organización de prueba.</strong>
+</p>
+-->
+
+##### H08. Cifras estáticas en el acceso que parecen métricas operativas
+
+<p align="justify">
+<strong>Severidad 2.</strong> Usability · correspondencia con el mundo real. La pantalla contiene 142 dispositivos, 98.7 % de disponibilidad y monitoreo 24/7 como texto fijo. Su carácter ilustrativo no aparece en la interfaz. La evidencia de H05 muestra las cifras en el acceso.
+</p>
+
+<p align="justify">
+<strong>Recomendación.</strong> Retirar las cifras o identificar su carácter ilustrativo junto al valor. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/auth/login.page.ts">Implementación de referencia</a>.
+</p>
+
+##### H09. Acceso al prototipo en vivo con telemetría deshabilitada
+
+<p align="justify">
+<strong>Severidad 3.</strong> Information Architecture · facilidad de acceso. Usability · visibilidad. El acceso ofrece una vista pública en vivo. Al seguir el enlace, la vista muestra «Sin datos recientes» y pide revisar Render. El endpoint respondió 404 por configuración. El visitante no encuentra las lecturas esperadas y no puede resolver el estado con la instrucción ofrecida.
+</p>
+
+<p align="justify">
+<strong>Recomendación.</strong> Vincular la llamada a la acción con el estado de disponibilidad y ofrecer una explicación entendible para el público. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/prototype/prototype-telemetry.page.ts">Implementación de referencia</a>.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h09-prototype.png" alt="Prototipo con aviso de telemetría no disponible" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 411. Vista pública del prototipo con la demostración deshabilitada en el backend.</strong>
+</p>
+
+<p align="justify">
+La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2. El acceso y la visita al prototipo aportan observaciones directas. Los componentes de la aplicación muestran mejoras en los estados parciales del Dashboard y en la distinción entre carga y error en Incidents. Quedan como criterios de verificación operativa la procedencia de las lecturas, la identificación del campo de búsqueda y la comunicación del estado de cada selector.
+</p>
+
 # Conclusiones y recomendaciones
 
 <p align="justify">
