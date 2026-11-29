@@ -13751,6 +13751,20 @@ En Backend, Wilder Aliaga desarrolló Connectivity Management y Risk Detection (
 Los registros reflejan especialización por producto: Frontend fue desarrollado principalmente por Fabricio Quispe y Eduardo Chacaliaza, Backend por Wilder Aliaga, Pedro Nanfuñay y Eduardo Chacaliaza, y Firmware reunió cambios de los cinco integrantes. El número de commits no mide por sí solo el tamaño de cada aporte, ya que algunos integrantes agruparon un Bounded Context completo en pocos commits. Los cambios anteriores al 9 de octubre se presentan como <strong>base de desarrollo</strong>, no como nuevas implementaciones del Sprint 2. Los historiales completos pueden consultarse en las páginas de contribuidores de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/graphs/contributors">Frontend</a>, <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/graphs/contributors">Backend</a> y <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/graphs/contributors">Firmware</a>.
 </p>
 
+### 6.2.3. Sprint 3
+
+<p align="justify">
+El Sprint 3 corresponde al incremento TB2 – Release Review de ResQ. El Sprint 2 dejó una aplicación web conectada a servicios REST, una vista pública del prototipo y una ruta de importación de telemetría de ThingSpeak con persistencia en Monitoring. La configuración del importador requiere activación explícita y asociación entre el canal y un dispositivo. En el entorno Edge, el ESP32 incorporó la evaluación local de condiciones ambientales y la indicación mediante OLED, LED y buzzer. Estos avances constituyen la base de la iteración de cierre.
+</p>
+
+<p align="justify">
+El objetivo del incremento es que administradores e integradores puedan identificar qué condición requiere atención, ubicar su origen y distinguir una lectura reciente de una demostración o de un dispositivo sin datos. El trabajo planificado comprende el refinamiento del Dashboard y la analítica temporal de temperatura, humedad, gas y movimiento, la consulta de edificios, pisos, planos, zonas y dispositivos, y la revisión del recorrido de alertas e incidentes. La documentación OpenAPI, las pruebas funcionales, la evaluación de la experiencia de usuario y las evidencias de despliegue permiten contrastar ese objetivo con una configuración de prueba reproducible.
+</p>
+
+<p align="justify">
+En las revisiones de producto consultadas al 29 de noviembre de 2026 se conserva la integración de telemetría de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/54929e1"><code>54929e1</code></a> y la configuración del importador de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/8b8f4b6"><code>8b8f4b6</code></a> como base del Sprint 2. En el periodo posterior se verificó en la rama principal del firmware <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f"><code>e34f72f</code></a>, que corrige el temporizado de la demostración y conserva las señales sonoras cuando coinciden condiciones reales y simuladas. El Sprint Backlog y la matriz LACX vinculan las mejoras de la interfaz, la validación, la integración y la comunicación del incremento con los responsables de cada aspecto.
+</p>
+
 ## 6.3. Validation Interviews
 
 ### 6.3.1. Diseño de Entrevistas
