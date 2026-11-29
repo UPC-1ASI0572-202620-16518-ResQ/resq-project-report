@@ -14828,18 +14828,20 @@ La figura 330 documenta la selección visual de Temperatura. En la prueba autent
 </p>
 
 <p align="justify">
-La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>, que muestra «No incidents found» mientras los contadores de incidentes activo, en progreso y resuelto mantienen registros. La plantilla actual muestra el mismo aviso cuando el resultado filtrado queda vacío. En la prueba autenticada, <code>GET /api/v1/incidents</code> respondió HTTP 500 y la página mostró un error de carga. La comprobación del inventario vacío requiere HTTP 200 con un arreglo vacío y la vista con los filtros limpios.
+La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>. El listado muestra «No incidents found» mientras los contadores mantienen registros. La figura 331 documenta una prueba autenticada con ResQ ejecutado localmente y una organización de prueba aislada. <code>GET /api/v1/incidents</code> devolvió HTTP 200 con <code>[]</code>. La vista muestra los contadores en cero, el buscador en blanco y los selectores en «All statuses» y «All types». En ambos casos, el mensaje sugiere cambiar los filtros, incluso cuando el inventario está vacío.
 </p>
 
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h07-incidents-empty.png" alt="Incidents en una organización sin registros y sin filtros" width="80%">
+<p align="justify">
+En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026 devolvió HTTP 500. La figura 326 conserva la evidencia visual del error de carga. En un esquema MySQL aislado se reprodujo un fallo de consulta porque Entity Framework solicitaba <code>IncidentId</code> en dos tablas relacionadas que definen <code>incident_id</code>. La corrección del mapeo permitió recuperar la lista vacía en la prueba local. La confirmación en Render queda pendiente del despliegue y de una nueva consulta autenticada. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pull/18">Corrección del backend y verificación</a>.
 </p>
 
 <p align="center">
-  <strong>Figura 331. Estado vacío de Incidents en una organización de prueba.</strong>
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h07-incidents-empty.png" alt="Vista local de Incidents con contadores en cero y filtros sin aplicar" width="80%">
 </p>
--->
+
+<p align="center">
+  <strong>Figura 331. Estado vacío de Incidents en una organización de prueba aislada con ResQ en ejecución local.</strong>
+</p>
 
 ##### H08. Cifras estáticas en el acceso que parecen métricas operativas
 
@@ -14870,7 +14872,7 @@ La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>, que mues
 </p>
 
 <p align="justify">
-La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2. El acceso y la visita al prototipo aportan observaciones directas. Los componentes de la aplicación muestran mejoras en los estados parciales del Dashboard y en la distinción entre carga y error en Incidents. Las pruebas autenticadas comprobaron la correspondencia de las lecturas, el nombre calculado del buscador, el foco de una fila y el estado accesible del selector. La procedencia de las lecturas requiere trazabilidad independiente y el inventario vacío requiere una consulta correcta de incidentes.
+La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2. El acceso y la visita al prototipo aportan observaciones directas. Los componentes de la aplicación muestran mejoras en los estados parciales del Dashboard y en la distinción entre carga y error en Incidents. Las pruebas autenticadas comprobaron la correspondencia de las lecturas, el nombre calculado del buscador, el foco de una fila y el estado accesible del selector. La procedencia de las lecturas requiere trazabilidad independiente. La prueba local confirmó el estado vacío de Incidents y la comprobación en Render requiere el despliegue de la corrección.
 </p>
 
 <p align="center">
