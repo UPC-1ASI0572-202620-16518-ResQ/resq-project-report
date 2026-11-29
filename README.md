@@ -13866,18 +13866,18 @@ La tabla registra la asignación y el estado respaldado por el corte del 29 de n
 | — | — | S3-T35 | Document Sprint Planning | Redactar 6.2.3.1 y calcular el alcance en Story Points. | 1.5 | Fabricio Quispe | To-Review |
 | — | — | S3-T36 | Define LACX | Documentar 6.2.3.2 con liderazgos y colaboraciones. | 0.5 | Fabricio Quispe | Done |
 | — | — | S3-T37 | Prepare Sprint Backlog | Documentar 6.2.3.3 con responsables, estimaciones y trazabilidad. | 2 | Fabricio Quispe | To-Review |
-| TS06 | Proveer servicios mediante RESTful API | S3-T38 | Document REST services | Redactar 6.2.3.7 con contratos OpenAPI y ejemplos de muestra. | 2 | Fabricio Quispe | In-Process |
-| — | — | S3-T39 | Analyze technical collaboration | Redactar 6.2.3.9 con commits y evidencias de los productos. | 1.5 | Fabricio Quispe | In-Process |
-| — | — | S3-T40 | Evaluate experience heuristics | Contrastar hallazgos históricos en 6.3.3 con la implementación de referencia. | 3 | Fabricio Quispe | In-Process |
-| — | — | S3-T41 | Produce About-the-Team | Preparar guion, recopilar testimonios reales y editar el video. | 3 | Fabricio Quispe | To-do |
-| — | — | S3-T42 | Publish and document About-the-Team | Registrar captura, tiempos definitivos y enlaces de publicación. | 0.5 | Fabricio Quispe | To-do |
-| — | — | S3-T43 | Document Student Outcome 5 | Completar ambos criterios ABET con aportes verificables. | 1.5 | Fabricio Quispe | In-Process |
-| — | — | S3-T44 | Align firmware documentation | Contrastar README, conexiones, DEMO y telemetría con el código. | 0.5 | Fabricio Quispe | In-Process |
+| TS06 | Proveer servicios mediante RESTful API | S3-T38 | Document REST services | Redactar 6.2.3.7 con contratos OpenAPI y ejemplos de muestra. | 2 | Fabricio Quispe | To-Review |
+| — | — | S3-T39 | Analyze technical collaboration | Redactar 6.2.3.9 con commits y evidencias de los productos. | 1.5 | Fabricio Quispe | Done |
+| — | — | S3-T40 | Evaluate experience heuristics | Contrastar hallazgos históricos en 6.3.3 con la implementación de referencia. | 3 | Fabricio Quispe | To-Review |
+| — | — | S3-T41 | Produce About-the-Team | Preparar guion, recopilar testimonios reales y editar el video. | 3 | Fabricio Quispe | In-Process |
+| — | — | S3-T42 | Publish and document About-the-Team | Registrar captura, tiempos definitivos y enlaces de publicación. | 0.5 | Fabricio Quispe | In-Process |
+| — | — | S3-T43 | Document Student Outcome 5 | Completar ambos criterios ABET con aportes verificables. | 1.5 | Fabricio Quispe | Done |
+| — | — | S3-T44 | Align firmware documentation | Contrastar README, conexiones, DEMO y telemetría con el código. | 0.5 | Fabricio Quispe | Done |
 | — | — | S3-T45 | Verify cover page | Contrastar la carátula con los datos oficiales de TB2. | 0.25 | Fabricio Quispe | Done |
-| — | — | S3-T46 | Update table of contents | Sincronizar el índice y comprobar sus enlaces. | 0.25 | Fabricio Quispe | In-Process |
-| — | — | S3-T47 | Audit academic report | Verificar formato, figuras, referencias y trazabilidad técnica. | 2 | Fabricio Quispe | In-Process |
-| — | — | S3-T48 | Prepare participation report | Preparar estructura y responsabilidades para valoración del Team Leader. | 1 | Fabricio Quispe | To-do |
-| — | — | S3-T49 | Verify final delivery inputs | Comprobar enlaces y dependencias de la entrega final. | 1 | Fabricio Quispe | To-do |
+| — | — | S3-T46 | Update table of contents | Sincronizar el índice y comprobar sus enlaces. | 0.25 | Fabricio Quispe | Done |
+| — | — | S3-T47 | Audit academic report | Verificar formato, figuras, referencias y trazabilidad técnica. | 2 | Fabricio Quispe | Done |
+| — | — | S3-T48 | Prepare participation report | Preparar estructura y responsabilidades para valoración del Team Leader. | 1 | Fabricio Quispe | Done |
+| — | — | S3-T49 | Verify final delivery inputs | Comprobar enlaces y dependencias de la entrega final. | 1 | Fabricio Quispe | To-Review |
 
 <p align="justify">
 Las tareas de requisitos y configuración de Fernando se respaldan en el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/commit/1f6bdbf">commit 1f6bdbf</a>. Los títulos de tareas de implementación expresan el trabajo previsto por TB2 y los cambios anteriores sirven de base para ejecutarlo. Los criterios de aceptación del Sprint se verifican mediante el recorrido de telemetría y las evidencias de revisión.
@@ -13981,7 +13981,7 @@ La interacción de solo lectura en el Swagger desplegado devolvió 401 para <cod
 #### 6.2.3.9. Team Collaboration Insights during Sprint
 
 <p align="justify">
-El análisis examina los repositorios de la aplicación web, los servicios, el firmware y la Landing Page. Se toma como ventana de observación del 13 al 29 de noviembre de 2026 en la zona horaria de Lima, desde el día posterior al cierre documentado de Sprint 2 hasta la consulta. El cálculo se hizo sobre las referencias remotas recuperadas para el corte y las revisiones indicadas a continuación. Se contó cada SHA una vez por repositorio mediante la fecha de registro del commit, separando los merges y los commits alcanzables desde ramas remotas que aún no forman parte de <code>main</code>.
+El análisis examina los repositorios de la aplicación web, los servicios, el firmware y la Landing Page. Se toma como ventana de observación del 13 al 29 de noviembre de 2026 en la zona horaria de Lima, desde el día posterior al cierre documentado de Sprint 2 hasta la consulta realizada antes de publicar la actualización documental del firmware. El cálculo se hizo sobre las referencias remotas recuperadas para ese corte y las revisiones indicadas a continuación. Se contó cada SHA una vez por repositorio mediante la fecha de registro del commit, separando los merges y los commits alcanzables desde ramas remotas que aún no forman parte de <code>main</code>.
 </p>
 
 | Repositorio | Corte de `main` | Commits sin merge en `main` | Merges en `main` | Commits solo en otras ramas remotas | Lectura del periodo |
