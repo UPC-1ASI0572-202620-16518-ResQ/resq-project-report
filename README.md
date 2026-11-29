@@ -14683,7 +14683,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 ##### H01. Acción de detalle poco visible en la tabla de alertas
 
 <p align="justify">
-<strong>Severidad 2.</strong> Usability · reconocimiento. Information Architecture · facilidad de localización. La fila recibe foco, admite Enter y Espacio y expone un nombre dinámico. La última celda conserva una flecha sin texto visible. El acceso es operable por teclado, aunque la acción cuesta identificar en una primera consulta.
+<strong>Severidad 2.</strong> Usability · reconocimiento. Information Architecture · facilidad de localización. La plantilla hace enfocable la fila, define manejadores para Enter y Espacio y asigna un nombre dinámico a la fila. La última celda conserva una flecha sin texto visible, lo que dificulta reconocer la acción en una primera consulta.
 </p>
 
 <p align="justify">
@@ -14691,7 +14691,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="justify">
-La figura 323 muestra la indicación visual en una vista local recuperada. El comportamiento de teclado descrito se verificó en la plantilla, que define el foco y los manejadores de Enter y Espacio.
+La figura 323 documenta la acción en el entorno local con una alerta de desconexión. La figura 324, recuperada del chat grupal de SecurityBear, muestra el mismo indicador visual en la aplicación desplegada, en dos filas de LAB4 con severidad <em>Warning</em> y estado <em>Active</em>. El panel abierto presenta dos notificaciones dentro de la aplicación y las filas muestran <em>No Deliveries</em> en la columna de entrega. En la parte superior se observan mediciones almacenadas con fecha del 12 de noviembre de 2026.
 </p>
 
 <p align="center">
@@ -14700,6 +14700,14 @@ La figura 323 muestra la indicación visual en una vista local recuperada. El co
 
 <p align="center">
   <strong>Figura 323. Captura histórica de Alerts en el entorno local, con una alerta de desconexión y una flecha sin texto al final de la fila.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/frontend-alerts-monitoring-notifications.png" alt="Vista Alerts desplegada con dos alertas Warning activas de LAB4, flechas de detalle y el panel de notificaciones abierto" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 324. Evidencia histórica de Alerts en la aplicación desplegada con mediciones almacenadas y dos alertas activas de LAB4 visibles en el listado y en el panel de notificaciones.</strong>
 </p>
 
 ##### H02. Procedencia sintética de lecturas sin identificación en el Dashboard
@@ -14713,7 +14721,7 @@ La figura 323 muestra la indicación visual en una vista local recuperada. El co
 </p>
 
 <p align="justify">
-La figura 324 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. La procedencia física o sintética se comprueba al correlacionar una muestra con el registro de una sesión DEMO.
+La figura 325 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. La procedencia física o sintética se comprueba al correlacionar una muestra con el registro de una sesión DEMO.
 </p>
 
 <p align="center">
@@ -14721,7 +14729,7 @@ La figura 324 muestra las leyendas de Monitoring, las unidades, las marcas tempo
 </p>
 
 <p align="center">
-  <strong>Figura 324. Captura histórica del Dashboard local con actividad de respuesta y un resumen ambiental identificado como historial de Monitoring.</strong>
+  <strong>Figura 325. Captura histórica del Dashboard local con actividad de respuesta y un resumen ambiental identificado como historial de Monitoring.</strong>
 </p>
 
 ##### H03. Buscador de incidentes con nombre accesible dependiente del marcado
@@ -14744,7 +14752,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 325. Nombre accesible del campo de búsqueda de incidentes.</strong>
+  <strong>Figura 326. Nombre accesible del campo de búsqueda de incidentes.</strong>
 </p>
 -->
 
@@ -14763,7 +14771,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 326. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
+  <strong>Figura 327. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
 </p>
 
 ##### H05. Cambio de idioma entre la Landing Page y el acceso
@@ -14781,7 +14789,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 327. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
+  <strong>Figura 328. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
 </p>
 
 <p align="center">
@@ -14789,7 +14797,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 328. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
+  <strong>Figura 329. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
 </p>
 
 ##### H06. Métricas y periodos sin estado seleccionado accesible
@@ -14803,7 +14811,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="justify">
-La figura 329 documenta la selección visual de Temperatura. La revisión de la plantilla sustenta el hallazgo sobre el estado accesible de las métricas y periodos.
+La figura 330 documenta la selección visual de Temperatura. La revisión de la plantilla sustenta el hallazgo sobre el estado accesible de las métricas y periodos.
 </p>
 
 <p align="center">
@@ -14811,7 +14819,7 @@ La figura 329 documenta la selección visual de Temperatura. La revisión de la 
 </p>
 
 <p align="center">
-  <strong>Figura 329. Captura histórica del Dashboard desplegado con la métrica Temperatura resaltada en el resumen ambiental.</strong>
+  <strong>Figura 330. Captura histórica del Dashboard desplegado con la métrica Temperatura resaltada en el resumen ambiental.</strong>
 </p>
 
 ##### H07. El estado vacío atribuye siempre la falta de incidentes a los filtros
@@ -14834,7 +14842,7 @@ La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>, que mues
 </p>
 
 <p align="center">
-  <strong>Figura 330. Estado vacío de Incidents en una organización de prueba.</strong>
+  <strong>Figura 331. Estado vacío de Incidents en una organización de prueba.</strong>
 </p>
 -->
 
@@ -14863,7 +14871,7 @@ La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>, que mues
 </p>
 
 <p align="center">
-  <strong>Figura 331. Vista pública del prototipo con la demostración deshabilitada en el backend.</strong>
+  <strong>Figura 332. Vista pública del prototipo con la demostración deshabilitada en el backend.</strong>
 </p>
 
 <p align="justify">
@@ -14876,7 +14884,7 @@ La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2
 </p>
 
 <p align="center">
-  <strong>Figura 332. Foco de teclado sobre una alerta en el entorno autenticado de prueba.</strong>
+  <strong>Figura 333. Foco de teclado sobre una alerta en el entorno autenticado de prueba.</strong>
 </p>
 -->
 
@@ -14886,7 +14894,7 @@ La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2
 </p>
 
 <p align="center">
-  <strong>Figura 333. Trazabilidad de una lectura del Dashboard mediante dispositivo y marca temporal en una sesión DEMO controlada.</strong>
+  <strong>Figura 334. Trazabilidad de una lectura del Dashboard mediante dispositivo y marca temporal en una sesión DEMO controlada.</strong>
 </p>
 -->
 
@@ -14896,7 +14904,7 @@ La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2
 </p>
 
 <p align="center">
-  <strong>Figura 334. Estado calculado del selector de métricas o periodos en una sesión autenticada de prueba.</strong>
+  <strong>Figura 335. Estado calculado del selector de métricas o periodos en una sesión autenticada de prueba.</strong>
 </p>
 -->
 
@@ -15078,7 +15086,7 @@ La distribución de responsabilidades muestra cómo los integrantes se complemen
 </p>
 
 <p align="center">
-  <strong>Figura 335. Video About-the-Team del equipo SecurityBear para TB2 – Release Review.</strong>
+  <strong>Figura 336. Video About-the-Team del equipo SecurityBear para TB2 – Release Review.</strong>
 </p>
 -->
 
@@ -15109,7 +15117,7 @@ Schwaber, K., & Sutherland, J. (2020). <em>The Scrum Guide</em>. https://scrumgu
 ![Video de exposición AV1](assets/images/general/collaboration/av1-sprint-review.png)
 
 <p align="center">
-  <strong>Figura 336. Video de exposición correspondiente a la entrega AV1.</strong>
+  <strong>Figura 337. Video de exposición correspondiente a la entrega AV1.</strong>
 </p>
 
 **URL:** [Video exposición AV1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
@@ -15127,7 +15135,7 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 ![Video Exposicion TB1](assets/images/annexes/tb1-video-exposicion.png)
 
 <p align="center">
-  <strong>Figura 337. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
+  <strong>Figura 338. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
 </p>
 
 <p align="justify">
