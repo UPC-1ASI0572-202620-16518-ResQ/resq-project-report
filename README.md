@@ -13902,6 +13902,7 @@ Los ejemplos usan identificadores y lecturas de muestra. En Swagger se deben sus
 | ↳ | `GET /api/v1/buildings/11111111-1111-4111-8111-111111111111` | Consultar una edificación. Path: buildingId (UUID). | 200, 404 | 200 incluye id, name, address y administrativeStatus. Ejemplo de campo: `"name":"Edificio de muestra"`. |
 | ↳ | `GET /api/v1/buildings/11111111-1111-4111-8111-111111111111/floors` | Listar pisos. Path: buildingId (UUID). | 200, 404¹ | `[]` indica que una edificación existente todavía no tiene pisos. |
 | ↳ | `GET /api/v1/buildings/11111111-1111-4111-8111-111111111111/zones?page=0&size=20` | Listar zonas. Path: buildingId (UUID). Query opcional: administrativeStatus, page=0, size=20. | 200, 400, 404 | `{"items":[],"page":0,"size":20,"totalElements":0,"totalPages":0}` indica una página sin zonas. |
+| ↳ | `POST /api/v1/buildings/11111111-1111-4111-8111-111111111111/zones` | Agregar una zona. Path: buildingId (UUID). JSON: zoneCode, name, description y floorLabel. Admite If-Match con la versión de la edificación. | 201, 400, 404, 409 | 201 devuelve la edificación actualizada y su colección zones. La cabecera Location apunta a la nueva zona. |
 | [Building Management · Floor Plans](https://resq-api-79xy.onrender.com/swagger/index.html#/FloorPlans) | `GET /api/v1/buildings/11111111-1111-4111-8111-111111111111/floors/Piso%201/plan` | Consultar el plano remoto. Path: buildingId (UUID) y floorLabel, codificado en URL. | 200, 404¹ | 200 devuelve id, buildingId, floorLabel, layout, updatedAt, updatedByUserId y version. Ejemplo de cabecera: `ETag: "3"`. |
 | ↳ | `PUT /api/v1/buildings/11111111-1111-4111-8111-111111111111/floors/Piso%201/plan` | Guardar el plano. Path: buildingId y floorLabel. JSON: layout. If-Match opcional con la versión recibida. | 200, 400¹, 404¹, 409¹ | 200 devuelve el plano y su ETag. Ejemplo de campo: `"version":4`. Un conflicto exige volver a cargar el plano. |
 | [Device Management](https://resq-api-79xy.onrender.com/swagger/index.html#/DevicesManagement) | `GET /api/v1/devices?page=0&size=20` | Listar inventario. Query opcional: buildingId y zoneId (UUID), administrativeStatus, page=0, size=20. | 200, 400 | `{"items":[],"page":0,"size":20,"totalElements":0,"totalPages":0}` representa un inventario vacío para los filtros. |
@@ -13915,6 +13916,7 @@ Los ejemplos usan identificadores y lecturas de muestra. En Swagger se deben sus
 | ↳ | `GET /api/v1/monitoring/zones/22222222-2222-4222-8222-222222222222/measurements/history?limit=5` | Consultar historial de una zona. Path: zoneId (UUID). Query opcional: from y to (ISO 8601), limit=200 por defecto. | 200 | `[]` indica que no hay registros para el intervalo y la zona. |
 | ↳ | `POST /api/v1/monitoring/measurements` | Registrar una lectura de prueba. JSON: deviceId, variableType, value, unit y measuredAt (ISO 8601). | 201, 400, 404, 409 | 201 incluye datos de la lectura y los ID de detecciones, alertas e incidentes resultantes. Ejemplo de campo: `"generatedAlertIds":[]`. |
 | [Monitoring · Zone Monitoring Profiles](https://resq-api-79xy.onrender.com/swagger/index.html#/ZoneMonitoringProfiles) | `GET /api/v1/monitoring/zones/22222222-2222-4222-8222-222222222222/profile` | Consultar las reglas vigentes. Path: zoneId (UUID). | 200, 404¹ | Ejemplo de fragmento `{"source":"GLOBAL_FALLBACK","rules":[]}`. Con reglas específicas activas, source indica ZONE_OVERRIDE. |
+| ↳ | `PUT /api/v1/monitoring/zones/22222222-2222-4222-8222-222222222222/profile` | Sustituir las reglas de la zona. Path: zoneId (UUID). JSON: arreglo rules con riskTypeCode, severityCode, variableType, operator y threshold por regla. | 200, 400¹, 404¹ | 200 devuelve zoneId, source con valor ZONE_OVERRIDE y las reglas configuradas. |
 | [Connectivity Management](https://resq-api-79xy.onrender.com/swagger/index.html#/Connectivity) | `GET /api/v1/connectivity/sensors/33333333-3333-4333-8333-333333333333/status` | Consultar el estado de conectividad. Path: sensorId (UUID de un sensor registrado). | 200, 404 | 200 incluye status, lastHeartbeatTime y signalStrength. Ejemplo de campo: `"signalStrength":-61`. |
 | [Alert Management](https://resq-api-79xy.onrender.com/swagger/index.html#/Alerts) | `GET /api/v1/alerts?buildingId=11111111-1111-4111-8111-111111111111` | Consultar alertas y su contexto. Query opcional: buildingId, zoneId (UUID), riskTypeCode, from y to (ISO 8601). | 200, 400 | `[]` indica que no hay alertas para el filtro. Cada alerta incluye context, generatedAt y deliveries. |
 | ↳ | `GET /api/v1/alerts/44444444-4444-4444-8444-444444444444` | Consultar el detalle de alerta. Path: alertId (UUID). | 200, 404 | 200 devuelve AlertResource. Ejemplo de campo: `"alertId":"44444444-4444-4444-8444-444444444444"`. |
@@ -13980,6 +13982,54 @@ La interacción de solo lectura en el Swagger desplegado devolvió 401 para <cod
 </p>
 -->
 
+<p align="justify">
+Las capturas desde la figura 298 hasta la figura 302 reúnen ejecuciones recuperadas de Swagger en Render y en el entorno local. Su procedencia es histórica y las consultas de TB2 registradas arriba corresponden a la revisión de solo lectura. En Building Management, el GET consulta las zonas de una edificación con <code>administrativeStatus=active</code>, <code>page=0</code> y <code>size=20</code>. El POST registra una zona con código, nombre, descripción y piso. Su respuesta muestra la edificación con la zona incorporada.
+</p>
+
+<p align="justify">
+En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <code>ZONE_OVERRIDE</code> con las reglas de temperatura enviadas para advertencia y nivel crítico. El recurso de perfil describe reglas de configuración. La consulta de alertas, también local, devuelve <code>[]</code> para la solicitud sin filtros. La captura de inventario en Render muestra <code>page=0</code>, <code>size=20</code> y un dispositivo asignado a edificio y zona, en estado administrativo inactivo y con capacidad de temperatura.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-building-zones-get-200.png" alt="Swagger en Render con consulta paginada de zonas activas, código 200 y un elemento" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 298. Ejecución histórica de GET de zonas en Render con HTTP 200 y una zona activa en la primera página.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-zone-registration-201.png" alt="Swagger en Render con el JSON de registro y respuesta 201 que incluye la nueva zona" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 299. Ejecución histórica de POST de registro de zona en Render con HTTP 201 y la zona creada dentro de la edificación.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-zone-profile-update-200.png" alt="Swagger local con el JSON de dos reglas y respuesta 200 con ZONE_OVERRIDE" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 300. Ejecución histórica de PUT de perfil de Monitoring en Swagger local con HTTP 200 y reglas específicas de zona.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-alerts-empty-response-200.png" alt="Swagger local con GET de alertas sin filtros, código 200 y arreglo vacío" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 301. Ejecución histórica de GET de alertas en Swagger local con HTTP 200 y una lista vacía para la consulta.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-production-devices-get-200.png" alt="Swagger en Render con GET de dispositivos paginado, código 200 y un registro inactivo" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 302. Ejecución histórica de GET de inventario en Render con HTTP 200 y un dispositivo en estado administrativo inactivo.</strong>
+</p>
+
 #### 6.2.3.9. Team Collaboration Insights during Sprint
 
 <p align="justify">
@@ -14014,7 +14064,7 @@ Los gráficos de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq
 </p>
 
 <p align="center">
-  <strong>Figura 298. GitHub Contributors de resq-frontend, con la ventana histórica que muestra la interfaz.</strong>
+  <strong>Figura 303. GitHub Contributors de resq-frontend, con la ventana histórica que muestra la interfaz.</strong>
 </p>
 
 <p align="center">
@@ -14022,7 +14072,7 @@ Los gráficos de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq
 </p>
 
 <p align="center">
-  <strong>Figura 299. GitHub Contributors de resq-backend, con la ventana histórica que muestra la interfaz.</strong>
+  <strong>Figura 304. GitHub Contributors de resq-backend, con la ventana histórica que muestra la interfaz.</strong>
 </p>
 
 <p align="center">
@@ -14030,7 +14080,7 @@ Los gráficos de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq
 </p>
 
 <p align="center">
-  <strong>Figura 300. GitHub Contributors de resq-firmware, con la ventana histórica que muestra la interfaz.</strong>
+  <strong>Figura 305. GitHub Contributors de resq-firmware, con la ventana histórica que muestra la interfaz.</strong>
 </p>
 
 <p align="center">
@@ -14038,7 +14088,7 @@ Los gráficos de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq
 </p>
 
 <p align="center">
-  <strong>Figura 301. GitHub Contributors de resq-landing-page, con la ventana histórica que muestra la interfaz.</strong>
+  <strong>Figura 306. GitHub Contributors de resq-landing-page, con la ventana histórica que muestra la interfaz.</strong>
 </p>
 
 <p align="center">
@@ -14046,7 +14096,7 @@ Los gráficos de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq
 </p>
 
 <p align="center">
-  <strong>Figura 302. Historial de GitHub del firmware con el cambio de alarmas y temporizado integrado en main.</strong>
+  <strong>Figura 307. Historial de GitHub del firmware con el cambio de alarmas y temporizado integrado en main.</strong>
 </p>
 
 ## 6.3. Validation Interviews
@@ -14157,7 +14207,7 @@ Las preguntas se formularon durante y después de la interacción con ResQ, con 
 ![Entrevista Andrea Roncal Vargas](assets/Validation/S1E1.png)
 
 <p align="center">
-  <strong>Figura 303. Entrevista 1 - Andrea Roncal Vargas.</strong>
+  <strong>Figura 308. Entrevista 1 - Andrea Roncal Vargas.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14186,7 +14236,7 @@ Andrea Roncal Vargas, de 32 años, es copropietaria y administradora de un edifi
 ![Entrevista Christian Dayer Vargas](assets/Validation/S1E2.png)
 
 <p align="center">
-  <strong>Figura 304. Entrevista 2 - Christian Dayer Vargas.</strong>
+  <strong>Figura 309. Entrevista 2 - Christian Dayer Vargas.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14215,7 +14265,7 @@ Christian Dayer Vargas es un administrador de edificio residencial de 37 años. 
 ![Entrevista Andrés Coca Lavado](assets/Validation/S1E3.png)
 
 <p align="center">
-  <strong>Figura 305. Entrevista 3 - Andrés Coca Lavado.</strong>
+  <strong>Figura 310. Entrevista 3 - Andrés Coca Lavado.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14246,7 +14296,7 @@ Andrés Coca Lavado, Facility Manager corporativo de 30 años, destacó la gesti
 ![Entrevista Cesar Vargas Ascue](assets/Validation/S2E1.png)
 
 <p align="center">
-  <strong>Figura 306. Entrevista 4 - Cesar Vargas Ascue.</strong>
+  <strong>Figura 311. Entrevista 4 - Cesar Vargas Ascue.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14275,7 +14325,7 @@ Cesar Vargas Ascue es un Gerente Técnico de 42 años. Al revisar ResQ (tareas C
 ![Entrevista Juan Jose Meza Huanacune](assets/Validation/S2E2.png)
 
 <p align="center">
-  <strong>Figura 307. Entrevista 5 - Juan Jose Meza Huanacune.</strong>
+  <strong>Figura 312. Entrevista 5 - Juan Jose Meza Huanacune.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14304,7 +14354,7 @@ Juan Jose Meza Huanacune, Ingeniero de Proyectos IoT de 26 años, destacó la op
 ![Entrevista Alvaro Cristian Gonzales Yupanqui](assets/Validation/S2E3.png)
 
 <p align="center">
-  <strong>Figura 308. Entrevista 6 - Alvaro Cristian Gonzales Yupanqui.</strong>
+  <strong>Figura 313. Entrevista 6 - Alvaro Cristian Gonzales Yupanqui.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14400,7 +14450,7 @@ En el listado de alertas, el acceso al detalle se realiza mediante la selección
 ![Listado de alertas de ResQ con su última columna de flecha sin etiqueta de acción](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h01-alerta-acceso-detalle.png)
 
 <p align="center">
-  <strong>Figura 309. Tabla de alertas con acceso al detalle representado por una flecha sin etiqueta textual.</strong>
+  <strong>Figura 314. Tabla de alertas con acceso al detalle representado por una flecha sin etiqueta textual.</strong>
 </p>
 
 **Recomendación:** Incorporar una columna con el encabezado *Actions* y un enlace o botón visible *View details* para cada fila. Conservar la posibilidad de seleccionar la fila completa como mecanismo complementario, procurando que el control principal comunique inequívocamente su propósito.
@@ -14420,7 +14470,7 @@ El Dashboard utiliza expresiones como <em>“Live space status”</em> para pres
 ![Dashboard de ResQ con el estado Live y los indicadores de monitoreo](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h02-dashboard-datos-simulados.png)
 
 <p align="center">
-  <strong>Figura 310. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.</strong>
+  <strong>Figura 315. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.</strong>
 </p>
 
 **Recomendación:** Incorporar un identificador persistente del modo de operación (<em>Demo</em>, <em>Simulation</em> o <em>Live</em>), registrar la fuente de datos y mostrar la última fecha de actualización. Reservar la denominación <em>Live</em> para flujos conectados a fuentes efectivamente actualizadas y diferenciarlos de los ejemplos estáticos o simulados.
@@ -14440,7 +14490,7 @@ En el listado de incidentes, el campo de búsqueda está contenido dentro de una
 ![Listado de incidentes cargado con icono y texto de ayuda en el campo de búsqueda](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h03-busqueda-incidentes-accesibilidad.png)
 
 <p align="center">
-  <strong>Figura 311. Captura histórica del listado de incidentes cargado, con el campo de búsqueda visible.</strong>
+  <strong>Figura 316. Captura histórica del listado de incidentes cargado, con el campo de búsqueda visible.</strong>
 </p>
 
 **Recomendación:** Agregar un nombre programático explícito mediante una etiqueta textual asociada al campo o un atributo <code>aria-label</code> adecuado, y conservar la descripción del tipo de información admitida como ayuda adicional. Comprobar su lectura con navegación por teclado y lector de pantalla.
@@ -14460,7 +14510,7 @@ La implementación de autenticación mediante el adaptador de demostración veri
 ![Pantalla de Login de ResQ tras introducir credenciales incorrectas sin presentar un aviso de error](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h04-login-mensaje-error.png)
 
 <p align="center">
-  <strong>Figura 312. Pantalla de acceso después de un intento fallido, sin retroalimentación visible de autenticación.</strong>
+  <strong>Figura 317. Pantalla de acceso después de un intento fallido, sin retroalimentación visible de autenticación.</strong>
 </p>
 
 **Recomendación:** Conservar el error de autenticación hasta que la interfaz lo presente o el usuario inicie una nueva operación, desacoplando la limpieza de sesión del borrado del estado de error. Mostrar un mensaje genérico que no revele si el identificador o la contraseña fueron incorrectos y acompañarlo de un anuncio accesible mediante <code>role="alert"</code> o una región <code>aria-live</code>. Comprobar el resultado con credenciales válidas, inválidas y campos incompletos.
@@ -14480,7 +14530,7 @@ El servicio de idiomas del Landing Page inicia en español cuando no existe una 
 ![Comparación de la interfaz inicial del Landing Page en español y la aplicación en inglés](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h05-idiomas-landing-aplicacion.png)
 
 <p align="center">
-  <strong>Figura 313. Diferencia entre el idioma inicial del Landing Page y el de la Web Application.</strong>
+  <strong>Figura 318. Diferencia entre el idioma inicial del Landing Page y el de la Web Application.</strong>
 </p>
 
 **Recomendación:** Unificar el idioma inicial conforme a las convenciones del proyecto, hacer visible la selección de idioma y conservar la preferencia al continuar desde el Landing Page hacia la aplicación. Probar expresamente los recorridos con las configuraciones <code>en_US</code> y <code>es_419</code>.
@@ -14500,7 +14550,7 @@ Los controles de selección de métricas ambientales y períodos de análisis de
 ![Controles del Dashboard con estado activo visible y atributos de accesibilidad inspeccionados](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h06-dashboard-estado-filtros.png)
 
 <p align="center">
-  <strong>Figura 314. Selección de métricas y períodos en el Dashboard.</strong>
+  <strong>Figura 319. Selección de métricas y períodos en el Dashboard.</strong>
 </p>
 
 **Recomendación:** Añadir un estado programático coherente con el patrón de interacción seleccionado, mantener una indicación visual del control activo y verificar que el resultado del cambio de métrica o período sea comprensible por teclado y lector de pantalla.
@@ -14520,7 +14570,7 @@ La vista de incidentes presenta el mismo estado vacío cuando el listado filtrad
 ![Búsqueda XYZ999 sin coincidencias, con contadores de incidentes visibles](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h07-incidentes-estado-vacio.png)
 
 <p align="center">
-  <strong>Figura 315. Captura histórica de una búsqueda de incidentes sin coincidencias para XYZ999.</strong>
+  <strong>Figura 320. Captura histórica de una búsqueda de incidentes sin coincidencias para XYZ999.</strong>
 </p>
 
 **Recomendación:** Distinguir los estados <em>sin incidentes registrados</em>, <em>sin coincidencias para los filtros</em> y <em>error de carga</em>. Ofrecer una acción contextual para restablecer filtros únicamente cuando exista una selección activa y conservar un mensaje específico para la ausencia de datos.
@@ -14540,7 +14590,7 @@ La pantalla de autenticación presenta valores numéricos fijos relacionados con
 ![Pantalla de Login de ResQ con indicadores numéricos de dispositivos y disponibilidad](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h08-login-indicadores-estaticos.png)
 
 <p align="center">
-  <strong>Figura 316. Indicadores operativos presentados en la pantalla de autenticación.</strong>
+  <strong>Figura 321. Indicadores operativos presentados en la pantalla de autenticación.</strong>
 </p>
 
 **Recomendación:** Identificar explícitamente las cifras como demostrativas, sustituirlas por métricas obtenidas de una fuente verificable cuando exista integración o prescindir de valores numéricos que no cuenten con sustento. Mantener la diferenciación entre contenido promocional, datos de ejemplo e indicadores operativos.
@@ -14625,7 +14675,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="justify">
-La figura 317 muestra la indicación visual en una vista local recuperada. El comportamiento de teclado descrito se verificó en la plantilla, que define el foco y los manejadores de Enter y Espacio.
+La figura 322 muestra la indicación visual en una vista local recuperada. El comportamiento de teclado descrito se verificó en la plantilla, que define el foco y los manejadores de Enter y Espacio.
 </p>
 
 <p align="center">
@@ -14633,7 +14683,7 @@ La figura 317 muestra la indicación visual en una vista local recuperada. El co
 </p>
 
 <p align="center">
-  <strong>Figura 317. Captura histórica de Alerts en el entorno local, con una alerta de desconexión y una flecha sin texto al final de la fila.</strong>
+  <strong>Figura 322. Captura histórica de Alerts en el entorno local, con una alerta de desconexión y una flecha sin texto al final de la fila.</strong>
 </p>
 
 ##### H02. Procedencia sintética de lecturas sin identificación en el Dashboard
@@ -14647,7 +14697,7 @@ La figura 317 muestra la indicación visual en una vista local recuperada. El co
 </p>
 
 <p align="justify">
-La figura 318 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. La procedencia física o sintética se comprueba al correlacionar una muestra con el registro de una sesión DEMO.
+La figura 323 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. La procedencia física o sintética se comprueba al correlacionar una muestra con el registro de una sesión DEMO.
 </p>
 
 <p align="center">
@@ -14655,7 +14705,7 @@ La figura 318 muestra las leyendas de Monitoring, las unidades, las marcas tempo
 </p>
 
 <p align="center">
-  <strong>Figura 318. Captura histórica del Dashboard local con actividad de respuesta y un resumen ambiental identificado como historial de Monitoring.</strong>
+  <strong>Figura 323. Captura histórica del Dashboard local con actividad de respuesta y un resumen ambiental identificado como historial de Monitoring.</strong>
 </p>
 
 ##### H03. Buscador de incidentes con nombre accesible dependiente del marcado
@@ -14669,7 +14719,7 @@ La figura 318 muestra las leyendas de Monitoring, las unidades, las marcas tempo
 </p>
 
 <p align="justify">
-La figura 311, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. La inspección de la plantilla sustenta el hallazgo de marcado. La comprobación del nombre calculado requiere el árbol de accesibilidad de la versión evaluada.
+La figura 316, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. La inspección de la plantilla sustenta el hallazgo de marcado. La comprobación del nombre calculado requiere el árbol de accesibilidad de la versión evaluada.
 </p>
 
 <!--
@@ -14678,7 +14728,7 @@ La figura 311, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 319. Nombre accesible del campo de búsqueda de incidentes.</strong>
+  <strong>Figura 324. Nombre accesible del campo de búsqueda de incidentes.</strong>
 </p>
 -->
 
@@ -14697,7 +14747,7 @@ La figura 311, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 320. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
+  <strong>Figura 325. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
 </p>
 
 ##### H05. Cambio de idioma entre la Landing Page y el acceso
@@ -14715,7 +14765,7 @@ La figura 311, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 321. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
+  <strong>Figura 326. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
 </p>
 
 <p align="center">
@@ -14723,7 +14773,7 @@ La figura 311, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 322. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
+  <strong>Figura 327. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
 </p>
 
 ##### H06. Métricas y periodos sin estado seleccionado accesible
@@ -14737,7 +14787,7 @@ La figura 311, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="justify">
-La figura 323 documenta la selección visual de Temperatura. La revisión de la plantilla sustenta el hallazgo sobre el estado accesible de las métricas y periodos.
+La figura 328 documenta la selección visual de Temperatura. La revisión de la plantilla sustenta el hallazgo sobre el estado accesible de las métricas y periodos.
 </p>
 
 <p align="center">
@@ -14745,7 +14795,7 @@ La figura 323 documenta la selección visual de Temperatura. La revisión de la 
 </p>
 
 <p align="center">
-  <strong>Figura 323. Captura histórica del Dashboard desplegado con la métrica Temperatura resaltada en el resumen ambiental.</strong>
+  <strong>Figura 328. Captura histórica del Dashboard desplegado con la métrica Temperatura resaltada en el resumen ambiental.</strong>
 </p>
 
 ##### H07. El estado vacío atribuye siempre la falta de incidentes a los filtros
@@ -14759,7 +14809,7 @@ La figura 323 documenta la selección visual de Temperatura. La revisión de la 
 </p>
 
 <p align="justify">
-La figura 315 documenta la búsqueda histórica de <code>XYZ999</code>, que muestra «No incidents found» mientras los contadores de incidentes activo, en progreso y resuelto mantienen registros. La plantilla actual muestra el mismo aviso cuando el resultado filtrado queda vacío. El caso de una organización sin incidentes requiere una comprobación independiente con los filtros limpios.
+La figura 320 documenta la búsqueda histórica de <code>XYZ999</code>, que muestra «No incidents found» mientras los contadores de incidentes activo, en progreso y resuelto mantienen registros. La plantilla actual muestra el mismo aviso cuando el resultado filtrado queda vacío. El caso de una organización sin incidentes requiere una comprobación independiente con los filtros limpios.
 </p>
 
 <!--
@@ -14768,7 +14818,7 @@ La figura 315 documenta la búsqueda histórica de <code>XYZ999</code>, que mues
 </p>
 
 <p align="center">
-  <strong>Figura 324. Estado vacío de Incidents en una organización de prueba.</strong>
+  <strong>Figura 329. Estado vacío de Incidents en una organización de prueba.</strong>
 </p>
 -->
 
@@ -14797,7 +14847,7 @@ La figura 315 documenta la búsqueda histórica de <code>XYZ999</code>, que mues
 </p>
 
 <p align="center">
-  <strong>Figura 325. Vista pública del prototipo con la demostración deshabilitada en el backend.</strong>
+  <strong>Figura 330. Vista pública del prototipo con la demostración deshabilitada en el backend.</strong>
 </p>
 
 <p align="justify">
@@ -14810,7 +14860,7 @@ La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2
 </p>
 
 <p align="center">
-  <strong>Figura 326. Foco de teclado sobre una alerta en el entorno autenticado de prueba.</strong>
+  <strong>Figura 331. Foco de teclado sobre una alerta en el entorno autenticado de prueba.</strong>
 </p>
 -->
 
@@ -14820,7 +14870,7 @@ La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2
 </p>
 
 <p align="center">
-  <strong>Figura 327. Trazabilidad de una lectura del Dashboard mediante dispositivo y marca temporal en una sesión DEMO controlada.</strong>
+  <strong>Figura 332. Trazabilidad de una lectura del Dashboard mediante dispositivo y marca temporal en una sesión DEMO controlada.</strong>
 </p>
 -->
 
@@ -14830,7 +14880,7 @@ La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2
 </p>
 
 <p align="center">
-  <strong>Figura 328. Estado calculado del selector de métricas o periodos en una sesión autenticada de prueba.</strong>
+  <strong>Figura 333. Estado calculado del selector de métricas o periodos en una sesión autenticada de prueba.</strong>
 </p>
 -->
 
@@ -15012,7 +15062,7 @@ La distribución de responsabilidades muestra cómo los integrantes se complemen
 </p>
 
 <p align="center">
-  <strong>Figura 329. Video About-the-Team del equipo SecurityBear para TB2 – Release Review.</strong>
+  <strong>Figura 334. Video About-the-Team del equipo SecurityBear para TB2 – Release Review.</strong>
 </p>
 -->
 
@@ -15043,7 +15093,7 @@ Schwaber, K., & Sutherland, J. (2020). <em>The Scrum Guide</em>. https://scrumgu
 ![Video de exposición AV1](assets/images/general/collaboration/av1-sprint-review.png)
 
 <p align="center">
-  <strong>Figura 330. Video de exposición correspondiente a la entrega AV1.</strong>
+  <strong>Figura 335. Video de exposición correspondiente a la entrega AV1.</strong>
 </p>
 
 **URL:** [Video exposición AV1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
@@ -15061,7 +15111,7 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 ![Video Exposicion TB1](assets/images/annexes/tb1-video-exposicion.png)
 
 <p align="center">
-  <strong>Figura 331. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
+  <strong>Figura 336. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
 </p>
 
 <p align="justify">
