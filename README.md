@@ -14710,6 +14710,10 @@ La figura 323 documenta la acción en el entorno local con una alerta de descone
   <strong>Figura 324. Evidencia histórica de Alerts en la aplicación desplegada con mediciones almacenadas y dos alertas activas de LAB4 visibles en el listado y en el panel de notificaciones.</strong>
 </p>
 
+<p align="justify">
+En la prueba autenticada de la figura 333, las pulsaciones de Tab llevaron el foco a una fila de LAB4. El elemento activo fue la fila y Chromium informó el rol <code>row</code>, el foco y el nombre «Open TEMP DEMO LAB4 critical alert». Se observó un fondo diferenciado y el estilo calculado de la fila incluyó una sombra interna de 3 px.
+</p>
+
 ##### H02. Procedencia sintética de lecturas sin identificación en el Dashboard
 
 <p align="justify">
@@ -14721,7 +14725,7 @@ La figura 323 documenta la acción en el entorno local con una alerta de descone
 </p>
 
 <p align="justify">
-La figura 325 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. La procedencia física o sintética se comprueba al correlacionar una muestra con el registro de una sesión DEMO.
+La figura 325 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. En la prueba autenticada de la figura 334 se contrastaron diez entradas del Dashboard con Monitoring por dispositivo, variable, valor, unidad y hora visible. Para el ESP32 <code>b4dbe062-1236-4ff9-9ce4-eddd0e244f4d</code>, Monitoring devolvió <strong>26,2 °C</strong> a las <code>2026-11-24T19:58:06+00:00</code> y el panel mostró esa temperatura a las 14:58, hora de Lima. La atribución a una sesión DEMO o a un sensor físico requiere un registro independiente de la muestra.
 </p>
 
 <p align="center">
@@ -14743,18 +14747,16 @@ La figura 325 muestra las leyendas de Monitoring, las unidades, las marcas tempo
 </p>
 
 <p align="justify">
-La figura 317, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. La inspección de la plantilla sustenta el hallazgo de marcado. La comprobación del nombre calculado requiere el árbol de accesibilidad de la versión evaluada.
-</p>
-
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h03-incident-search.png" alt="Buscador y panel de accesibilidad del input" width="80%">
+La figura 317, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. En la sesión autenticada de la figura 326, el protocolo de herramientas de desarrollo de Chromium informó el rol <code>textbox</code> con nombre accesible calculado vacío. El campo presenta el placeholder «Search incidents, type or zone...» y una etiqueta HTML envolvente con un icono. Los atributos <code>aria-label</code> y <code>aria-labelledby</code> están ausentes.
 </p>
 
 <p align="center">
-  <strong>Figura 326. Nombre accesible del campo de búsqueda de incidentes.</strong>
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h03-incident-search.png" alt="Buscador de incidentes visible en la aplicación desplegada y aviso de error de carga" width="80%">
 </p>
--->
+
+<p align="center">
+  <strong>Figura 326. Campo de búsqueda de incidentes en una sesión autenticada e inspeccionado mediante el árbol de accesibilidad de Chromium.</strong>
+</p>
 
 ##### H04. Formulario de acceso sin mensaje tras la respuesta 401
 
@@ -14811,7 +14813,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="justify">
-La figura 330 documenta la selección visual de Temperatura. La revisión de la plantilla sustenta el hallazgo sobre el estado accesible de las métricas y periodos.
+La figura 330 documenta la selección visual de Temperatura. En la prueba autenticada se seleccionó Humedad con un clic y se observó su gráfico histórico en la figura 335. Chromium indicó el rol <code>button</code>, el nombre «Humedad» y el foco. La selección visual se aplicó mediante la clase <code>active</code>. El árbol carecía de estado de selección o pulsación y los atributos <code>aria-selected</code> y <code>aria-pressed</code> estaban ausentes.
 </p>
 
 <p align="center">
@@ -14833,7 +14835,7 @@ La figura 330 documenta la selección visual de Temperatura. La revisión de la 
 </p>
 
 <p align="justify">
-La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>, que muestra «No incidents found» mientras los contadores de incidentes activo, en progreso y resuelto mantienen registros. La plantilla actual muestra el mismo aviso cuando el resultado filtrado queda vacío. El caso de una organización sin incidentes requiere una comprobación independiente con los filtros limpios.
+La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>, que muestra «No incidents found» mientras los contadores de incidentes activo, en progreso y resuelto mantienen registros. La plantilla actual muestra el mismo aviso cuando el resultado filtrado queda vacío. En la prueba autenticada, <code>GET /api/v1/incidents</code> respondió HTTP 500 y la página mostró un error de carga. La comprobación del inventario vacío requiere HTTP 200 con un arreglo vacío y la vista con los filtros limpios.
 </p>
 
 <!--
@@ -14875,38 +14877,32 @@ La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>, que mues
 </p>
 
 <p align="justify">
-La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2. El acceso y la visita al prototipo aportan observaciones directas. Los componentes de la aplicación muestran mejoras en los estados parciales del Dashboard y en la distinción entre carga y error en Incidents. Quedan como criterios de verificación operativa la procedencia de las lecturas, la identificación del campo de búsqueda y la comunicación del estado de cada selector.
-</p>
-
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h01-alert-keyboard.png" alt="Fila de alerta enfocada al navegar con Tab" width="80%">
+La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2. El acceso y la visita al prototipo aportan observaciones directas. Los componentes de la aplicación muestran mejoras en los estados parciales del Dashboard y en la distinción entre carga y error en Incidents. Las pruebas autenticadas comprobaron la correspondencia de las lecturas, el nombre calculado del buscador, el foco de una fila y el estado accesible del selector. La procedencia de las lecturas requiere trazabilidad independiente y el inventario vacío requiere una consulta correcta de incidentes.
 </p>
 
 <p align="center">
-  <strong>Figura 333. Foco de teclado sobre una alerta en el entorno autenticado de prueba.</strong>
-</p>
--->
-
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h02-dashboard-origin-trace.png" alt="Lectura del Dashboard correlacionada con una sesión DEMO identificada" width="80%">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h01-alert-keyboard-focus.png" alt="Vista Alerts con la primera fila de LAB4 enfocada mediante Tab" width="80%">
 </p>
 
 <p align="center">
-  <strong>Figura 334. Trazabilidad de una lectura del Dashboard mediante dispositivo y marca temporal en una sesión DEMO controlada.</strong>
-</p>
--->
-
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h06-dashboard-accessibility.png" alt="Selector de Dashboard y estado calculado en el árbol de accesibilidad" width="80%">
+  <strong>Figura 333. Fila de una alerta de LAB4 enfocada con Tab en la aplicación desplegada.</strong>
 </p>
 
 <p align="center">
-  <strong>Figura 335. Estado calculado del selector de métricas o periodos en una sesión autenticada de prueba.</strong>
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h02-dashboard-demo-correlation.png" alt="Dashboard autenticado con lecturas almacenadas del ESP32 y marcas temporales" width="80%">
 </p>
--->
+
+<p align="center">
+  <strong>Figura 334. Correspondencia entre las lecturas de Monitoring y el historial mostrado en el Dashboard autenticado.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/heuristics-sprint3/h06-dashboard-accessible-controls.png" alt="Métrica Humedad resaltada en el Dashboard y gráfico histórico en porcentaje" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 335. Selección de Humedad junto con su gráfico histórico tras una interacción real en el Dashboard.</strong>
+</p>
 
 # Conclusiones y recomendaciones
 
