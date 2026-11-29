@@ -305,8 +305,6 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [4.2.1.4. Infrastructure Layer](#4214-infrastructure-layer)
       - [4.2.1.5. Bounded Context Software Architecture Component Level Diagrams](#4215-bounded-context-software-architecture-component-level-diagrams)
       - [4.2.1.6. Bounded Context Software Architecture Code Level Diagrams](#4216-bounded-context-software-architecture-code-level-diagrams)
-        - [4.2.1.6.1. Bounded Context Domain Layer Class Diagrams](#42161-bounded-context-domain-layer-class-diagrams)
-        - [4.2.1.6.2. Bounded Context Database Design Diagram](#42162-bounded-context-database-design-diagram)
     - [4.2.2. Bounded Context: Risk Detection](#422-bounded-context-risk-detection)
       - [4.2.2.1. Domain Layer](#4221-domain-layer)
       - [4.2.2.2. Interface Layer](#4222-interface-layer)
@@ -314,8 +312,6 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [4.2.2.4. Infrastructure Layer](#4224-infrastructure-layer)
       - [4.2.2.5. Bounded Context Software Architecture Component Level Diagrams](#4225-bounded-context-software-architecture-component-level-diagrams)
       - [4.2.2.6. Bounded Context Software Architecture Code Level Diagrams](#4226-bounded-context-software-architecture-code-level-diagrams)
-        - [4.2.2.6.1. Bounded Context Domain Layer Class Diagrams](#42261-bounded-context-domain-layer-class-diagrams)
-        - [4.2.2.6.2. Bounded Context Database Design Diagram](#42262-bounded-context-database-design-diagram)
     - [4.2.3. Bounded Context: Alert & Response Management](#423-bounded-context-alert--response-management)
       - [4.2.3.1. Domain Layer](#4231-domain-layer)
       - [4.2.3.2. Interface Layer](#4232-interface-layer)
@@ -323,8 +319,6 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [4.2.3.4. Infrastructure Layer](#4234-infrastructure-layer)
       - [4.2.3.5. Bounded Context Software Architecture Component Level Diagrams](#4235-bounded-context-software-architecture-component-level-diagrams)
       - [4.2.3.6. Bounded Context Software Architecture Code Level Diagrams](#4236-bounded-context-software-architecture-code-level-diagrams)
-        - [4.2.3.6.1. Bounded Context Domain Layer Class Diagrams](#42361-bounded-context-domain-layer-class-diagrams)
-        - [4.2.3.6.2. Bounded Context Database Design Diagram](#42362-bounded-context-database-design-diagram)
     - [4.2.4. Bounded Context: Building Management](#424-bounded-context-building-management)
       - [4.2.4.1. Domain Layer](#4241-domain-layer)
       - [4.2.4.2. Interface Layer](#4242-interface-layer)
@@ -332,8 +326,6 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [4.2.4.4. Infrastructure Layer](#4244-infrastructure-layer)
       - [4.2.4.5. Bounded Context Software Architecture Component Level Diagrams](#4245-bounded-context-software-architecture-component-level-diagrams)
       - [4.2.4.6. Bounded Context Software Architecture Code Level Diagrams](#4246-bounded-context-software-architecture-code-level-diagrams)
-        - [4.2.4.6.1. Bounded Context Domain Layer Class Diagrams](#42461-bounded-context-domain-layer-class-diagrams)
-        - [4.2.4.6.2. Bounded Context Database Design Diagram](#42462-bounded-context-database-design-diagram)
     - [4.2.5. Bounded Context: Device Management](#425-bounded-context-device-management)
       - [4.2.5.1. Domain Layer](#4251-domain-layer)
       - [4.2.5.2. Interface Layer](#4252-interface-layer)
@@ -341,8 +333,6 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [4.2.5.4. Infrastructure Layer](#4254-infrastructure-layer)
       - [4.2.5.5. Bounded Context Software Architecture Component Level Diagrams](#4255-bounded-context-software-architecture-component-level-diagrams)
       - [4.2.5.6. Bounded Context Software Architecture Code Level Diagrams](#4256-bounded-context-software-architecture-code-level-diagrams)
-        - [4.2.5.6.1. Bounded Context Domain Layer Class Diagrams](#42561-bounded-context-domain-layer-class-diagrams)
-        - [4.2.5.6.2. Bounded Context Database Design Diagram](#42562-bounded-context-database-design-diagram)
     - [4.2.6. Bounded Context: Monitoring](#426-bounded-context-monitoring)
       - [4.2.6.1. Domain Layer](#4261-domain-layer)
       - [4.2.6.2. Interface Layer](#4262-interface-layer)
@@ -350,8 +340,6 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [4.2.6.4. Infrastructure Layer](#4264-infrastructure-layer)
       - [4.2.6.5. Bounded Context Software Architecture Component Level Diagrams](#4265-bounded-context-software-architecture-component-level-diagrams)
       - [4.2.6.6. Bounded Context Software Architecture Code Level Diagrams](#4266-bounded-context-software-architecture-code-level-diagrams)
-        - [4.2.6.6.1. Bounded Context Domain Layer Class Diagrams](#42661-bounded-context-domain-layer-class-diagrams)
-        - [4.2.6.6.2. Bounded Context Database Design Diagram](#42662-bounded-context-database-design-diagram)
     - [4.2.7. Bounded Context: User](#427-bounded-context-user)
       - [4.2.7.1. Domain Layer](#4271-domain-layer)
       - [4.2.7.2. Interface Layer](#4272-interface-layer)
@@ -359,8 +347,6 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [4.2.7.4. Infrastructure Layer](#4274-infrastructure-layer)
       - [4.2.7.5. Bounded Context Software Architecture Component Level Diagrams](#4275-bounded-context-software-architecture-component-level-diagrams)
       - [4.2.7.6. Bounded Context Software Architecture Code Level Diagrams](#4276-bounded-context-software-architecture-code-level-diagrams)
-        - [4.2.7.6.1. Bounded Context Domain Layer Class Diagrams](#42761-bounded-context-domain-layer-class-diagrams)
-        - [4.2.7.6.2. Bounded Context Database Design Diagram](#42762-bounded-context-database-design-diagram)
     - [4.2.8. Bounded Context: Incident](#428-bounded-context-incident)
       - [4.2.8.1. Domain Layer](#4281-domain-layer)
       - [4.2.8.2. Interface Layer](#4282-interface-layer)
@@ -368,8 +354,6 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [4.2.8.4. Infrastructure Layer](#4284-infrastructure-layer)
       - [4.2.8.5. Bounded Context Software Architecture Component Level Diagrams](#4285-bounded-context-software-architecture-component-level-diagrams)
       - [4.2.8.6. Bounded Context Software Architecture Code Level Diagrams](#4286-bounded-context-software-architecture-code-level-diagrams)
-        - [4.2.8.6.1. Bounded Context Domain Layer Class Diagrams](#42861-bounded-context-domain-layer-class-diagrams)
-        - [4.2.8.6.2. Bounded Context Database Design Diagram](#42862-bounded-context-database-design-diagram)
     - [4.2.9. Bounded Context: Connectivity Management](#429-bounded-context-connectivity-management)
       - [4.2.9.1. Domain Layer](#4291-domain-layer)
       - [4.2.9.2. Interface Layer](#4292-interface-layer)
@@ -377,8 +361,6 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [4.2.9.4. Infrastructure Layer](#4294-infrastructure-layer)
       - [4.2.9.5. Bounded Context Software Architecture Component Level Diagrams](#4295-bounded-context-software-architecture-component-level-diagrams)
       - [4.2.9.6. Bounded Context Software Architecture Code Level Diagrams](#4296-bounded-context-software-architecture-code-level-diagrams)
-        - [4.2.9.6.1. Bounded Context Domain Layer Class Diagrams](#42961-bounded-context-domain-layer-class-diagrams)
-        - [4.2.9.6.2. Bounded Context Database Design Diagram](#42962-bounded-context-database-design-diagram)
     - [4.2.10. Bounded Context: Subscriptions](#4210-bounded-context-subscriptions)
       - [4.2.10.1. Domain Layer](#42101-domain-layer)
       - [4.2.10.2. Interface Layer](#42102-interface-layer)
@@ -386,8 +368,6 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [4.2.10.4. Infrastructure Layer](#42104-infrastructure-layer)
       - [4.2.10.5. Bounded Context Software Architecture Component Level Diagrams](#42105-bounded-context-software-architecture-component-level-diagrams)
       - [4.2.10.6. Bounded Context Software Architecture Code Level Diagrams](#42106-bounded-context-software-architecture-code-level-diagrams)
-        - [4.2.10.6.1. Bounded Context Domain Layer Class Diagrams](#421061-bounded-context-domain-layer-class-diagrams)
-        - [4.2.10.6.2. Bounded Context Database Diagram](#421062-bounded-context-database-diagram)
 - [Capítulo V: Solution UI/UX Design](#capítulo-v-solution-uiux-design)
   - [5.1. Style Guidelines.](#51-style-guidelines)
     - [5.1.1. General Style Guidelines.](#511-general-style-guidelines)
@@ -435,11 +415,21 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [6.2.2.7. Services Documentation Evidence for Sprint Review.](#6227-services-documentation-evidence-for-sprint-review)
       - [6.2.2.8. Software Deployment Evidence for Sprint Review.](#6228-software-deployment-evidence-for-sprint-review)
       - [6.2.2.9. Team Collaboration Insights during Sprint](#6229-team-collaboration-insights-during-sprint)
+    - [6.2.3. Sprint 3](#623-sprint-3)
+      - [6.2.3.1. Sprint Planning 3](#6231-sprint-planning-3)
+      - [6.2.3.2. Aspect Leaders and Collaborators](#6232-aspect-leaders-and-collaborators)
+      - [6.2.3.3. Sprint Backlog 3](#6233-sprint-backlog-3)
+      - [6.2.3.7. Services Documentation Evidence for Sprint Review](#6237-services-documentation-evidence-for-sprint-review)
+      - [6.2.3.9. Team Collaboration Insights during Sprint](#6239-team-collaboration-insights-during-sprint)
   - [6.3. Validation Interviews](#63-validation-interviews)
     - [6.3.1. Diseño de Entrevistas](#631-diseño-de-entrevistas)
     - [6.3.2. Registro de Entrevistas](#632-registro-de-entrevistas)
     - [6.3.3. Evaluaciones según heurísticas](#633-evaluaciones-según-heurísticas)
+      - [UX Heuristics & Principles Evaluation — TB2](#ux-heuristics--principles-evaluation--tb2)
 - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+- [Video About-the-Team](#video-about-the-team)
+  - [Video About-the-Team — AV2](#video-about-the-team--av2)
+  - [Video About-the-Team — TB2](#video-about-the-team--tb2)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
   - [Anexo A. Videos de Exposiciones](#anexo-a-videos-de-exposiciones)
@@ -889,6 +879,7 @@ Sabremos que hemos tenido éxito cuando los representantes de ambos segmentos ut
 <p align="justify">
 6. Creemos que lograremos incrementar el uso recurrente de la plataforma para actividades de supervisión y seguimiento si los usuarios pueden analizar posteriormente las emergencias ocurridas mediante una funcionalidad de registro e historial de eventos, mediciones y respuestas ejecutadas.
 </p>
+
 #### 1.2.2.4. Lean UX Canvas
 
 <p align="justify">
@@ -3571,6 +3562,7 @@ A partir del análisis del problema, los principales escenarios operativos, las 
 <p align="justify">
 Como resultado de este proceso, el dominio de ResQ fue organizado en distintos Bounded Contexts, cada uno con responsabilidades claramente delimitadas sobre su modelo de dominio y sus reglas de negocio.
 </p>
+
 ### 4.1.1. Design-Level EventStorming
 
 <p align="justify">
