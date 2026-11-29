@@ -13987,7 +13987,7 @@ La interacción de solo lectura en el Swagger desplegado devolvió 401 para <cod
 #### 6.2.3.9. Team Collaboration Insights during Sprint
 
 <p align="justify">
-El análisis examina los repositorios de la aplicación web, los servicios, el firmware y la Landing Page. Se toma como ventana de observación del 13 al 29 de noviembre de 2026 en la zona horaria de Lima, desde el día posterior al cierre documentado de Sprint 2 hasta la consulta. El cálculo se hizo sobre las referencias remotas recuperadas para el corte y las revisiones indicadas a continuación. Se contó cada SHA una vez por repositorio mediante la fecha de registro del commit, separando los merges y los commits alcanzables desde ramas remotas que aún no forman parte de `main`.
+El análisis examina los repositorios de la aplicación web, los servicios, el firmware y la Landing Page. Se toma como ventana de observación del 13 al 29 de noviembre de 2026 en la zona horaria de Lima, desde el día posterior al cierre documentado de Sprint 2 hasta la consulta. El cálculo se hizo sobre las referencias remotas recuperadas para el corte y las revisiones indicadas a continuación. Se contó cada SHA una vez por repositorio mediante la fecha de registro del commit, separando los merges y los commits alcanzables desde ramas remotas que aún no forman parte de <code>main</code>.
 </p>
 
 | Repositorio | Corte de `main` | Commits sin merge en `main` | Merges en `main` | Commits solo en otras ramas remotas | Lectura del periodo |
@@ -14161,7 +14161,7 @@ Las preguntas se formularon durante y después de la interacción con ResQ, con 
 ![Entrevista Andrea Roncal Vargas](assets/Validation/S1E1.png)
 
 <p align="center">
-  <strong>Figura 294. Entrevista 1 - Andrea Roncal Vargas.</strong>
+  <strong>Figura 303. Entrevista 1 - Andrea Roncal Vargas.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14190,7 +14190,7 @@ Andrea Roncal Vargas, de 32 años, es copropietaria y administradora de un edifi
 ![Entrevista Christian Dayer Vargas](assets/Validation/S1E2.png)
 
 <p align="center">
-  <strong>Figura 295. Entrevista 2 - Christian Dayer Vargas.</strong>
+  <strong>Figura 304. Entrevista 2 - Christian Dayer Vargas.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14219,7 +14219,7 @@ Christian Dayer Vargas es un administrador de edificio residencial de 37 años. 
 ![Entrevista Andrés Coca Lavado](assets/Validation/S1E3.png)
 
 <p align="center">
-  <strong>Figura 296. Entrevista 3 - Andrés Coca Lavado.</strong>
+  <strong>Figura 305. Entrevista 3 - Andrés Coca Lavado.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14250,7 +14250,7 @@ Andrés Coca Lavado, Facility Manager corporativo de 30 años, destacó la gesti
 ![Entrevista Cesar Vargas Ascue](assets/Validation/S2E1.png)
 
 <p align="center">
-  <strong>Figura 297. Entrevista 4 - Cesar Vargas Ascue.</strong>
+  <strong>Figura 306. Entrevista 4 - Cesar Vargas Ascue.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14279,7 +14279,7 @@ Cesar Vargas Ascue es un Gerente Técnico de 42 años. Al revisar ResQ (tareas C
 ![Entrevista Juan Jose Meza Huanacune](assets/Validation/S2E2.png)
 
 <p align="center">
-  <strong>Figura 298. Entrevista 5 - Juan Jose Meza Huanacune.</strong>
+  <strong>Figura 307. Entrevista 5 - Juan Jose Meza Huanacune.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14308,7 +14308,7 @@ Juan Jose Meza Huanacune, Ingeniero de Proyectos IoT de 26 años, destacó la op
 ![Entrevista Alvaro Cristian Gonzales Yupanqui](assets/Validation/S2E3.png)
 
 <p align="center">
-  <strong>Figura 299. Entrevista 6 - Alvaro Cristian Gonzales Yupanqui.</strong>
+  <strong>Figura 308. Entrevista 6 - Alvaro Cristian Gonzales Yupanqui.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -14404,7 +14404,7 @@ En el listado de alertas, el acceso al detalle se realiza mediante la selección
 ![Listado de alertas de ResQ con su última columna de flecha sin etiqueta de acción](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h01-alerta-acceso-detalle.png)
 
 <p align="center">
-  <strong>Figura 300. Tabla de alertas con acceso al detalle representado por una flecha sin etiqueta textual.</strong>
+  <strong>Figura 309. Tabla de alertas con acceso al detalle representado por una flecha sin etiqueta textual.</strong>
 </p>
 
 **Recomendación:** Incorporar una columna con el encabezado *Actions* y un enlace o botón visible *View details* para cada fila. Conservar la posibilidad de seleccionar la fila completa como mecanismo complementario, procurando que el control principal comunique inequívocamente su propósito.
@@ -14424,7 +14424,7 @@ El Dashboard utiliza expresiones como <em>“Live space status”</em> para pres
 ![Dashboard de ResQ con el estado Live y los indicadores de monitoreo](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h02-dashboard-datos-simulados.png)
 
 <p align="center">
-  <strong>Figura 301. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.</strong>
+  <strong>Figura 310. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.</strong>
 </p>
 
 **Recomendación:** Incorporar un identificador persistente del modo de operación (<em>Demo</em>, <em>Simulation</em> o <em>Live</em>), registrar la fuente de datos y mostrar la última fecha de actualización. Reservar la denominación <em>Live</em> para flujos conectados a fuentes efectivamente actualizadas y diferenciarlos de los ejemplos estáticos o simulados.
@@ -14444,7 +14444,7 @@ En el listado de incidentes, el campo de búsqueda está contenido dentro de una
 ![Campo de búsqueda del listado de incidentes y su elemento input inspeccionado](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h03-busqueda-incidentes-accesibilidad.png)
 
 <p align="center">
-  <strong>Figura 302. Campo de búsqueda de incidentes y estructura de su identificación accesible.</strong>
+  <strong>Figura 311. Campo de búsqueda de incidentes y estructura de su identificación accesible.</strong>
 </p>
 
 **Recomendación:** Agregar un nombre programático explícito mediante una etiqueta textual asociada al campo o un atributo <code>aria-label</code> adecuado, y conservar la descripción del tipo de información admitida como ayuda adicional. Comprobar su lectura con navegación por teclado y lector de pantalla.
@@ -14464,7 +14464,7 @@ La implementación de autenticación mediante el adaptador de demostración veri
 ![Pantalla de Login de ResQ tras introducir credenciales incorrectas sin presentar un aviso de error](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h04-login-mensaje-error.png)
 
 <p align="center">
-  <strong>Figura 303. Pantalla de acceso después de un intento fallido, sin retroalimentación visible de autenticación.</strong>
+  <strong>Figura 312. Pantalla de acceso después de un intento fallido, sin retroalimentación visible de autenticación.</strong>
 </p>
 
 **Recomendación:** Conservar el error de autenticación hasta que la interfaz lo presente o el usuario inicie una nueva operación, desacoplando la limpieza de sesión del borrado del estado de error. Mostrar un mensaje genérico que no revele si el identificador o la contraseña fueron incorrectos y acompañarlo de un anuncio accesible mediante <code>role="alert"</code> o una región <code>aria-live</code>. Comprobar el resultado con credenciales válidas, inválidas y campos incompletos.
@@ -14484,7 +14484,7 @@ El servicio de idiomas del Landing Page inicia en español cuando no existe una 
 ![Comparación de la interfaz inicial del Landing Page en español y la aplicación en inglés](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h05-idiomas-landing-aplicacion.png)
 
 <p align="center">
-  <strong>Figura 304. Diferencia entre el idioma inicial del Landing Page y el de la Web Application.</strong>
+  <strong>Figura 313. Diferencia entre el idioma inicial del Landing Page y el de la Web Application.</strong>
 </p>
 
 **Recomendación:** Unificar el idioma inicial conforme a las convenciones del proyecto, hacer visible la selección de idioma y conservar la preferencia al continuar desde el Landing Page hacia la aplicación. Probar expresamente los recorridos con las configuraciones <code>en_US</code> y <code>es_419</code>.
@@ -14504,7 +14504,7 @@ Los controles de selección de métricas ambientales y períodos de análisis de
 ![Controles del Dashboard con estado activo visible y atributos de accesibilidad inspeccionados](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h06-dashboard-estado-filtros.png)
 
 <p align="center">
-  <strong>Figura 305. Selección de métricas y períodos en el Dashboard.</strong>
+  <strong>Figura 314. Selección de métricas y períodos en el Dashboard.</strong>
 </p>
 
 **Recomendación:** Añadir un estado programático coherente con el patrón de interacción seleccionado, mantener una indicación visual del control activo y verificar que el resultado del cambio de métrica o período sea comprensible por teclado y lector de pantalla.
@@ -14524,7 +14524,7 @@ La vista de incidentes presenta el mismo estado vacío cuando el listado filtrad
 ![Listado de incidentes con el mensaje de ausencia de resultados](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h07-incidentes-estado-vacio.png)
 
 <p align="center">
-  <strong>Figura 306. Estado vacío del listado de incidentes y mensaje de ayuda al usuario.</strong>
+  <strong>Figura 315. Estado vacío del listado de incidentes y mensaje de ayuda al usuario.</strong>
 </p>
 
 **Recomendación:** Distinguir los estados <em>sin incidentes registrados</em>, <em>sin coincidencias para los filtros</em> y <em>error de carga</em>. Ofrecer una acción contextual para restablecer filtros únicamente cuando exista una selección activa y conservar un mensaje específico para la ausencia de datos.
@@ -14544,7 +14544,7 @@ La pantalla de autenticación presenta valores numéricos fijos relacionados con
 ![Pantalla de Login de ResQ con indicadores numéricos de dispositivos y disponibilidad](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h08-login-indicadores-estaticos.png)
 
 <p align="center">
-  <strong>Figura 307. Indicadores operativos presentados en la pantalla de autenticación.</strong>
+  <strong>Figura 316. Indicadores operativos presentados en la pantalla de autenticación.</strong>
 </p>
 
 **Recomendación:** Identificar explícitamente las cifras como demostrativas, sustituirlas por métricas obtenidas de una fuente verificable cuando exista integración o prescindir de valores numéricos que no cuenten con sustento. Mantener la diferenciación entre contenido promocional, datos de ejemplo e indicadores operativos.
@@ -14634,7 +14634,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="center">
-  <strong>Figura 403. Indicación visual y foco en la acción de detalle de una alerta.</strong>
+  <strong>Figura 317. Indicación visual y foco en la acción de detalle de una alerta.</strong>
 </p>
 -->
 
@@ -14654,7 +14654,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="center">
-  <strong>Figura 404. Historial persistido y procedencia de lecturas en el Dashboard.</strong>
+  <strong>Figura 318. Historial persistido y procedencia de lecturas en el Dashboard.</strong>
 </p>
 -->
 
@@ -14674,7 +14674,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="center">
-  <strong>Figura 405. Nombre accesible del campo de búsqueda de incidentes.</strong>
+  <strong>Figura 319. Nombre accesible del campo de búsqueda de incidentes.</strong>
 </p>
 -->
 
@@ -14693,7 +14693,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="center">
-  <strong>Figura 406. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
+  <strong>Figura 320. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
 </p>
 
 ##### H05. Cambio de idioma entre la Landing Page y el acceso
@@ -14711,7 +14711,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="center">
-  <strong>Figura 407. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
+  <strong>Figura 321. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
 </p>
 
 <p align="center">
@@ -14719,7 +14719,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="center">
-  <strong>Figura 408. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
+  <strong>Figura 322. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
 </p>
 
 ##### H06. Métricas y periodos sin estado seleccionado accesible
@@ -14738,7 +14738,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="center">
-  <strong>Figura 409. Estado que exponen los selectores de métricas y periodos.</strong>
+  <strong>Figura 323. Estado que exponen los selectores de métricas y periodos.</strong>
 </p>
 -->
 
@@ -14758,7 +14758,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="center">
-  <strong>Figura 410. Estado vacío de Incidents en una organización de prueba.</strong>
+  <strong>Figura 324. Estado vacío de Incidents en una organización de prueba.</strong>
 </p>
 -->
 
@@ -14787,7 +14787,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="center">
-  <strong>Figura 411. Vista pública del prototipo con la demostración deshabilitada en el backend.</strong>
+  <strong>Figura 325. Vista pública del prototipo con la demostración deshabilitada en el backend.</strong>
 </p>
 
 <p align="justify">
@@ -14972,7 +14972,7 @@ La distribución de responsabilidades muestra cómo los integrantes se complemen
 </p>
 
 <p align="center">
-  <strong>Figura 420. Video About-the-Team del equipo SecurityBear para TB2 – Release Review.</strong>
+  <strong>Figura 326. Video About-the-Team del equipo SecurityBear para TB2 – Release Review.</strong>
 </p>
 -->
 
@@ -15003,7 +15003,7 @@ Schwaber, K., & Sutherland, J. (2020). <em>The Scrum Guide</em>. https://scrumgu
 ![Video de exposición AV1](assets/images/general/collaboration/av1-sprint-review.png)
 
 <p align="center">
-  <strong>Figura 308. Video de exposición correspondiente a la entrega AV1.</strong>
+  <strong>Figura 327. Video de exposición correspondiente a la entrega AV1.</strong>
 </p>
 
 **URL:** [Video exposición AV1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
@@ -15021,7 +15021,7 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 ![Video Exposicion TB1](assets/images/annexes/tb1-video-exposicion.png)
 
 <p align="center">
-  <strong>Figura 309. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
+  <strong>Figura 328. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
 </p>
 
 <p align="justify">
@@ -15040,7 +15040,6 @@ En este apartado se presenta el video de exposición correspondiente a la entreg
 </p>
 
 **URL:** [Video de exposición AV2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQDlpvRKfiQJTL_7zKfIeh0rAdxbLiWbiCH5_9xCLa2_M28?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aumDXg)
-</p>
 
 <p align="justify">
 <strong>Duración:</strong> 29:50
