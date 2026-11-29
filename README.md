@@ -13984,6 +13984,75 @@ La interacción de solo lectura en el Swagger desplegado devolvió 401 para <cod
 </p>
 -->
 
+#### 6.2.3.9. Team Collaboration Insights during Sprint
+
+<p align="justify">
+El análisis examina los repositorios de la aplicación web, los servicios, el firmware y la Landing Page. Se toma como ventana de observación del 13 al 29 de noviembre de 2026 en la zona horaria de Lima, desde el día posterior al cierre documentado de Sprint 2 hasta la consulta. El cálculo se hizo sobre las referencias remotas recuperadas para el corte y las revisiones indicadas a continuación. Se contó cada SHA una vez por repositorio mediante la fecha de registro del commit, separando los merges y los commits alcanzables desde ramas remotas que aún no forman parte de `main`.
+</p>
+
+| Repositorio | Corte de `main` | Commits sin merge en `main` | Merges en `main` | Commits solo en otras ramas remotas | Lectura del periodo |
+|---|---|---:|---:|---:|---|
+| [`resq-frontend`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend) | [`2240171`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/2240171) | 0 | 0 | 0 | Interfaz Angular y acceso a telemetría persistida como base del Sprint 2. |
+| [`resq-backend`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend) | [`51197dd`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/51197dd) | 0 | 0 | 0 | Servicios REST, Monitoring e importación opcional como base del Sprint 2. |
+| [`resq-firmware`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware) | [`e34f72f`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f) | 1 | 0 | 0 | Ajuste del temporizado DEMO y la prioridad de las alarmas concurrentes. |
+| [`resq-landing-page`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page) | [`7977f58`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/commit/7977f58) | 0 | 0 | 0 | Sitio informativo de referencia y publicación previa mediante GitHub Pages. |
+
+| Team Member | GitHub Username | Frontend | Backend | Firmware | Landing Page | Total |
+|---|---|---:|---:|---:|---:|---:|
+| Aliaga Urbina, Wilder Gonzalo | `gonzalo1905` | 0 | 0 | 0 | 0 | 0 |
+| Nanfuñay Liza, Pedro Jesús | `PedroJ18` | 0 | 0 | 0 | 0 | 0 |
+| Sánchez Guevara, Iván Fernando | `DonFernando1` | 0 | 0 | 0 | 0 | 0 |
+| Chacaliaza Minaya, Eduardo Fabian | `educmz` | 0 | 0 | 1 | 0 | 1 |
+| Quispe Barzola, Fabricio Fabian | `BrooklynKarmis` | 0 | 0 | 0 | 0 | 0 |
+
+<p align="justify">
+En <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f"><code>e34f72f</code></a>, Eduardo ajustó el control de la demostración y los patrones del buzzer para que el escenario mantenga su temporizado cuando coinciden eventos. El cambio conserva la prioridad de un peligro ambiental real. El resto de repositorios aporta la base para verificar la interfaz, los servicios y la comunicación del producto. Los conteos se limitan a los commits técnicos publicados en la ventana. La participación en entrevistas, coordinación, pruebas manuales o documentación se acredita con las fuentes de cada actividad.
+</p>
+
+<p align="justify">
+Los gráficos de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/graphs/contributors">Frontend</a>, <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/graphs/contributors">Backend</a>, <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/graphs/contributors">Firmware</a> y <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/graphs/contributors">Landing Page</a> muestran contribuciones semanales a <code>main</code> sin merges durante un periodo más amplio. La visualización permite comparar la actividad de la base de Sprint 2 con la menor actividad técnica posterior. La tabla usa el intervalo y la hora local definidos arriba. La interfaz de historial de GitHub puede mostrar con fecha UTC del 13 de noviembre cambios que se registraron el 12 por la noche en Lima.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/resq-frontend-contributors.png" alt="GitHub Contributors del repositorio resq-frontend con el periodo mostrado en el gráfico" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 298. GitHub Contributors de resq-frontend, con la ventana histórica que muestra la interfaz.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/resq-backend-contributors.png" alt="GitHub Contributors del repositorio resq-backend con el periodo mostrado en el gráfico" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 299. GitHub Contributors de resq-backend, con la ventana histórica que muestra la interfaz.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/resq-firmware-contributors.png" alt="GitHub Contributors del repositorio resq-firmware con el periodo mostrado en el gráfico" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 300. GitHub Contributors de resq-firmware, con la ventana histórica que muestra la interfaz.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/resq-landing-page-contributors.png" alt="GitHub Contributors del repositorio resq-landing-page con el periodo mostrado en el gráfico" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 301. GitHub Contributors de resq-landing-page, con la ventana histórica que muestra la interfaz.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/resq-firmware-lima-commits.png" alt="Historial de main del firmware con el commit e34f72f" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 302. Historial de GitHub del firmware con el cambio de alarmas y temporizado integrado en main.</strong>
+</p>
+
 ## 6.3. Validation Interviews
 
 ### 6.3.1. Diseño de Entrevistas
