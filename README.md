@@ -13765,6 +13765,38 @@ El objetivo del incremento es que administradores e integradores puedan identifi
 En las revisiones de producto consultadas al 29 de noviembre de 2026 se conserva la integración de telemetría de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/54929e1"><code>54929e1</code></a> y la configuración del importador de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/8b8f4b6"><code>8b8f4b6</code></a> como base del Sprint 2. En el periodo posterior se verificó en la rama principal del firmware <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f"><code>e34f72f</code></a>, que corrige el temporizado de la demostración y conserva las señales sonoras cuando coinciden condiciones reales y simuladas. El Sprint Backlog y la matriz LACX vinculan las mejoras de la interfaz, la validación, la integración y la comunicación del incremento con los responsables de cada aspecto.
 </p>
 
+#### 6.2.3.1. Sprint Planning 3
+
+<p align="justify">
+La planificación del Sprint 3 parte del alcance acordado para TB2 y de las historias priorizadas en la sección 3.3. La tabla distingue la síntesis documental de la iteración anterior, el objetivo de entrega y la capacidad propuesta. La evidencia de comparación se obtiene del recorrido registrado en Sprint 2 y de las revisiones de producto disponibles al corte de TB2.
+</p>
+
+| Campo | Detalle |
+|---|---|
+| Sprint # | Sprint 3 |
+| **Sprint Planning Background** | |
+| Sprint Start Date | |
+| Sprint End Date | |
+| Date | |
+| Time | |
+| Location | |
+| Prepared By | Quispe Barzola, Fabricio Fabian |
+| Attendees | |
+| Sprint 2 Review Summary | Se documentaron funciones de detección y respuesta local, servicios de incidentes y consultas de Monitoring, Risk Detection y Connectivity Management. Se integraron la lectura del prototipo y el uso de telemetría persistida en las vistas operativas. La activación, la procedencia de las lecturas y la cobertura de los flujos se deben comprobar en cada entorno. |
+| Sprint 2 Retrospective Summary | La revisión documental identifica tres oportunidades para el cierre: verificar la cadena con un dispositivo y horario de referencia, hacer visible la procedencia de las lecturas y asignar responsables para pruebas, experiencia de usuario y publicación de evidencias. |
+| **Sprint Goal & User Stories** | |
+| Sprint 3 Goal | **Outcome:** permitir que un usuario autorizado ubique e interprete una condición ambiental y consulte su contexto operativo. **Impact:** ayudar a administradores a priorizar su atención y a integradores a comprobar qué dispositivo alimentó la vista. **Confirmación:** en la revisión se recorre edificio → zona o dispositivo → medición y detalle de alerta o incidente en datos de prueba autorizados. Se compara la identidad y la marca temporal de una lectura de ThingSpeak con Monitoring y la aplicación. Se comprueba cómo se distinguen las lecturas sintéticas, la ausencia de registros y la pérdida de conectividad. |
+| Sprint 3 Velocity | 45 Story Points como capacidad propuesta para el subconjunto estimado. Sujeta a confirmación del equipo según el esfuerzo de integración, validación y cierre. |
+| Sum of Story Points | 45 Story Points según 3.3, contabilizados una vez por historia. |
+
+| Story ID | US01 | US03 | US04 | US07 | US14 | US39 | US45 | US46 | TS01 | TS06 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Story Points | 5 | 3 | 3 | 3 | 3 | 2 | 5 | 8 | 5 | 8 |
+
+<p align="justify">
+La propuesta de capacidad prioriza el recorrido operativo y su verificación. La documentación transversal, los productos audiovisuales y las tareas de gestión se estiman en horas en el Sprint Backlog. El valor de 45 Story Points expresa el tamaño planificado de las historias seleccionadas. Los criterios de demostración y aceptación se aplican a los resultados que el equipo pueda reproducir al cierre.
+</p>
+
 ## 6.3. Validation Interviews
 
 ### 6.3.1. Diseño de Entrevistas
