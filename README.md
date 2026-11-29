@@ -13891,6 +13891,99 @@ La tabla registra la asignación y el estado respaldado por el corte del 29 de n
 Las tareas de requisitos y configuración de Fernando se respaldan en el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/commit/1f6bdbf">commit 1f6bdbf</a>. Los títulos de tareas de implementación expresan el trabajo previsto por TB2 y los cambios anteriores sirven de base para ejecutarlo. Los criterios de aceptación del Sprint se verifican mediante el recorrido de telemetría y las evidencias de revisión.
 </p>
 
+#### 6.2.3.7. Services Documentation Evidence for Sprint Review
+
+<p align="justify">
+La revisión de TB2 verifica el contrato de los servicios REST que sostienen el monitoreo, el inventario y la atención de eventos. Se consultó la <a href="https://resq-api-79xy.onrender.com/swagger/index.html">Swagger UI desplegada</a> y su <a href="https://resq-api-79xy.onrender.com/swagger/v1/swagger.json">especificación OpenAPI v1</a> el 29 de noviembre de 2026. El corte de código es <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/51197dd"><code>51197dd</code></a> en el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend">repositorio resq-backend</a>. Las operaciones de la tabla ya existían en la base publicada de Sprint 2 y se reutilizan en el alcance técnico de TB2. El historial remoto consultado no registra incorporaciones ni modificaciones de endpoints durante el intervalo posterior al Sprint 2.
+</p>
+
+<p align="justify">
+Los ejemplos usan identificadores y lecturas de muestra. En Swagger se deben sustituir por identificadores de una organización de pruebas autorizada. Salvo las operaciones marcadas como públicas, las solicitudes requieren la cabecera <code>Authorization: Bearer &lt;JWT&gt;</code>. Las solicitudes JSON usan <code>Content-Type: application/json</code>. Las solicitudes GET carecen de cuerpo. El middleware puede devolver 401 en las operaciones protegidas si la sesión falta, no es válida o carece de una organización asociada. El superíndice ¹ indica una respuesta verificada en el controlador que la operación no enumera en OpenAPI.
+</p>
+
+| Bounded Context / OpenAPI | Verbo HTTP y ejemplo de llamada | Acción y parámetros | HTTP | Ejemplo de respuesta e interpretación |
+|---|---|---|---|---|
+| [Identity and Access Management](https://resq-api-79xy.onrender.com/swagger/index.html#/Authentication) | `POST /api/v1/authentication/sign-in` | Abrir sesión. Público. JSON: username y password. | 200, 401 | 200 devuelve id, username, role y token. Ejemplo 401: `{"message":"Invalid credentials"}` como estructura; el texto depende del caso. |
+| [Building Management](https://resq-api-79xy.onrender.com/swagger/index.html#/Buildings) | `GET /api/v1/buildings?page=0&size=20` | Listar edificaciones. Query opcional: administrativeStatus, page=0, size=20. | 200, 400 | `{"items":[],"page":0,"size":20,"totalElements":0,"totalPages":0}` indica una página sin resultados. |
+| ↳ | `GET /api/v1/buildings/11111111-1111-4111-8111-111111111111` | Consultar una edificación. Path: buildingId (UUID). | 200, 404 | 200 incluye buildingId, name, address y administrativeStatus. Ejemplo de campo: `"name":"Edificio de muestra"`. |
+| ↳ | `GET /api/v1/buildings/11111111-1111-4111-8111-111111111111/floors` | Listar pisos. Path: buildingId (UUID). | 200, 404¹ | `[]` indica que una edificación existente todavía no tiene pisos. |
+| ↳ | `GET /api/v1/buildings/11111111-1111-4111-8111-111111111111/zones?page=0&size=20` | Listar zonas. Path: buildingId (UUID). Query opcional: administrativeStatus, page=0, size=20. | 200, 400, 404 | `{"items":[],"page":0,"size":20,"totalElements":0,"totalPages":0}` indica una página sin zonas. |
+| [Building Management · Floor Plans](https://resq-api-79xy.onrender.com/swagger/index.html#/FloorPlans) | `GET /api/v1/buildings/11111111-1111-4111-8111-111111111111/floors/Piso%201/plan` | Consultar el plano remoto. Path: buildingId (UUID) y floorLabel, codificado en URL. | 200, 404¹ | 200 devuelve id, buildingId, floorLabel, layout, updatedAt, updatedByUserId y version. Ejemplo de cabecera: `ETag: "3"`. |
+| ↳ | `PUT /api/v1/buildings/11111111-1111-4111-8111-111111111111/floors/Piso%201/plan` | Guardar el plano. Path: buildingId y floorLabel. JSON: layout. If-Match opcional con la versión recibida. | 200, 400¹, 404¹, 409¹ | 200 devuelve el plano y su ETag. Ejemplo de campo: `"version":4`. Un conflicto exige volver a cargar el plano. |
+| [Device Management](https://resq-api-79xy.onrender.com/swagger/index.html#/DevicesManagement) | `GET /api/v1/devices?page=0&size=20` | Listar inventario. Query opcional: buildingId y zoneId (UUID), administrativeStatus, page=0, size=20. | 200, 400 | `{"items":[],"page":0,"size":20,"totalElements":0,"totalPages":0}` representa un inventario vacío para los filtros. |
+| ↳ | `GET /api/v1/devices/33333333-3333-4333-8333-333333333333` | Consultar un dispositivo. Path: deviceId (UUID). | 200, 404 | 200 incluye deviceId, name, assignment y capabilities. Ejemplo de campo: `"deviceId":"33333333-3333-4333-8333-333333333333"`. |
+| [Monitoring](https://resq-api-79xy.onrender.com/swagger/index.html#/Monitoring) | `GET /api/v1/monitoring/buildings/11111111-1111-4111-8111-111111111111/status` | Consultar estado por edificio. Path: buildingId (UUID). | 200, 404 | 200 incluye zones y contadores de disponibilidad. Ejemplo de campo: `"availableDevices":1`. |
+| ↳ | `GET /api/v1/monitoring/zones/22222222-2222-4222-8222-222222222222/status` | Consultar estado por zona. Path: zoneId (UUID). | 200, 404 | 200 incluye conditionCode, lastUpdatedAt y activeRiskId. Ejemplo de campo: `"activeRiskId":null` si no hay riesgo activo. |
+| ↳ | `GET /api/v1/monitoring/devices/33333333-3333-4333-8333-333333333333/status` | Consultar vigencia y disponibilidad. Path: deviceId (UUID). | 200, 404 | 200 incluye availability y lastMeasurementAt. Ejemplo de campo: `"lastMeasurementAt":"2026-11-29T12:00:00Z"`. |
+| ↳ | `GET /api/v1/monitoring/devices/33333333-3333-4333-8333-333333333333/measurements/current` | Consultar las lecturas vigentes por dispositivo. Path: deviceId (UUID). | 200 | `[]` indica que no hay lecturas vigentes. Con registros, se devuelve la lectura más reciente por variable dentro del umbral configurado. |
+| ↳ | `GET /api/v1/monitoring/zones/22222222-2222-4222-8222-222222222222/measurements/current` | Consultar las lecturas vigentes por zona. Path: zoneId (UUID). | 200 | `[]` indica ausencia de lecturas vigentes. Con registros, se devuelven las lecturas más recientes por dispositivo y variable. |
+| ↳ | `GET /api/v1/monitoring/devices/33333333-3333-4333-8333-333333333333/measurements/history?limit=5` | Consultar historial de un dispositivo. Path: deviceId (UUID). Query opcional: from y to (ISO 8601), limit=200 por defecto. | 200 | `[]` indica que no hay registros en el intervalo. Una serie con datos usa el recurso de medición descrito debajo. |
+| ↳ | `GET /api/v1/monitoring/zones/22222222-2222-4222-8222-222222222222/measurements/history?limit=5` | Consultar historial de una zona. Path: zoneId (UUID). Query opcional: from y to (ISO 8601), limit=200 por defecto. | 200 | `[]` indica que no hay registros para el intervalo y la zona. |
+| ↳ | `POST /api/v1/monitoring/measurements` | Registrar una lectura de prueba. JSON: deviceId, variableType, value, unit y measuredAt (ISO 8601). | 201, 400, 404, 409 | 201 incluye datos de la lectura y los ID de detecciones, alertas e incidentes resultantes. Ejemplo de campo: `"generatedAlertIds":[]`. |
+| [Connectivity Management](https://resq-api-79xy.onrender.com/swagger/index.html#/Connectivity) | `GET /api/v1/connectivity/sensors/33333333-3333-4333-8333-333333333333/status` | Consultar el estado de conectividad. Path: sensorId (UUID de un sensor registrado). | 200, 404 | 200 incluye status, lastHeartbeatTime y signalStrength. Ejemplo de campo: `"signalStrength":-61`. |
+| [Alert Management](https://resq-api-79xy.onrender.com/swagger/index.html#/Alerts) | `GET /api/v1/alerts?buildingId=11111111-1111-4111-8111-111111111111` | Consultar alertas y su contexto. Query opcional: buildingId, zoneId (UUID), riskTypeCode, from y to (ISO 8601). | 200, 400 | `[]` indica que no hay alertas para el filtro. Cada alerta incluye context, generatedAt y deliveries. |
+| ↳ | `GET /api/v1/alerts/44444444-4444-4444-8444-444444444444` | Consultar el detalle de alerta. Path: alertId (UUID). | 200, 404 | 200 devuelve AlertResource. Ejemplo de campo: `"alertId":"44444444-4444-4444-8444-444444444444"`. |
+| ↳ | `GET /api/v1/alerts/44444444-4444-4444-8444-444444444444/response-executions` | Consultar ejecuciones asociadas. Path: alertId (UUID). | 200, 404 | `[]` indica que la alerta existe y carece de ejecuciones registradas. |
+| ↳ | `PUT /api/v1/alerts/44444444-4444-4444-8444-444444444444/response-executions/66666666-6666-4666-8666-666666666666/authorization` | Registrar una decisión de autorización. Path: alertId, responseExecutionId (UUID). JSON: decision. | 200, 400, 404, 409 | 200 devuelve el estado de la ejecución y su autorización. Ejemplo de campo: `"authorization"` contiene la decisión registrada. |
+| [Incident Management](https://resq-api-79xy.onrender.com/swagger/index.html#/Incidents) | `GET /api/v1/incidents?zoneId=22222222-2222-4222-8222-222222222222` | Consultar incidentes. Query opcional: zoneId (UUID). | 200 | `[]` indica que la organización o zona consultada carece de incidentes. |
+| ↳ | `GET /api/v1/incidents/55555555-5555-4555-8555-555555555555` | Consultar estado y seguimiento. Path: id (UUID). | 200, 404 | 200 incluye status, assignedUserId, resolvedAt, safetyVerified y trazas. Ejemplo de campo: `"safetyVerified":false`. |
+| ↳ | `PUT /api/v1/incidents/55555555-5555-4555-8555-555555555555/resolve` | Registrar la resolución. Path: id (UUID). JSON: resolutionNotes. | 200¹, 400, 404, 409 | 200 devuelve el incidente actualizado. Ejemplo de campo: `"resolutionNotes":"Verificación registrada"`. |
+| [Monitoring · Public Prototype](https://resq-api-79xy.onrender.com/swagger/index.html#/ThingSpeakPrototype) | `GET /api/v1/prototype/telemetry/latest` | Consultar la última entrada pública de muestra. Anónimo, dependiente de PublicDemoEnabled. Sin parámetros ni cuerpo. | 200, 404¹, 502¹, 503¹ | Ejemplo de un 200 sin muestras: `{"channelId":123,"message":"No telemetry samples yet."}`. Con datos incluye entryId, measuredAt y los seis campos de telemetría. |
+
+<p align="justify">
+La ruta <code>POST /api/v1/monitoring/measurements</code> admite, por ejemplo, el siguiente cuerpo en un entorno de prueba. La respuesta usa <code>measurementValue</code> como objeto, mientras que la solicitud entrega sus dos propiedades al nivel principal.
+</p>
+
+```json
+{"deviceId":"33333333-3333-4333-8333-333333333333","variableType":"TEMPERATURE_C","value":26.4,"unit":"C","measuredAt":"2026-11-29T12:00:00Z"}
+```
+
+```json
+{"measurementId":"66666666-6666-4666-8666-666666666666","deviceId":"33333333-3333-4333-8333-333333333333","buildingId":"11111111-1111-4111-8111-111111111111","zoneId":"22222222-2222-4222-8222-222222222222","variableType":"TEMPERATURE_C","measurementValue":{"value":26.4,"unit":"C"},"measuredAt":"2026-11-29T12:00:00Z","recordedAt":"2026-11-29T12:00:01Z","riskDetectionIds":[],"generatedAlertIds":[],"generatedIncidentIds":[]}
+```
+
+<p align="justify">
+Una respuesta 201 como la del ejemplo representa una lectura persistida que no generó eventos. Las consultas de vigencia e historial devuelven un arreglo con el mismo núcleo del recurso, sin las tres listas de IDs resultantes. Una consulta de historial con datos puede omitir de su intervalo las lecturas recientes o puede incluir lecturas que ya no son vigentes. El importador y el registro REST son entradas distintas hacia Monitoring. El worker de ThingSpeak se habilita por configuración, asocia el canal con un dispositivo y mapea los campos a <code>GAS_ADC</code>, <code>TEMPERATURE_C</code>, <code>WIFI_RSSI</code>, <code>ALERT_FLAG</code>, <code>MOTION</code> y <code>HUMIDITY</code>. El gas se conserva en ADC. El RSSI de ThingSpeak y el estado de heartbeat en Connectivity Management representan observaciones diferentes.
+</p>
+
+| Commit de referencia | Cobertura |
+|---|---|
+| [`ec9c00a`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/ec9c00a) | Configuración OpenAPI/Swagger de la base del servicio. |
+| [`5274658`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/5274658) | Habilitación de OpenAPI en producción en la historia de desarrollo anterior. |
+| [`2936827`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/2936827) | Operación pública opcional de consulta de telemetría. |
+| [`8b8f4b6`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/8b8f4b6) | Activación en configuración del importador de Monitoring. |
+| [`251f53b`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/251f53b) | Validación de la sustitución de perfiles de Monitoring en la base de Sprint 2. |
+
+<p align="justify">
+La interacción de solo lectura en el Swagger desplegado devolvió 401 para <code>GET /api/v1/buildings</code> sin autenticación y 404 para <code>GET /api/v1/prototype/telemetry/latest</code> con la opción de demostración deshabilitada. Las respuestas fueron emitidas por el servidor. La ejecución de muestra con datos de una organización y la comprobación de la importación requieren un entorno autorizado con registros de prueba.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-authorization.png" alt="Swagger muestra un 401 para el listado de edificaciones sin sesión" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 295. Solicitud de consulta de edificaciones en Swagger y respuesta 401 al omitir la autenticación.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-prototype.png" alt="Swagger muestra un 404 porque la telemetría pública está deshabilitada" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 296. Consulta pública del prototipo en Swagger y respuesta 404 del despliegue de referencia.</strong>
+</p>
+
+<!--
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-monitoring-sample.png" alt="Swagger muestra una respuesta 200 con una lectura sintética persistida y su marca temporal" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 297. Consulta de historial de un dispositivo de muestra en Monitoring con datos persistidos.</strong>
+</p>
+-->
+
 ## 6.3. Validation Interviews
 
 ### 6.3.1. Diseño de Entrevistas
