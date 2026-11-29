@@ -13797,6 +13797,24 @@ La planificación del Sprint 3 parte del alcance acordado para TB2 y de las hist
 La propuesta de capacidad prioriza el recorrido operativo y su verificación. La documentación transversal, los productos audiovisuales y las tareas de gestión se estiman en horas en el Sprint Backlog. El valor de 45 Story Points expresa el tamaño planificado de las historias seleccionadas. Los criterios de demostración y aceptación se aplican a los resultados que el equipo pueda reproducir al cierre.
 </p>
 
+#### 6.2.3.2. Aspect Leaders and Collaborators
+
+<p align="justify">
+La Leadership-and-Collaboration Matrix (LACX) establece el liderazgo y la colaboración previstos para TB2. La aplicación web agrupa el rediseño, la navegación y la accesibilidad. El aspecto de Landing Page comprende la comunicación del producto y la incorporación de los videos. Los servicios, el firmware, las pruebas y el despliegue se coordinan alrededor del recorrido de telemetría. La validación académica y el cierre comprenden las entrevistas, el informe, la inspección heurística y la exposición.
+</p>
+
+| Team Member (Last Name, First Name) | GitHub Username | Web & UX/UI | Landing Page & About-the-Product | Backend Web Services | Embedded & IoT | Testing & Deployment | Validación e informe | Gestión del Sprint | Comunicación y cierre |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Aliaga Urbina, Wilder Gonzalo | `gonzalo1905` | **L** | **L** | C | — | C | C | — | C |
+| Nanfuñay Liza, Pedro Jesús | `PedroJ18` | — | — | C | — | C | C | C | **L** |
+| Sánchez Guevara, Iván Fernando | `DonFernando1` | C | C | C | — | — | **L** | C | C |
+| Chacaliaza Minaya, Eduardo Fabian | `educmz` | C | C | C | **L** | **L** | C | — | C |
+| Quispe Barzola, Fabricio Fabian | `BrooklynKarmis` | C | C | **L** | C | C | C | **L** | C |
+
+<p align="justify">
+<strong>L</strong> indica liderazgo, <strong>C</strong> colaboración y <strong>—</strong> ausencia de una asignación principal en el aspecto. Para los servicios REST, el liderazgo de TB2 se aplica a la verificación del contrato y a la documentación OpenAPI. Eduardo coordina la integración y sus pruebas. Fernando lidera la consolidación de entrevistas y del informe, con Fabricio a cargo de la evaluación heurística y Student Outcome. Pedro coordina la exposición y el cierre, mientras Fabricio conduce la preparación del About-the-Team y Gonzalo prepara el About-the-Product y su incorporación al sitio. La asignación individual se registra en los Work-items.
+</p>
+
 ## 6.3. Validation Interviews
 
 ### 6.3.1. Diseño de Entrevistas
