@@ -13970,15 +13970,17 @@ La interacción de solo lectura en el Swagger desplegado devolvió 401 para <cod
   <strong>Figura 296. Consulta pública del prototipo en Swagger y respuesta 404 del despliegue de referencia.</strong>
 </p>
 
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-monitoring-sample.png" alt="Swagger muestra una respuesta 200 con una lectura sintética persistida y su marca temporal" width="80%">
+<p align="justify">
+El 29 de noviembre de 2026 se ejecutó en Swagger la consulta autenticada <code>GET /api/v1/monitoring/devices/{deviceId}/measurements/history?limit=5</code> para el dispositivo ESP32 del inventario. Monitoring devolvió HTTP 200 con cinco mediciones almacenadas. La figura 297 muestra el registro <code>ALERT_FLAG</code> con <code>value=1</code>, <code>unit=BOOLEAN</code> y <code>measuredAt=2026-11-24T19:58:06+00:00</code>. La marca temporal corresponde a la medición registrada.
 </p>
 
 <p align="center">
-  <strong>Figura 297. Consulta de historial de un dispositivo de muestra en Monitoring con datos persistidos.</strong>
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-monitoring-sample.png" alt="Swagger con la solicitud GET de historial del ESP32, HTTP 200 y valor, unidad y marca temporal en el cuerpo JSON" width="80%">
 </p>
--->
+
+<p align="center">
+  <strong>Figura 297. Consulta autenticada de historial del ESP32 en Swagger con HTTP 200 y mediciones almacenadas en Monitoring.</strong>
+</p>
 
 <p align="justify">
 Las capturas desde la figura 298 hasta la figura 302 reúnen ejecuciones recuperadas de Swagger en Render y en el entorno local. Su procedencia es histórica y las consultas de TB2 registradas arriba corresponden a la revisión de solo lectura. En Building Management, el GET consulta las zonas de una edificación con <code>administrativeStatus=active</code>, <code>page=0</code> y <code>size=20</code>. El POST registra una zona con código, nombre, descripción y piso. Su respuesta muestra la edificación con la zona incorporada.
