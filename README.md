@@ -14948,11 +14948,33 @@ Para TB2 se recomienda completar las entrevistas de validación con representant
 
 # Video About-the-Team
 
+## Video About-the-Team — AV2
+
 En esta sección se presenta el video about the team, donde se detalla las responsabilidades, actividades y opiniones en relación al proceso y flujo de trabajo seguido en ResQ.
 
 ![AboutTheTeam-ResQ](assets/images/chapter-06-product-implementation-validation-deployment/AboutTheTeam_ResQ.png)
 
 Enlace: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe/IQB0Prdx0pc5Qq9Dd8_J3Pz2ATS9W7iyP6yfW8s0hcLBZrg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3qeqYz](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe/IQB0Prdx0pc5Qq9Dd8_J3Pz2ATS9W7iyP6yfW8s0hcLBZrg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3qeqYz)
+
+## Video About-the-Team — TB2
+
+<p align="justify">
+La retrospectiva de SecurityBear recorre la evolución de ResQ desde el descubrimiento de necesidades y el diseño de la solución hasta la implementación y revisión del prototipo. El Sprint 1 consolidó la propuesta digital, las vistas iniciales y los primeros servicios. En el Sprint 2, el equipo relacionó el procesamiento local del ESP32 con la consulta en la aplicación y documentó los flujos de alertas, incidentes y monitoreo. En el Sprint 3, la organización del trabajo se orientó a verificar condiciones de uso, integración de telemetría y comunicación del producto.
+</p>
+
+<p align="justify">
+La distribución de responsabilidades muestra cómo los integrantes se complementan en interfaz, servicios, firmware y validación. Los artefactos de Scrum y las revisiones técnicas permiten explicar las decisiones sobre la integración, la accesibilidad y la representación de los datos. Esta retrospectiva se vincula con Student Outcome 5 mediante los aportes individuales y la coordinación que sustenta el objetivo común de TB2.
+</p>
+
+<!--
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/team-sprint3/about-the-team-tb2.png" alt="Cuadro representativo del video About-the-Team de TB2" width="80%">
+</p>
+
+<p align="center">
+  <strong>Figura 420. Video About-the-Team del equipo SecurityBear para TB2 – Release Review.</strong>
+</p>
+-->
 
 # Bibliografía
 
