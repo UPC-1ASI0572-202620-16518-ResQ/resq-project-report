@@ -7757,6 +7757,10 @@ Building es la raíz y contiene cero o más zonas, cada una perteneciente a una 
 
 ### 4.2.5. Bounded Context: Device Management
 
+<p align="justify">
+<strong>Implementación vigente del Sprint 3.</strong> El agregado Device contiene OrganizationId, DeviceCode, Name, Description, Specifications, Assignment, ExternalReference, AdministrativeStatus, Capabilities, CreatedAt, UpdatedAt y Version. DeviceCapability representa las capacidades del nodo; el registro inicia en estado Inactive y la reasignación y sustitución de capacidades exigen que el dispositivo esté inactivo. El controlador DevicesManagementController expone la gestión administrativa; esta no equivale a controlar físicamente actuadores.
+</p>
+
 #### 4.2.5.1. Domain Layer
 
 **Aggregates**
@@ -8088,7 +8092,7 @@ El repositorio no publica un método de eliminación física del agregado. Las c
 ### 4.2.6. Bounded Context: Monitoring
 
 <p align="justify">
-<strong>Implementación vigente del Sprint 3.</strong> Monitoring incorpora ThingSpeakFeedClient, ThingSpeakImportWorker, ThingSpeakOptions, ThingSpeakMeasurementMapper y ThingSpeakHeartbeatPolicy en Infrastructure. El importador opcional consulta por HTTPS el canal de ThingSpeak, transforma las seis variables (GAS_ADC/ADC, TEMPERATURE_C/C, WIFI_RSSI/DBM, ALERT_FLAG/BOOLEAN, MOTION/BOOLEAN y HUMIDITY/PERCENT) y utiliza RecordMeasurementCommand para registrar las mediciones mediante EF Core y MySQL. El valor MQ-2 no se interpreta como ppm calibradas. Las publicaciones nuevas y recientes pueden registrar heartbeats mediante la fachada de Connectivity. ZoneMonitoringProfilesController permite consultar y sustituir las reglas por zona después de validar todas las reglas entrantes. El flujo de integración del Sprint 3 utiliza el ESP32 y el broker administrado por ThingSpeak; InfluxDB, PostgreSQL y el buffer SQLite del diseño inicial no corresponden a la persistencia implementada en este flujo.
+<strong>Implementación vigente del Sprint 3.</strong> Monitoring incorpora ThingSpeakFeedClient, ThingSpeakImportWorker, ThingSpeakOptions, ThingSpeakMeasurementMapper y ThingSpeakHeartbeatPolicy en Infrastructure. El importador opcional consulta por HTTPS el canal de ThingSpeak, transforma las seis variables (GAS_ADC/ADC, TEMPERATURE_C/C, WIFI_RSSI/DBM, ALERT_FLAG/BOOLEAN, MOTION/BOOLEAN y HUMIDITY/PERCENT) y utiliza RecordMeasurementCommand para registrar las mediciones mediante EF Core y MySQL. El valor MQ-2 no se interpreta como ppm calibradas. Las publicaciones nuevas y recientes pueden registrar heartbeats mediante la fachada de Connectivity. ZoneMonitoringProfilesController permite consultar y sustituir las reglas por zona después de validar todas las reglas entrantes. El flujo implementado en main utiliza el ESP32 y el canal ThingSpeak mediante ThingSpeak.writeFields; el broker MQTT administrado por ThingSpeak corresponde al diseño de integración. El importador requiere habilitación explícita y asociación de organización y dispositivo; evita duplicados por organización, dispositivo, variable y fecha de medición. InfluxDB, PostgreSQL y el buffer SQLite del diseño inicial no corresponden a la persistencia implementada en este flujo.
 </p>
 
 <p align="justify">
@@ -9295,6 +9299,10 @@ Estos conceptos continúan perteneciendo a sus respectivos Bounded Contexts.
 ### 4.2.7. Bounded Context: User
 
 <p align="justify">
+<strong>Implementación vigente del Sprint 3.</strong> El contexto se implementa en el módulo Profiles mediante el agregado UserProfile, cuyo Id entero coincide con el identificador IAM. FullName, ContactInformation y UserPreferences representan sus valores asociados. UpdateContactInfo admite actualizaciones parciales y valida formato y longitud del correo y longitud del teléfono. UserProfilesController expone el acceso REST al perfil.
+</p>
+
+<p align="justify">
 El Bounded Context User es responsable de gestionar la información del perfil personal, los datos de contacto y las preferencias de las personas que interactúan con la plataforma ResQ, ya sean administradores de edificaciones, responsables de seguridad, facility managers o usuarios integradores.
 </p>
 
@@ -10150,6 +10158,10 @@ El diseño de la base de datos para el <strong>Connectivity Management Bounded C
      * `signal_strength`: Intensidad de la señal de red reportada.
 
 ### 4.2.10. Bounded Context: Subscriptions
+
+<p align="justify">
+<strong>Implementación vigente del Sprint 3.</strong> El agregado Subscription contiene SubscriptionId, OrganizationId, Status, StartDate y EndDate. Create valida la organización y el intervalo de vigencia; IsActive combina estado y fechas. Cancel y Expire requieren estado activo, y Renew requiere estado expirado y una nueva fecha futura. SubscriptionsController expone las operaciones REST del contexto. Estas operaciones no demuestran una integración de cobros externos.
+</p>
 
 El Bounded Context Subscriptions es responsable de gestionar el ciclo de vida de las suscripciones asociadas a las organizaciones que utilizan ResQ. Su principal propósito es mantener el estado de vigencia de una suscripción y proporcionar las operaciones necesarias para crearla, consultarla, cancelarla, expirar su vigencia y renovarla.
 
@@ -12186,6 +12198,42 @@ Asimismo, el diseño considera la separación funcional entre dispositivos de en
 
 </p>
 
+### Implementación del dispositivo — Sprint 3
+
+<p align="justify">
+El firmware de ResQ se organiza en módulos C++ bajo <code>sketch/</code>. <code>sketch.ino</code> instancia ResQMonitorDevice con la ruta 3 (sensores reales y alarma), que coordina adquisición, evaluación local, interfaz y publicación. GasDetector, TemperatureSensor, MotionDetector, StatusLed, AlarmBuzzer, OledStatusDisplay, PushButton, DemoController, WiFiConnection y ThingSpeakPublisher separan las responsabilidades del dispositivo. La configuración de pines y tiempos se encuentra en sketch.ino y ResQConfig.h. El circuito gráfico de Sprint 1 se conserva como antecedente conceptual, no como plano actualizado del montaje.
+</p>
+
+| Elemento | GPIO configurado en firmware |
+|---|---|
+| MQ-2 (ADC) | 34 |
+| DHT22 | 4 |
+| PIR | 33 |
+| LED verde | 23 |
+| LED rojo | 22 |
+| LED amarillo | 25 |
+| LED integrado | 2 |
+| Buzzer | 27 |
+| Botón BOOT | 0 |
+| OLED I²C SDA / SCL | 21 / 19 (dirección 0x3C) |
+
+<p align="justify">
+ResQConfig establece lectura cada 2 s, actualización de salidas cada 20 ms, interfaz cada 250 ms y publicación programada cada 20 s. Los umbrales demostrativos de gas son 1400 ADC (precaución) y 2500 ADC (peligro), con histéresis de 120 ADC; temperatura 40/50 °C y humedad 90/95 %. Estas constantes no equivalen a umbrales de seguridad certificados ni a ppm calibradas. El firmware contempla estados de calentamiento, normalidad, precaución, peligro y error de sensor, y utiliza modos de demostración de gas, temperatura, humedad y movimiento que atraviesan el mismo evaluador y publicador. Los botones y la consola permiten la interacción local; las alarmas no requieren conexión a Internet. La correspondencia entre GPIO, cableado físico y comportamiento de pantalla se comprueba durante las pruebas del prototipo.
+</p>
+
+| Campo ThingSpeak | Medición |
+|---|---|
+| 1 | Gas MQ-2 (ADC crudo) |
+| 2 | Temperatura (°C) |
+| 3 | RSSI Wi-Fi (dBm) |
+| 4 | Indicador de alarma (0/1) |
+| 5 | Movimiento (0/1) |
+| 6 | Humedad relativa (%) |
+
+<p align="justify">
+SafetyStatusRecord agrupa las mediciones y ThingSpeakPublisher omite muestras con temperatura o humedad inválidas. En main, la biblioteca ThingSpeak publica con writeFields y la clave de escritura; el backend recupera el canal 3577021 por HTTPS. El diseño MQTT/TLS preserva estos seis campos. No se acredita HMAC ni MQTT en el publicador revisado. Los motores y la etapa MOSFET del esquema inicial no forman parte del mapa de pines de este firmware.
+</p>
+
 ### MVP Device Prototype
 
 <p align="justify">
@@ -12401,7 +12449,7 @@ Asimismo, Connectivity Management permitirá supervisar la disponibilidad y comu
 
 <p align="justify">
 
-Para los servicios Edge, la arquitectura del proyecto considera Python, Flask, Peewee ORM y SQLite, con la posibilidad de aplicar mecanismos de almacenamiento temporal y sincronización posterior mediante el patrón store-and-forward. Sin embargo, estas capacidades forman parte del diseño arquitectónico proyectado y requieren implementación y validación antes de considerarse disponibles en el prototipo. De igual manera, la comunicación entre el ESP32 y los servicios Edge deberá definirse y comprobarse mediante protocolos y contratos concretos.
+El procesamiento Edge del Sprint 3 reside en el firmware C++ del ESP32. La integración utiliza el canal ThingSpeak y el importador HTTPS del backend; el transporte MQTT/TLS forma parte del diseño de evolución. No se requiere un servicio Flask independiente, una base SQLite ni un gateway Raspberry Pi para el flujo actual. No se presupone almacenamiento persistente local ni reenvío garantizado.
 
 </p>
 
@@ -12518,7 +12566,7 @@ La Landing Page se encuentra en el repositorio <code>resq-landing-page</code> y 
 **Despliegue de Web Application:**
 
 <p align="justify">
-La Frontend Web Application se encuentra en el repositorio <code>resq-frontend</code>. Su archivo <code>wrangler.jsonc</code> configura la distribución de los archivos estáticos compilados mediante Cloudflare Workers, incluyendo el tratamiento de rutas como Single Page Application. Aunque el despliegue público está disponible, la configuración vigente conserva adaptadores simulados para los Bounded Contexts; por ello, su publicación no demuestra una integración completa con el Backend.
+La Frontend Web Application se encuentra en el repositorio <code>resq-frontend</code>. Su archivo <code>wrangler.jsonc</code> configura la distribución de los archivos estáticos compilados mediante Cloudflare Workers, incluyendo el tratamiento de rutas como Single Page Application. La configuración de producción define la URL base <code>https://resq-api-79xy.onrender.com</code> mediante <code>src/environments/api-origin.ts</code>. En <code>app.config.ts</code> se registran los diez adaptadores HTTP reales de los Bounded Contexts y el interceptor de autenticación. Wrangler distribuye <code>dist/resq-frontend/browser</code> con resolución de rutas SPA. La configuración del repositorio no demuestra por sí sola que la versión publicada corresponda al último commit ni que todas las operaciones estén validadas.
 </p>
 
 **Despliegue de Web Services:**
@@ -12539,6 +12587,25 @@ La persistencia del Backend se mantiene separada del contenedor de la aplicació
 | <code>DevelopmentSettings__OrganizationId</code> | Identificador de organización utilizado por la configuración actual del Backend |
 | <code>TokenSettings__Secret</code> | Clave utilizada para la generación y validación de tokens JWT |
 
+**Configuración de integración IoT:**
+
+| Variable del backend | Propósito / configuración predeterminada |
+|---|---|
+| <code>ThingSpeak__Enabled</code> | Habilita el importador; deshabilitado por defecto. |
+| <code>ThingSpeak__ChannelId</code> | Canal 3577021. |
+| <code>ThingSpeak__ReadApiKey</code> | Credencial de lectura, almacenada como secreto del servidor. |
+| <code>ThingSpeak__OrganizationId</code> | Organización asociada al dispositivo. |
+| <code>ThingSpeak__DeviceId</code> | Dispositivo registrado asociado al canal. |
+| <code>ThingSpeak__PollIntervalSeconds</code> | Intervalo predeterminado de 30 segundos. |
+| <code>ThingSpeak__FetchCount</code> | 10 entradas por consulta por defecto. |
+| <code>ThingSpeak__RequestTimeoutSeconds</code> | 15 segundos por defecto. |
+| <code>ThingSpeak__ImportHistorical</code> | Importación histórica deshabilitada por defecto. |
+| <code>ThingSpeak__PublicDemoEnabled</code> | Exposición pública de demostración deshabilitada por defecto. |
+
+<p align="justify">
+El importador requiere identificadores de organización y dispositivo válidos y una configuración de acceso al canal. En el ESP32, la configuración de Arduino IDE selecciona DOIT ESP32 DEVKIT V1; las credenciales Wi-Fi y de escritura se mantienen en <code>secrets.h</code> a partir de <code>secrets.example.h</code>. La rama main revisada utiliza <code>ThingSpeak.writeFields</code>; MQTT/TLS mediante <code>mqtt3.thingspeak.com:8883</code> corresponde al diseño de integración, no a una implementación verificada en esa rama.
+</p>
+
 **Deployment Diagram — C4 Model:**
 
 ![DeploymentDiagramC4](./assets/images/chapter-06-product-implementation-validation-deployment/DeploymentDiagramC4.png)
@@ -12548,7 +12615,7 @@ La persistencia del Backend se mantiene separada del contenedor de la aplicació
 </p>
 
 <p align="justify">
-El diagrama representa a GitHub como origen del código, GitHub Pages y Cloudflare como plataformas de publicación de los productos web, Render como entorno del contenedor del Backend y Aiven como servicio de persistencia. La comunicación prevista entre la Frontend Web Application y los Web Services se realiza mediante HTTPS; su integración funcional completa permanece pendiente de validación.
+El diagrama representa a GitHub como origen del código, GitHub Pages y Cloudflare como plataformas de publicación de los productos web, Render como entorno del contenedor del Backend y Aiven como servicio de persistencia. La figura conserva la representación de alojamiento de los productos web y backend. La configuración vigente utiliza HTTPS entre la aplicación web y los Web Services y añade la integración externa ThingSpeak descrita en esta sección y en la Figura 61. La correspondencia entre los commits y los despliegues efectivos se acredita mediante las evidencias de despliegue.
 </p>
 
 ## 6.2. Landing Page, Services & Applications Implementation
