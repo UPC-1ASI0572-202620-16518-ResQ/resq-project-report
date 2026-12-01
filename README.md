@@ -13718,6 +13718,69 @@ Los registros reflejan especialización por producto: Frontend fue desarrollado 
 
 ### 6.2.3. Sprint 3
 
+#### 6.2.3.5. Testing Suite Evidence for Sprint Review.
+
+Durante el Sprint 3 se ejecutaron las suites de pruebas automatizadas del Backend, la Frontend Web Application y el firmware del dispositivo IoT de ResQ. Las pruebas se realizaron el 1 de diciembre de 2026 sobre los repositorios actualizados de la rama `main`, en un entorno local de desarrollo. Se evaluaron los comportamientos de los componentes de software, la persistencia de datos y la lógica de monitoreo y señalización del dispositivo.
+
+**Backend Web Services**
+
+Las pruebas del Backend se ejecutaron con .NET 10 y xUnit, mediante el proyecto `ResQ.API.Tests`. La suite comprende pruebas de regresión, integración y persistencia relacionadas con la gestión de edificaciones e incidentes, la detección de riesgos, los heartbeats de ThingSpeak, los perfiles de monitoreo y el manejo de excepciones.
+
+En la primera ejecución se aprobaron 42 de los 53 casos y se omitieron 11 debido a que las pruebas de persistencia requerían una instancia MySQL. Para completar la evaluación se habilitó una instancia local y aislada de MySQL 8.4 mediante Docker, configurada a través de la variable de entorno `RESQ_TEST_MYSQL`. La ejecución definitiva se realizó con el siguiente comando:
+
+```powershell
+dotnet test ResQ-Backend.sln -c Release
+```
+
+Se aprobaron los 53 casos de prueba, sin errores ni omisiones, en 41.4 segundos. Se registraron dos advertencias de compilación asociadas a una referencia de paquete, las cuales no impidieron la ejecución.
+
+**Evidencia de ejecución del Backend.**
+
+![Resultados de las pruebas automatizadas del Backend](assets/images/chapter-06-product-implementation-validation-deployment/testing-sprint3/backend-testing-sprint3.png)
+
+**Frontend Web Application**
+
+La suite de la aplicación web se ejecutó con Angular y Vitest 4.1.12. Se evaluaron 14 archivos de pruebas que comprenden el registro de dispositivos ESP32, los modelos de dominio, la gestión de edificaciones y espacios, los servicios de almacenamiento de planos, la presentación de mediciones, el dashboard, la analítica, los incidentes y el manejo de errores HTTP.
+
+```powershell
+npm test -- --watch=false
+```
+
+La ejecución finalizó con 86 casos aprobados de un total de 86, distribuidos en 14 archivos, sin errores ni omisiones. El tiempo total reportado fue de 8.56 segundos.
+
+**Evidencia de ejecución del Frontend.**
+
+![Resultados de las pruebas automatizadas del Frontend](assets/images/chapter-06-product-implementation-validation-deployment/testing-sprint3/frontend-testing-sprint3.png)
+
+**Firmware del dispositivo IoT**
+
+Las pruebas del firmware se ejecutaron en un contenedor Docker con GCC 14.4.0 y el estándar C++17. Se utilizaron las implementaciones simuladas disponibles en `tests/fakes` para evaluar la lógica del dispositivo sin depender de la conexión física del ESP32.
+
+La suite `tests/telemetry.cpp` verifica la selección del transporte, los seis campos de telemetría, la procedencia de las mediciones, el tratamiento de muestras inválidas, las condiciones de MQTT/TLS y la reconexión. La suite `tests/display.cpp` verifica la navegación OLED, las alertas persistentes y simultáneas, las salidas GPIO, los gestos del botón BOOT, la operación sin conectividad y en modo DEMO, los reintentos Wi-Fi y el diagnóstico de eventos.
+
+Durante la compilación inicial de la segunda suite se identificó un posible truncamiento del texto correspondiente al tiempo transcurrido desde el último envío. Se corrigió el formato en `ResQMonitorDevice.cpp`, conservando el límite de caracteres de la pantalla OLED, mediante el commit [51d9049](https://github.com/educmz/resq-firmware/commit/51d90495c38900dc173563ffcc7c534eb034a305). Posteriormente se ejecutaron ambas suites con las opciones de compilación estricta:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic -I tests/fakes -I sketch tests/telemetry.cpp -o /tmp/resq-telemetry-test && /tmp/resq-telemetry-test
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic -I tests/fakes -I sketch tests/display.cpp sketch/ResQMonitorDevice.cpp -o /tmp/resq-display-test && /tmp/resq-display-test
+```
+
+Ambas suites finalizaron con el resultado `PASS`, sin advertencias ni errores de compilación.
+
+**Evidencia de ejecución del Firmware.**
+
+![Resultados de las suites de telemetría y pantalla OLED](assets/images/chapter-06-product-implementation-validation-deployment/testing-sprint3/firmware-testing-sprint3.png)
+
+**Consolidado de resultados**
+
+| Producto | Framework / entorno | Total | Aprobadas | Fallidas | Omitidas | Duración |
+|---|---|---:|---:|---:|---:|---|
+| Backend | xUnit / .NET 10 / MySQL 8.4 | 53 casos | 53 | 0 | 0 | 41.4 s |
+| Frontend | Angular / Vitest 4.1.12 | 86 casos | 86 | 0 | 0 | 8.56 s |
+| Firmware | GCC 14.4.0 / C++17 | 2 suites | 2 | 0 | 0 | No registrada |
+
+Los resultados muestran que los 139 casos automatizados de Backend y Frontend, así como las dos suites del firmware, finalizaron satisfactoriamente. La aprobación corresponde a los escenarios evaluados y no representa una medición de cobertura de código. Las pruebas del firmware mediante componentes simulados validan la lógica de software, mientras que la validación eléctrica del prototipo y la comunicación extremo a extremo con los servicios desplegados corresponden a las pruebas funcionales y de integración del dispositivo IoT.
+
 #### 6.2.3.8. Software Deployment Evidence for Sprint Review.
 
 <p align="justify">
