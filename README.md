@@ -13781,6 +13781,28 @@ Ambas suites finalizaron con el resultado `PASS`, sin advertencias ni errores de
 
 Los resultados muestran que los 139 casos automatizados de Backend y Frontend, así como las dos suites del firmware, finalizaron satisfactoriamente. La aprobación corresponde a los escenarios evaluados y no representa una medición de cobertura de código. Las pruebas del firmware mediante componentes simulados validan la lógica de software, mientras que la validación eléctrica del prototipo y la comunicación extremo a extremo con los servicios desplegados corresponden a las pruebas funcionales y de integración del dispositivo IoT.
 
+#### 6.2.3.6. Execution Evidence for Sprint Review
+
+<p align="justify">
+La revisión de ejecución del Sprint 3 de ResQ comprende dos recorridos complementarios: la interacción con la aplicación web y la integración del dispositivo IoT con los servicios de telemetría y monitoreo. Ambos recorridos se relacionan con el alcance funcional del producto y permiten distinguir la operación de la interfaz web del procesamiento local realizado por el nodo ESP32.
+</p>
+
+##### Video de ejecución de la aplicación web
+
+<p align="justify">
+El recorrido de ejecución de la aplicación web abarca el acceso al sistema, la consulta del dashboard, la gestión de edificaciones, espacios y dispositivos, el monitoreo ambiental y la consulta de alertas, incidentes e indicadores analíticos. La demostración se orienta a las funcionalidades disponibles para el usuario y a la interacción de la interfaz con los servicios del Backend.
+</p>
+
+**Video de ejecución web**
+
+##### Video de integración IoT
+
+<p align="justify">
+El recorrido de integración IoT abarca el prototipo físico basado en ESP32, la adquisición de mediciones mediante los sensores MQ-2, DHT22 y PIR, la visualización en la pantalla OLED y la señalización local mediante LEDs y buzzer. La ruta de telemetría comprende la publicación en ThingSpeak, la consulta de los servicios REST del Backend y la presentación de los datos en la aplicación web. Los valores de gas se expresan en unidades ADC y los escenarios DEMO se distinguen de las lecturas reales del dispositivo.
+</p>
+
+**Video de integración IoT**
+
 #### 6.2.3.8. Software Deployment Evidence for Sprint Review.
 
 <p align="justify">
