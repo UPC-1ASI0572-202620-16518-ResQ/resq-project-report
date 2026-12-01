@@ -4129,7 +4129,7 @@ El diagrama de contexto representa a ResQ como un único sistema de software y m
 #### 4.1.3.3. Software Architecture Container Level Diagrams
 
 <p align="justify">
-El diagrama de contenedores descompone ResQ en sus unidades desplegables, agrupadas por capa y ordenadas de arriba hacia abajo: los usuarios acceden por la Capa de Presentación, que consume la Capa de Servicios Cloud. Esta distribuye reglas hacia la Capa Edge, que se comunica por MQTT con la Capa de Dispositivos. Para que el orden por capas sea legible, el diagrama muestra cada relación una sola vez, en el sentido de quien la inicia; los flujos de retorno (sincronización desde el Edge, telemetría hacia el broker) se detallan en la vista dinámica y en el diagrama de secuencia.
+El diagrama de contenedores organiza la arquitectura de ResQ en cuatro capas funcionales: Presentación, Servicios Cloud, Edge y Dispositivos. La aplicación web responsive consume los servicios REST de la API desarrollada en ASP.NET Core, que utiliza MySQL para persistir la información operacional y las mediciones históricas. El procesamiento Edge se ejecuta localmente en el firmware del ESP32, que adquiere mediciones, evalúa condiciones ambientales y activa los indicadores y alarmas del prototipo. El firmware publica la telemetría mediante Wi-Fi en ThingSpeak, plataforma externa que el importador integrado en el backend consulta periódicamente mediante HTTPS. Las capas Edge y Dispositivos comparten el mismo equipo físico; no constituyen dos unidades de software desplegables independientes. El firmware no se conecta directamente a MySQL: el acceso a la base de datos corresponde al backend mediante su proveedor de conexión MySQL.
 </p>
 
 ![ResQ Container Diagram por capas](assets/images/chapter-04-solution-software-design/c4/resq-container-diagram.png)
@@ -4138,18 +4138,15 @@ El diagrama de contenedores descompone ResQ en sus unidades desplegables, agrupa
   <strong>Figura 58. ResQ Container Diagram organizado por capas.</strong>
 </p>
 
-| Capa | Contenedor | Tecnología | Responsabilidad |
+| Capa | Contenedor o elemento | Tecnología | Responsabilidad |
 |---|---|---|---|
-| 1. Presentación | ResQ Landing Page | Angular 22 · GitHub Pages | Presentar el problema, la propuesta de valor y los segmentos; dirigir a los usuarios hacia la aplicación. |
-| 1. Presentación | ResQ Web Application | Angular 22 · TypeScript · Cloudflare Workers | Gestionar edificaciones, zonas, dispositivos, alertas e incidentes. |
-| 1. Presentación | ResQ Mobile Application | Aplicación móvil | Recibir alertas, consultar el estado y confirmar respuestas desde cualquier lugar. |
-| 2. Servicios Cloud | ResQ Cloud RESTful API | ASP.NET Core (.NET 10) · Render | Exponer los Bounded Contexts IAM, Building, Device, Monitoring, Risk Detection, Alert & Response, Incident y Connectivity. |
-| 2. Servicios Cloud | ResQ Cloud Database | MySQL | Persistir la información estructurada y operacional. |
-| 2. Servicios Cloud | ResQ Time-Series Database | InfluxDB | Conservar el histórico de mediciones. |
-| 3. Edge | ResQ Edge Service | Python · Flask | Recibir mediciones, evaluar reglas locales y ejecutar respuestas sin depender de Cloud. |
-| 3. Edge | ResQ Edge Database | SQLite · Peewee ORM | Buffer store-and-forward, reglas replicadas y estado local de las respuestas. |
-| 3. Edge | ResQ MQTT Broker | Eclipse Mosquitto | Canal de telemetría, heartbeats y comandos entre nodos y Edge. |
-| 4. Dispositivos | ResQ Embedded Application | C++ · ESP32 DevKit V1 | Leer el sensor MQ-2 y controlar la OLED, los LEDs y el buzzer. |
+| 1. Presentación | ResQ Landing Page | Angular · GitHub Pages | Presentar el problema, la propuesta de valor y los segmentos; dirigir a los usuarios hacia la aplicación. |
+| 1. Presentación | ResQ Web Application | Angular · TypeScript · Cloudflare Workers | Gestionar edificaciones, zonas, dispositivos, monitoreo, riesgos, alertas e incidentes desde una interfaz responsive. |
+| 2. Servicios Cloud | ResQ Cloud RESTful API | ASP.NET Core (.NET 10) · Render | Exponer los servicios REST de los contextos de negocio e importar las mediciones de ThingSpeak mediante un worker integrado. |
+| 2. Servicios Cloud | ResQ Cloud Database | MySQL | Persistir la información estructurada, operacional y las mediciones históricas de la plataforma. |
+| 3. Edge | ResQ Edge Processing | Firmware C++ · ESP32 | Adquirir y evaluar mediciones localmente, controlar indicadores y alarmas, y publicar telemetría en ThingSpeak. |
+| 4. Dispositivos | Sensores y actuadores del prototipo | MQ-2 · DHT22 · PIR · OLED · LEDs · buzzer · BOOT | Medir las condiciones ambientales, detectar movimiento, señalizar estados y permitir la interacción local con el firmware. |
+| Sistema externo | ThingSpeak | Plataforma IoT · API REST | Recibir, almacenar y exponer las mediciones publicadas por el ESP32 para su consulta desde el backend. |
 
 ##### Container Dynamic Diagram: detección de un riesgo y notificación
 
