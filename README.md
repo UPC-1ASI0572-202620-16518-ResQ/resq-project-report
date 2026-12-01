@@ -14632,6 +14632,38 @@ En el Backend se completaron los Bounded Contexts Connectivity Management, Risk 
 Para TB2 se recomienda completar las entrevistas de validación con representantes de los dos segmentos objetivo y contrastar sus resultados con los hallazgos de la evaluación heurística, corregir los problemas de mayor severidad identificados en la interfaz, publicar una nueva versión de la Landing Page alineada con el estado actual del producto y ampliar las pruebas automatizadas hacia los flujos extremo a extremo entre el dispositivo, el Backend y la Frontend Web Application.
 </p>
 
+<p align="justify">
+Durante TB2, ResQ permitió consolidar los avances de las entregas anteriores mediante la integración progresiva de los productos digitales, los servicios backend y el prototipo IoT. La aplicación de Domain-Driven Design facilitó la organización de las funcionalidades y la evolución de los componentes de la solución.
+</p>
+
+<p align="justify">
+La construcción del prototipo físico basado en ESP32 permitió aplicar los conceptos de IoT y Edge Computing mediante la lectura de sensores, el procesamiento local y la señalización de condiciones de riesgo. Asimismo, el uso de ThingSpeak permitió avanzar en la comunicación entre el dispositivo y los servicios en la nube.
+</p>
+
+<p align="justify">
+Las pruebas técnicas, las entrevistas de validación y las evaluaciones heurísticas permitieron identificar oportunidades de mejora relacionadas con el funcionamiento y la experiencia de usuario. Sin embargo, todavía se requiere validar la solución en condiciones reales y comprobar el cumplimiento de los Business Goals definidos durante Lean UX.
+</p>
+
+<p align="justify">
+Finalmente, el desarrollo de ResQ permitió fortalecer los conocimientos técnicos y las habilidades de trabajo colaborativo del equipo. La distribución de responsabilidades, la planificación mediante Sprints y la resolución de dificultades durante la implementación contribuyeron al cumplimiento del Student Outcome 5.
+</p>
+
+<p align="justify">
+Se recomienda completar las pruebas de integración entre el dispositivo IoT, ThingSpeak, el backend y la aplicación web, verificando la transmisión de información y el comportamiento de la solución ante pérdidas de conectividad.
+</p>
+
+<p align="justify">
+Respecto al prototipo físico, se recomienda calibrar los sensores, evaluar la precisión de las mediciones y realizar pruebas de funcionamiento prolongado. También resulta importante fortalecer la arquitectura Edge y la seguridad de las comunicaciones antes de considerar su implementación en edificaciones reales.
+</p>
+
+<p align="justify">
+Se recomienda continuar mejorando la experiencia de usuario a partir de los resultados de las validaciones, avanzar en el desarrollo de la Mobile Application y realizar un piloto que permita evaluar los criterios de éxito establecidos durante Lean UX.
+</p>
+
+<p align="justify">
+Finalmente, se recomienda mantener buenas prácticas de desarrollo y mantenimiento, incluyendo pruebas automatizadas, copias de seguridad, control de versiones y actualización de la documentación técnica, con el propósito de facilitar la evolución y confiabilidad de ResQ.
+</p>
+
 <div style="page-break-before: always; break-before: page;"></div>
 
 # Video About-the-Team
