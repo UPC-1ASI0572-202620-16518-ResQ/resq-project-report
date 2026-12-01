@@ -13996,18 +13996,6 @@ Las correcciones se integraron en la rama <code>main</code> del Frontend y super
 Las evidencias de PF-02 y PF-08 permiten comparar el comportamiento inicial con el obtenido después de las correcciones. Las capturas y los registros originales se encuentran en <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/historical-defects">historical-defects</a>. El manifiesto de integridad comprende ambas etapas de la validación.
 </p>
 
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/historical-defects/pf-02-login-validation.png" alt="PF-02 histórica. Rechazo HTTP 401 sin mensaje en la interfaz antes de la corrección" width="85%">
-  <br>
-  <strong>Figura PF-02h. Defecto original: ausencia de retroalimentación tras el rechazo de credenciales.</strong>
-</p>
-
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/historical-defects/pf-08-alerts.png" alt="PF-08 histórica. Alerta Critical con textos secundarios Warning antes de la corrección" width="85%">
-  <br>
-  <strong>Figura PF-08h. Defecto original: contradicción entre severidad Critical y textos secundarios Warning.</strong>
-</p>
-
 **Análisis de resultados y limitaciones**
 
 <p align="justify">
