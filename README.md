@@ -4105,7 +4105,7 @@ La solución se organiza en <strong>cuatro capas</strong>, que todos los diagram
 #### 4.1.3.1. Software Architecture System Landscape Diagram
 
 <p align="justify">
-El System Landscape Diagram muestra el ecosistema de software en el que participa ResQ: la Landing Page, dirigida a visitantes; la plataforma ResQ, utilizada por los usuarios de la organización; y el servicio externo de notificaciones del que depende la entrega de alertas.
+El System Landscape Diagram muestra el ecosistema de software en el que participa ResQ: la Landing Page, dirigida a visitantes; la plataforma ResQ, utilizada por los usuarios de la organización; y ThingSpeak, plataforma externa de IoT que permite almacenar y consultar las mediciones ambientales publicadas por los dispositivos. Asimismo, se identifica el servicio externo de notificaciones como una integración proyectada dentro de la arquitectura de la solución.
 </p>
 
 ![ResQ Software Architecture System Landscape Diagram](assets/images/chapter-04-solution-software-design/resq-software-architecture-system-landscape-diagram.png)
