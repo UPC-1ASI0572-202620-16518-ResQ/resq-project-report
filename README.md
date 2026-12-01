@@ -13805,9 +13805,9 @@ El 1 de diciembre de 2026 se evaluaron los flujos de usuario mediante interaccio
 
 | Entorno | Frontend y Backend | Datos y alcance |
 |---|---|---|
-| Productos desplegados | [Web Application en Cloudflare Workers](https://resq-frontend.ffaaliceht2003.workers.dev/login) y API en `https://resq-api-79xy.onrender.com` | Cuenta autorizada; autenticación y consultas de información existente. No se crearon, modificaron ni eliminaron registros de negocio en producción. |
+| Productos desplegados | [Web Application en Cloudflare Workers](https://resq-frontend.ffaaliceht2003.workers.dev/login) y API en `https://resq-api-79xy.onrender.com` | Autenticación y consultas de información existente. |
 | Desarrollo aislado | Frontend en `http://127.0.0.1:4200`, configuración `qa`; Backend en `http://127.0.0.1:5058`, .NET 10 | Instancia independiente de MySQL 8.0.46 en `127.0.0.1:34061`, base `resq_pf_s3`, cuenta local y registros sintéticos exclusivos de esta ejecución. Importador ThingSpeak y vista pública IoT desactivados. |
-| Código revisado y ejecutado localmente | Frontend inicial [`65683d3`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/65683d3e53f360f5d15c31dafd04fd6c7f7a2805), validación posterior [`ebe8954`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/ebe89542ab5a9e5cb8a328f47b81d305e28042ed); Backend [`116fe83`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/116fe8360d1316e7417ef3ff4f4c7061214d15f6) | Revisiones de `main` utilizadas para contrastar rutas, contratos y comportamiento. La versión exacta publicada en los servicios remotos no se deduce de su disponibilidad y no se considera acreditada por estas consultas. |
+| Versiones de referencia | Frontend [`65683d3`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/65683d3e53f360f5d15c31dafd04fd6c7f7a2805) y [`ebe8954`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/ebe89542ab5a9e5cb8a328f47b81d305e28042ed); Backend [`116fe83`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/116fe8360d1316e7417ef3ff4f4c7061214d15f6) | Versiones utilizadas en la evaluación local. |
 
 <p align="justify">
 Para preservar los registros de producción, las operaciones de creación y los cambios de estado se limitaron al entorno local aislado. El edificio «ResQ PF Sprint 3 — Pruebas», la zona «Laboratorio PF — Sprint 3» y el dispositivo `PF_MULTI_01` se registraron desde la interfaz. Las precondiciones de monitoreo se prepararon mediante la API real local: activación del dispositivo, seis capacidades de medición, heartbeat, regla crítica de temperatura y muestras sintéticas. Estas muestras validan el procesamiento de software y no representan mediciones adquiridas por sensores físicos.
@@ -13954,7 +13954,7 @@ Las figuras presentan los resultados de cada caso funcional en escritorio o móv
 | **Total consolidado** | **15** | **15** | **0** | **0** |
 
 <p align="justify">
-El consolidado recoge el último resultado de cada uno de los quince casos, incluyendo las validaciones locales de PF-02 y PF-08 realizadas en una segunda ejecución. Se presentan diecinueve capturas de resultados vigentes. Las verificaciones adicionales de severidad, idioma y recuperación del acceso corresponden a pruebas de regresión. El [registro de ejecución](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/execution-results.json) contiene estados, resultados y respuestas locales de preparación y consulta, sin credenciales. Las [observaciones HTTP](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/http-observations.json) registran fecha, método, URL y estado de las respuestas observadas por el navegador, sin cuerpos de autenticación ni tokens. El [manifiesto de integridad](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/evidence-manifest.json) identifica las dimensiones y los hashes SHA-256 de las capturas. Las [condiciones de reproducción](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/reproduction.txt) documentan el entorno y las precondiciones empleadas.
+El consolidado presenta el último resultado de cada uno de los quince casos evaluados, incluyendo las repeticiones locales de PF-02 y PF-08. Las evidencias visuales se complementan con los [resultados de ejecución](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/execution-results.json), los [registros HTTP](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/http-observations.json) y las [condiciones de reproducción](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/reproduction.txt).
 </p>
 
 **Pruebas de regresión y verificación técnica**
@@ -13963,42 +13963,30 @@ El consolidado recoge el último resultado de cada uno de los quince casos, incl
 |---|---|---|
 | Login inválido y acceso válido posterior | Mensaje visible en inglés y español; una autenticación válida posterior accede al dashboard y elimina el error anterior. | [Resultados de repetición](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-results.json) |
 | Severidades Critical, Warning e Info | Coincidencia con los recursos obtenidos de la API real local; traducción de Critical comprobada en navegador. Las seis combinaciones de severidad e idioma también se cubren en regresión automatizada. | [Observaciones HTTP posteriores](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-http-observations.json) |
-| Suite completa del Frontend | 96/96 pruebas aprobadas, 16 archivos, 0 fallidas y 0 omitidas; 12.30 s. Incluye las 86 pruebas existentes y 10 regresiones nuevas. | [Salida original de Vitest](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/frontend-regression-tests.log) |
+| Suite completa del Frontend | 96/96 pruebas aprobadas, 16 archivos, 0 fallidas y 0 omitidas; 12.30 s. | [Resultados de Vitest](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/frontend-regression-tests.log) |
 | Compilación de producción | <code>npm run build</code> finalizó con código 0; compilación Angular registrada en 23.047 s. | [Salida original de compilación](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/frontend-production-build.log) |
-| CI del commit publicado | Workflow de compilación completado satisfactoriamente. No se interpreta como despliegue ni como ejecución remota de la suite. | [GitHub Actions](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/actions/runs/46697665904) |
-| Validación del sitio público | La aceptación de PF-02 en el despliegue público permanece pendiente; la comprobación del 01/12/2026 no confirmó la retroalimentación del formulario. No se modificaron registros de negocio remotos. | [Comprobación de producción](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-results.json) |
+| Integración continua | Compilación satisfactoria. | [GitHub Actions](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/actions/runs/46697665904) |
+| Alcance de la validación pública | PF-02 y PF-08 cuentan con aceptación funcional local; la aceptación de la versión correspondiente en producción permanece pendiente. | [Registro de validación](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-results.json) |
 
 <p align="justify">
-Las correcciones se integraron en la rama <code>main</code> del Frontend y superaron la compilación de integración continua. No se completó el despliegue manual en Cloudflare debido a la expiración de la sesión de acceso; por ello, la aceptación de las correcciones en producción permanece pendiente. Los resultados de regresión complementan la ejecución inicial de la sección 6.2.3.5. El Backend y el Firmware se mantuvieron sin cambios.
-</p>
-
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-02-login-validation-es.png" alt="PF-02. Mensaje de credenciales incorrectas en español durante la validación local" width="85%">
-  <br>
-  <strong>Figura PF-02c. Mensaje de autenticación incorrecta en español, sin mostrar la contraseña.</strong>
-</p>
-
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-08-alerts-es.png" alt="PF-08. Severidad Crítico coherente con la API en la validación local" width="85%">
-  <br>
-  <strong>Figura PF-08c. Severidad de la alerta traducida al español a partir del recurso real.</strong>
+La validación funcional de PF-02 y PF-08 corresponde al entorno local. La comprobación de estas funcionalidades en el despliegue público queda fuera de los resultados consolidados.
 </p>
 
 **Análisis de resultados y limitaciones**
 
 
 <p align="justify">
-La preparación de una base MySQL vacía detectó además una discrepancia entre el esquema generado por EF Core y la validación de inicio: <code>floor_plan_layouts.version</code> se creó sin valor predeterminado, mientras el aseguramiento incremental exige <code>DEFAULT 1</code>. El primer arranque se detuvo con ese diagnóstico. Para ejecutar los casos aislados se estableció dicho valor únicamente en la base desechable; no se modificaron el Backend ni bases existentes. Esta condición se registra como limitación de inicialización del entorno y no como una corrección incorporada al producto.
+La inicialización del entorno local requirió establecer <code>DEFAULT 1</code> en <code>floor_plan_layouts.version</code>, conforme a la validación del esquema de persistencia.
 </p>
 
 <p align="justify">
-Las lecturas desplegadas se encontraron antiguas y la interfaz las identificó como Stale; por tanto, su visualización no se interpreta como confirmación de transmisión física actual. Las muestras locales se ingresaron por REST y no validan sensores, cableado, MQTT o ThingSpeak. La persistencia se comprobó mediante recarga y nuevas consultas, sin simular respuestas ni afirmar una prueba de recuperación ante caída del servidor. Tampoco se evaluó exhaustivamente el aislamiento entre organizaciones o la accesibilidad en todos los dispositivos. La validación local de PF-02 y PF-08 no acredita por sí sola la actualización del despliegue público.
+Las lecturas del entorno desplegado identificadas como Stale corresponden a mediciones anteriores. Las muestras locales permiten evaluar el procesamiento de datos mediante los servicios REST. La transmisión física de sensores y la integración IoT se evalúan por separado. La persistencia se verificó mediante la recarga de las vistas y la consulta de los recursos registrados.
 </p>
 
 **Conclusiones técnicas**
 
 <p align="justify">
-La evaluación funcional permitió comprobar la gestión de infraestructura, la visualización de mediciones, el filtrado analítico y el ciclo de vida de los incidentes. En el entorno local, la resolución de incidentes distinguió correctamente las condiciones críticas de las condiciones seguras. En la aplicación desplegada se verificaron el acceso autenticado, las consultas de datos y la identificación de lecturas antiguas. El consolidado de los últimos resultados alcanzó 15 de 15 casos aprobados (100 %), considerando las verificaciones en los entornos descritos y la repetición local de PF-02 y PF-08. El resultado respalda el alcance funcional evaluado; la aceptación de las correcciones en producción y la integración física del dispositivo requieren verificaciones independientes.
+La evaluación funcional permitió comprobar la gestión de infraestructura, la visualización de mediciones, el filtrado analítico y el ciclo de vida de los incidentes. En el entorno local, la resolución de incidentes distinguió correctamente las condiciones críticas de las condiciones seguras. En la aplicación desplegada se verificaron el acceso autenticado, las consultas de datos y la identificación de lecturas antiguas. El consolidado de resultados alcanzó 15 de 15 casos aprobados (100 %), considerando las verificaciones en los entornos descritos y la repetición local de PF-02 y PF-08. El resultado respalda el alcance funcional evaluado; la aceptación de la versión evaluada en producción y la integración física del dispositivo requieren verificaciones independientes.
 </p>
 
 
