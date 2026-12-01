@@ -14733,6 +14733,24 @@ Nielsen, J. (1994). <em>10 usability heuristics for user interface design</em>. 
 
 Schwaber, K., & Sutherland, J. (2020). <em>The Scrum Guide</em>. https://scrumguides.org/scrum-guide.html
 
+Angular. (s. f.). <em>Angular documentation</em>. https://angular.dev/overview
+
+Docker. (s. f.). <em>Docker documentation</em>. https://docs.docker.com/
+
+Espressif Systems. (s. f.). <em>Arduino ESP32 documentation</em>. https://docs.espressif.com/projects/arduino-esp32/en/latest/
+
+Fagan, M., Megas, K. N., Scarfone, K., & Smith, M. (2020). <em>IoT device cybersecurity capability core baseline</em> (NISTIR 8259A). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.IR.8259A
+
+MathWorks. (s. f.). <em>ThingSpeak</em>. https://www.mathworks.com/products/thingspeak.html
+
+Microsoft. (s. f.). <em>Overview of Entity Framework Core</em>. https://learn.microsoft.com/en-us/ef/core/
+
+Oracle. (s. f.). <em>MySQL 8.0 reference manual</em>. https://dev.mysql.com/doc/refman/8.0/en/
+
+Render. (s. f.). <em>Deploying on Render</em>. https://render.com/docs/deploys
+
+Shi, W., Cao, J., Zhang, Q., Li, Y., & Xu, L. (2016). Edge computing: Vision and challenges. <em>IEEE Internet of Things Journal, 3</em>(5), 637–646. https://doi.org/10.1109/JIOT.2016.2579198
+
 # Anexos
 
 ## Anexo A. Videos de Exposiciones
@@ -14742,10 +14760,10 @@ Schwaber, K., & Sutherland, J. (2020). <em>The Scrum Guide</em>. https://scrumgu
 ![Video de exposición AV1](assets/images/general/collaboration/av1-sprint-review.png)
 
 <p align="center">
-  <strong>Figura 308. Video de exposición correspondiente a la entrega AV1.</strong>
+  <strong>Figura 322. Video de exposición correspondiente a la entrega AV1.</strong>
 </p>
 
-**URL:** [Video exposición AV1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
+**URL:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
 
 <p align="justify">
 <strong>Duración:</strong> 29:19
@@ -14760,12 +14778,12 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 ![Video Exposicion TB1](assets/images/annexes/tb1-video-exposicion.png)
 
 <p align="center">
-  <strong>Figura 309. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
+  <strong>Figura 323. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
 </p>
 
 <p align="justify">
 
-**URL:** [Video de exposición TB1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCsmY-cR5luQ53A7LCgaycqAckRMiZWxzlA1lXEERdSdYc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=kQCz8a)
+**URL:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCsmY-cR5luQ53A7LCgaycqAckRMiZWxzlA1lXEERdSdYc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=kQCz8a](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCsmY-cR5luQ53A7LCgaycqAckRMiZWxzlA1lXEERdSdYc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=kQCz8a)
 </p>
 
 <p align="justify">
@@ -14778,7 +14796,7 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 En este apartado se presenta el video de exposición correspondiente a la entrega AV2 – Sprint Review del proyecto ResQ, desarrollado por la startup SecurityBear. La exposición presenta los avances del Sprint 2, incluyendo el prototipo IoT con procesamiento local, los nuevos servicios del Backend, la integración de la Frontend Web Application con la API desplegada y las evidencias de pruebas, ejecución y despliegue.
 </p>
 
-**URL:** [Video de exposición AV2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQDlpvRKfiQJTL_7zKfIeh0rAdxbLiWbiCH5_9xCLa2_M28?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aumDXg)
+**URL:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQDlpvRKfiQJTL_7zKfIeh0rAdxbLiWbiCH5_9xCLa2_M28?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aumDXg](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQDlpvRKfiQJTL_7zKfIeh0rAdxbLiWbiCH5_9xCLa2_M28?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aumDXg)
 </p>
 
 <p align="justify">
