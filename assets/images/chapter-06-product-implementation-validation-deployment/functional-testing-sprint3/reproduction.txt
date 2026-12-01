@@ -1,0 +1,76 @@
+RESQ — PRUEBAS FUNCIONALES SPRINT 3
+Ejecución: 01/12/2026. Zona horaria: America/Lima.
+
+REGISTROS
+execution-results.json: casos, precondiciones, acciones, resultados, entorno, respuestas locales y resumen.
+http-observations.json: respuestas observadas por Playwright, sin cuerpos de solicitud ni encabezados de autorización. Registra también consultas periódicas de la aplicación; no representa quince pruebas adicionales por cada petición.
+evidence-manifest.json: SHA-256 y dimensiones de las diecisiete capturas originales seleccionadas.
+startup-diagnostic.log: salida de error original del primer arranque local, detenido por la validación del esquema.
+
+VERSIONES
+Frontend main: 65683d3e53f360f5d15c31dafd04fd6c7f7a2805.
+Backend main: 116fe8360d1316e7417ef3ff4f4c7061214d15f6.
+Playwright 1.63.0; Chromium Headless 153.0.8010.12.
+MySQL Community Server 8.0.46; SDK .NET 10 disponible en el equipo.
+Viewport escritorio: 1920x1080, deviceScaleFactor 1.
+Viewport móvil: 390x844, deviceScaleFactor 1.
+Idioma del navegador: es-PE; aplicación en su idioma inglés disponible.
+No se modificaron los repositorios de implementación. No se ejecutaron de nuevo las suites automatizadas.
+
+CONSULTAS DESPLEGADAS
+Frontend: https://resq-frontend.ffaaliceht2003.workers.dev/login
+API: https://resq-api-79xy.onrender.com
+La cuenta autorizada se introdujo únicamente en el formulario. Las credenciales no forman parte de estos archivos.
+PF-01: iniciar sesión y comprobar POST sign-in 200, GET profiles/me 200 y navegación a dashboard con datos recuperados.
+PF-02: contexto independiente de navegador, usuario inexistente y contraseña de prueba; comprobar HTTP401, permanencia en login y presencia o ausencia de mensaje. La ejecución observó ausencia de mensaje y clasificó el caso como fallido.
+PF-06: esperar que termine la carga del dashboard y comparar indicadores con GET buildings, devices, alerts, incidents y Monitoring. La información es dinámica; los valores registrados corresponden a esta ejecución.
+PF-10: abrir Analytics, observar Temperature y seleccionar Humidity. Comparar gráfico, tabla, conteo y unidades, sin fijar como expectativa valores históricos que puedan cambiar posteriormente.
+Las consultas adicionales verificaron un lote de 200 mediciones históricas, las seis variables, cuatro edificios y quince alertas totales. No se aplicó un conteo de estas peticiones como casos funcionales independientes.
+No se registraron, actualizaron ni eliminaron recursos de negocio remotos. Los únicos POST remotos observados correspondieron a autenticación.
+
+PREPARACIÓN LOCAL AISLADA
+Se inicializó un directorio nuevo work/pf-mysql/data mediante mysqld --no-defaults --initialize-insecure. La opción se utilizó exclusivamente para una instancia local desechable, sin datos previos.
+Se inició mysqld con --no-defaults, --port=34061, --bind-address=127.0.0.1, --mysqlx=OFF y el datadir nuevo. La instancia existente en el puerto3399 no se utilizó.
+ConnectionStrings__DefaultConnection apuntó a server=127.0.0.1;port=34061;user=root;database=resq_pf_s3.
+El secreto JWT del proceso fue aleatorio y transitorio. No se leyó ni reutilizó una cadena de producción.
+ASPNETCORE_ENVIRONMENT=Production; ASPNETCORE_URLS=http://127.0.0.1:5058.
+ThingSpeak__Enabled=false; ThingSpeak__PublicDemoEnabled=false.
+Compilación local: dotnet build ResQ.API/ResQ.API.csproj --no-restore -c Release.
+Ejecución: dotnet ResQ.API.dll desde el directorio bin/Release/net10.0 que contiene la configuración publicada por el proyecto.
+El primer inicio se detuvo porque floor_plan_layouts.version no tenía DEFAULT1. La preparación local aplicó únicamente:
+ALTER TABLE resq_pf_s3.floor_plan_layouts ALTER COLUMN version SET DEFAULT 1;
+Después se inició nuevamente el mismo binario, sin correcciones de código.
+Frontend desde su repositorio: npm exec -- ng serve --configuration qa --host 127.0.0.1 --port 4200.
+La configuración qa apunta a localhost:5058. No se sustituyeron respuestas ni se modificó el environment de implementación.
+Se creó por el endpoint local sign-up una cuenta exclusiva de prueba con contraseña aleatoria en memoria y rol volunteer; se autenticó mediante la interfaz local. Los datos de esa cuenta no se publican como credenciales reutilizables.
+
+DATOS Y SECUENCIA LOCAL
+PF-03: /buildings/new; nombre ResQ PF Sprint 3 — Pruebas; dirección Laboratorio de pruebas, Surco, Lima, PE; descripción explícita de datos sintéticos; dos pisos. Completar los tres pasos del asistente, Create Building y comprobar201 y detalle.
+PF-04: Add Zone en el edificio creado; código PF_ZONE_01; nombre Laboratorio PF — Sprint 3; Floor1. Create Zone, comprobar201 y consultar /spaces.
+PF-05: /devices, Add Device; código PF_MULTI_01; nombre Multisensor PF — Sprint 3; edificio y zona recién creados; modelo Software fixture y fabricante Prueba local. Registrar las capacidades indicadas a continuación y comprobar201 y asignación.
+TEMPERATURE_C|MEASUREMENT|C
+HUMIDITY|MEASUREMENT|PERCENT
+GAS_ADC|MEASUREMENT|ADC
+MOTION|MEASUREMENT|BOOLEAN
+WIFI_RSSI|MEASUREMENT|DBM
+ALERT_FLAG|MEASUREMENT|BOOLEAN
+La API crea el dispositivo INACTIVE. La preparación posterior empleó PUT /api/v1/devices/{deviceId}/administrative-status con administrativeStatus:active. Un primer payload de preparación utilizó una propiedad incorrecta, por lo que el dispositivo permaneció inactivo y Monitoring devolvió409. Se conservó ese resultado en el registro y se corrigió la precondición antes de ejecutar PF-07; no se alteró la implementación.
+Perfil local: PUT /api/v1/monitoring/zones/{zoneId}/profile, rules:[{riskTypeCode:FIRE,severityCode:CRITICAL,variableType:TEMPERATURE_C,operator:GreaterThanOrEqual,threshold:50}]. Los identificadores se obtienen de los recursos recién creados.
+Heartbeat: POST /api/v1/connectivity/heartbeats con sensorId del dispositivo local y signalStrength:-55.
+PF-07: POST /api/v1/monitoring/measurements para cada variable, con measuredAt actual: TEMPERATURE_C=26.5C; HUMIDITY=55PERCENT; GAS_ADC=600ADC; MOTION=0BOOLEAN; WIFI_RSSI=-55DBM; ALERT_FLAG=0BOOLEAN. Consultar /devices/{deviceId}, comprobar valores, ubicación y unidades.
+PF-08: ingresar TEMPERATURE_C=55C por el mismo endpoint. Conservar generatedAlertIds y generatedIncidentIds de la respuesta. Abrir /alerts/{alertId}, contrastar severidadCritical con la evidencia55C y la ubicación. La ejecución identificó textos secundarios Warning contradictorios y clasificó el caso como fallido.
+PF-09: abrir /incidents/{incidentId}; Assign to me; Verify safe y comprobar safe:false; Record action con código ZONE_INSPECTED y nota que declara el carácter sintético, sin afirmar una inspección física real. Renovar heartbeat, ingresar25C y Verify safe; comprobar safe:true. Resolve incident con notas explícitas de prueba; confirmar resolución; Close incident y aceptar la confirmación del caso local. Recargar y consultar GET del incidente: Closed, una acción y dos verificaciones(false/true).
+PF-11: recargar detalle del edificio e incidente y efectuar nuevos GET de edificio/dispositivo/incidente. Comparar identificadores, dos pisos, una zona y asignación. GET del historial local devuelve ocho mediciones. Este caso no afirma haber reiniciado MySQL o el backend.
+PF-12: Swagger local /swagger/index.html; autorizar únicamente en memoria; ejecutar GET /api/v1/devices/{deviceId}. Comprobar200 y payload. La captura muestra exclusivamente la respuesta, evitando la zona Curl que contiene el token. Una solicitud independiente GET /api/v1/devices sin token debe devolver401.
+PF-13–PF-15: viewport390x844; dashboard desplegado, catálogo local de dispositivos y detalle local del incidenteClosed. Esperar datos cargados, comprobar contenido y document.documentElement.scrollWidth <= innerWidth+1. Se obtuvieron390px en ambas medidas. Esta comprobación no equivale a una auditoría completa de accesibilidad.
+
+CAPTURAS
+Se utilizó page.screenshot con PNG, viewport definido y animations:disabled, después de esperar fuentes e imágenes y retirar el puntero. No se aplicó CSS personalizado, retoque o sustitución de contenido.
+La captura de temperatura de Analytics se renombró desde deployed-analytics.png a pf-10-analytics-temperature.png sin modificar píxeles. Las capturas de exploración redundantes o tomadas antes de la carga completa no se incorporaron al informe.
+Los valores, antigüedad y estado de conectividad pueden variar al repetir los casos; la comparación funcional debe basarse en las respuestas reales de la nueva ejecución.
+
+ALCANCE FINAL
+Quince casos ejecutados: trece aprobados, dos fallidos y ninguno no ejecutado.
+Doce casos principales: diez aprobados y dos fallidos. Tres verificacionesresponsive aprobadas.
+Los defectos de PF-02 y PF-08 permanecen abiertos. No se publicaron correcciones del Frontend o Backend.
+La revisión de firmware y el ensayo físico ESP32–ThingSpeak quedaron fuera de esta actividad.

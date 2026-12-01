@@ -476,6 +476,10 @@ Los analíticos acumulados del repositorio del Project Report en GitHub reflejan
       - [6.2.2.7. Services Documentation Evidence for Sprint Review.](#6227-services-documentation-evidence-for-sprint-review)
       - [6.2.2.8. Software Deployment Evidence for Sprint Review.](#6228-software-deployment-evidence-for-sprint-review)
       - [6.2.2.9. Team Collaboration Insights during Sprint](#6229-team-collaboration-insights-during-sprint)
+    - [6.2.3. Sprint 3](#623-sprint-3)
+      - [6.2.3.5. Testing Suite Evidence for Sprint Review.](#6235-testing-suite-evidence-for-sprint-review)
+      - [6.2.3.6. Execution Evidence for Sprint Review](#6236-execution-evidence-for-sprint-review)
+      - [6.2.3.8. Software Deployment Evidence for Sprint Review.](#6238-software-deployment-evidence-for-sprint-review)
   - [6.3. Validation Interviews](#63-validation-interviews)
     - [6.3.1. Diseño de Entrevistas](#631-diseño-de-entrevistas)
     - [6.3.2. Registro de Entrevistas](#632-registro-de-entrevistas)
@@ -13786,6 +13790,193 @@ Los resultados muestran que los 139 casos automatizados de Backend y Frontend, a
 <p align="justify">
 La revisión de ejecución del Sprint 3 de ResQ comprende dos recorridos complementarios: la interacción con la aplicación web y la integración del dispositivo IoT con los servicios de telemetría y monitoreo. Ambos recorridos se relacionan con el alcance funcional del producto y permiten distinguir la operación de la interfaz web del procesamiento local realizado por el nodo ESP32.
 </p>
+
+##### Pruebas funcionales de la aplicación web
+
+<p align="justify">
+Las pruebas funcionales del Sprint 3 tuvieron como objetivo comprobar el comportamiento de ResQ desde la perspectiva del usuario y contrastar las operaciones de la interfaz con las respuestas de los servicios REST. Se evaluaron autenticación, edificaciones, espacios, dispositivos, dashboard, monitoreo, alertas, incidentes, analítica y persistencia. Esta evaluación complementa los resultados automatizados de la sección 6.2.3.5; no los sustituye ni constituye una nueva ejecución de dichas suites. La integración física del ESP32 no formó parte de esta actividad.
+</p>
+
+**Entorno y versiones de referencia**
+
+<p align="justify">
+La ejecución se realizó el 1 de diciembre de 2026 mediante Playwright 1.63.0 y Chromium Headless 153.0.8010.12 sobre Windows. Se utilizaron capturas PNG directas del navegador, con viewport de 1920 × 1080 píxeles y escala 1 para escritorio, y de 390 × 844 píxeles para la comprobación responsive. Las verificaciones se efectuaron mediante controles de la aplicación, observación de respuestas HTTP y consultas posteriores a los recursos persistidos. No se utilizaron mocks, interceptaciones de respuestas ni modificaciones de CSS o de los datos visibles para representar resultados favorables.
+</p>
+
+| Entorno | Frontend y Backend | Datos y alcance |
+|---|---|---|
+| Productos desplegados | [Web Application en Cloudflare Workers](https://resq-frontend.ffaaliceht2003.workers.dev/login) y API en `https://resq-api-79xy.onrender.com` | Cuenta autorizada; autenticación y consultas de información existente. No se crearon, modificaron ni eliminaron registros de negocio en producción. |
+| Desarrollo aislado | Frontend en `http://127.0.0.1:4200`, configuración `qa`; Backend en `http://127.0.0.1:5058`, .NET 10 | Instancia independiente de MySQL 8.0.46 en `127.0.0.1:34061`, base `resq_pf_s3`, cuenta local y registros sintéticos exclusivos de esta ejecución. Importador ThingSpeak y vista pública IoT desactivados. |
+| Código revisado y ejecutado localmente | Frontend [`65683d3`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/65683d3e53f360f5d15c31dafd04fd6c7f7a2805); Backend [`116fe83`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/116fe8360d1316e7417ef3ff4f4c7061214d15f6) | Revisiones de `main` utilizadas para contrastar rutas, contratos y comportamiento. La versión exacta publicada en los servicios remotos no se deduce de su disponibilidad y no se considera acreditada por estas consultas. |
+
+<p align="justify">
+Antes de las operaciones de escritura se comprobó que la cuenta desplegada accedía a recursos existentes del equipo, sin una separación acreditada para pruebas destructivas. Por este motivo, las altas y las transiciones de estado se realizaron exclusivamente en la base local desechable. El edificio «ResQ PF Sprint 3 — Pruebas», la zona «Laboratorio PF — Sprint 3» y el dispositivo `PF_MULTI_01` se registraron desde la interfaz. Las precondiciones de monitoreo se prepararon mediante la API real local: activación del dispositivo, seis capacidades de medición, heartbeat, regla crítica de temperatura y muestras sintéticas. Estas muestras validan el procesamiento de software y no representan mediciones adquiridas por sensores físicos.
+</p>
+
+**Metodología y relación con los requisitos**
+
+<p align="justify">
+Se revisaron las rutas de Angular, los contratos REST y los criterios de aceptación relacionados con autenticación (US27), consulta de edificaciones y mediciones (US01 y US03), alertas (US10), seguimiento de incidentes (US14–US16) y servicios REST (TS06). El criterio de aprobación exigió comprobar el resultado funcional, no únicamente la carga de una página. Se registró el estado fallido cuando un componente del resultado esperado no se cumplió, aunque la operación HTTP principal hubiera respondido correctamente. Las tres verificaciones responsive se contabilizaron por separado de los doce escenarios funcionales principales.
+</p>
+
+| ID / funcionalidad | Precondiciones y acción realizada | Resultado esperado | Resultado obtenido | Estado | Evidencia |
+|---|---|---|---|---|---|
+| PF-01. Inicio de sesión válido | Cuenta autorizada; completar el formulario de la aplicación desplegada e iniciar sesión. | Acceso autenticado al dashboard y recuperación del perfil. | `POST authentication/sign-in` devolvió 200; `GET profiles/me` devolvió 200; la aplicación abrió `/dashboard` y recuperó datos operativos. | **Aprobado** | [PF-01](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-01-login-success.png) |
+| PF-02. Inicio de sesión inválido | Sesión independiente; enviar credenciales de prueba incorrectas en el producto desplegado. | Rechazo de acceso y mensaje visible que explique el error. | El servicio devolvió 401 con `Invalid username or password` y permaneció en `/login`, pero el formulario no mostró el mensaje de error. La comprobación se repitió y produjo el mismo comportamiento. | **Fallido** | [PF-02](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-02-login-validation.png) |
+| PF-03. Edificaciones | Cuenta y base locales; completar el asistente con nombre, dirección sintética y dos pisos; crear y consultar. | Alta persistida y detalle consistente con los datos registrados. | `POST /api/v1/buildings` devolvió 201. Se abrió el detalle del edificio y se mostraron sus dos pisos. | **Aprobado** | [PF-03](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-03-buildings-management.png) |
+| PF-04. Espacios | Edificio local existente; registrar la zona `PF_ZONE_01` mediante Add Zone y consultar Spaces. | Zona asociada al edificio y al piso, visible en el listado. | La API devolvió 201 y Spaces mostró «Laboratorio PF — Sprint 3», asociada a Floor 1. | **Aprobado** | [PF-04](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-04-spaces-management.png) |
+| PF-05. Dispositivos | Edificio y zona locales; registrar `PF_MULTI_01`, seleccionar ambos destinos y definir seis capacidades. | Alta, consulta y asignación correctas. | La API devolvió 201; la interfaz presentó el dispositivo y su ubicación. La consulta REST confirmó edificio, zona y seis capacidades. El alta inicial quedó INACTIVE, conforme al ciclo administrativo; la activación posterior se preparó mediante la API local. | **Aprobado** | [PF-05](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-05-devices-management.png) |
+| PF-06. Dashboard | Sesión desplegada; esperar la sincronización y contrastar indicadores con servicios de catálogo y monitoreo. | Indicadores y mediciones disponibles, con antigüedad y conectividad identificadas. | Se mostraron 4 edificios, 2 dispositivos, 9 alertas activas y 2 incidentes abiertos. Las mediciones antiguas conservaron la etiqueta Stale y el dispositivo mostró Timeout; las consultas REST devolvieron datos existentes. | **Aprobado** | [PF-06](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-06-dashboard.png) |
+| PF-07. Monitoreo | Dispositivo local ACTIVE con heartbeat y capacidades; registrar muestras sintéticas mediante Monitoring y abrir el detalle. | Visualización de temperatura, humedad, gas y movimiento con sus unidades y origen persistido. | Se visualizaron 26.5 °C, 55 %, 600 ADC y ausencia de movimiento. La vista mostró las seis capacidades, la ubicación y el estado de conexión disponible al ejecutar el caso. | **Aprobado** | [PF-07](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-07-monitoring.png) |
+| PF-08. Alertas | Regla local FIRE crítica `TEMPERATURE_C ≥ 50`; registrar 55 °C y abrir la alerta generada. | Detalle coherente con severidad, evidencia y ubicación del riesgo. | Se generó la alerta y su detalle mostró Critical, 55 °C y la zona correcta. Sin embargo, Alert Context la denominó «Warning Alert» y el texto lateral atribuyó su generación al umbral de advertencia. La presentación resultó contradictoria. | **Fallido** | [PF-08](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-08-alerts.png) |
+| PF-09. Incidentes | Incidente local correlacionado con el riesgo crítico; asignar, registrar acción sintética, verificar condición insegura, enviar 25 °C y heartbeat, verificar condición segura, resolver y cerrar. | Transiciones controladas, resolución condicionada a evidencia segura y conservación del historial. | El servidor registró una verificación `safe=false` a 55 °C y otra `safe=true` a 25 °C. La interfaz permitió resolver y, tras confirmación, cerrar. Después de recargar, la API devolvió Closed, una acción y ambas verificaciones. | **Aprobado** | [PF-09a](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents-unsafe.png), [PF-09b](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png) |
+| PF-10. Analítica | Históricos disponibles en la aplicación desplegada; cambiar de Temperature a Humidity. | Actualización del gráfico, tabla, cantidad de lecturas y unidades según el filtro. | La serie de temperatura presentó 34 lecturas; al seleccionar humedad se mostraron 33 lecturas, último valor 77.2 % y rango 76.9–77.3 %. Se conservaron las dos vistas para documentar el cambio. | **Aprobado** | [PF-10a](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics-temperature.png), [PF-10b](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics.png) |
+| PF-11. Persistencia | Registros locales creados y caso de incidente cerrado; recargar las páginas y consultar nuevamente los recursos REST. | Conservación de identificadores, relaciones y estado después de recargar. | Se conservaron el edificio, sus dos pisos, la zona, la asignación del dispositivo y el incidente Closed. El historial local devolvió ocho mediciones persistidas. | **Aprobado** | [PF-11](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-11-data-persistence.png), [PF-09b](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png) |
+| PF-12. API REST | Recursos locales persistidos y consultas desplegadas autorizadas; ejecutar GET en Swagger y comprobar acceso sin token en una solicitud independiente. | Respuestas HTTP y datos consistentes; rechazo de acceso no autenticado. | Swagger local devolvió 200 para el dispositivo, con código, asignación y capacidades correctas; el historial devolvió ocho registros. `GET /api/v1/devices` sin token devolvió 401. Las consultas desplegadas confirmaron cuatro edificios, quince alertas totales y un lote de doscientas mediciones con las seis variables. | **Aprobado** | [PF-12](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-12-api-validation.png) |
+| PF-13. Dashboard responsive | Sesión desplegada; viewport de 390 × 844; esperar datos y revisar disposición. | Indicadores accesibles y ausencia de desbordamiento horizontal de la página. | El dashboard mostró los indicadores en disposición móvil; el ancho del documento y del viewport fue de 390 px. | **Aprobado** | [PF-13](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-13-dashboard-responsive.png) |
+| PF-14. Dispositivos responsive | Catálogo local con dispositivo registrado; consultar desde viewport móvil y desplazar hasta el registro. | Registro y filtros accesibles sin desbordamiento global de la página. | Se localizó el dispositivo en la vista móvil; documento y viewport midieron 390 px. La comprobación no equivale a una auditoría completa de accesibilidad. | **Aprobado** | [PF-14](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-14-devices-responsive.png) |
+| PF-15. Incidentes responsive | Incidente local cerrado; abrir detalle a 390 × 844. | Estado y guía del ciclo de vida consultables en móvil. | Se mostró el estado Closed y la confirmación de pasos completados; documento y viewport midieron 390 px. | **Aprobado** | [PF-15](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-15-incidents-responsive.png) |
+
+**Evidencias visuales de ejecución**
+
+<p align="justify">
+Las figuras se identifican por el caso funcional correspondiente. Las capturas de escritorio conservan la misma resolución y escala; las verificaciones móviles se presentan por separado. La captura de autenticación inválida conserva la contraseña enmascarada. La evidencia de Swagger muestra la respuesta del servidor, sin incluir el encabezado de autorización. Los recursos locales se identifican expresamente como datos de prueba.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-01-login-success.png" alt="PF-01. Acceso autenticado al dashboard del producto desplegado." width="85%">
+  <br>
+  <strong>Figura PF-01. Acceso autenticado al dashboard del producto desplegado.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-02-login-validation.png" alt="PF-02. Formulario después del rechazo HTTP 401, sin mensaje visible de error." width="85%">
+  <br>
+  <strong>Figura PF-02. Formulario después del rechazo HTTP 401, sin mensaje visible de error.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-03-buildings-management.png" alt="PF-03. Edificio creado mediante la interfaz en el entorno local aislado." width="85%">
+  <br>
+  <strong>Figura PF-03. Edificio creado mediante la interfaz en el entorno local aislado.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-04-spaces-management.png" alt="PF-04. Zona de prueba persistida y presentada en Spaces." width="85%">
+  <br>
+  <strong>Figura PF-04. Zona de prueba persistida y presentada en Spaces.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-05-devices-management.png" alt="PF-05. Registro del multisensor y asignación a edificio y zona." width="85%">
+  <br>
+  <strong>Figura PF-05. Registro del multisensor y asignación a edificio y zona.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-06-dashboard.png" alt="PF-06. Indicadores y lecturas desplegadas, con antigüedad y Timeout explícitos." width="85%">
+  <br>
+  <strong>Figura PF-06. Indicadores y lecturas desplegadas, con antigüedad y Timeout explícitos.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-07-monitoring.png" alt="PF-07. Mediciones sintéticas persistidas y consultadas en el entorno local." width="85%">
+  <br>
+  <strong>Figura PF-07. Mediciones sintéticas persistidas y consultadas en el entorno local.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-08-alerts.png" alt="PF-08. Alerta crítica y evidencia de temperatura; texto secundario contradictorio." width="85%">
+  <br>
+  <strong>Figura PF-08. Alerta crítica y evidencia de temperatura; texto secundario contradictorio.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents-unsafe.png" alt="PF-09a. Incidente local asignado, con condición insegura y resolución aún no disponible." width="85%">
+  <br>
+  <strong>Figura PF-09a. Incidente local asignado, con condición insegura y resolución aún no disponible.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png" alt="PF-09b. Incidente cerrado y consultado después de recargar, con evidencia original conservada." width="85%">
+  <br>
+  <strong>Figura PF-09b. Incidente cerrado y consultado después de recargar, con evidencia original conservada.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics-temperature.png" alt="PF-10a. Analítica de temperatura antes del cambio de variable." width="85%">
+  <br>
+  <strong>Figura PF-10a. Analítica de temperatura antes del cambio de variable.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics.png" alt="PF-10b. Analítica filtrada por humedad, con serie, tabla y unidades actualizadas." width="85%">
+  <br>
+  <strong>Figura PF-10b. Analítica filtrada por humedad, con serie, tabla y unidades actualizadas.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-11-data-persistence.png" alt="PF-11. Edificio y relaciones conservados después de recargar la aplicación." width="85%">
+  <br>
+  <strong>Figura PF-11. Edificio y relaciones conservados después de recargar la aplicación.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-12-api-validation.png" alt="PF-12. Respuesta HTTP 200 real del dispositivo local en Swagger, sin token visible." width="85%">
+  <br>
+  <strong>Figura PF-12. Respuesta HTTP 200 real del dispositivo local en Swagger, sin token visible.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-13-dashboard-responsive.png" alt="PF-13. Dashboard desplegado en viewport móvil de 390 × 844." width="30%">
+  <br>
+  <strong>Figura PF-13. Dashboard desplegado en viewport móvil de 390 × 844.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-14-devices-responsive.png" alt="PF-14. Registro del dispositivo local consultado en viewport móvil." width="30%">
+  <br>
+  <strong>Figura PF-14. Registro del dispositivo local consultado en viewport móvil.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-15-incidents-responsive.png" alt="PF-15. Estado y guía del incidente cerrado en viewport móvil." width="30%">
+  <br>
+  <strong>Figura PF-15. Estado y guía del incidente cerrado en viewport móvil.</strong>
+</p>
+
+**Consolidado de resultados**
+
+| Grupo | Ejecutadas | Aprobadas | Fallidas | No ejecutadas |
+|---|---:|---:|---:|---:|
+| Funcionales principales, PF-01–PF-12 | 12 | 10 | 2 | 0 |
+| Verificaciones responsive, PF-13–PF-15 | 3 | 3 | 0 | 0 |
+| **Total** | **15** | **13** | **2** | **0** |
+
+<p align="justify">
+Se conservaron diecisiete capturas PNG, el registro cronológico de respuestas HTTP y los resultados estructurados de los casos. El [registro de ejecución](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/execution-results.json) contiene estados, resultados y respuestas locales de preparación y consulta, sin credenciales. Las [observaciones HTTP](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/http-observations.json) registran fecha, método, URL y estado de las respuestas observadas por el navegador, sin cuerpos de autenticación ni tokens. El [manifiesto de integridad](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/evidence-manifest.json) identifica las dimensiones y los hashes SHA-256 de las capturas. Las [condiciones de reproducción](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/reproduction.txt) documentan el entorno y las precondiciones empleadas.
+</p>
+
+**Análisis de resultados y limitaciones**
+
+<p align="justify">
+PF-02 evidenció un defecto de retroalimentación del Frontend: el Backend rechazó correctamente las credenciales, pero la interfaz no conservó el error visible. La revisión de <code>AuthSessionFacade.signIn</code> y <code>IamFacade.clearSession</code> mostró que el manejo de la excepción limpia la sesión y también el estado de error utilizado por el formulario. PF-08 identificó textos secundarios fijos en <code>alerts.pages.ts</code> que describen toda alerta como Warning, incluso cuando el recurso y el encabezado presentan severidad Critical. Estos hallazgos se registraron sin modificar el código de implementación ni las expectativas de las pruebas.
+</p>
+
+<p align="justify">
+La preparación de una base MySQL vacía detectó además una discrepancia entre el esquema generado por EF Core y la validación de inicio: <code>floor_plan_layouts.version</code> se creó sin valor predeterminado, mientras el aseguramiento incremental exige <code>DEFAULT 1</code>. El primer arranque se detuvo con ese diagnóstico. Para ejecutar los casos aislados se estableció dicho valor únicamente en la base desechable; no se modificaron el Backend ni bases existentes. Esta condición se registra como limitación de inicialización del entorno y no como una corrección incorporada al producto.
+</p>
+
+<p align="justify">
+Las lecturas desplegadas se encontraron antiguas y la interfaz las identificó como Stale; por tanto, su visualización no se interpreta como confirmación de transmisión física actual. Las muestras locales se ingresaron por REST y no validan sensores, cableado, MQTT o ThingSpeak. La persistencia se comprobó mediante recarga y nuevas consultas, sin simular respuestas ni afirmar una prueba de recuperación ante caída del servidor. Tampoco se evaluó exhaustivamente el aislamiento entre organizaciones o la accesibilidad en todos los dispositivos. Los fallos de PF-02 y PF-08 permanecieron abiertos al cierre de esta ejecución.
+</p>
+
+**Conclusiones técnicas**
+
+<p align="justify">
+Los resultados verificaron el registro y consulta de la infraestructura, la presentación de las mediciones, el filtrado analítico y la persistencia del ciclo de vida de un incidente en un entorno aislado. La verificación de seguridad distinguió correctamente una medición crítica de una lectura posterior situada en el lado seguro de la regla. La aplicación desplegada permitió autenticar y consultar datos reales, manteniendo explícita la antigüedad de las mediciones. No obstante, los dos defectos de presentación impiden considerar aprobada la totalidad de los escenarios funcionales. La evaluación aporta evidencia reproducible de los comportamientos comprobados y delimita las verificaciones físicas y operativas que requieren una actividad independiente.
+</p>
+
 
 ##### Video de ejecución de la aplicación web
 
