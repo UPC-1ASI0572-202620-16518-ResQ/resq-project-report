@@ -4163,7 +4163,7 @@ La vista dinámica representa el escenario de monitoreo y respuesta del diseño 
 ##### Sequence Diagram: detección de gas, alerta y autorización de la respuesta
 
 <p align="justify">
-El diagrama de secuencia detalla el mismo escenario con los mensajes y endpoints que intervienen, agrupando los participantes por capa. Incluye un fragmento <code>alt</code> que muestra el comportamiento sin conexión con Cloud: la alarma local ya se activó y el Edge conserva la medición y el riesgo para reenviarlos en orden al reconectar (store-and-forward). Los endpoints de la Web Application hacia la API (<code>GET /api/v1/alerts/{alertId}/response-executions</code> y <code>PUT /api/v1/alerts/{alertId}/response-executions/{id}/authorization</code>) corresponden a los expuestos por <code>AlertsController</code> en el backend.
+El diagrama de secuencia detalla la adquisición de mediciones del MQ-2 y los demás sensores, la evaluación local de riesgos en el firmware del ESP32 y la activación de sus indicadores cuando corresponde. La arquitectura de integración del Sprint 3 contempla la publicación de telemetría mediante MQTT sobre TLS al broker de ThingSpeak, que almacena los datos en el canal 3577021. El importador del backend consulta las mediciones mediante HTTPS y las registra en MySQL mediante EF Core. El diagrama conserva la validación HMAC, de secuencia y antigüedad como parte del diseño de seguridad, cuya implementación y compatibilidad con el formato de telemetría deben verificarse. Las alertas y respuestas pendientes dependen de las reglas de negocio aplicables; el Responsable de Seguridad puede consultar su detalle y autorizar una respuesta desde la aplicación web. Los endpoints de autorización y consulta de respuestas son <code>GET /api/v1/alerts/{alertId}/response-executions</code> y <code>PUT /api/v1/alerts/{alertId}/response-executions/{id}/authorization</code>. La autorización se registra en el backend y no presupone la ejecución remota de un actuador físico. Ante una pérdida de conectividad, el procesamiento y la alarma local permanecen independientes del servicio cloud; no se presupone almacenamiento persistente ni reenvío garantizado de mediciones pendientes.
 </p>
 
 ![ResQ Sequence Diagram](assets/images/chapter-04-solution-software-design/c4/resq-sequence-gas-alert.png)
@@ -4171,6 +4171,7 @@ El diagrama de secuencia detalla el mismo escenario con los mensajes y endpoints
 <p align="center">
   <strong>Figura 60. ResQ Sequence Diagram: detección de gas, alerta y autorización de la respuesta.</strong>
 </p>
+
 
 #### 4.1.3.4. Software Architecture Deployment Diagrams
 
