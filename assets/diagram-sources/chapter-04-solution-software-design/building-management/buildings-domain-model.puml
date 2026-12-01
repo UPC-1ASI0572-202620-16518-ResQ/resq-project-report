@@ -1,0 +1,120 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam classBackgroundColor #F0F0F0
+skinparam classBorderColor #888888
+skinparam classAttributeFontColor #222222
+skinparam classFontColor #111111
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam arrowColor #777777
+skinparam noteBackgroundColor #FFFFDD
+skinparam noteBorderColor #BBBB99
+skinparam roundcorner 0
+skinparam dpi 160
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+title Building Management - Domain Layer Class Diagram
+class BuildingAddress <<Value Object>> {
++StreetAddress: string
++District: string
++City: string
++CountryCode: string
+
+}
+
+class BuildingCode <<Value Object>> {
++Value: string
++{static} Create(value: string): BuildingCode
+}
+
+enum LocationAdministrativeStatus <<Enumeration>> {
+Active
+Inactive
+}
+
+class ZoneCode <<Value Object>> {
++Value: string
++{static} Create(value: string): ZoneCode
+}
+
+class Floor <<Entity>> {
++Id: Guid
++BuildingId: Guid
++Label: string
++Level: int
++CreatedAt: DateTimeOffset
++UpdatedAt: DateTimeOffset
+
+}
+
+class Zone <<Entity>> {
++Id: Guid
++BuildingId: Guid
++ZoneCode: ZoneCode
++Name: string
++Description: string?
++FloorLabel: string?
++AdministrativeStatus: LocationAdministrativeStatus
++CreatedAt: DateTimeOffset
++UpdatedAt: DateTimeOffset
+
+}
+
+class Building <<Aggregate Root>> {
++Id: Guid
++OrganizationId: Guid
++BuildingCode: BuildingCode
++Name: string
++Description: string?
++Address: BuildingAddress
++AdministrativeStatus: LocationAdministrativeStatus
++Zones: IReadOnlyCollection<Zone>
++Floors: IReadOnlyCollection<Floor>
++CreatedAt: DateTimeOffset
++UpdatedAt: DateTimeOffset
++Version: long
++{static} Register(organizationId: Guid, buildingCode: BuildingCode, name: string, description: string?, address: BuildingAddress): Building
++UpdateDetails(name: string, description: string?, address: BuildingAddress): void
++ChangeAdministrativeStatus(status: LocationAdministrativeStatus): void
++AddZone(zoneCodeValue: string, name: string, description: string?, floorLabel: string?): Zone
++UpdateZone(zoneId: Guid, name: string, description: string?, floorLabel: string?): void
++AddFloor(label: string, level: int): Floor
++UpdateFloor(floorId: Guid, label: string, level: int): void
++RemoveFloor(floorId: Guid): void
++ChangeZoneAdministrativeStatus(zoneId: Guid, status: LocationAdministrativeStatus): void
++IsAvailableForAssignment(zoneId: Guid?): bool
+}
+
+class FloorPlanLayout <<Aggregate Root>> {
++Id: Guid
++OrganizationId: Guid
++BuildingId: Guid
++FloorLabel: string
++LayoutJson: string
++UpdatedByUserId: int
++UpdatedAt: DateTimeOffset
++Version: long
++{static} Create(organizationId: Guid, buildingId: Guid, floorLabel: string, layoutJson: string, userId: int): FloorPlanLayout
++Update(floorLabel: string, layoutJson: string, userId: int): void
+}
+Zone "1" *-- "1" ZoneCode : ZoneCode
+Zone ..> LocationAdministrativeStatus : AdministrativeStatus
+Building "1" *-- "1" BuildingCode : BuildingCode
+Building "1" *-- "1" BuildingAddress : Address
+Building ..> LocationAdministrativeStatus : AdministrativeStatus
+Building "1" *-- "0..*" Zone : Zones
+Building "1" *-- "0..*" Floor : Floors
+FloorPlanLayout ..> Building : BuildingId (logical)
+
+note as ScopeNote
+Building owns Floors and Zones; FloorPlanLayout is a separate aggregate.
+Zone.FloorLabel identifies a floor by label; no FloorId property is implemented.
+Building.Version and FloorPlanLayout.Version are concurrency tokens.
+end note
+
+@enduml

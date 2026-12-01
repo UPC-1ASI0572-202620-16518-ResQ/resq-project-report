@@ -1,0 +1,148 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam classBackgroundColor #F0F0F0
+skinparam classBorderColor #888888
+skinparam classAttributeFontColor #222222
+skinparam classFontColor #111111
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam arrowColor #777777
+skinparam noteBackgroundColor #FFFFDD
+skinparam noteBorderColor #BBBB99
+skinparam roundcorner 0
+skinparam dpi 160
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+title Incident Management - Domain Layer Class Diagram
+class AttendantId <<Value Object>> {
++Value: Guid
+
+}
+
+enum EIncidentStatus <<Enumeration>> {
+Active
+InProgress
+Resolved
+Closed
+}
+
+enum ERiskLevel <<Enumeration>> {
+Low
+Medium
+High
+Critical
+}
+
+enum ERiskType <<Enumeration>> {
+Earthquake
+Fire
+GasLeak
+Unknown
+}
+
+class IncidentId <<Value Object>> {
++Value: Guid
++{static} New(): IncidentId
+}
+
+class ZoneId <<Value Object>> {
++Value: Guid
+
+}
+
+class Incident <<Aggregate Root>> {
++Id: IncidentId
++ZoneId: ZoneId
++OrganizationId: Guid
++RiskDetectionId: Guid?
++AlertId: Guid?
++Type: ERiskType
++Level: ERiskLevel
++Status: EIncidentStatus
++AssignedTo: AttendantId?
++AssignedUserId: int?
++AssignedAt: DateTimeOffset?
++CreatedAt: DateTimeOffset
++ResolvedAt: DateTimeOffset?
++ResolvedByUserId: int?
++ClosedAt: DateTimeOffset?
++ClosedByUserId: int?
++ResolutionNotes: string?
++HumanActions: IReadOnlyCollection<IncidentHumanAction>
++SafetyVerifications: IReadOnlyCollection<IncidentSafetyVerification>
++LatestSafetyVerification: IncidentSafetyVerification?
++IsSafetyVerified: bool
++HasValidSafetyVerification(now: DateTimeOffset): bool
++{static} Create(organizationId: Guid, zoneId: ZoneId, type: ERiskType, level: ERiskLevel, riskDetectionId: Guid?, alertId: Guid?): Incident
++AssignAttendant(attendantId: AttendantId): void
++AssignCurrentUser(userId: int): void
++Release(userId: int, reason: string?): IncidentHumanAction
++ResolveIncident(notes: string, resolvedByUserId: int?, lastRiskEvidenceAt: DateTimeOffset?): void
++AddHumanAction(userId: int, actionCode: string, notes: string?): IncidentHumanAction
++RecordSafetyVerification(userId: int, safe: bool, reason: string, deviceId: Guid?, measurementId: Guid?, measuredValue: decimal?, measuredAt: DateTimeOffset?, ruleSnapshot: string?, linkedRuleId: Guid?, linkedRuleSuperseded: bool, evaluatedRuleIds: IEnumerable<Guid>?): IncidentSafetyVerification
++ChangeStatus(newStatus: EIncidentStatus, changedByUserId: int?): void
++ChangeRiskLevel(newLevel: ERiskLevel): void
+}
+
+class IncidentHumanAction <<Entity>> {
++Id: Guid
++IncidentId: IncidentId
++UserId: int
++ActionCode: string
++Notes: string?
++PerformedAt: DateTimeOffset
++{static} Create(incidentId: Guid, userId: int, actionCode: string, notes: string?): IncidentHumanAction
+}
+
+class IncidentSafetyVerification <<Entity>> {
++Id: Guid
++IncidentId: IncidentId
++VerifiedByUserId: int
++Safe: bool
++Reason: string
++DeviceId: Guid?
++MeasurementId: Guid?
++MeasuredValue: decimal?
++MeasuredAt: DateTimeOffset?
++RuleSnapshot: string?
++LinkedRuleId: Guid?
++LinkedRuleSuperseded: bool
++EvaluatedRuleIds: string?
++VerifiedAt: DateTimeOffset
++{static} Create(incidentId: Guid, userId: int, safe: bool, reason: string, deviceId: Guid?, measurementId: Guid?, measuredValue: decimal?, measuredAt: DateTimeOffset?, ruleSnapshot: string?, linkedRuleId: Guid?, linkedRuleSuperseded: bool, evaluatedRuleIds: IEnumerable<Guid>?): IncidentSafetyVerification
+}
+
+interface IIncidentRepository <<Repository>> {
+
++FindByIncidentIdAsync(incidentId: Guid): Task<Incident?>
++FindByIncidentIdAsync(organizationId: Guid, incidentId: Guid): Task<Incident?>
++FindByRiskDetectionIdAsync(organizationId: Guid, riskDetectionId: Guid): Task<Incident?>
++FindAllByZoneIdAsync(zoneId: Guid): Task<IEnumerable<Incident>>
++FindAllAsync(organizationId: Guid, zoneId: Guid?): Task<IEnumerable<Incident>>
+}
+Incident "1" *-- "1" IncidentId : Id
+Incident "1" *-- "1" ZoneId : ZoneId
+Incident ..> ERiskType : Type
+Incident ..> ERiskLevel : Level
+Incident ..> EIncidentStatus : Status
+Incident "1" *-- "0..1" AttendantId : AssignedTo
+Incident "1" *-- "0..*" IncidentHumanAction : HumanActions
+Incident "1" *-- "0..*" IncidentSafetyVerification : SafetyVerifications
+Incident ..> IncidentSafetyVerification : /LatestSafetyVerification (derived)
+IncidentHumanAction "1" *-- "1" IncidentId : IncidentId
+IncidentSafetyVerification "1" *-- "1" IncidentId : IncidentId
+IIncidentRepository ..> Incident : persists aggregate and children
+
+note as ScopeNote
+Human actions and safety verifications are entities owned by Incident.
+AssignedUserId (int) is the operational IAM assignment; AssignedTo is the legacy AttendantId (Guid).
+Critical resolution requires assignment, a recent successful safety verification (10 minutes),
+and no newer linked risk evidence. No domain event log or Kafka publisher is implemented.
+end note
+
+@enduml

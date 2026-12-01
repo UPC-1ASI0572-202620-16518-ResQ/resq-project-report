@@ -1,66 +1,95 @@
 @startuml
 !pragma layout smetana
-title Alert & Response Management\nDatabase Design Diagram (MySQL)
-
+skinparam backgroundColor #FFFFFF
 skinparam shadowing false
-
-entity "alerts" as alerts {
-  * id : CHAR(36) <<PK>>
-  --
-  * organization_id : CHAR(36)
-  * generated_at : DATETIME(6)
-  * risk_detection_id : VARCHAR(64)
-  * risk_type_code : VARCHAR(50)
-  * severity_code : VARCHAR(20)
-  building_id : CHAR(36) <<NULL>>
-  zone_id : CHAR(36) <<NULL>>
-  * detected_at : DATETIME(6)
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam classBackgroundColor #F0F0F0
+skinparam classBorderColor #888888
+skinparam classAttributeFontColor #222222
+skinparam classFontColor #111111
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam arrowColor #777777
+skinparam noteBackgroundColor #FFFFDD
+skinparam noteBorderColor #BBBB99
+skinparam roundcorner 0
+skinparam dpi 160
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+title Alert & Response Management - Database Design Diagram
+entity "alerts" as alerts <<MySQL table>> {
+  {field} * Id: CHAR(36) <<PK, NOT NULL>>
+  {field} building_id: CHAR(36) <<NULL>>
+  {field} detected_at: DATETIME(6) <<NOT NULL>>
+  {field} generated_at: DATETIME(6) <<NOT NULL>>
+  {field} organization_id: CHAR(36) <<NOT NULL>>
+  {field} risk_detection_id: VARCHAR(64) <<NOT NULL>>
+  {field} risk_type_code: VARCHAR(50) <<NOT NULL>>
+  {field} severity_code: VARCHAR(20) <<NOT NULL>>
+  {field} zone_id: CHAR(36) <<NULL>>
 }
-
-entity "notification_deliveries" as deliveries {
-  * id : CHAR(36) <<PK>>
-  --
-  * alert_id : CHAR(36) <<FK>>
-  * recipient_user_id : VARCHAR(64)
-  * channel : VARCHAR(30)
-  * destination : VARCHAR(200)
-  * status : VARCHAR(20)
-  * requested_at : DATETIME(6)
-  completed_at : DATETIME(6) <<NULL>>
-  failure_reason : VARCHAR(500) <<NULL>>
+entity "notification_deliveries" as notification_deliveries <<MySQL table>> {
+  {field} * Id: CHAR(36) <<PK, NOT NULL>>
+  {field} alert_id: CHAR(36) <<FK, NOT NULL>>
+  {field} channel: VARCHAR(30) <<NOT NULL>>
+  {field} completed_at: DATETIME(6) <<NULL>>
+  {field} destination: VARCHAR(200) <<NOT NULL>>
+  {field} failure_reason: VARCHAR(500) <<NULL>>
+  {field} recipient_user_id: VARCHAR(64) <<NOT NULL>>
+  {field} requested_at: DATETIME(6) <<NOT NULL>>
+  {field} status: VARCHAR(20) <<NOT NULL>>
 }
-
-entity "response_executions" as executions {
-  * id : CHAR(36) <<PK>>
-  --
-  * organization_id : CHAR(36)
-  * alert_id : CHAR(36) <<INDEX>>
-  * risk_detection_id : VARCHAR(64)
-  * status : VARCHAR(30)
-  * requested_at : DATETIME(6)
-  * action_id : CHAR(36)
-  * action_code : VARCHAR(80)
-  * target_device_id : CHAR(36)
-  * target_capability_code : VARCHAR(80)
-  * authorization_mode : VARCHAR(20)
-  * critical : BOOLEAN
-  authorization_id : CHAR(36) <<NULL>>
-  authorization_decision : VARCHAR(16) <<NULL>>
-  decided_by_user_id : VARCHAR(64) <<NULL>>
-  decided_at : DATETIME(6) <<NULL>>
+note right of notification_deliveries
+INDEX (alert_id)
+end note
+entity "response_executions" as response_executions <<MySQL table>> {
+  {field} * Id: CHAR(36) <<PK, NOT NULL>>
+  {field} action_code: VARCHAR(80) <<NOT NULL>>
+  {field} action_id: CHAR(36) <<NOT NULL>>
+  {field} alert_id: CHAR(36) <<NOT NULL>>
+  {field} authorization_decision: VARCHAR(16) <<NULL>>
+  {field} authorization_id: CHAR(36) <<NULL>>
+  {field} authorization_mode: VARCHAR(20) <<NOT NULL>>
+  {field} critical: TINYINT(1) <<NOT NULL>>
+  {field} decided_at: DATETIME(6) <<NULL>>
+  {field} decided_by_user_id: VARCHAR(64) <<NULL>>
+  {field} organization_id: CHAR(36) <<NOT NULL>>
+  {field} requested_at: DATETIME(6) <<NOT NULL>>
+  {field} risk_detection_id: VARCHAR(64) <<NOT NULL>>
+  {field} status: VARCHAR(30) <<NOT NULL>>
+  {field} target_capability_code: VARCHAR(80) <<NOT NULL>>
+  {field} target_device_id: CHAR(36) <<NOT NULL>>
 }
-
-alerts ||--o{ deliveries : "has (ON DELETE CASCADE)"
-alerts ||..o{ executions : "alert_id (index, no FK)"
-
-note bottom of alerts
-  organization_id, risk_detection_id, building_id
-  and zone_id are external references (no FK).
+note right of response_executions
+INDEX (organization_id, alert_id)
+end note
+entity "response_policies" as response_policies <<MySQL table>> {
+  {field} * Id: CHAR(36) <<PK, NOT NULL>>
+  {field} actions_json: LONGTEXT <<NOT NULL>>
+  {field} active: TINYINT(1) <<NOT NULL>>
+  {field} organization_id: CHAR(36) <<NOT NULL>>
+  {field} risk_type_code: VARCHAR(50) <<NOT NULL>>
+  {field} severity_code: VARCHAR(20) <<NOT NULL>>
+  {field} updated_at: DATETIME <<NOT NULL>>
+  {field} updated_by_user_id: INT <<NOT NULL>>
+  {field} zone_id: CHAR(36) <<NULL>>
+}
+note right of response_policies
+UNIQUE (organization_id, zone_id, risk_type_code, severity_code)
+end note
+alerts ||--o{ notification_deliveries : "alert_id -> Id\nON DELETE CASCADE"
+note as MappingNotes
+Source: AppDbContext + EF relational model (MySql.EntityFrameworkCore 10.0.9).
+Embedded owned objects share the aggregate table.
+Only solid relationships above are configured foreign keys.
+External identifiers are logical references, not implicit FKs.
+Column case follows EF metadata; startup SQL uses lowercase id.
+ResponseExecution.AlertId is indexed but has no configured FK.
+Alert operational status is not persisted.
+ResponsePolicy scope is unique; MySQL permits multiple NULL ZoneId entries.
+Policy index name differs between EF and startup SQL; columns/uniqueness agree.
 end note
 
-note bottom of executions
-  INDEX (organization_id, alert_id)
-  target_device_id and decided_by_user_id
-  are external references (no FK).
-end note
 @enduml

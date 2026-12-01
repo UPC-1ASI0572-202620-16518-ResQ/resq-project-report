@@ -1,0 +1,109 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam classBackgroundColor #F0F0F0
+skinparam classBorderColor #888888
+skinparam classAttributeFontColor #222222
+skinparam classFontColor #111111
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam arrowColor #777777
+skinparam noteBackgroundColor #FFFFDD
+skinparam noteBorderColor #BBBB99
+skinparam roundcorner 0
+skinparam dpi 160
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+title Device Management - Domain Layer Class Diagram
+class CapabilityDefinition <<Value Object>> {
++Code: string
++Kind: ECapabilityKind
++Unit: string?
+
+}
+
+class DeviceAssignment <<Value Object>> {
++BuildingId: Guid
++ZoneId: Guid?
+
+}
+
+class DeviceCode <<Value Object>> {
++Value: string
++{static} Create(value: string): DeviceCode
+}
+
+class DeviceSpecifications <<Value Object>> {
++Manufacturer: string?
++Model: string?
++SerialNumber: string?
+
+}
+
+enum ECapabilityKind <<Enumeration>> {
+Measurement
+Actuation
+}
+
+enum EDeviceAdministrativeStatus <<Enumeration>> {
+Inactive
+Active
+Retired
+}
+
+class ExternalDeviceReference <<Value Object>> {
++SourceSystem: string
++ExternalDeviceId: string
+
+}
+
+class DeviceCapability <<Entity>> {
++Id: Guid
++Code: string
++Kind: ECapabilityKind
++Unit: string?
+
+}
+
+class Device <<Aggregate Root>> {
++Id: Guid
++OrganizationId: Guid
++DeviceCode: DeviceCode
++Name: string
++Description: string?
++Specifications: DeviceSpecifications
++Assignment: DeviceAssignment
++ExternalReference: ExternalDeviceReference?
++AdministrativeStatus: EDeviceAdministrativeStatus
++Capabilities: IReadOnlyCollection<DeviceCapability>
++CreatedAt: DateTimeOffset
++UpdatedAt: DateTimeOffset
++Version: long
++{static} Register(organizationId: Guid, deviceCode: DeviceCode, name: string, description: string?, specifications: DeviceSpecifications, assignment: DeviceAssignment, externalReference: ExternalDeviceReference?, capabilities: IEnumerable<CapabilityDefinition>): Device
++UpdateDetails(name: string, description: string?, specifications: DeviceSpecifications): void
++ReplaceCapabilities(capabilities: IEnumerable<CapabilityDefinition>): void
++AssignTo(assignment: DeviceAssignment): void
++ChangeAdministrativeStatus(newStatus: EDeviceAdministrativeStatus): void
+}
+CapabilityDefinition ..> ECapabilityKind : Kind
+DeviceCapability ..> ECapabilityKind : Kind
+Device "1" *-- "1" DeviceCode : DeviceCode
+Device "1" *-- "1" DeviceSpecifications : Specifications
+Device "1" *-- "1" DeviceAssignment : Assignment
+Device "1" *-- "0..1" ExternalDeviceReference : ExternalReference
+Device ..> EDeviceAdministrativeStatus : AdministrativeStatus
+Device "1" *-- "1..*" DeviceCapability : Capabilities
+
+note as ScopeNote
+Device.Assignment is required; ZoneId inside it is optional.
+Building / Zone / Organization identifiers are external references.
+Device.Version is not configured as an EF concurrency token.
+Domain event records are declared separately; no event collection exists on Device.
+end note
+
+Device ..> CapabilityDefinition : Register / ReplaceCapabilities input
+@enduml

@@ -1,51 +1,70 @@
-workspace "ResQ" "Alert & Response Management - Edge component diagram (projected, not implemented)" {
+workspace "ResQ - Alert & Response - ESP32 Local Signaling" "Implemented components verified against Sprint 3 source code" {
     model {
+        thingspeak = softwareSystem "ThingSpeak" "Managed IoT channel; receives telemetry. No actuator command subscription is implemented."
         resq = softwareSystem "ResQ" "ResQ platform" {
-            cloudApi = container "ResQ Cloud RESTful API" "Registers alerts, response executions and authorization decisions." "ASP.NET Core"
-
-            edge = container "ResQ Edge Service" "Projected edge service for local response while the Cloud is unreachable. Not implemented." "Python / Flask" {
+            api = container "ResQ ESP32 Firmware" "Local sensing, response and telemetry publication." "Arduino C++ / ESP32" {
                 group "Interface Layer" {
-                    localRiskConsumer = component "Local Risk Detected Consumer" "Receives risks detected by the local Risk Detection flow." "Consumer"
+                    inputs = component "GasDetector / TemperatureSensor / MotionDetector" "Read gas ADC, temperature/humidity and PIR; local risk inputs." "Arduino drivers"
+                    controls = component "PushButton / SerialConsole" "Local alarm silence and explicit demo controls. No cloud authorization receiver." "Local input"
                 }
                 group "Application Layer" {
-                    edgeApplication = component "Edge Response Application" "Requests AUTOMATIC actions and keeps HUMAN_REQUIRED actions pending authorization." "Application Service"
+                    app = component "ResQMonitorDevice" "evaluateState() and applyOutputs() drive local signaling independently of cloud connectivity." "Arduino C++"
+                }
+                group "Domain Layer" {
+                    rules = component "ResQConfig / DemoController" "Local thresholds, warm-up, hysteresis, latches and explicit simulation route selection." "Compile-time/local state"
                 }
                 group "Infrastructure Layer" {
-                    actuatorIntegration = component "Actuator Integration" "Sends commands to the local actuators." "Integration Adapter"
-                    executionPersistence = component "Edge Response Execution Persistence" "Stores local response executions." "Peewee Repository"
-                    eventPublisher = component "Response Event Publisher" "Sends authorization requests and execution results to the Cloud." "Integration Adapter"
+                    outputs = component "StatusLed / AlarmBuzzer / OledStatusDisplay" "Visual, acoustic and OLED local warnings; no valve/sprinkler dispatcher is implemented." "GPIO / I2C"
+                    pub = component "ThingSpeakPublisher" "Publish alarm flag and source-tagged environmental snapshot. No local SQLite or response-execution store." "FreeRTOS / MQTT"
+                    wifi = component "WiFiConnection" "Network availability; local warning logic continues offline." "Wi-Fi"
                 }
             }
-
-            edgeDatabase = container "ResQ Edge Database" "Local response execution state." "SQLite"
         }
-
-        localRiskConsumer -> edgeApplication "Delegates locally detected risks to"
-        edgeApplication -> actuatorIntegration "Requests actuator commands through"
-        edgeApplication -> executionPersistence "Stores execution state through"
-        edgeApplication -> eventPublisher "Publishes authorization requests and results through"
-        executionPersistence -> edgeDatabase "Reads and writes executions" "Peewee / SQLite"
-        eventPublisher -> cloudApi "Sends authorization requests and results to" "HTTPS"
+        inputs -> app "Provide risk inputs"
+        controls -> app "Silence / select local mode"
+        app -> rules "Evaluate local thresholds / latches"
+        app -> outputs "Apply local response" "GPIO / I2C"
+        app -> pub "Submit alarm/measurement snapshot"
+        pub -> wifi "Use network connection"
+        pub -> thingspeak "Publish telemetry, not actuator authorization/result events" "MQTT / TLS :8883 (HTTP option)"
     }
-
     views {
-        component edge "alert-response-management-edge-component-level-diagram" "Alert & Response Management - Edge Component Diagram (projected)" {
+        component api "Components" {
             include *
-            autolayout tb
+            autoLayout lr 300 180
+            title "Alert & Response - ESP32 Local Signaling - Component Diagram"
         }
         styles {
+            element "Element" {
+                color "#FFFFFF"
+                stroke "#42566A"
+                fontSize 22
+            }
             element "Software System" {
-                background #1168bd
-                color #ffffff
+                background "#08427B"
             }
             element "Container" {
-                background #438dd5
-                color #ffffff
+                background "#438DD5"
             }
             element "Component" {
-                background #85bbf0
-                color #000000
+                background "#85BBF0"
+                color "#071B2C"
             }
+            element "Database" {
+                shape Cylinder
+            }
+            element "Boundary" {
+                color "#DDDDDD"
+            }
+            relationship "Relationship" {
+                color "#AAAAAA"
+                style Dashed
+                fontSize 18
+                width 350
+            }
+        }
+        properties {
+            "plantuml.skinparams" "backgroundColor=#111111,defaultFontName=Arial,defaultFontSize=16,packageFontColor=#DDDDDD,ArrowColor=#AAAAAA,dpi=150,shadowing=false"
         }
     }
 }

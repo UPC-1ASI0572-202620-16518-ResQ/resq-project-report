@@ -1,0 +1,94 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam classBackgroundColor #F0F0F0
+skinparam classBorderColor #888888
+skinparam classAttributeFontColor #222222
+skinparam classFontColor #111111
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam arrowColor #777777
+skinparam noteBackgroundColor #FFFFDD
+skinparam noteBorderColor #BBBB99
+skinparam roundcorner 0
+skinparam dpi 160
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+title Building Management - Database Design Diagram
+entity "buildings" as buildings <<MySQL table>> {
+  {field} * Id: CHAR(36) <<PK, NOT NULL>>
+  {field} administrative_status: VARCHAR(16) <<NOT NULL>>
+  {field} building_code: VARCHAR(64) <<NOT NULL>>
+  {field} city: VARCHAR(100) <<NOT NULL>>
+  {field} country_code: VARCHAR(2) <<NOT NULL>>
+  {field} created_at: DATETIME <<NOT NULL>>
+  {field} description: VARCHAR(500) <<NULL>>
+  {field} district: VARCHAR(100) <<NOT NULL>>
+  {field} name: VARCHAR(120) <<NOT NULL>>
+  {field} organization_id: CHAR(36) <<NOT NULL>>
+  {field} street_address: VARCHAR(200) <<NOT NULL>>
+  {field} updated_at: DATETIME <<NOT NULL>>
+  {field} version: BIGINT <<NOT NULL, concurrency token>>
+}
+note right of buildings
+UNIQUE (organization_id, building_code)
+end note
+entity "zones" as zones <<MySQL table>> {
+  {field} * Id: CHAR(36) <<PK, NOT NULL>>
+  {field} administrative_status: VARCHAR(16) <<NOT NULL>>
+  {field} building_id: CHAR(36) <<FK, NOT NULL>>
+  {field} created_at: DATETIME <<NOT NULL>>
+  {field} description: VARCHAR(500) <<NULL>>
+  {field} floor_label: VARCHAR(50) <<NULL>>
+  {field} name: VARCHAR(120) <<NOT NULL>>
+  {field} updated_at: DATETIME <<NOT NULL>>
+  {field} zone_code: VARCHAR(64) <<NOT NULL>>
+}
+note right of zones
+UNIQUE (building_id, zone_code)
+end note
+entity "floors" as floors <<MySQL table>> {
+  {field} * id: CHAR(36) <<PK, NOT NULL>>
+  {field} building_id: CHAR(36) <<FK, NOT NULL>>
+  {field} created_at: DATETIME(6) <<NOT NULL>>
+  {field} label: VARCHAR(50) <<NOT NULL>>
+  {field} level: INT <<NOT NULL>>
+  {field} updated_at: DATETIME(6) <<NOT NULL>>
+}
+note right of floors
+UNIQUE (building_id, label)
+UNIQUE (building_id, level)
+end note
+entity "floor_plan_layouts" as floor_plan_layouts <<MySQL table>> {
+  {field} * id: CHAR(36) <<PK, NOT NULL>>
+  {field} building_id: CHAR(36) <<NOT NULL>>
+  {field} floor_label: VARCHAR(50) <<NOT NULL>>
+  {field} layout_json: LONGTEXT <<NOT NULL>>
+  {field} organization_id: CHAR(36) <<NOT NULL>>
+  {field} updated_at: DATETIME(6) <<NOT NULL>>
+  {field} updated_by_user_id: INT <<NOT NULL>>
+  {field} version: BIGINT <<NOT NULL, concurrency token>>
+}
+note right of floor_plan_layouts
+UNIQUE (organization_id, building_id, floor_label)
+end note
+buildings ||--o{ zones : "building_id -> Id\nON DELETE CASCADE"
+buildings ||--o{ floors : "building_id -> Id\nON DELETE CASCADE"
+note as MappingNotes
+Source: AppDbContext + EF relational model (MySql.EntityFrameworkCore 10.0.9).
+Embedded owned objects share the aggregate table.
+Only solid relationships above are configured foreign keys.
+External identifiers are logical references, not implicit FKs.
+Column case follows EF metadata; startup SQL uses lowercase id.
+FloorPlanLayout.BuildingId is logical (no configured FK).
+No building_outbox table is implemented.
+Startup assurance requires floor_plan_layouts.version DEFAULT 1; EF has no default.
+Startup building/zone timestamps use DATETIME(6); EF maps DATETIME without precision.
+Floors use the buildings.Id charset/collation; FloorPlanLayout updated_at is DATETIME(6).
+end note
+
+@enduml

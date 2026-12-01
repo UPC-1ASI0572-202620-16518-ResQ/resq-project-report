@@ -1,0 +1,726 @@
+{
+  "reviewDate": "2026-12-01",
+  "scope": "Tactical-Level Domain-Driven Design, section 4.2",
+  "repositories": {
+    "backend": {
+      "url": "https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend",
+      "commit": "116fe8360d1316e7417ef3ff4f4c7061214d15f6"
+    },
+    "frontend": {
+      "url": "https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend",
+      "commit": "ebe89542ab5a9e5cb8a328f47b81d305e28042ed"
+    },
+    "firmware": {
+      "url": "https://github.com/educmz/resq-firmware",
+      "commit": "51d90495c38900dc173563ffcc7c534eb034a305"
+    },
+    "reportBaseline": {
+      "url": "https://github.com/educmz/resq-project-report",
+      "commit": "4207cd22c11b64f2da6005c8001c529fece1ab00"
+    }
+  },
+  "requiredDiagrams": 35,
+  "previouslyUpdatedAndProtected": 7,
+  "updatedRequired": 28,
+  "updatedAdditional": 1,
+  "unchangedPending": 0,
+  "validation": {
+    "allRequiredReferencesExist": true,
+    "pngRenderingSucceeded": 29,
+    "protectedHashesUnchanged": true,
+    "readmeOutsideSectionUnchanged": true,
+    "iamRiskTextUnchanged": true
+  },
+  "limits": [
+    "Source-code and EF relational-model review; no production schema inspection or physical ESP32 execution.",
+    "EF mapping and incremental startup SQL differ in some date/decimal precision, defaults and index names; annotated in corresponding diagrams.",
+    "Unreferenced Alert Edge artifact retained and updated to actual local firmware signaling; no Flask/SQLite/cloud authorization receiver exists."
+  ],
+  "diagrams": [
+    {
+      "context": "alert-response-management",
+      "source": "alert-response-management-domain-layer-class-diagram.puml",
+      "png": "alert-response-management-domain-layer-class-diagram.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "ResQ.API/Alert-Management/Domain"
+      ],
+      "width": 4467,
+      "height": 2203,
+      "bytes": 387459,
+      "sourcePath": "alert-response-management/alert-response-management-domain-layer-class-diagram.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/alert-response-management/alert-response-management-domain-layer-class-diagram.png",
+      "sha256": "8ad0a765bf5ab9408163a0d913f4c1adad282e9bfc62cb2348b4074bf4232643",
+      "sourceSha256": "9bf42969f7ed0eb130d37148d466e48cc229c17f5845f124d091eaff03418c27",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "building-management",
+      "source": "buildings-domain-model.puml",
+      "png": "buildings-domain-model.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "ResQ.API/Building-Management/Domain"
+      ],
+      "width": 2515,
+      "height": 2118,
+      "bytes": 267228,
+      "sourcePath": "building-management/buildings-domain-model.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/building-management/buildings-domain-model.png",
+      "sha256": "b2ead460cabc67d78f6231576fab8ff21bdc47e1af9c3bf280e19956e6077b55",
+      "sourceSha256": "5f661956a8f4dd7bdcd0a8ad3b458cc69795c49859560c36304bd870fc5179c8",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "building-management",
+      "source": "buildings-domain-contracts.puml",
+      "png": "buildings-domain-contracts.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "ResQ.API/Building-Management/Domain"
+      ],
+      "width": 8575,
+      "height": 2343,
+      "bytes": 507545,
+      "sourcePath": "building-management/buildings-domain-contracts.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/building-management/buildings-domain-contracts.png",
+      "sha256": "f91bcc3005a652d5a720e1ed3dd91ccc74a701d230db0058cc4f7864ed4a866d",
+      "sourceSha256": "a23473f890eedacf6b9adf0f599a51c908ea597b9edbf3d544efabaff91e916d",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "device-management",
+      "source": "devices-domain-model.puml",
+      "png": "devices-domain-model.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "ResQ.API/Device-Management/Domain"
+      ],
+      "width": 4033,
+      "height": 1328,
+      "bytes": 224675,
+      "sourcePath": "device-management/devices-domain-model.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/device-management/devices-domain-model.png",
+      "sha256": "7dffb270e6e4bfd2adffffd98c7aa7997299c65f3d8ae7187f7c6277c23d2673",
+      "sourceSha256": "f745fb6643eec270d01c429019b33babf5761c59a7e992fd1656d0052ac04615",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "device-management",
+      "source": "devices-domain-contracts.puml",
+      "png": "devices-domain-contracts.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "ResQ.API/Device-Management/Domain"
+      ],
+      "width": 6230,
+      "height": 1965,
+      "bytes": 412904,
+      "sourcePath": "device-management/devices-domain-contracts.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/device-management/devices-domain-contracts.png",
+      "sha256": "66a97750456f209cc45ee68dd2b95f3a57b88bf6e07877dfc371fd8fed323453",
+      "sourceSha256": "d4735baf30242becf47af93297516a7d9aed4f96a38d995bad76db870def9af5",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "monitoring",
+      "source": "MonitoringDomainLayerClassDiagram.puml",
+      "png": "MonitoringDomainLayerClassDiagram.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "ResQ.API/Monitoring/Domain"
+      ],
+      "width": 7825,
+      "height": 1241,
+      "bytes": 404211,
+      "sourcePath": "monitoring/MonitoringDomainLayerClassDiagram.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/monitoring/MonitoringDomainLayerClassDiagram.png",
+      "sha256": "6336d6242c959112f81c54adb6bc53d20e6a2ec5848e513ed5d1597061d5cc3b",
+      "sourceSha256": "11738fc016ff0e2f57751805cbae7898d3e480f76c9bf41eb688dcc7066d0552",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "user-management",
+      "source": "imagen6-user.puml",
+      "png": "imagen6-user.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "ResQ.API/Profiles/Domain"
+      ],
+      "width": 3760,
+      "height": 940,
+      "bytes": 152834,
+      "sourcePath": "user-management/imagen6-user.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/user-management/imagen6-user.png",
+      "sha256": "59544dbf1bb7dd86161da712f5b3e3a9c55a3734b0bd6caa206c426b8bd0e7e9",
+      "sourceSha256": "d2508f1b068893ac76e72658f3003ac444842c258f41d104d70ac9fa47b37e3b",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "incident-management",
+      "source": "imagen3.puml",
+      "png": "imagen3.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "ResQ.API/Incident-Management/Domain"
+      ],
+      "width": 6616,
+      "height": 2405,
+      "bytes": 407425,
+      "sourcePath": "incident-management/imagen3.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/incident-management/imagen3.png",
+      "sha256": "fa151ea96c7db2f0357aaefc915337cff7a07fa0a8a553f082a5cb349d65525b",
+      "sourceSha256": "2ece491e0ea502ed8ea97bf8a83d96b01c147cb58f62d50b96b42680d0cf8983",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "connectivity",
+      "source": "Connectivity2.puml",
+      "png": "Connectivity2.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "ResQ.API/Connectivity-Management/Domain"
+      ],
+      "width": 2855,
+      "height": 1571,
+      "bytes": 245615,
+      "sourcePath": "Connectivity/Connectivity2.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/connectivity/Connectivity2.png",
+      "sha256": "b5cf13e2348deddbbaca37021a1e7de9f76567f367589e38dbc3747e0d9b122c",
+      "sourceSha256": "41131b1fb1d10931b0b9b6fd144813d32b02aefa18acb4ffd3a263b8182e3644",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "subscriptions",
+      "source": "SubscriptionsDomainLayerClassDiagram.puml",
+      "png": "SubscriptionsDomainLayerClassDiagram.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "ResQ.API/Subscriptions/Domain"
+      ],
+      "width": 4608,
+      "height": 1126,
+      "bytes": 234925,
+      "sourcePath": "subscriptions/SubscriptionsDomainLayerClassDiagram.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/subscriptions/SubscriptionsDomainLayerClassDiagram.png",
+      "sha256": "aa2c6927679a2db201d909ae48ea36c6f96f50d0fa2aca8c79ce57766e399220",
+      "sourceSha256": "d7a93f53cf425059daf6b588d7fd6979e9266780ae9ba476a4b32670f1477345",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "alert-response-management",
+      "source": "alert-response-management-database-design-diagram.puml",
+      "png": "alert-response-management-database-design-diagram.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "EF relational model: alerts",
+        "EF relational model: notification_deliveries",
+        "EF relational model: response_executions",
+        "EF relational model: response_policies"
+      ],
+      "width": 4220,
+      "height": 1156,
+      "bytes": 249191,
+      "sourcePath": "alert-response-management/alert-response-management-database-design-diagram.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/alert-response-management/alert-response-management-database-design-diagram.png",
+      "sha256": "c27f06bfd9dc5654cae40c7db2ad931189ffb198894cc9158dedf59a42de0a19",
+      "sourceSha256": "99645837ae47442845cf4172d1ace0b3fb8b75483c3809536b41b39679a68fe4",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "building-management",
+      "source": "buildings-database.puml",
+      "png": "buildings-database.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "EF relational model: buildings",
+        "EF relational model: zones",
+        "EF relational model: floors",
+        "EF relational model: floor_plan_layouts"
+      ],
+      "width": 4173,
+      "height": 1071,
+      "bytes": 240813,
+      "sourcePath": "building-management/buildings-database.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/building-management/buildings-database.png",
+      "sha256": "3714ac4c106fe2301353e526c3fb04922b0c3831240da0fd4617991bf13135f7",
+      "sourceSha256": "df98ff1e9529cc7748e1ee6e3dc5fc441a4bc812745de3a56965203f36426b17",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "device-management",
+      "source": "devices-database.puml",
+      "png": "devices-database.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "EF relational model: devices",
+        "EF relational model: device_capabilities"
+      ],
+      "width": 2208,
+      "height": 1041,
+      "bytes": 148580,
+      "sourcePath": "device-management/devices-database.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/device-management/devices-database.png",
+      "sha256": "23550025436d23c381ce9ff4740bd2e1c2aab4be0ff2688957be214d3924e993",
+      "sourceSha256": "e66db761fa9a1e7bcdb91e475dc8ca0ec9e0c4a35935af5a05f56a31cf6edf9f",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "monitoring",
+      "source": "MonitoringDatabaseDesignDiagram.puml",
+      "png": "MonitoringDatabaseDesignDiagram.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "EF relational model: measurements",
+        "EF relational model: device_monitoring_states",
+        "EF relational model: zone_monitoring_states"
+      ],
+      "width": 4437,
+      "height": 481,
+      "bytes": 164626,
+      "sourcePath": "monitoring/MonitoringDatabaseDesignDiagram.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/monitoring/MonitoringDatabaseDesignDiagram.png",
+      "sha256": "189acfdf811aee07e7831c9202724740368d6bfbaeaae70d956623524b64719b",
+      "sourceSha256": "5f613d820866d2cac6d082e76d8e10f2f2705ad6ac4ce20b63462df3fdbee09e",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "user-management",
+      "source": "imagen7-user.puml",
+      "png": "imagen7-user.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "EF relational model: user_profiles"
+      ],
+      "width": 1612,
+      "height": 395,
+      "bytes": 83902,
+      "sourcePath": "user-management/imagen7-user.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/user-management/imagen7-user.png",
+      "sha256": "2a26b20e6457edd50e8460883af7ce08234085874b75627b7d3308f49d0b6933",
+      "sourceSha256": "a0a23a2ccbb578debc844438893beb624add8a11f61908f6c08387d2e4fb27f1",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "incident-management",
+      "source": "imagen4.puml",
+      "png": "imagen4.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "EF relational model: incidents",
+        "EF relational model: incident_human_actions",
+        "EF relational model: incident_safety_verifications"
+      ],
+      "width": 2822,
+      "height": 1330,
+      "bytes": 232731,
+      "sourcePath": "incident-management/imagen4.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/incident-management/imagen4.png",
+      "sha256": "1c2db0efb8875f15e45d20c52e1d91f413b547aa49eecbba421b07b92c336267",
+      "sourceSha256": "87edca48ab003dd6950c3f1604aa525c06c715670d162663b0c2a809a69cbcf6",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "connectivity",
+      "source": "Connectivity3.puml",
+      "png": "Connectivity3.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "EF relational model: sensor_connections",
+        "EF relational model: heartbeat_records"
+      ],
+      "width": 2163,
+      "height": 753,
+      "bytes": 112864,
+      "sourcePath": "Connectivity/Connectivity3.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/connectivity/Connectivity3.png",
+      "sha256": "ba9870ebd92f81c96f5514118e2607540d755c6b781033593c9e039163ebc8c1",
+      "sourceSha256": "f043b8816cc5d6d116ae140c1e87d7cc2dea1e19702943cd6b5b404e35e70ee2",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "subscriptions",
+      "source": "SubscriptionsDatabaseDesignDiagram.puml",
+      "png": "SubscriptionsDatabaseDesignDiagram.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "EF relational model: subscriptions"
+      ],
+      "width": 1603,
+      "height": 353,
+      "bytes": 73745,
+      "sourcePath": "subscriptions/SubscriptionsDatabaseDesignDiagram.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/subscriptions/SubscriptionsDatabaseDesignDiagram.png",
+      "sha256": "20bdf3e2a8538aac5e520c00f9f6836d9460646131e5503c3761fb1a2f81bcf9",
+      "sourceSha256": "8a85742fa9d758eb274f084135d105b40467edf4461c260c6c0ebd92f05681b0",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "alert-response-management",
+      "source": "alert-response-management-cloud-component.dsl",
+      "png": "alert-response-management-cloud-component-level-diagram.png",
+      "kind": "Structurizr DSL",
+      "inputs": [
+        "AlertsController",
+        "ResponsePoliciesController",
+        "AlertsContextFacade",
+        "AlertCommandService / ResponseExecutionCommandService",
+        "AlertQueryService / ResponseExecutionQueryService",
+        "AlertOperationalStatusService",
+        "Alert / ResponseExecution / ResponsePolicy",
+        "AlertRepository / ResponseExecutionRepository",
+        "Risk Detection",
+        "MonitoringQueryService",
+        "ConnectivityContextFacade / ConnectivityCommandService",
+        "BuildingsContextFacade",
+        "DevicesContextFacade"
+      ],
+      "width": 5685,
+      "height": 2552,
+      "bytes": 879194,
+      "sourcePath": "alert-response-management/alert-response-management-cloud-component.dsl",
+      "imagePath": "../../images/chapter-04-solution-software-design/alert-response-management/alert-response-management-cloud-component-level-diagram.png",
+      "sha256": "740fb63e6a51c31c03fa9436db6a9125b0dd786504de2edfed777c8dadf3d720",
+      "sourceSha256": "e37d1b4de1db14b32b3b65866c1e198e9b8f97e681dee2e432164e817d9f2c3f",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "building-management",
+      "source": "buildings-components.dsl",
+      "png": "buildings-components.png",
+      "kind": "Structurizr DSL",
+      "inputs": [
+        "BuildingsController",
+        "FloorPlansController",
+        "BuildingsContextFacade",
+        "BuildingCommandService",
+        "BuildingQueryService",
+        "Building / FloorPlanLayout",
+        "BuildingRepository / UnitOfWork",
+        "Devices / Alerts / Incidents / Monitoring profiles"
+      ],
+      "width": 5989,
+      "height": 1497,
+      "bytes": 318888,
+      "sourcePath": "building-management/buildings-components.dsl",
+      "imagePath": "../../images/chapter-04-solution-software-design/building-management/buildings-components.png",
+      "sha256": "711d84aef994fbe61b9b7118740b8e2a1792e2a7eb16687ff29bd5106821feec",
+      "sourceSha256": "d7c4f0734d37ecc58692c8098341035510d18c276b1633d703336954f9ec8af4",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "device-management",
+      "source": "DevicesComponents.dsl",
+      "png": "DevicesComponents.png",
+      "kind": "Structurizr DSL",
+      "inputs": [
+        "DevicesManagementController",
+        "DevicesContextFacade",
+        "DeviceCommandService",
+        "DeviceQueryService",
+        "Device / DeviceCapability",
+        "DeviceRepository / UnitOfWork",
+        "BuildingsContextFacade",
+        "Monitoring / Risk / Alerts / Connectivity / Incidents"
+      ],
+      "width": 5409,
+      "height": 1601,
+      "bytes": 284457,
+      "sourcePath": "device-management/DevicesComponents.dsl",
+      "imagePath": "../../images/chapter-04-solution-software-design/device-management/DevicesComponents.png",
+      "sha256": "ba374ab8b629031a0ef9c73cd118a9f3a6e4ab6eac1271f05cc9b85b06152172",
+      "sourceSha256": "35553b316bae8a50ab21f132ffee99c8738e49d7871416797f11fac7674c36de",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "monitoring",
+      "source": "MonitoringCloudComponentLevelDiagrampng.dsl",
+      "png": "MonitoringCloudComponentLevelDiagrampng.png",
+      "kind": "Structurizr DSL",
+      "inputs": [
+        "MonitoringController",
+        "ZoneMonitoringProfilesController",
+        "ThingSpeakPrototypeController",
+        "MonitoringContextFacade",
+        "MonitoringCommandService",
+        "MonitoringQueryService",
+        "Measurement / DeviceMonitoringState / ZoneMonitoringState",
+        "MeasurementRepository / DeviceMonitoringStateRepository / ZoneMonitoringStateRepository",
+        "ThingSpeakImportWorker",
+        "ThingSpeakFeedClient / MeasurementMapper / HeartbeatPolicy",
+        "DevicesContextFacade",
+        "ConnectivityContextFacade",
+        "RiskDetectionContextFacade / DetectionRule services",
+        "BuildingsContextFacade"
+      ],
+      "width": 6837,
+      "height": 2508,
+      "bytes": 950491,
+      "sourcePath": "monitoring/MonitoringCloudComponentLevelDiagrampng.dsl",
+      "imagePath": "../../images/chapter-04-solution-software-design/monitoring/MonitoringCloudComponentLevelDiagrampng.png",
+      "sha256": "4730c08c00e7912cb9dff6672c7ef577b874429f48cbcb795dc2c38e3669b8a7",
+      "sourceSha256": "92178a1f126501f04fa0fe62e5fe62c1da4b6582947055101ec35dafac30cfd0",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "user-management",
+      "source": "imagen5-user.dsl",
+      "png": "imagen5-user.png",
+      "kind": "Structurizr DSL",
+      "inputs": [
+        "UserProfilesController",
+        "ProfilesContextFacade",
+        "UserProfileCommandService",
+        "UserProfileQueryService",
+        "UserProfile",
+        "UserProfileRepository / UnitOfWork",
+        "IAM registration / authorization"
+      ],
+      "width": 5356,
+      "height": 1354,
+      "bytes": 237004,
+      "sourcePath": "user-management/imagen5-user.dsl",
+      "imagePath": "../../images/chapter-04-solution-software-design/user-management/imagen5-user.png",
+      "sha256": "961914cce0d9d09a31d378494af7b29beb60202fab46309f03dbe90f04db6293",
+      "sourceSha256": "b00add59b4bfec6532ca256ef4cfe6ef4fd51cf012dd09441a42ec9299e64615",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "incident-management",
+      "source": "imagen1.dsl",
+      "png": "imagen1.png",
+      "kind": "Structurizr DSL",
+      "inputs": [
+        "IncidentsController",
+        "IncidentContextFacade",
+        "IncidentCommandService",
+        "IncidentQueryService",
+        "Incident / IncidentHumanAction / IncidentSafetyVerification",
+        "IncidentRepository / UnitOfWork",
+        "Risk Detection publisher / query services",
+        "MonitoringQueryService",
+        "DevicesContextFacade",
+        "BuildingsContextFacade"
+      ],
+      "width": 5618,
+      "height": 2139,
+      "bytes": 369716,
+      "sourcePath": "incident-management/imagen1.dsl",
+      "imagePath": "../../images/chapter-04-solution-software-design/incident-management/imagen1.png",
+      "sha256": "c309d539a3c739da3d918636c0d0f2f8057c912e7d0303f8ae374135518f3187",
+      "sourceSha256": "7d37223cc9dddb853b9d7363042d0e9fc5070386b833ef26bc550b440e3c45f5",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "connectivity",
+      "source": "Connectivity1.dsl",
+      "png": "Connectivity1.png",
+      "kind": "Structurizr DSL",
+      "inputs": [
+        "ConnectivityController",
+        "ConnectivityContextFacade",
+        "ConnectivityCommandService",
+        "ConnectivityQueryService",
+        "SensorTimeoutBackgroundService",
+        "SensorConnection / HeartbeatRecord",
+        "SensorConnectionRepository / UnitOfWork",
+        "DevicesContextFacade",
+        "AlertsContextFacade",
+        "Monitoring / ThingSpeakImportWorker"
+      ],
+      "width": 6821,
+      "height": 1851,
+      "bytes": 356021,
+      "sourcePath": "Connectivity/Connectivity1.dsl",
+      "imagePath": "../../images/chapter-04-solution-software-design/connectivity/Connectivity1.png",
+      "sha256": "af302185cde46413d995562baae84fa77d1ac1da5871a7aea94c5a5ff31b73a6",
+      "sourceSha256": "a357e86be2c5960dd0895e5812d052d7946d70ed7f7bb725a0b5c8038f3fe64b",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "subscriptions",
+      "source": "SubscriptionsComponentLevelDiagram.dsl",
+      "png": "SubscriptionsComponentLevelDiagram.png",
+      "kind": "Structurizr DSL",
+      "inputs": [
+        "SubscriptionsController",
+        "SubscriptionsContextFacade",
+        "SubscriptionCommandService",
+        "SubscriptionQueryService",
+        "Subscription",
+        "SubscriptionRepository / UnitOfWork",
+        "IAM authenticated request context"
+      ],
+      "width": 5315,
+      "height": 1317,
+      "bytes": 251521,
+      "sourcePath": "subscriptions/SubscriptionsComponentLevelDiagram.dsl",
+      "imagePath": "../../images/chapter-04-solution-software-design/subscriptions/SubscriptionsComponentLevelDiagram.png",
+      "sha256": "4943dcd85f3adf4195759c73668f2f5c1e27eb11c98b182dfc520a7dd0933006",
+      "sourceSha256": "0c0d5e0c6af839dd5eabce34f741104a36c4aa97497d40c1f37d73b3765b02d9",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "monitoring",
+      "source": "MonitoringEdgeComponentLevelDiagram.dsl",
+      "png": "MonitoringEdgeComponentLevelDiagram.png",
+      "kind": "Structurizr DSL",
+      "inputs": [
+        "GasDetector / TemperatureSensor / MotionDetector",
+        "PushButton / SerialConsole",
+        "ResQMonitorDevice",
+        "SafetyStatusRecord",
+        "SensorSimulator / DemoController",
+        "WiFiConnection",
+        "ThingSpeakPublisher / ThingSpeakTelemetry / ThingSpeakMqtt",
+        "OledStatusDisplay / StatusLed / AlarmBuzzer"
+      ],
+      "width": 5006,
+      "height": 2077,
+      "bytes": 332333,
+      "sourcePath": "monitoring/MonitoringEdgeComponentLevelDiagram.dsl",
+      "imagePath": "../../images/chapter-04-solution-software-design/monitoring/MonitoringEdgeComponentLevelDiagram.png",
+      "sha256": "bce6d9bd5a31e8d3d0cf3bbdba2506d4d8849f2ce27fbd65759231879c6c41c4",
+      "sourceSha256": "7ab0ae361fea0747a235918f1051bf4bac55c1bfde4b3da3ae0314df907f101d",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "alert-response-management",
+      "source": "alert-response-management-edge-component.dsl",
+      "png": "alert-response-management-edge-component-level-diagram.png",
+      "kind": "Structurizr DSL",
+      "inputs": [
+        "GasDetector / TemperatureSensor / MotionDetector",
+        "PushButton / SerialConsole",
+        "ResQMonitorDevice",
+        "ResQConfig / DemoController",
+        "StatusLed / AlarmBuzzer / OledStatusDisplay",
+        "ThingSpeakPublisher",
+        "WiFiConnection"
+      ],
+      "width": 4801,
+      "height": 1683,
+      "bytes": 251005,
+      "sourcePath": "alert-response-management/alert-response-management-edge-component.dsl",
+      "imagePath": "../../images/chapter-04-solution-software-design/alert-response-management/alert-response-management-edge-component-level-diagram.png",
+      "sha256": "e921d576d51b04deb1a26816dfc73db184bf865d79afbd6b0c2bb1937ec412b2",
+      "sourceSha256": "11afb0298fd6ebda544f58516f2ea71b2109c58fd69e2f03153cd5d85cf65b5f",
+      "referencedByReadme": false,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    },
+    {
+      "context": "incident-management",
+      "source": "imagen2.puml",
+      "png": "imagen2.png",
+      "kind": "PlantUML",
+      "inputs": [
+        "Incident.cs",
+        "IncidentCommandService.cs",
+        "IncidentsController.cs",
+        "IncidentRepository.cs"
+      ],
+      "width": 3471,
+      "height": 1056,
+      "bytes": 312969,
+      "sourcePath": "incident-management/imagen2.puml",
+      "imagePath": "../../images/chapter-04-solution-software-design/incident-management/imagen2.png",
+      "sha256": "6b4b9bd445788c9a0c31556c1c8184910e25314b40f96cd2b11d7741961abcf7",
+      "sourceSha256": "376cb862a0f9e6d04551103153e6903f5c2d77616c6b67627098c3061c0dfd87",
+      "referencedByReadme": true,
+      "status": "reviewed-and-updated",
+      "visualInspection": true
+    }
+  ],
+  "protectedImages": [
+    {
+      "path": "assets/images/chapter-04-solution-software-design/iam/iam-component-level-diagram.png",
+      "sha256": "8b42d7ac0eeb9ffb3f51207673dd0e626ea3fbacb91f2592227b156fb46199c8",
+      "status": "previously-updated-preserved"
+    },
+    {
+      "path": "assets/images/chapter-04-solution-software-design/iam/iam-database-design-diagram.png",
+      "sha256": "c947a901d1ffaef81066579e0b5584753437a7847f8eebf6daebb523593e357e",
+      "status": "previously-updated-preserved"
+    },
+    {
+      "path": "assets/images/chapter-04-solution-software-design/iam/iam-domain-layer-class-diagram.png",
+      "sha256": "d5a2882253888b076baa0b0eb86dd41ccfd1ac4bb36c327b64d60871a2321490",
+      "status": "previously-updated-preserved"
+    },
+    {
+      "path": "assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-cloud-component-level-diagram.png",
+      "sha256": "bb6055d256003fed33e9453644db4d7957319c82bf00d1b7d578a1e24615c7d0",
+      "status": "previously-updated-preserved"
+    },
+    {
+      "path": "assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-database-design-diagram.png",
+      "sha256": "6d2e2c9d9615a3cbdef15284a53e5ce2fe0d9302a7b147bca52b6672b1032e49",
+      "status": "previously-updated-preserved"
+    },
+    {
+      "path": "assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-domain-layer-class-diagram.png",
+      "sha256": "7450f2811f841a368e85d9d76e38d87c376597d368ce1d3faa96999c7957da5b",
+      "status": "previously-updated-preserved"
+    },
+    {
+      "path": "assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-edge-component-level-diagram.png",
+      "sha256": "9aae5789e6fb0f34b4d5cec0b475bfe29d4e6953aa437179a78a601db620aa20",
+      "status": "previously-updated-preserved"
+    }
+  ]
+}

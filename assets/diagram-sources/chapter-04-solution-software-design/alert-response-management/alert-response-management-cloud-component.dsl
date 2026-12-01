@@ -1,72 +1,91 @@
-workspace "ResQ" "Alert & Response Management - Cloud component diagram" {
+workspace "ResQ - Alert & Response Management - Cloud" "Implemented components verified against Sprint 3 source code" {
     model {
-        web = softwareSystem "ResQ Web Application" "Angular web application used by authorized users to review alerts and decide response authorizations."
-        mobile = softwareSystem "ResQ Mobile Application" "Mobile application used by authorized users to review alerts."
-
+        web = softwareSystem "ResQ Web Application" "Angular client; authenticated organization-scoped HTTP requests."
         resq = softwareSystem "ResQ" "ResQ platform" {
-            api = container "ResQ Cloud RESTful API" "ASP.NET Core RESTful API that provides the ResQ services." "RESTful API" {
-                group "Alert & Response Management - Interface Layer" {
-                    alertsController = component "AlertsController" "Exposes /api/v1/alerts: list, get and generate alerts, list response executions and decide their authorization." "REST Controller"
-                    alertsFacade = component "AlertsContextFacade" "ACL that lets Risk Detection generate alerts without going through REST." "Context Facade"
+            api = container "ResQ Cloud RESTful API" "Modular monolith; components shown are part of the same deployed API." "ASP.NET Core 10" {
+                group "Interface Layer" {
+                    rest = component "AlertsController" "GET alerts/details/executions, POST alert generation, human authorization decisions." "C# component"
+                    policies = component "ResponsePoliciesController" "GET/PUT organization or zone policy; volunteer writes; accesses AppDbContext directly." "C# component"
+                    facade = component "AlertsContextFacade" "ACL selects active ResponsePolicy (zone before organization), builds action snapshots and generates alert." "C# component"
                 }
-
-                group "Alert & Response Management - Application Layer" {
-                    alertCommandService = component "AlertCommandService" "Generates alerts, notification deliveries and response executions after validating location and actuators." "Command Service"
-                    executionCommandService = component "ResponseExecutionCommandService" "Registers the human decision on a HUMAN_REQUIRED response execution." "Command Service"
-                    queryServices = component "AlertQueryService / ResponseExecutionQueryService" "Read alerts and the response executions of an alert." "Query Services"
+                group "Application Layer" {
+                    commands = component "AlertCommandService / ResponseExecutionCommandService" "Generate immutable alert and requests; validate location and actuation capabilities; persist human decisions." "C# component"
+                    queries = component "AlertQueryService / ResponseExecutionQueryService" "Retrieve organization-scoped alert history and requested actions." "C# component"
+                    status = component "AlertOperationalStatusService" "Compute ACTIVE/CLEARED from risk source, newer same-variable observations, connectivity or correlation window." "C# component"
                 }
-
-                group "Alert & Response Management - Domain Layer" {
-                    alertDomain = component "Alert & Response Domain" "Alert and ResponseExecution aggregates, value objects and business rules." "Domain Model"
+                group "Domain Layer" {
+                    domain = component "Alert / ResponseExecution / ResponsePolicy" "Notification deliveries, context and action/authorization value objects. No physical dispatcher or delivery transport." "C# component"
                 }
-
-                group "Alert & Response Management - Infrastructure Layer" {
-                    persistence = component "AlertRepository / ResponseExecutionRepository" "Persist and query alerts and response executions." "EF Core Repositories"
+                group "Infrastructure Layer" {
+                    repo = component "AlertRepository / ResponseExecutionRepository" "EF repositories plus shared UnitOfWork/AppDbContext; policies accessed directly." "C# component"
                 }
-
-                buildingsFacade = component "BuildingsContextFacade" "Building Management ACL that validates buildings and zones." "Context Facade"
-                devicesFacade = component "DevicesContextFacade" "Device Management ACL that returns device status and capabilities." "Context Facade"
-                riskDetection = component "Risk Detection" "Bounded context that classifies risks and may generate alerts." "Bounded Context"
+                risk = component "Risk Detection" "Calls alert facade on detection/severity escalation; exposes GetDetectionSourceAsync." "Bounded context integration"
+                monitor = component "MonitoringQueryService" "Returns persisted device measurement history for operational status." "Bounded context integration"
+                connect = component "ConnectivityContextFacade / ConnectivityCommandService" "Resolves sensor status; timeout processing generates disconnection alerts." "Bounded context integration"
+                buildings = component "BuildingsContextFacade" "Validates organization-scoped active building/zone assignment." "Bounded context integration"
+                devices = component "DevicesContextFacade" "Returns active device catalog and Actuation capability." "Bounded context integration"
             }
-
-            database = container "ResQ Cloud Database" "MySQL database with the alerts, notification_deliveries and response_executions tables." "MySQL"
+            database = container "ResQ Cloud Database" "Context tables share the application MySQL database." "MySQL / EF Core" {
+                tags "Database"
+            }
         }
-
-        web -> alertsController "Reviews alerts and decides authorizations through" "HTTPS/REST"
-        mobile -> alertsController "Reviews alerts through" "HTTPS/REST"
-        riskDetection -> alertsFacade "Generates alerts through"
-        alertsController -> alertCommandService "Delegates alert generation to"
-        alertsController -> executionCommandService "Delegates authorization decisions to"
-        alertsController -> queryServices "Delegates queries to"
-        alertsFacade -> alertCommandService "Delegates alert generation to"
-        alertCommandService -> alertDomain "Creates aggregates using"
-        executionCommandService -> alertDomain "Applies authorization rules using"
-        alertCommandService -> buildingsFacade "Validates building and zone through"
-        alertCommandService -> devicesFacade "Validates target actuators through"
-        alertCommandService -> persistence "Stores alerts and executions through"
-        executionCommandService -> persistence "Loads and stores executions through"
-        queryServices -> persistence "Reads alerts and executions through"
-        persistence -> database "Reads and writes alert data" "EF Core / MySQL"
+        web -> rest "Review alerts and decide authorization" "HTTPS / JSON"
+        web -> policies "Manage response policies" "HTTPS / JSON"
+        rest -> commands "Delegate writes"
+        rest -> queries "Delegate queries"
+        rest -> status "Derive operational status"
+        risk -> facade "Generate risk alert" "In-process C#"
+        connect -> facade "Generate timeout alert" "In-process C#"
+        facade -> commands "Handle GenerateAlertCommand"
+        facade -> database "Select ResponsePolicy" "EF Core / MySQL"
+        policies -> database "Query / upsert ResponsePolicy" "EF Core / MySQL"
+        commands -> domain "Apply aggregate rules"
+        commands -> buildings "Validate assignment"
+        commands -> devices "Validate active actuation target"
+        commands -> repo "Persist alert / requests / decision"
+        queries -> repo "Query history"
+        repo -> database "Read / write context tables" "EF Core / MySQL"
+        status -> risk "Get detection source"
+        status -> monitor "Get later same-variable measurements"
+        status -> connect "Get effective connection status"
     }
-
     views {
-        component api "alert-response-management-cloud-component-level-diagram" "Alert & Response Management - Cloud Component Diagram" {
+        component api "Components" {
             include *
-            autolayout tb
+            autoLayout lr 300 180
+            title "Alert & Response Management - Cloud - Component Diagram"
         }
         styles {
+            element "Element" {
+                color "#FFFFFF"
+                stroke "#42566A"
+                fontSize 22
+            }
             element "Software System" {
-                background #1168bd
-                color #ffffff
+                background "#08427B"
             }
             element "Container" {
-                background #438dd5
-                color #ffffff
+                background "#438DD5"
             }
             element "Component" {
-                background #85bbf0
-                color #000000
+                background "#85BBF0"
+                color "#071B2C"
             }
+            element "Database" {
+                shape Cylinder
+            }
+            element "Boundary" {
+                color "#DDDDDD"
+            }
+            relationship "Relationship" {
+                color "#AAAAAA"
+                style Dashed
+                fontSize 18
+                width 350
+            }
+        }
+        properties {
+            "plantuml.skinparams" "backgroundColor=#111111,defaultFontName=Arial,defaultFontSize=16,packageFontColor=#DDDDDD,ArrowColor=#AAAAAA,dpi=150,shadowing=false"
         }
     }
 }

@@ -1,0 +1,135 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam classBackgroundColor #F0F0F0
+skinparam classBorderColor #888888
+skinparam classAttributeFontColor #222222
+skinparam classFontColor #111111
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam arrowColor #777777
+skinparam noteBackgroundColor #FFFFDD
+skinparam noteBorderColor #BBBB99
+skinparam roundcorner 0
+skinparam dpi 160
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+title Monitoring - Domain Layer Class Diagram
+enum EDeviceAvailability <<Enumeration>> {
+Available
+Unavailable
+Unknown
+}
+
+class FreshnessPolicy <<Value Object>> {
++MaximumAge: TimeSpan
++IsFresh(measuredAt: DateTimeOffset, referenceTime: DateTimeOffset): bool
+}
+
+class MeasurementValue <<Value Object>> {
++Value: decimal
++Unit: string
+
+}
+
+class DeviceMonitoringState <<Aggregate Root>> {
++Id: Guid
++OrganizationId: Guid
++DeviceId: Guid
++ZoneId: Guid?
++Availability: EDeviceAvailability
++LastMeasurementAt: DateTimeOffset?
++UpdatedAt: DateTimeOffset
++{static} Create(organizationId: Guid, deviceId: Guid, zoneId: Guid?): DeviceMonitoringState
++RecordCommunication(measuredAt: DateTimeOffset): void
++UpdateZone(zoneId: Guid?): void
++MarkUnavailable(): void
++MarkAvailable(): void
++MarkUnknown(): void
++IsAvailable(): bool
+}
+
+class Measurement <<Aggregate Root>> {
++Id: Guid
++OrganizationId: Guid
++DeviceId: Guid
++BuildingId: Guid
++ZoneId: Guid?
++VariableType: string
++MeasurementValue: MeasurementValue
++MeasuredAt: DateTimeOffset
++RecordedAt: DateTimeOffset
++{static} Create(organizationId: Guid, deviceId: Guid, buildingId: Guid, zoneId: Guid?, variableType: string, value: decimal, unit: string, measuredAt: DateTimeOffset): Measurement
++IsCurrent(referenceTime: DateTimeOffset, freshnessPolicy: FreshnessPolicy): bool
++BelongsToDevice(deviceId: Guid): bool
++BelongsToZone(zoneId: Guid): bool
+}
+
+class ZoneMonitoringState <<Aggregate Root>> {
++Id: Guid
++OrganizationId: Guid
++ZoneId: Guid
++BuildingId: Guid
++LastUpdatedAt: DateTimeOffset
++ActiveRiskId: Guid?
++ConditionCode: string
++{static} Create(organizationId: Guid, zoneId: Guid, buildingId: Guid): ZoneMonitoringState
++UpdateObservation(at: DateTimeOffset): void
++MarkRiskActive(riskDetectionId: Guid, conditionCode: string): void
++ClearRisk(): void
+}
+
+interface IMeasurementRepository <<Repository>> {
+
++FindCurrentByDeviceIdAsync(organizationId: Guid, deviceId: Guid, minimumMeasuredAt: DateTimeOffset): Task<IEnumerable<Measurement>>
++FindCurrentByZoneIdAsync(organizationId: Guid, zoneId: Guid, minimumMeasuredAt: DateTimeOffset): Task<IEnumerable<Measurement>>
++FindHistoryByDeviceIdAsync(organizationId: Guid, deviceId: Guid, from: DateTimeOffset?, to: DateTimeOffset?, limit: int): Task<IEnumerable<Measurement>>
++FindHistoryByZoneIdAsync(organizationId: Guid, zoneId: Guid, from: DateTimeOffset?, to: DateTimeOffset?, limit: int): Task<IEnumerable<Measurement>>
+}
+
+interface IDeviceMonitoringStateRepository <<Repository>> {
+
++FindByDeviceIdAsync(organizationId: Guid, deviceId: Guid): Task<DeviceMonitoringState?>
++FindAllAsync(organizationId: Guid): Task<IEnumerable<DeviceMonitoringState>>
+}
+
+interface IZoneMonitoringStateRepository <<Repository>> {
+
++FindByZoneIdAsync(organizationId: Guid, zoneId: Guid): Task<ZoneMonitoringState?>
++FindByBuildingIdAsync(organizationId: Guid, buildingId: Guid): Task<IEnumerable<ZoneMonitoringState>>
+}
+
+interface IMonitoringStateService <<Domain Service>> {
+
++RecordMeasurement(state: DeviceMonitoringState, zoneId: Guid?, measuredAt: DateTimeOffset, connectivityStatus: string?): void
++RecordObservation(state: ZoneMonitoringState, measuredAt: DateTimeOffset): void
++MarkRisk(state: ZoneMonitoringState, riskDetectionId: Guid, conditionCode: string): void
+}
+
+class MonitoringStateService <<Domain Service>> {
+
++RecordMeasurement(state: DeviceMonitoringState, zoneId: Guid?, measuredAt: DateTimeOffset, connectivityStatus: string?): void
++RecordObservation(state: ZoneMonitoringState, measuredAt: DateTimeOffset): void
++MarkRisk(state: ZoneMonitoringState, riskDetectionId: Guid, conditionCode: string): void
+}
+DeviceMonitoringState ..> EDeviceAvailability : Availability
+Measurement "1" *-- "1" MeasurementValue : MeasurementValue
+MonitoringStateService ..|> IMonitoringStateService
+IMeasurementRepository ..> Measurement : stores / queries
+IDeviceMonitoringStateRepository ..> DeviceMonitoringState : stores / queries
+IZoneMonitoringStateRepository ..> ZoneMonitoringState : stores / queries
+MonitoringStateService ..> DeviceMonitoringState : updates availability
+MonitoringStateService ..> ZoneMonitoringState : updates observation / risk
+
+note as ScopeNote
+Measurement, DeviceMonitoringState and ZoneMonitoringState are separate aggregates.
+No ownership relationship exists between the three aggregates.
+DeviceId, BuildingId, ZoneId and ActiveRiskId are logical references.
+FreshnessPolicy uses TimeSpan and DateTimeOffset; all persistence is MySQL.
+end note
+
+@enduml

@@ -1,0 +1,219 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam classBackgroundColor #F0F0F0
+skinparam classBorderColor #888888
+skinparam classAttributeFontColor #222222
+skinparam classFontColor #111111
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam arrowColor #777777
+skinparam noteBackgroundColor #FFFFDD
+skinparam noteBorderColor #BBBB99
+skinparam roundcorner 0
+skinparam dpi 160
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+title Building Management - Domain Contracts
+left to right direction
+package "Services" {
+interface IBuildingCommandService <<Domain Service>> {
+
++Handle(command: RegisterBuildingCommand): Task<Building>
++Handle(command: UpdateBuildingDetailsCommand): Task<Building>
++Handle(command: ChangeBuildingAdministrativeStatusCommand): Task<Building>
++Handle(command: AddZoneToBuildingCommand): Task<Building>
++Handle(command: UpdateZoneCommand): Task<Building>
++Handle(command: ChangeZoneAdministrativeStatusCommand): Task<Building>
++Handle(command: AddFloorCommand): Task<Building>
++Handle(command: UpdateFloorCommand): Task<Building>
++Handle(command: RemoveFloorCommand): Task<Building>
+}
+
+interface IBuildingQueryService <<Domain Service>> {
+
++Handle(query: GetBuildingByIdQuery): Task<Building?>
++Handle(query: GetBuildingsQuery): Task<PagedResult<Building>>
++Handle(query: GetZonesByBuildingIdQuery): Task<PagedResult<Zone>>
++Handle(query: GetZoneByIdQuery): Task<Zone?>
++Handle(query: GetBuildingByZoneIdQuery): Task<Building?>
+}
+IBuildingCommandService -[hidden]down-> IBuildingQueryService
+}
+package "Commands" {
+class AddZoneToBuildingCommand <<Command>> {
++OrganizationId: Guid
++BuildingId: Guid
++ZoneCode: string
++Name: string
++Description: string?
++FloorLabel: string?
+
+}
+
+class ChangeBuildingAdministrativeStatusCommand <<Command>> {
++OrganizationId: Guid
++BuildingId: Guid
++AdministrativeStatus: LocationAdministrativeStatus
+
+}
+
+class ChangeZoneAdministrativeStatusCommand <<Command>> {
++OrganizationId: Guid
++BuildingId: Guid
++ZoneId: Guid
++AdministrativeStatus: LocationAdministrativeStatus
+
+}
+
+class AddFloorCommand <<Command>> {
++OrganizationId: Guid
++BuildingId: Guid
++Label: string
++Level: int
+
+}
+
+class UpdateFloorCommand <<Command>> {
++OrganizationId: Guid
++BuildingId: Guid
++FloorId: Guid
++Label: string
++Level: int
+
+}
+
+class RemoveFloorCommand <<Command>> {
++OrganizationId: Guid
++BuildingId: Guid
++FloorId: Guid
+
+}
+
+class RegisterBuildingCommand <<Command>> {
++OrganizationId: Guid
++BuildingCode: string
++Name: string
++Description: string?
++Address: BuildingAddress
++Floors: IReadOnlyCollection<FloorDefinition>?
+
+}
+
+class FloorDefinition <<Command>> {
++Label: string
++Level: int
+
+}
+
+class UpdateBuildingDetailsCommand <<Command>> {
++OrganizationId: Guid
++BuildingId: Guid
++Name: string?
++Description: string?
++StreetAddress: string?
++District: string?
++City: string?
++CountryCode: string?
+
+}
+
+class UpdateZoneCommand <<Command>> {
++OrganizationId: Guid
++BuildingId: Guid
++ZoneId: Guid
++Name: string?
++Description: string?
++FloorLabel: string?
+
+}
+AddZoneToBuildingCommand -[hidden]down-> ChangeBuildingAdministrativeStatusCommand
+ChangeBuildingAdministrativeStatusCommand -[hidden]down-> ChangeZoneAdministrativeStatusCommand
+ChangeZoneAdministrativeStatusCommand -[hidden]down-> AddFloorCommand
+AddFloorCommand -[hidden]down-> UpdateFloorCommand
+UpdateFloorCommand -[hidden]down-> RemoveFloorCommand
+RemoveFloorCommand -[hidden]down-> RegisterBuildingCommand
+RegisterBuildingCommand -[hidden]down-> FloorDefinition
+FloorDefinition -[hidden]down-> UpdateBuildingDetailsCommand
+UpdateBuildingDetailsCommand -[hidden]down-> UpdateZoneCommand
+}
+package "Queries" {
+class GetBuildingByIdQuery <<Query>> {
++OrganizationId: Guid
++BuildingId: Guid
+
+}
+
+class GetBuildingByZoneIdQuery <<Query>> {
++OrganizationId: Guid
++ZoneId: Guid
+
+}
+
+class GetBuildingsQuery <<Query>> {
++OrganizationId: Guid
++AdministrativeStatus: LocationAdministrativeStatus?
++Page: int
++Size: int
+
+}
+
+class GetZoneByIdQuery <<Query>> {
++OrganizationId: Guid
++BuildingId: Guid
++ZoneId: Guid
+
+}
+
+class GetZonesByBuildingIdQuery <<Query>> {
++OrganizationId: Guid
++BuildingId: Guid
++AdministrativeStatus: LocationAdministrativeStatus?
++Page: int
++Size: int
+
+}
+GetBuildingByIdQuery -[hidden]down-> GetBuildingByZoneIdQuery
+GetBuildingByZoneIdQuery -[hidden]down-> GetBuildingsQuery
+GetBuildingsQuery -[hidden]down-> GetZoneByIdQuery
+GetZoneByIdQuery -[hidden]down-> GetZonesByBuildingIdQuery
+}
+package "Repositories" {
+interface IBuildingRepository <<Repository>> {
+
++FindByIdAndOrganizationIdAsync(buildingId: Guid, organizationId: Guid): Task<Building?>
++ExistsByOrganizationIdAndBuildingCodeAsync(organizationId: Guid, buildingCode: BuildingCode): Task<bool>
++FindPageAsync(organizationId: Guid, administrativeStatus: LocationAdministrativeStatus?, page: int, size: int): Task<PagedResult<Building>>
++FindZonesPageAsync(organizationId: Guid, buildingId: Guid, administrativeStatus: LocationAdministrativeStatus?, page: int, size: int): Task<PagedResult<Zone>>
++FindZoneByIdAsync(organizationId: Guid, buildingId: Guid, zoneId: Guid): Task<Zone?>
++FindByZoneIdAndOrganizationIdAsync(zoneId: Guid, organizationId: Guid): Task<Building?>
+}
+}
+class Building <<Aggregate Root>> {
+}
+IBuildingCommandService ..> RegisterBuildingCommand : accepts
+IBuildingCommandService ..> UpdateBuildingDetailsCommand : accepts
+IBuildingCommandService ..> ChangeBuildingAdministrativeStatusCommand : accepts
+IBuildingCommandService ..> AddZoneToBuildingCommand : accepts
+IBuildingCommandService ..> UpdateZoneCommand : accepts
+IBuildingCommandService ..> ChangeZoneAdministrativeStatusCommand : accepts
+IBuildingCommandService ..> AddFloorCommand : accepts
+IBuildingCommandService ..> UpdateFloorCommand : accepts
+IBuildingCommandService ..> RemoveFloorCommand : accepts
+IBuildingQueryService ..> GetBuildingByIdQuery : accepts
+IBuildingQueryService ..> GetBuildingsQuery : accepts
+IBuildingQueryService ..> GetZonesByBuildingIdQuery : accepts
+IBuildingQueryService ..> GetZoneByIdQuery : accepts
+IBuildingQueryService ..> GetBuildingByZoneIdQuery : accepts
+IBuildingRepository ..> Building : persists / retrieves
+note as ContractScope
+Public domain contracts in ResQ.API.
+Inherited IBaseRepository<T> operations are not repeated.
+No building domain events or outbox are implemented.
+end note
+
+@enduml

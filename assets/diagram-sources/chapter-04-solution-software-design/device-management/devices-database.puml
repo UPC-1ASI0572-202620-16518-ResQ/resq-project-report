@@ -1,0 +1,66 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam classBackgroundColor #F0F0F0
+skinparam classBorderColor #888888
+skinparam classAttributeFontColor #222222
+skinparam classFontColor #111111
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam arrowColor #777777
+skinparam noteBackgroundColor #FFFFDD
+skinparam noteBorderColor #BBBB99
+skinparam roundcorner 0
+skinparam dpi 160
+skinparam nodesep 35
+skinparam ranksep 55
+hide empty members
+title Device Management - Database Design Diagram
+entity "devices" as devices <<MySQL table>> {
+  {field} * Id: CHAR(36) <<PK, NOT NULL>>
+  {field} administrative_status: VARCHAR(20) <<NOT NULL>>
+  {field} building_id: CHAR(36) <<NOT NULL>>
+  {field} created_at: DATETIME <<NOT NULL>>
+  {field} description: VARCHAR(500) <<NULL>>
+  {field} device_code: VARCHAR(64) <<NOT NULL>>
+  {field} external_device_id: VARCHAR(120) <<NULL>>
+  {field} external_source_system: VARCHAR(80) <<NULL>>
+  {field} manufacturer: VARCHAR(100) <<NULL>>
+  {field} model: VARCHAR(100) <<NULL>>
+  {field} name: VARCHAR(120) <<NOT NULL>>
+  {field} organization_id: CHAR(36) <<NOT NULL>>
+  {field} serial_number: VARCHAR(100) <<NULL>>
+  {field} updated_at: DATETIME <<NOT NULL>>
+  {field} version: BIGINT <<NOT NULL>>
+  {field} zone_id: CHAR(36) <<NULL>>
+}
+note right of devices
+UNIQUE (organization_id, device_code)
+end note
+entity "device_capabilities" as device_capabilities <<MySQL table>> {
+  {field} * Id: CHAR(36) <<PK, NOT NULL>>
+  {field} code: VARCHAR(80) <<NOT NULL>>
+  {field} device_id: CHAR(36) <<FK, NOT NULL>>
+  {field} kind: VARCHAR(20) <<NOT NULL>>
+  {field} unit: VARCHAR(30) <<NULL>>
+}
+note right of device_capabilities
+INDEX (device_id)
+end note
+devices ||--o{ device_capabilities : "device_id -> Id\nON DELETE CASCADE"
+note as MappingNotes
+Source: AppDbContext + EF relational model (MySql.EntityFrameworkCore 10.0.9).
+Embedded owned objects share the aggregate table.
+Only solid relationships above are configured foreign keys.
+External identifiers are logical references, not implicit FKs.
+Column case follows EF metadata; startup SQL uses lowercase id.
+Only (organization_id, device_code) is explicitly unique.
+No unique capability-code or external-reference index is configured.
+No device_outbox table is implemented.
+Startup created_at/updated_at use DATETIME(6); EF maps DATETIME.
+end note
+
+@enduml
