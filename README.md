@@ -12256,7 +12256,7 @@ En esta sección se presenta el video promocional About The Product de ResQ, ela
 A lo largo del video se recorre el Landing Page y la Frontend Web Application en funcionamiento: el panel principal con los indicadores dinámicos de temperatura, humedad, gas (en valores ADC), movimiento y conectividad; el monitoreo por pisos con la zona afectada resaltada en el plano; el detalle de una alerta que explica qué ocurrió, dónde, cuándo y qué verificar; el seguimiento del incidente generado y la analítica histórica con filtros temporales. Para la demostración, las lecturas de los nodos ESP32 se generaron mediante un simulador conectado a un entorno local del backend, reproduciendo un escenario de fuga de gas que escala de precaución a situación crítica. Finalmente, el video incorpora opiniones de representantes de ambos segmentos objetivo obtenidas en las entrevistas de validación descritas en la sección 6.3.2.
 </p>
 
-![AboutTheProduct-ResQ](assets/images/chapter-06-product-implementation-validation-deployment/AboutTheProduct_ResQ.jpg)
+![AboutTheProduct-ResQ](assets/images/chapter-06-product-implementation-validation-deployment/AboutTheProduct_ResQ.png)
 
 <p align="center">
   <strong>Figura 327. Video About-the-Product de ResQ.</strong>
