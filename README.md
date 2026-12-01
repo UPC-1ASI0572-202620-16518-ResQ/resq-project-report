@@ -13716,6 +13716,61 @@ En Backend, Wilder Aliaga desarrolló Connectivity Management y Risk Detection (
 Los registros reflejan especialización por producto: Frontend fue desarrollado principalmente por Fabricio Quispe y Eduardo Chacaliaza, Backend por Wilder Aliaga, Pedro Nanfuñay y Eduardo Chacaliaza, y Firmware reunió cambios de los cinco integrantes. El número de commits no mide por sí solo el tamaño de cada aporte, ya que algunos integrantes agruparon un Bounded Context completo en pocos commits. Los cambios anteriores al 9 de octubre se presentan como <strong>base de desarrollo</strong>, no como nuevas implementaciones del Sprint 2. Los historiales completos pueden consultarse en las páginas de contribuidores de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/graphs/contributors">Frontend</a>, <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/graphs/contributors">Backend</a> y <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/graphs/contributors">Firmware</a>.
 </p>
 
+### 6.2.3. Sprint 3
+
+#### 6.2.3.8. Software Deployment Evidence for Sprint Review.
+
+<p align="justify">
+Durante el Sprint 3 se documentó la disponibilidad de los tres productos digitales de ResQ mediante sus respectivas URLs públicas. Las evidencias muestran la Landing Page publicada en GitHub Pages, la aplicación web en Cloudflare Workers y la documentación de los servicios REST en Render.
+</p>
+
+**Landing Page**
+
+<p align="justify">
+La Landing Page presenta la propuesta de valor de ResQ, sus beneficios y el acceso a la aplicación. La Figura 324 muestra la página publicada bajo el dominio de GitHub Pages utilizado en esta entrega.
+</p>
+
+**Enlace:** https://educmz.github.io/resq-landing-page/
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/landing-page-deployment.png" alt="Landing Page de ResQ en GitHub Pages" width="85%">
+  <br>
+  <strong>Figura 324. Landing Page de ResQ desplegada en GitHub Pages durante el Sprint 3.</strong>
+</p>
+
+**Web Application**
+
+<p align="justify">
+La aplicación web responsive se encuentra publicada en Cloudflare Workers. La Figura 325 muestra el dashboard en una sesión autenticada, con las mediciones de temperatura, humedad, gas en unidades ADC y movimiento asociadas al dispositivo ESP32 ResQ. La interfaz presenta los estados de monitoreo y conectividad reportados por la aplicación.
+</p>
+
+**Enlace:** https://resq-frontend.ffaaliceht2003.workers.dev/login
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/web-application-deployment.png" alt="Dashboard de ResQ desplegado en Cloudflare Workers" width="85%">
+  <br>
+  <strong>Figura 325. Dashboard de monitoreo de ResQ desplegado en Cloudflare Workers.</strong>
+</p>
+
+**Backend Web Services**
+
+<p align="justify">
+Los servicios REST de ResQ se alojan en Render mediante la configuración Docker del backend ASP.NET Core. La Figura 326 muestra la documentación Swagger UI de ResQ.API v1, incluidos los recursos de autenticación y usuarios disponibles para consulta.
+</p>
+
+**Enlace:** https://resq-api-79xy.onrender.com/swagger/index.html
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/backend-api-deployment.png" alt="Swagger UI de ResQ.API desplegado en Render" width="85%">
+  <br>
+  <strong>Figura 326. Documentación Swagger UI de ResQ.API desplegada en Render.</strong>
+</p>
+
+<p align="justify">
+Las tres vistas acreditan el acceso a los productos digitales en sus entornos públicos de alojamiento. La validación funcional de las operaciones REST y de la transmisión IoT corresponde a las evidencias de pruebas e integración.
+</p>
+
+
 ## 6.3. Validation Interviews
 
 ### 6.3.1. Diseño de Entrevistas
