@@ -13794,13 +13794,13 @@ La revisión de ejecución del Sprint 3 de ResQ comprende dos recorridos complem
 ##### Pruebas funcionales de la aplicación web
 
 <p align="justify">
-Las pruebas funcionales del Sprint 3 tuvieron como objetivo comprobar el comportamiento de ResQ desde la perspectiva del usuario y contrastar las operaciones de la interfaz con las respuestas de los servicios REST. Se evaluaron autenticación, edificaciones, espacios, dispositivos, dashboard, monitoreo, alertas, incidentes, analítica y persistencia. Esta evaluación complementa los resultados automatizados de la sección 6.2.3.5; no los sustituye ni constituye una nueva ejecución de dichas suites. La integración física del ESP32 no formó parte de esta actividad.
+Las pruebas funcionales del Sprint 3 se orientaron a comprobar el comportamiento de ResQ desde la perspectiva del usuario y contrastar las operaciones de la interfaz con las respuestas de los servicios REST. Se evaluaron autenticación, edificaciones, espacios, dispositivos, dashboard, monitoreo, alertas, incidentes, analítica y persistencia. La evaluación complementa las pruebas automatizadas de la sección 6.2.3.5 y se limita al funcionamiento de la aplicación web y sus servicios REST. La integración física del ESP32 se aborda por separado.
 </p>
 
 **Entorno y versiones de referencia**
 
 <p align="justify">
-La ejecución se realizó el 1 de diciembre de 2026 mediante Playwright 1.63.0 y Chromium Headless 153.0.8010.12 sobre Windows. Se utilizaron capturas PNG directas del navegador, con viewport de 1920 × 1080 píxeles y escala 1 para escritorio, y de 390 × 844 píxeles para la comprobación responsive. Las verificaciones se efectuaron mediante controles de la aplicación, observación de respuestas HTTP y consultas posteriores a los recursos persistidos. No se utilizaron mocks, interceptaciones de respuestas ni modificaciones de CSS o de los datos visibles para representar resultados favorables.
+El 1 de diciembre de 2026 se evaluaron los flujos de usuario mediante interacciones automatizadas en el navegador (Playwright 1.63.0 y Chromium 153.0.8010.12 sobre Windows), respuestas HTTP y consultas de los recursos persistidos. Las evidencias se registraron en resoluciones de 1920 × 1080 píxeles para escritorio y 390 × 844 píxeles para móvil, con escala 1. Se utilizaron servicios REST reales, sin respuestas simuladas ni alteraciones de la interfaz.
 </p>
 
 | Entorno | Frontend y Backend | Datos y alcance |
@@ -13810,13 +13810,13 @@ La ejecución se realizó el 1 de diciembre de 2026 mediante Playwright 1.63.0 y
 | Código revisado y ejecutado localmente | Frontend inicial [`65683d3`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/65683d3e53f360f5d15c31dafd04fd6c7f7a2805), validación posterior [`ebe8954`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/ebe89542ab5a9e5cb8a328f47b81d305e28042ed); Backend [`116fe83`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/116fe8360d1316e7417ef3ff4f4c7061214d15f6) | Revisiones de `main` utilizadas para contrastar rutas, contratos y comportamiento. La versión exacta publicada en los servicios remotos no se deduce de su disponibilidad y no se considera acreditada por estas consultas. |
 
 <p align="justify">
-Antes de las operaciones de escritura se comprobó que la cuenta desplegada accedía a recursos existentes del equipo, sin una separación acreditada para pruebas destructivas. Por este motivo, las altas y las transiciones de estado se realizaron exclusivamente en la base local desechable. El edificio «ResQ PF Sprint 3 — Pruebas», la zona «Laboratorio PF — Sprint 3» y el dispositivo `PF_MULTI_01` se registraron desde la interfaz. Las precondiciones de monitoreo se prepararon mediante la API real local: activación del dispositivo, seis capacidades de medición, heartbeat, regla crítica de temperatura y muestras sintéticas. Estas muestras validan el procesamiento de software y no representan mediciones adquiridas por sensores físicos.
+Para preservar los registros de producción, las operaciones de creación y los cambios de estado se limitaron al entorno local aislado. El edificio «ResQ PF Sprint 3 — Pruebas», la zona «Laboratorio PF — Sprint 3» y el dispositivo `PF_MULTI_01` se registraron desde la interfaz. Las precondiciones de monitoreo se prepararon mediante la API real local: activación del dispositivo, seis capacidades de medición, heartbeat, regla crítica de temperatura y muestras sintéticas. Estas muestras validan el procesamiento de software y no representan mediciones adquiridas por sensores físicos.
 </p>
 
 **Metodología y relación con los requisitos**
 
 <p align="justify">
-Se revisaron las rutas de Angular, los contratos REST y los criterios de aceptación relacionados con autenticación (US27), consulta de edificaciones y mediciones (US01 y US03), alertas (US10), seguimiento de incidentes (US14–US16) y servicios REST (TS06). El criterio de aprobación exigió comprobar el resultado funcional, no únicamente la carga de una página. Se registró el estado fallido cuando un componente del resultado esperado no se cumplió, aunque la operación HTTP principal hubiera respondido correctamente. Las tres verificaciones responsive se contabilizaron por separado de los doce escenarios funcionales principales.
+Se revisaron las rutas de Angular, los contratos REST y los criterios de aceptación relacionados con autenticación (US27), consulta de edificaciones y mediciones (US01 y US03), alertas (US10), seguimiento de incidentes (US14–US16) y servicios REST (TS06). Cada caso se consideró aprobado únicamente cuando cumplió el resultado funcional esperado, incluida la retroalimentación de la interfaz y la respuesta del servicio cuando correspondía. Las tres verificaciones responsive se contabilizaron por separado de los doce escenarios funcionales principales.
 </p>
 
 | ID / funcionalidad | Precondiciones y acción realizada | Resultado esperado | Resultado obtenido | Estado | Evidencia |
@@ -13840,7 +13840,7 @@ Se revisaron las rutas de Angular, los contratos REST y los criterios de aceptac
 **Evidencias visuales de ejecución**
 
 <p align="justify">
-Las figuras se identifican por el caso funcional correspondiente. Las capturas de escritorio conservan la misma resolución y escala; las verificaciones móviles se presentan por separado. La captura de autenticación inválida conserva la contraseña enmascarada. La evidencia de Swagger muestra la respuesta del servidor, sin incluir el encabezado de autorización. Los recursos locales se identifican expresamente como datos de prueba.
+Las figuras presentan los resultados de cada caso funcional en escritorio o móvil, según corresponda. Se distinguen los datos de prueba locales de los recursos desplegados y se preserva la confidencialidad de las credenciales y los tokens de acceso.
 </p>
 
 <p align="center">
@@ -13954,7 +13954,7 @@ Las figuras se identifican por el caso funcional correspondiente. Las capturas d
 | **Total consolidado tras la corrección local** | **15** | **15** | **0** | **0** |
 
 <p align="justify">
-Se conservan diecinueve capturas PNG vigentes y dos capturas históricas de los defectos, junto con los registros cronológicos y los resultados estructurados. Los trece casos previamente aprobados mantienen su ejecución original; únicamente PF-02 y PF-08 se sustituyen en el resultado consolidado por la validación local posterior. Las comprobaciones adicionales de severidades, idiomas y recuperación del acceso son regresiones y no incrementan el total de quince casos funcionales. El [registro de ejecución](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/execution-results.json) contiene estados, resultados y respuestas locales de preparación y consulta, sin credenciales. Las [observaciones HTTP](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/http-observations.json) registran fecha, método, URL y estado de las respuestas observadas por el navegador, sin cuerpos de autenticación ni tokens. El [manifiesto de integridad](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/evidence-manifest.json) identifica las dimensiones y los hashes SHA-256 de las capturas. Las [condiciones de reproducción](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/reproduction.txt) documentan el entorno y las precondiciones empleadas.
+El consolidado reúne los trece casos aprobados inicialmente y los dos casos aprobados tras las correcciones locales. Las verificaciones adicionales de severidad, idioma y recuperación del acceso corresponden a pruebas de regresión. Se dispone de diecinueve capturas de resultados vigentes y dos evidencias históricas de los defectos. El [registro de ejecución](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/execution-results.json) contiene estados, resultados y respuestas locales de preparación y consulta, sin credenciales. Las [observaciones HTTP](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/http-observations.json) registran fecha, método, URL y estado de las respuestas observadas por el navegador, sin cuerpos de autenticación ni tokens. El [manifiesto de integridad](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/evidence-manifest.json) identifica las dimensiones y los hashes SHA-256 de las capturas. Las [condiciones de reproducción](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/reproduction.txt) documentan el entorno y las precondiciones empleadas.
 </p>
 
 **Validación posterior de los defectos**
@@ -13975,7 +13975,7 @@ Se conservan diecinueve capturas PNG vigentes y dos capturas históricas de los 
 | Sitio público posterior al commit | La comprobación del 01/12/2026 a las 12:00:16, hora de Lima, recibió 401 sin mensaje visible. La corrección pública no quedó acreditada; no se modificaron registros de negocio remotos. | [Comprobación de producción](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-results.json) |
 
 <p align="justify">
-La sesión disponible de Cloudflare había expirado y no permitió realizar un despliegue manual no interactivo. El código quedó publicado en <code>main</code> y su CI aprobó; la aceptación funcional local y la aceptación del despliegue público se mantienen separadas. La sección 6.2.3.5 conserva intacta la ejecución automatizada inicial; la tabla anterior documenta la regresión nueva correspondiente a las correcciones. El Backend y el Firmware no se modificaron.
+Las correcciones se integraron en la rama <code>main</code> del Frontend y superaron la compilación de integración continua. No se completó el despliegue manual en Cloudflare debido a la expiración de la sesión de acceso; por ello, la aceptación de las correcciones en producción permanece pendiente. Los resultados de regresión complementan la ejecución inicial de la sección 6.2.3.5. El Backend y el Firmware se mantuvieron sin cambios.
 </p>
 
 <p align="center">
@@ -13993,7 +13993,7 @@ La sesión disponible de Cloudflare había expirado y no permitió realizar un d
 **Evidencia histórica de los defectos**
 
 <p align="justify">
-Las capturas principales PF-02 y PF-08 corresponden ahora a la validación local posterior. Las imágenes originales y los registros de la primera ejecución se conservaron en <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/historical-defects">historical-defects</a>, sin modificar sus píxeles ni resultados. El manifiesto actual incluye las capturas vigentes y las dos imágenes históricas.
+Las evidencias de PF-02 y PF-08 permiten comparar el comportamiento inicial con el obtenido después de las correcciones. Las capturas y los registros originales se encuentran en <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/historical-defects">historical-defects</a>. El manifiesto de integridad comprende ambas etapas de la validación.
 </p>
 
 <p align="center">
@@ -14025,7 +14025,7 @@ Las lecturas desplegadas se encontraron antiguas y la interfaz las identificó c
 **Conclusiones técnicas**
 
 <p align="justify">
-Los resultados verificaron el registro y consulta de la infraestructura, la presentación de las mediciones, el filtrado analítico y la persistencia del ciclo de vida de un incidente en un entorno aislado. La verificación de seguridad distinguió correctamente una medición crítica de una lectura posterior situada en el lado seguro de la regla. La aplicación desplegada permitió autenticar y consultar datos reales, manteniendo explícita la antigüedad de las mediciones. Tras corregir y volver a ejecutar PF-02 y PF-08 localmente, el resultado consolidado acumulado es de quince casos aprobados sobre quince, equivalente al 100 %. Este resultado conserva las trece aprobaciones originales y las dos aprobaciones posteriores, sin afirmar una nueva ejecución completa de todos los escenarios. La actualización funcional en producción permanece pendiente de acreditación: la comprobación pública posterior al commit todavía devolvió 401 sin mensaje visible en el login. La evaluación delimita así el código validado localmente, el comportamiento público observado y las verificaciones físicas que requieren otra actividad.
+La evaluación funcional permitió comprobar la gestión de infraestructura, la visualización de mediciones, el filtrado analítico y el ciclo de vida de los incidentes. En el entorno local, la resolución de incidentes distinguió correctamente las condiciones críticas de las condiciones seguras. En la aplicación desplegada se verificaron el acceso autenticado, las consultas de datos y la identificación de lecturas antiguas. Tras las correcciones de PF-02 y PF-08, el consolidado alcanzó 15 de 15 casos aprobados (100 %), considerando las trece aprobaciones iniciales y las dos validaciones locales posteriores. El resultado respalda el alcance funcional evaluado; la aceptación de las correcciones en producción y la integración física del dispositivo requieren verificaciones independientes.
 </p>
 
 
