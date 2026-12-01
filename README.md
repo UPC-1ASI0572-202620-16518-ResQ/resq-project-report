@@ -4117,7 +4117,7 @@ El System Landscape Diagram muestra el ecosistema de software en el que particip
 #### 4.1.3.2. Software Architecture Context Level Diagrams
 
 <p align="justify">
-El diagrama de contexto representa a ResQ como un único sistema de software y muestra sus interacciones con los usuarios y sistemas externos. El <strong>Propietario / Administrador de Edificación</strong> supervisa edificaciones, zonas y dispositivos; el <strong>Responsable de Seguridad / Operaciones</strong> gestiona alertas, autoriza respuestas y da seguimiento a incidentes; y la <strong>Empresa Integradora</strong> representa el actor interesado en integrar ResQ con proyectos de automatización existentes. ResQ consulta mediante HTTPS las mediciones ambientales publicadas en <strong>ThingSpeak</strong>. Las relaciones con el <strong>Servicio Externo de Notificaciones</strong> y los <strong>Sistemas Existentes de Automatización / BMS</strong> representan integraciones proyectadas, no servicios operativos verificados en esta versión. Las flechas indican quién inicia cada interacción.
+El diagrama de contexto representa a ResQ como un único sistema de software y muestra sus interacciones con los usuarios y sistemas externos. El <strong>Propietario / Administrador de Edificación</strong> supervisa edificaciones, zonas y dispositivos; el <strong>Responsable de Seguridad / Operaciones</strong> gestiona alertas, autoriza respuestas y da seguimiento a incidentes; y la <strong>Empresa Integradora</strong> representa el actor interesado en integrar ResQ con proyectos de automatización existentes. ResQ consulta mediante HTTPS las mediciones ambientales publicadas en <strong>ThingSpeak</strong>. Las relaciones con el <strong>Servicio Externo de Notificaciones</strong> y los <strong>Sistemas Existentes de Automatización / BMS</strong> representan integraciones externas contempladas en la arquitectura objetivo. Las flechas indican quién inicia cada interacción.
 </p>
 
 ![ResQ System Context Diagram](assets/images/chapter-04-solution-software-design/c4/resq-system-context-diagram.png)
@@ -4129,7 +4129,7 @@ El diagrama de contexto representa a ResQ como un único sistema de software y m
 #### 4.1.3.3. Software Architecture Container Level Diagrams
 
 <p align="justify">
-El diagrama de contenedores organiza la arquitectura de ResQ en cuatro capas funcionales: Presentación, Servicios Cloud, Edge y Dispositivos. La aplicación web responsive consume los servicios REST de la API desarrollada en ASP.NET Core, que utiliza MySQL para persistir la información operacional y las mediciones históricas. El procesamiento Edge se ejecuta localmente en el firmware del ESP32, que adquiere mediciones, evalúa condiciones ambientales y activa los indicadores y alarmas del prototipo. El diseño de integración del Sprint 3 establece la publicación de telemetría desde el ESP32 mediante Wi-Fi y MQTT sobre TLS hacia el broker administrado por ThingSpeak (mqtt3.thingspeak.com, puerto 8883), utilizando el canal 3577021 y el topic channels/3577021/publish. ThingSpeak es un sistema externo que recibe y almacena las mediciones; el importador integrado en el backend conserva su consulta periódica mediante HTTPS. No se requiere un broker independiente ni una suscripción MQTT directa desde el backend. La migración del firmware a MQTT y la recepción extremo a extremo deben comprobarse mediante las pruebas de integración. Las capas Edge y Dispositivos comparten el mismo equipo físico; no constituyen dos unidades de software desplegables independientes. El firmware no se conecta directamente a MySQL: el acceso a la base de datos corresponde al backend mediante su proveedor de conexión MySQL.
+El diagrama de contenedores organiza la arquitectura de ResQ en cuatro capas funcionales: Presentación, Servicios Cloud, Edge y Dispositivos. La aplicación web responsive consume los servicios REST de la API desarrollada en ASP.NET Core, que utiliza MySQL para persistir la información operacional y las mediciones históricas. El procesamiento Edge se ejecuta localmente en el firmware del ESP32, que adquiere mediciones, evalúa condiciones ambientales y activa los indicadores y alarmas del prototipo. El diseño de integración del Sprint 3 establece la publicación de telemetría desde el ESP32 mediante Wi-Fi y MQTT sobre TLS hacia el broker administrado por ThingSpeak (mqtt3.thingspeak.com, puerto 8883), utilizando el canal 3577021 y el topic channels/3577021/publish. ThingSpeak es un sistema externo que recibe y almacena las mediciones; el importador integrado en el backend conserva su consulta periódica mediante HTTPS. No se requiere un broker independiente ni una suscripción MQTT directa desde el backend. El transporte implementado en la rama principal del firmware utiliza ThingSpeak.writeFields; MQTT/TLS define el transporte de la arquitectura objetivo. Las capas Edge y Dispositivos comparten el mismo equipo físico; no constituyen dos unidades de software desplegables independientes. El firmware no se conecta directamente a MySQL: el acceso a la base de datos corresponde al backend mediante su proveedor de conexión MySQL.
 </p>
 
 ![ResQ Container Diagram por capas](assets/images/chapter-04-solution-software-design/c4/resq-container-diagram.png)
@@ -4151,7 +4151,7 @@ El diagrama de contenedores organiza la arquitectura de ResQ en cuatro capas fun
 ##### Container Dynamic Diagram: detección de un riesgo y revisión de alertas
 
 <p align="justify">
-La vista dinámica representa el escenario de monitoreo y respuesta del diseño del Sprint 3. Los sensores proporcionan mediciones al ESP32 (1), cuyo firmware evalúa las condiciones de riesgo localmente (2) y activa los indicadores, el buzzer y la pantalla OLED cuando corresponde (3). El diseño de comunicación establece la publicación de telemetría mediante MQTT sobre TLS al broker administrado por ThingSpeak (4), que almacena las mediciones en el canal 3577021 (5). El importador del backend consulta periódicamente la API de ThingSpeak mediante HTTPS (6) y registra las mediciones en MySQL mediante EF Core; las alertas se generan según las reglas de riesgo aplicables (7). La aplicación web consulta las mediciones, alertas e incidentes mediante la API REST (8). El Responsable de Seguridad / Operaciones revisa las alertas y, si existe una respuesta pendiente de autorización, puede autorizarla desde la aplicación web (9); esta remite la decisión al backend para su registro (10). La autorización no implica por sí misma una actuación física remota del dispositivo. La publicación MQTT y el recorrido extremo a extremo se comprueban mediante las pruebas de integración del firmware.
+La vista dinámica representa el escenario de monitoreo y respuesta del diseño del Sprint 3. Los sensores proporcionan mediciones al ESP32 (1), cuyo firmware evalúa las condiciones de riesgo localmente (2) y activa los indicadores, el buzzer y la pantalla OLED cuando corresponde (3). El diseño de comunicación establece la publicación de telemetría mediante MQTT sobre TLS al broker administrado por ThingSpeak (4), que almacena las mediciones en el canal 3577021 (5). El importador del backend consulta periódicamente la API de ThingSpeak mediante HTTPS (6) y registra las mediciones en MySQL mediante EF Core; las alertas se generan según las reglas de riesgo aplicables (7). La aplicación web consulta las mediciones, alertas e incidentes mediante la API REST (8). El Responsable de Seguridad / Operaciones revisa las alertas y, si existe una respuesta pendiente de autorización, puede autorizarla desde la aplicación web (9); esta remite la decisión al backend para su registro (10). La autorización no implica por sí misma una actuación física remota del dispositivo. El escenario representa el flujo de integración definido para MQTT/TLS.
 </p>
 
 ![ResQ Container Dynamic Diagram](assets/images/chapter-04-solution-software-design/c4/resq-container-dynamic-diagram-alert.png)
@@ -4163,7 +4163,7 @@ La vista dinámica representa el escenario de monitoreo y respuesta del diseño 
 ##### Sequence Diagram: detección de gas, alerta y autorización de la respuesta
 
 <p align="justify">
-El diagrama de secuencia detalla la adquisición de mediciones del MQ-2 y los demás sensores, la evaluación local de riesgos en el firmware del ESP32 y la activación de sus indicadores cuando corresponde. La arquitectura de integración del Sprint 3 contempla la publicación de telemetría mediante MQTT sobre TLS al broker de ThingSpeak, que almacena los datos en el canal 3577021. El importador del backend consulta las mediciones mediante HTTPS y las registra en MySQL mediante EF Core. El diagrama conserva la validación HMAC, de secuencia y antigüedad como parte del diseño de seguridad, cuya implementación y compatibilidad con el formato de telemetría deben verificarse. Las alertas y respuestas pendientes dependen de las reglas de negocio aplicables; el Responsable de Seguridad puede consultar su detalle y autorizar una respuesta desde la aplicación web. Los endpoints de autorización y consulta de respuestas son <code>GET /api/v1/alerts/{alertId}/response-executions</code> y <code>PUT /api/v1/alerts/{alertId}/response-executions/{id}/authorization</code>. La autorización se registra en el backend y no presupone la ejecución remota de un actuador físico. Ante una pérdida de conectividad, el procesamiento y la alarma local permanecen independientes del servicio cloud; no se presupone almacenamiento persistente ni reenvío garantizado de mediciones pendientes.
+El diagrama de secuencia detalla la adquisición de mediciones del MQ-2 y los demás sensores, la evaluación local de riesgos en el firmware del ESP32 y la activación de sus indicadores cuando corresponde. La arquitectura de integración del Sprint 3 contempla la publicación de telemetría mediante MQTT sobre TLS al broker de ThingSpeak, que almacena los datos en el canal 3577021. El importador del backend consulta las mediciones mediante HTTPS y las registra en MySQL mediante EF Core. El diseño de seguridad contempla la validación HMAC, el control de secuencia y la vigencia de las mediciones. Estos mecanismos corresponden a la arquitectura objetivo. Las alertas y respuestas pendientes dependen de las reglas de negocio aplicables; el Responsable de Seguridad puede consultar su detalle y autorizar una respuesta desde la aplicación web. Los endpoints de autorización y consulta de respuestas son <code>GET /api/v1/alerts/{alertId}/response-executions</code> y <code>PUT /api/v1/alerts/{alertId}/response-executions/{id}/authorization</code>. La autorización se registra en el backend y no presupone la ejecución remota de un actuador físico. Ante una pérdida de conectividad, el procesamiento y la alarma local permanecen independientes del servicio cloud; no se presupone almacenamiento persistente ni reenvío garantizado de mediciones pendientes.
 </p>
 
 ![ResQ Sequence Diagram](assets/images/chapter-04-solution-software-design/c4/resq-sequence-gas-alert.png)
@@ -4186,7 +4186,7 @@ El diagrama de despliegue identifica los nodos físicos y las plataformas de alo
 </p>
 
 <p align="justify">
-En la edificación del cliente, el nodo IoT ResQ utiliza un ESP32 DevKit V1 que ejecuta el firmware C++ y realiza el procesamiento Edge local. Los sensores MQ-2, DHT22 y PIR, la pantalla OLED, los LEDs y el buzzer se conectan al mismo dispositivo mediante sus interfaces ADC, GPIO e I²C, según corresponda. El diseño de integración del Sprint 3 establece la publicación de telemetría mediante Wi-Fi y MQTT sobre TLS al broker externo administrado por <strong>ThingSpeak</strong> (<code>mqtt3.thingspeak.com</code>, puerto 8883), en el canal 3577021. El importador del backend consulta las mediciones almacenadas mediante la API REST de ThingSpeak sobre HTTPS. No se requiere un broker independiente ni un gateway Edge separado para este flujo. Las plataformas de alojamiento corresponden a la configuración documentada del proyecto; las versiones finales desplegadas y el funcionamiento extremo a extremo de MQTT se comprueban mediante las evidencias de pruebas y despliegue del Sprint 3.
+En la edificación del cliente, el nodo IoT ResQ utiliza un ESP32 DevKit V1 que ejecuta el firmware C++ y realiza el procesamiento Edge local. Los sensores MQ-2, DHT22 y PIR, la pantalla OLED, los LEDs y el buzzer se conectan al mismo dispositivo mediante sus interfaces ADC, GPIO e I²C, según corresponda. El diseño de integración del Sprint 3 establece la publicación de telemetría mediante Wi-Fi y MQTT sobre TLS al broker externo administrado por <strong>ThingSpeak</strong> (<code>mqtt3.thingspeak.com</code>, puerto 8883), en el canal 3577021. El importador del backend consulta las mediciones almacenadas mediante la API REST de ThingSpeak sobre HTTPS. No se requiere un broker independiente ni un gateway Edge separado para este flujo. La vista distingue los nodos de alojamiento de los productos web y backend del nodo físico IoT y del servicio externo ThingSpeak.
 </p>
 
 ## 4.2. Tactical-Level Domain-Driven Design
@@ -4208,7 +4208,7 @@ La estructura de cada Bounded Context se documenta mediante sus capas de Domain,
 </p>
 
 <p align="justify">
-Los modelos y diagramas de diseño inicial de esta sección se conservan como referencia conceptual. Las actualizaciones de implementación del Sprint 3 identificadas en cada contexto delimitan las diferencias respecto al código de ResQ.API, particularmente en las integraciones Edge, persistencia y servicios de aplicación. Los diagramas conceptuales no constituyen evidencia de ejecución de componentes no implementados.
+La sección presenta el diseño táctico de los Bounded Contexts y su correspondencia con ResQ.API en el Sprint 3. Las vistas conceptuales describen los modelos de dominio y las responsabilidades de las capas; los apartados de implementación identifican los componentes concretos del backend. La arquitectura operativa utiliza MySQL, procesamiento Edge en el ESP32 e integración mediante ThingSpeak.
 </p>
 
 ### 4.2.1. Bounded Context: Identity and Access Management (IAM)
@@ -5108,7 +5108,7 @@ También debe indicar la dirección y multiplicidad de las relaciones cuando cor
 </p>
 
 <p align="justify">
-Una referencia conceptual de multiplicidad para el diagrama final es:
+Las multiplicidades del modelo conceptual se representan de la siguiente manera:
 </p>
 
 ```text
@@ -5391,7 +5391,7 @@ Del mismo modo, <code>RiskDetectedEvent</code> comunica que se ha detectado un r
 #### Implementación en ResQ Cloud RESTful API
 
 <p align="justify">
-La parte Cloud de Risk Detection está implementada en el backend <strong>ResQ.API</strong> (.NET 10, ASP.NET Core, Entity Framework Core y MySQL), en la carpeta <code>Risk-Detection/</code>, con las capas Domain, Application, Infrastructure e Interfaces. Los identificadores son <code>Guid</code> y cada agregado pertenece a una organización (<code>OrganizationId</code>). Los componentes Edge (Python, Flask, Peewee y SQLite) se mantienen como diseño proyectado.
+La parte Cloud de Risk Detection está implementada en el backend <strong>ResQ.API</strong> (.NET 10, ASP.NET Core, Entity Framework Core y MySQL), en la carpeta <code>Risk-Detection/</code>, con las capas Domain, Application, Infrastructure e Interfaces. Los identificadores son <code>Guid</code> y cada agregado pertenece a una organización (<code>OrganizationId</code>). Los componentes Edge de las vistas conceptuales corresponden al modelo inicial; en la arquitectura del Sprint 3, el procesamiento local reside en el firmware ESP32.
 </p>
 
 | Concepto del diseño | Implementación en ResQ.API |
@@ -5409,7 +5409,7 @@ La parte Cloud de Risk Detection está implementada en el backend <strong>ResQ.A
 | `RiskDetectionEventPublisher` | `IRiskDetectionEventPublisher`, implementado por `AlertManagementRiskDetectionEventPublisher` con `IAlertsContextFacade`. |
 | `DetectionRuleController`, `RiskDetectionController` | `DetectionRulesController` y `RiskDetectionsController`. |
 | Repository Adapters | `DetectionRuleRepository` y `RiskDetectionRepository` sobre EF Core; mapeo en `ModelBuilderExtensions.ApplyRiskDetectionConfiguration`. |
-| `DetectionRuleDistributor`, `RiskDetectionEventConsumer` y componentes Edge | Proyectados; aún no implementados. |
+| `DetectionRuleDistributor`, `RiskDetectionEventConsumer` y componentes Edge | Componentes del diseño conceptual inicial. |
 
 ---
 
@@ -5903,7 +5903,7 @@ No accede directamente a la base de datos.
 </p>
 
 <p align="justify">
-<em>Componente proyectado:</em> aún no está implementado en ResQ.API, porque el entorno Edge todavía no existe.
+<em>Componente del diseño conceptual inicial:</em> describe la distribución de reglas en una arquitectura Edge independiente.
 </p>
 
 <p align="justify">
@@ -6016,7 +6016,7 @@ Su flujo de ejecución es:
 5. Validar la condición de detección.
 6. Crear o actualizar la `DetectionRule`.
 7. Persistir el agregado mediante `DetectionRuleRepository`.
-8. Solicitar la distribución de la regla mediante `DetectionRuleDistributor`. Este paso es proyectado: la distribución hacia Edge aún no está implementada.
+8. Solicitar la distribución de la regla mediante `DetectionRuleDistributor`. Este paso pertenece al flujo conceptual de distribución de reglas.
 
 <p align="justify">
 Las condiciones inválidas no deben producir una regla de detección activa.
@@ -6287,6 +6287,10 @@ En Cloud se implementa como <code>IRiskDetectionEventPublisher</code> / <code>Al
 #### 4.2.2.4. Infrastructure Layer
 
 <p align="justify">
+Las clases de distribución y almacenamiento Edge descritas en esta capa pertenecen al diseño inicial. La infraestructura operativa del Sprint 3 utiliza EF Core y MySQL en Cloud y el firmware C++ del ESP32 para procesamiento local.
+</p>
+
+<p align="justify">
 La Infrastructure Layer contiene las implementaciones técnicas requeridas para la persistencia, la propagación distribuida de reglas, la integración de ubicación y la publicación de eventos de detección de riesgos.
 </p>
 
@@ -6356,7 +6360,7 @@ En ResQ.API corresponde a <code>RiskDetectionRepository</code>, que persiste en 
 </p>
 
 <p align="justify">
-<em>Componente proyectado:</em> aún no está implementado en ResQ.API.
+<em>Componente del diseño conceptual inicial.</em>
 </p>
 
 <p align="justify">
@@ -6518,7 +6522,7 @@ Conceptualmente, el flujo principal de Cloud es:
 </p>
 
 ```text
-Web / Mobile Application
+Web Application
           |
           v
 Detection Rule API / Risk Detection Query API
@@ -7045,7 +7049,7 @@ Sus responsabilidades son:
 | context | AlertContext | Private | Instantánea del riesgo que originó la alerta. |
 | generatedAt | DateTimeOffset | Private | Fecha y hora UTC de generación. |
 | deliveries | List\<NotificationDelivery\> | Private | Intentos de notificación de la alerta. |
-| status | ACTIVE \| CLEARED | Private | Estado de la alerta. Lo maneja la aplicación web; el backend aún no lo persiste. |
+| status | ACTIVE \| CLEARED | Private | Estado operacional derivado por AlertOperationalStatusService; no modifica el evento histórico Alert. |
 | clearedAt | DateTimeOffset? | Private | Momento en que la alerta se cerró. Solo aplicación web. |
 | clearReason | RETURNED_TO_NORMAL \| CRITICAL_THRESHOLD_REACHED | Private | Motivo de cierre: la medición volvió a la normalidad o alcanzó el umbral crítico. Solo aplicación web. |
 
@@ -7082,7 +7086,7 @@ Sus responsabilidades son:
 `NotificationDelivery`
 
 <p align="justify">
-<strong>Descripción:</strong> Intento de notificar una alerta a un destinatario por un canal. Pertenece a una única Alert y se crea en estado PENDING. El proveedor externo de notificaciones aún no está integrado, por lo que el backend no cambia el estado de un intento después de crearlo.
+<strong>Descripción:</strong> Intento de notificar una alerta a un destinatario por un canal. Pertenece a una única Alert y se crea en estado PENDING. El modelo contempla un proveedor externo de notificaciones; su entrega efectiva queda fuera del flujo implementado.
 </p>
 
 | Atributo | Tipo de dato | Visibilidad | Descripción |
@@ -7104,7 +7108,7 @@ Sus responsabilidades son:
 | NotificationRecipient | recipientUserId: string, channel: string, destination: string | Datos de entrada para crear un `NotificationDelivery`. |
 | ResponseActionSnapshot | actionId: Guid, actionCode: string, targetDeviceId: Guid, targetCapabilityCode: string, authorizationMode: EAuthorizationMode, critical: bool | `actionId` se genera al crearla. `actionCode` se guarda en mayúsculas, hasta 80 caracteres. `targetDeviceId` no puede ser vacío. `targetCapabilityCode` tiene hasta 80 caracteres. |
 | ResponseAuthorization | authorizationId: Guid, decision: EAuthorizationDecision, decidedByUserId: string, decidedAt: DateTimeOffset | `decidedByUserId` es obligatorio; `decidedAt` es la hora UTC del registro. |
-| ExecutionResult | successful: bool, resultCode: string, message: string?, completedAt: DateTimeOffset | Resultado mostrado por la aplicación web; por ejemplo, ACTUATOR_CONFIRMED. El backend aún no lo registra. |
+| ExecutionResult | successful: bool, resultCode: string, message: string?, completedAt: DateTimeOffset | Resultado mostrado por la aplicación web; por ejemplo, ACTUATOR_CONFIRMED. La ejecución física del actuador queda fuera del alcance del registro de autorización. |
 
 <p align="justify">
 <code>RiskCodes</code> normaliza el tipo de riesgo y la severidad. <code>EnumCode</code> convierte las enumeraciones al formato de los contratos JSON, por ejemplo <code>HumanRequired</code> a <code>HUMAN_REQUIRED</code>, y rechaza valores no definidos. Los identificadores de otros contextos se guardan como referencias: <code>riskDetectionId</code>, <code>recipientUserId</code> y <code>decidedByUserId</code> son texto porque provienen de Risk Detection e IAM con formatos propios.
@@ -7273,7 +7277,7 @@ Los estados y modos viajan como códigos en mayúsculas, por ejemplo <code>PENDI
 **Consumo desde la aplicación web**
 
 <p align="justify">
-La aplicación web accede a este contexto mediante <code>AlertResponseGateway</code>. Hoy opera con <code>MockAlertGateway</code>; <code>HttpAlertGateway</code> está preparado para reemplazarlo cuando se integre con el backend. El Centro de Alertas muestra el total de alertas, las activas, las cerradas y los fallos de notificación, con filtros por texto, edificación, tipo de riesgo, estado y periodo. El detalle de una alerta muestra su contexto, la evidencia de Risk Detection, las notificaciones y las respuestas automáticas. Las acciones HUMAN_REQUIRED se aprueban o rechazan desde el detalle del incidente.
+La aplicación web accede a este contexto mediante <code>AlertResponseGateway</code>. El adaptador <code>HttpAlertGateway</code> consume los servicios REST del backend. El Centro de Alertas muestra el total de alertas, las activas, las cerradas y los fallos de notificación, con filtros por texto, edificación, tipo de riesgo, estado y periodo. El detalle de una alerta muestra su contexto, la evidencia de Risk Detection, las notificaciones y las respuestas automáticas. Las acciones HUMAN_REQUIRED se aprueban o rechazan desde el detalle del incidente.
 </p>
 
 | Operación del gateway web | Endpoint del backend | Estado |
@@ -7720,7 +7724,7 @@ La unicidad del código de zona se verifica dentro del agregado y mediante UNIQU
 </p>
 
 <p align="justify">
-Web y Mobile son contenedores separados y consumen BuildingsController. Los servicios de aplicación coordinan reglas de Building y Zone y persistencia en MySQL. Device valida ubicaciones mediante BuildingsContextFacade. La vista muestra el flujo principal; los adaptadores de IAM y publicación outbox se detallan en las capas anteriores para mantener el diagrama simple.
+La aplicación web responsive consume los servicios REST de BuildingsController. Los servicios de aplicación coordinan reglas de Building y Zone y persistencia en MySQL. Device valida ubicaciones mediante BuildingsContextFacade. La vista muestra el flujo principal; los adaptadores de IAM y publicación outbox se detallan en las capas anteriores para mantener el diagrama simple.
 </p>
 
 #### 4.2.4.6. Bounded Context Software Architecture Code Level Diagrams
@@ -8114,7 +8118,7 @@ Este Bounded Context soporta principalmente:
 - **US05 — Supervisar remotamente una edificación.**
 
 <p align="justify">
-Monitoring participa tanto en el entorno <strong>Edge</strong> como en <strong>Cloud</strong>: en Edge recibe y conserva temporalmente las mediciones provenientes de los dispositivos IoT, mientras que en Cloud almacena la información histórica, mantiene los estados operacionales y expone la información requerida por las aplicaciones Web y Mobile.
+Monitoring recibe las mediciones del nodo IoT mediante el importador ThingSpeak en Cloud, conserva la información histórica en MySQL y expone los estados operacionales a la aplicación web responsive. El procesamiento local reside en el firmware ESP32.
 </p>
 
 <p align="justify">
@@ -8490,7 +8494,7 @@ Este componente no determina si una medición representa una situación de riesg
 </p>
 
 <p align="justify">
-<code>MonitoringQueryController</code> expone las operaciones que permiten a las aplicaciones Web y Mobile consultar el estado actual de la infraestructura monitoreada.
+<code>MonitoringQueryController</code> expone las operaciones que permiten a las aplicación web responsive consultar el estado actual de la infraestructura monitoreada.
 </p>
 
 Ejemplos conceptuales:
@@ -8795,6 +8799,10 @@ Monitoring no copia ni administra el modelo completo de Device Management.
 #### 4.2.6.4. Infrastructure Layer
 
 <p align="justify">
+La infraestructura de Monitoring se implementa mediante ThingSpeakImportWorker, ThingSpeakFeedClient y EF Core con MySQL. Los adaptadores de almacenamiento distribuidos que se describen a continuación pertenecen al diseño conceptual inicial y no representan servicios del despliegue del Sprint 3.
+</p>
+
+<p align="justify">
 La <strong>Infrastructure Layer</strong> implementa los mecanismos técnicos necesarios para almacenar, transmitir y recuperar la información utilizada por Monitoring.
 </p>
 
@@ -8992,7 +9000,7 @@ El flujo principal puede representarse como:
 </p>
 
 ```text
-                   Web / Mobile Applications
+                   Web Application
                              |
                              v
                     Monitoring Query API
@@ -9150,6 +9158,10 @@ El diagrama debe mostrar:
 ---
 
 ##### 4.2.6.6.2. Bounded Context Database Design Diagram
+
+<p align="justify">
+La vista siguiente representa la distribución conceptual inicial de persistencia. En el Sprint 3, las mediciones y estados operacionales se mantienen en MySQL y el canal ThingSpeak actúa como fuente externa de telemetría.
+</p>
 
 <p align="justify">
 El diseño de persistencia de Monitoring se divide en tres componentes:
@@ -9469,7 +9481,7 @@ La Infrastructure Layer maneja la persistencia de los perfiles utilizando un ORM
 **Componentes de Persistencia:**
 
 * **`JpaUserProfileRepository`:** Implementación concreta de `UserProfileRepository` utilizando Spring Data JPA para abstraer las transacciones con la base de datos.
-* **`UserProfileEntity`:** Entidad de infraestructura mapeada a la tabla correspondiente en PostgreSQL. Mapea los Value Objects del dominio (como `FullName` y `ContactInformation`) a columnas de una misma tabla (patrón *Embedded*) para optimizar el rendimiento de acceso.
+* **`UserProfileEntity`:** Representación conceptual de persistencia del perfil; la implementación del Sprint 3 utiliza EF Core y MySQL. Mapea los Value Objects del dominio (como `FullName` y `ContactInformation`) a columnas de una misma tabla (patrón *Embedded*) para optimizar el rendimiento de acceso.
 
 #### 4.2.7.5. Bounded Context Software Architecture Component Level Diagrams
 
@@ -9495,7 +9507,7 @@ El diagrama representa la arquitectura interna del User Bounded Context de ResQ,
 * User Database almacena perfiles, información de contacto y preferencias.
 
 **Flujo principal**
-* Las solicitudes llegan al controlador → pasan a la capa de aplicación → interactúan con el agregado y el repositorio → finalmente se persisten o consultan los datos en PostgreSQL.
+* Las solicitudes llegan al controlador → pasan a la capa de aplicación → interactúan con el agregado y el repositorio → finalmente se persisten o consultan los datos mediante EF Core y MySQL.
 
 ![User Component Level Diagrams](assets/images/chapter-04-solution-software-design/imagen5-user.png)
 
@@ -9534,7 +9546,7 @@ Propósito: Representa el esquema físico de persistencia (modelo relacional) di
 
 - Estructura Principal: Se centra en una tabla única denominada USER_PROFILES, la cual consolida todos los datos del perfil de un usuario.
 - Estrategia de Mapeo (Embedded Pattern): Los atributos que en el dominio están encapsulados en Value Objects (FullName, ContactInformation, UserPreferences) se "aplanan" y se convierten en columnas directas dentro de la misma tabla (ej. first_name, email, pref_language). Esto optimiza las consultas al evitar joins innecesarios.
-- Punto de Integración: Destaca que la llave primaria (id) está diseñada como un UUID que coincide exactamente con el identificador de identidad gestionado en el Bounded Context IAM, estableciendo el puente lógico entre la autenticación y los datos personales sin acoplar las tablas.
+- Punto de Integración: Destaca que la llave primaria (id) corresponde al identificador entero del usuario gestionado en el Bounded Context IAM, estableciendo el puente lógico entre la autenticación y los datos personales sin acoplar las tablas.
 
 ![User Database Desing Diagram](assets/images/chapter-04-solution-software-design/imagen7-user.png)
 
@@ -9860,7 +9872,7 @@ Trazabilidad: esta estructura permite conservar una secuencia histórica de acci
 </p>
 
 <p align="justify">
-El Connectivity Management Bounded Context es responsable de gestionar y supervisar el estado de conexión de red de todos los sensores físicos de emergencia (sismos, fugas de gas, temperatura, etc.) en el sistema. Este contexto asegura que los dispositivos mantengan una comunicación constante mediante señales de vida (heartbeats), detectando caídas de red, gestionando reconexiones y garantizando que el sistema central sepa en tiempo real si un área está desprotegida por falta de conectividad.
+El Connectivity Management Bounded Context es responsable de gestionar y supervisar el estado de conexión de red de todos los sensores físicos de emergencia (sismos, fugas de gas, temperatura, etc.) en el sistema. Este contexto asegura que los dispositivos mantengan una comunicación constante mediante señales de vida (heartbeats), detectando caídas de red, gestionando reconexiones y permitiendo que el sistema central identifique pérdidas de conectividad según el intervalo de heartbeat y la política de timeout.
 </p>
 
 #### 4.2.9.1. Domain Layer
@@ -12175,27 +12187,7 @@ La implementación futura puede utilizar el Router de Angular para actualizar <c
 ## 5.6. IoT Device Design
 
 <p align="justify">
-
-ResQ propone una solución IoT orientada al monitoreo de condiciones de riesgo y la respuesta coordinada ante emergencias en edificaciones mediante la integración de dispositivos físicos, procesamiento local y servicios distribuidos. Como parte de la propuesta de diseño, el equipo desarrolló en Cirkit Designer un circuito electrónico basado en ESP32 que contempla sensores ambientales y de movimiento, elementos de visualización y señalización, y actuadores destinados a representar posibles mecanismos físicos de respuesta ante situaciones de riesgo.
-
-</p>
-
-<p align="justify">
-
-Para el alcance de TB1 y Sprint 1, el diseño parte de un MVP básico de detección de gas o humo mediante un sensor MQ-2, una pantalla OLED, indicadores LED y un buzzer. Adicionalmente, el esquema elaborado en Cirkit Designer contempla la integración de un sensor DHT22 para medir temperatura y humedad, un sensor PIR para detectar movimiento, un servomotor y un motor de corriente continua. Estos elementos amplían las posibilidades de sensado y actuación del dispositivo, pero su representación en el circuito no implica que todas sus funcionalidades hayan sido implementadas o probadas físicamente durante el Sprint.
-
-</p>
-
-<p align="justify">
-
-Las decisiones de diseño se relacionan con la Information Architecture y las Style Guidelines para IoT Device Physical Interfaces de ResQ. La interacción propuesta se organiza mediante una secuencia de adquisición de mediciones, procesamiento de información, presentación del estado y activación de respuestas permitidas. La pantalla OLED se plantea como el medio principal para comunicar información breve y contextualizada; los LEDs rojo y verde permiten diferenciar visualmente estados de alerta y normalidad; y el buzzer complementa la comunicación mediante una señal audible. Esta combinación evita depender exclusivamente del color para identificar situaciones que requieren atención.
-
-</p>
-
-<p align="justify">
-
-Asimismo, el diseño considera la separación funcional entre dispositivos de entrada, procesamiento y salida. Esta organización permite relacionar las capacidades del nodo IoT con los Bounded Contexts Monitoring, Risk Detection, Alert & Response Management y Device Management definidos en la arquitectura de ResQ, manteniendo una distinción entre el comportamiento local propuesto y las integraciones futuras con Edge Computing y Cloud Computing.
-
+ResQ incorpora un dispositivo IoT basado en ESP32 para el monitoreo de condiciones ambientales y la señalización local de riesgos en edificaciones. El diseño integra sensores de gas, temperatura, humedad y movimiento con una interfaz física de visualización, indicadores luminosos y un buzzer. La adquisición, el procesamiento Edge y la publicación de telemetría se coordinan desde el firmware modular en C++. La integración Cloud utiliza ThingSpeak y los servicios REST de ResQ.
 </p>
 
 ### Implementación del dispositivo — Sprint 3
@@ -12218,7 +12210,7 @@ El firmware de ResQ se organiza en módulos C++ bajo <code>sketch/</code>. <code
 | OLED I²C SDA / SCL | 21 / 19 (dirección 0x3C) |
 
 <p align="justify">
-ResQConfig establece lectura cada 2 s, actualización de salidas cada 20 ms, interfaz cada 250 ms y publicación programada cada 20 s. Los umbrales demostrativos de gas son 1400 ADC (precaución) y 2500 ADC (peligro), con histéresis de 120 ADC; temperatura 40/50 °C y humedad 90/95 %. Estas constantes no equivalen a umbrales de seguridad certificados ni a ppm calibradas. El firmware contempla estados de calentamiento, normalidad, precaución, peligro y error de sensor, y utiliza modos de demostración de gas, temperatura, humedad y movimiento que atraviesan el mismo evaluador y publicador. Los botones y la consola permiten la interacción local; las alarmas no requieren conexión a Internet. La correspondencia entre GPIO, cableado físico y comportamiento de pantalla se comprueba durante las pruebas del prototipo.
+ResQConfig establece lectura cada 2 s, actualización de salidas cada 20 ms, interfaz cada 250 ms y publicación programada cada 20 s. Los umbrales demostrativos de gas son 1400 ADC (precaución) y 2500 ADC (peligro), con histéresis de 120 ADC; temperatura 40/50 °C y humedad 90/95 %. Estas constantes no equivalen a umbrales de seguridad certificados ni a ppm calibradas. El firmware contempla estados de calentamiento, normalidad, precaución, peligro y error de sensor, y utiliza modos de demostración de gas, temperatura, humedad y movimiento que atraviesan el mismo evaluador y publicador. Los botones y la consola permiten la interacción local; las alarmas no requieren conexión a Internet. La tabla de GPIO describe la configuración del firmware y distingue el mapa lógico de conexiones del diseño físico.
 </p>
 
 | Campo ThingSpeak | Medición |
@@ -12231,232 +12223,70 @@ ResQConfig establece lectura cada 2 s, actualización de salidas cada 20 ms, int
 | 6 | Humedad relativa (%) |
 
 <p align="justify">
-SafetyStatusRecord agrupa las mediciones y ThingSpeakPublisher omite muestras con temperatura o humedad inválidas. En main, la biblioteca ThingSpeak publica con writeFields y la clave de escritura; el backend recupera el canal 3577021 por HTTPS. El diseño MQTT/TLS preserva estos seis campos. No se acredita HMAC ni MQTT en el publicador revisado. Los motores y la etapa MOSFET del esquema inicial no forman parte del mapa de pines de este firmware.
+SafetyStatusRecord agrupa las mediciones y ThingSpeakPublisher omite muestras con temperatura o humedad inválidas. La versión de la rama principal publica mediante ThingSpeak.writeFields con la clave de escritura y el backend consulta el canal 3577021 por HTTPS. La arquitectura objetivo mantiene los seis campos e incorpora MQTT/TLS y validación HMAC como mecanismos de comunicación y seguridad. Los motores y la etapa MOSFET del esquema inicial no forman parte del mapa de pines de este firmware.
 </p>
 
 ### MVP Device Prototype
 
 <p align="justify">
-
-El dispositivo IoT de ResQ utiliza un ESP32 como unidad central de procesamiento, encargado de recibir señales de sensores y coordinar las salidas del circuito mediante un firmware que deberá implementar las reglas correspondientes. El diseño extendido registrado en Cirkit Designer incorpora tres fuentes de información: un módulo MQ-2 para detectar variaciones relacionadas con determinados gases combustibles y humo, un sensor DHT22 o AM2302 para adquirir mediciones de temperatura y humedad relativa, y un sensor PIR para detectar movimiento mediante cambios en la radiación infrarroja del entorno.
-
+El prototipo se organiza en tres grupos funcionales: adquisición de mediciones, procesamiento local e interacción física. El ESP32 centraliza la lectura del MQ-2, DHT22 y PIR; la pantalla OLED presenta las mediciones y los estados del equipo, mientras que los LEDs y el buzzer proporcionan señalización visual y audible. El botón BOOT permite navegar por la interfaz y acceder a los escenarios de demostración definidos en el firmware.
 </p>
 
-<p align="justify">
-
-Para la interacción con el usuario, el circuito incluye una pantalla OLED con comunicación I2C, un buzzer y dos LEDs de señalización. Adicionalmente, incorpora un servomotor y un motor DC de 3–6 V, que pueden utilizarse para representar acciones físicas en escenarios de respuesta. El diseño del accionamiento del motor contempla un MOSFET IRLZ44N, un diodo y resistencias, junto con una fuente externa nominal de 5 V. La compatibilidad eléctrica de estos componentes, su cableado y las protecciones necesarias deberán verificarse antes del montaje o la energización.
-
-</p>
-
-<p align="justify">
-
-La siguiente tabla presenta los componentes identificados en el circuito elaborado en Cirkit Designer, tomando como referencia la evidencia gráfica incorporada al Project Report durante el Sprint 1. Se diferencian sus funciones dentro de la propuesta de ResQ, sin asumir que la totalidad de los componentes haya sido adquirida, ensamblada o validada físicamente.
-
-</p>
-
-| Componente | Cantidad | Especificación identificada | Función dentro de ResQ |
-|---|---:|---|---|
-| ESP32 | 1 | Placa de desarrollo ESP32 DevKit basada en ESP32-WROOM-32 | Centralizar la adquisición de señales, ejecutar las reglas de procesamiento local y coordinar las salidas del dispositivo. |
-| Sensor MQ-2 | 1 | Módulo sensor de gases combustibles y humo | Proporcionar una señal relacionada con la presencia de determinados gases combustibles y humo para evaluar condiciones de riesgo. |
-| Sensor DHT22 | 1 | AM2302 / DHT22 | Capturar mediciones de temperatura ambiental y humedad relativa. |
-| Sensor PIR | 1 | Módulo infrarrojo pasivo de tres conexiones | Detectar variaciones de radiación infrarroja asociadas con movimiento en el área supervisada. |
-| Pantalla OLED | 1 | Módulo de cuatro conexiones con interfaz I2C | Mostrar información breve sobre el estado del dispositivo y las variables monitoreadas. |
-| Buzzer | 1 | Zumbador electrónico de dos terminales | Proporcionar una señal sonora para advertir una condición de alerta. |
-| LED rojo | 1 | Indicador luminoso | Representar visualmente una condición de alerta o riesgo. |
-| LED verde | 1 | Indicador luminoso | Representar visualmente un estado normal u operativo. |
-| Servomotor | 1 | Actuador con alimentación y señal de control | Representar movimientos controlados asociados con un mecanismo físico de respuesta. |
-| Motor DC | 1 | Motor de corriente continua de 3–6 V | Representar una acción motorizada dentro de un escenario de respuesta. |
-| MOSFET IRLZ44N | 1 | Transistor MOSFET de canal N | Formar parte de la etapa de conmutación prevista para el accionamiento de una carga motorizada. |
-| Diodo | 1 | Diodo de protección; modelo no confirmado | Formar parte de la protección eléctrica prevista para la etapa de accionamiento del motor. |
-| Resistencias | 6 | Resistencias rotuladas como 200 Ω en el esquema | Integrar los elementos resistivos del circuito para las conexiones de señalización, sensado y control propuestas. |
-| Fuente de alimentación | 1 | Fuente nominal de 5 V | Representar el suministro eléctrico externo previsto para los componentes que requieran alimentación compatible. |
-
-<p align="justify">
-
-El esquema corresponde a una representación electrónica de componentes y conexiones, por lo que no muestra necesariamente todos los materiales requeridos para el ensamblaje físico. Para las actividades de montaje y programación pueden emplearse una protoboard, cables jumper y un cable USB compatible con el ESP32, según la disposición definitiva del dispositivo. Estos materiales permiten organizar conexiones provisionales y facilitar modificaciones durante las pruebas, pero su inclusión física deberá comprobarse en el montaje real.
-
-</p>
-
-<p align="justify">
-
-La incorporación de varios sensores permite ampliar las fuentes de información disponibles para el monitoreo. No obstante, cada sensor presenta alcances y limitaciones que deben considerarse en la lógica de detección. El MQ-2 no identifica de manera inequívoca el tipo específico de gas presente; el DHT22 proporciona mediciones ambientales que requieren reglas y umbrales definidos; y el PIR detecta movimiento, pero no confirma por sí solo la identidad ni la permanencia de una persona. Por ello, las condiciones de riesgo deberán evaluarse mediante reglas explícitas y pruebas de calibración, evitando interpretar una lectura individual como confirmación automática de una emergencia.
-
-</p>
+| Componente | Función |
+|---|---|
+| ESP32 DevKit V1 | Adquisición, evaluación local y comunicación Wi-Fi. |
+| MQ-2 | Lectura analógica de gas o humo en unidades ADC. |
+| DHT22 | Temperatura ambiental y humedad relativa. |
+| PIR | Detección de movimiento. |
+| OLED I²C | Visualización de mediciones y estados. |
+| LEDs verde, amarillo y rojo | Señalización de condiciones operacionales. |
+| Buzzer | Señalización audible de alertas. |
+| Botón BOOT | Navegación y control de los modos de demostración. |
 
 #### Physical Design
 
 <p align="justify">
-
-El diseño físico del dispositivo considera la organización de los componentes de acuerdo con sus funciones de sensado, procesamiento, visualización y actuación. El ESP32 constituye el elemento central del prototipo, mientras que la pantalla OLED, los LEDs y el buzzer se consideran elementos de interacción local. Los sensores deben ubicarse de manera que puedan captar adecuadamente las condiciones del entorno y reducir interferencias derivadas del propio montaje.
-
-</p>
-
-<p align="justify">
-
-Para la disposición física se prioriza la visibilidad de la pantalla OLED y de los indicadores luminosos, permitiendo reconocer rápidamente una condición normal o de alerta. El sensor MQ-2 debe contar con exposición adecuada al ambiente y separarse de elementos que puedan alterar sus lecturas. El DHT22 requiere una ubicación que permita medir temperatura y humedad sin interferencias térmicas innecesarias, mientras que el PIR debe orientarse considerando el área de detección prevista. Los componentes motorizados deben ubicarse de manera que sus movimientos no obstaculicen los sensores ni comprometan las conexiones eléctricas.
-
-</p>
-
-<p align="justify">
-
-Como referencia inicial del diseño físico, la Figura 252 presenta la disposición conceptual del núcleo básico del MVP, conformado por el ESP32, el sensor MQ-2, la pantalla OLED, el buzzer y los indicadores luminosos. Esta representación sirve para ilustrar la organización física de los elementos principales de sensado y alertamiento, mientras que el esquema electrónico ampliado de la Figura 253 incorpora los sensores y actuadores adicionales contemplados en Cirkit Designer.
-
+El diseño físico prioriza la visibilidad de la pantalla y los indicadores, la exposición de los sensores al ambiente y el acceso a las conexiones del microcontrolador. La Figura 252 presenta la distribución conceptual del núcleo inicial del MVP, con el ESP32 como unidad de procesamiento y el conjunto de sensado y señalización local. Esta vista corresponde al diseño físico conceptual de Sprint 1.
 </p>
 
 ![ResQ IoT Device Physical Design](assets/images/chapter-05-solution-ui-ux-design/resq-iot-device-physical-design.png)
 
 <p align="center">
-
   <strong>Figura 252. Diseño físico conceptual del núcleo inicial del dispositivo IoT ResQ.</strong>
-
-</p>
-
-<p align="justify">
-
-La Figura 252 representa una propuesta de distribución física para el nodo inicial y permite identificar la posición relativa de sus principales componentes. No constituye evidencia de ensamblaje, calibración ni prueba eléctrica. La disposición definitiva deberá incorporar los elementos adicionales del circuito ampliado, considerar los requisitos de alimentación y mantener protegidas las conexiones. Asimismo, deberá contemplar acceso adecuado a los componentes para realizar mantenimiento, ajustes y verificaciones durante la implementación.
-
 </p>
 
 #### Circuit Design
 
 <p align="justify">
-
-El diseño del circuito electrónico de ResQ fue elaborado mediante Cirkit Designer, herramienta utilizada por el equipo para representar los componentes del prototipo y las conexiones propuestas entre ellos. Este esquema constituye una evidencia de diseño desarrollada durante Sprint 1 y registrada en la sección 6.2.1.6. Execution Evidence for Sprint Review del Project Report.
-
-</p>
-
-<p align="justify">
-
-El esquema presenta al ESP32 como controlador central, conectado con el módulo MQ-2, el sensor DHT22, el sensor PIR, la pantalla OLED, los indicadores LED, el buzzer y los actuadores motorizados. También incluye una etapa de control eléctrico representada mediante un MOSFET IRLZ44N, un diodo y resistencias, así como una fuente de alimentación nominal de 5 V. La existencia de estas conexiones dentro del esquema permite analizar la integración propuesta, pero no demuestra por sí sola la compatibilidad de tensión, la correcta asignación de GPIO ni el funcionamiento del firmware.
-
-</p>
-
-<p align="justify">
-
-Los principales grupos de conexiones y su propósito funcional se resumen en la siguiente tabla. Se describen a nivel de interfaz y función, ya que la imagen disponible no permite certificar de manera inequívoca todos los números GPIO y la continuidad eléctrica de cada conexión.
-
-</p>
-
-| Elemento | Interfaz o conexión propuesta | Propósito de la interacción |
-|---|---|---|
-| MQ-2 | Alimentación y señal de salida hacia el ESP32 | Adquirir información relacionada con determinados gases combustibles y humo. |
-| DHT22 | Alimentación, GND y línea de datos | Obtener las mediciones de temperatura y humedad mediante comunicación digital. |
-| PIR | Alimentación, GND y salida digital | Comunicar un evento de detección de movimiento al microcontrolador. |
-| OLED | Alimentación y líneas I2C SDA/SCL | Presentar mediciones, estados y mensajes breves generados por el sistema. |
-| LED rojo | Línea de control y elemento limitador de corriente | Señalizar una condición de alerta. |
-| LED verde | Línea de control y elemento limitador de corriente | Señalizar una condición normal. |
-| Buzzer | Conexión de control y retorno eléctrico | Emitir advertencias sonoras cuando corresponda. |
-| Servomotor | Alimentación, referencia de tierra y señal de control | Ejecutar un movimiento angular controlado. |
-| Motor DC | Alimentación y etapa de accionamiento mediante MOSFET | Representar un mecanismo motorizado de respuesta. |
-| Diodo | Etapa de accionamiento del motor | Integrar la protección eléctrica prevista para la carga inductiva, previa verificación de su polaridad y ubicación. |
-| Fuente de 5 V | Distribución de alimentación según requerimientos de los módulos | Suministrar energía a los componentes compatibles, considerando sus necesidades eléctricas. |
-
-<p align="justify">
-
-El circuito electrónico se presenta en la Figura 253. La representación corresponde al proyecto de Cirkit Designer utilizado por el equipo y permite observar la disposición de los sensores, el microcontrolador, los dispositivos de visualización y señalización, los actuadores y los elementos auxiliares de control.
-
+El circuito elaborado en Cirkit Designer representa el diseño electrónico ampliado de Sprint 1. Incluye el ESP32, MQ-2, DHT22, PIR, pantalla OLED, LEDs, buzzer y una etapa conceptual de actuación motorizada con servomotor, motor DC, MOSFET IRLZ44N, diodo y fuente de 5 V. La actuación motorizada pertenece a esta propuesta de diseño y no al mapa GPIO del firmware de Sprint 3.
 </p>
 
 ![ResQ IoT Circuit Design](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/iot-circuit.png)
 
 <p align="center">
-
   <strong>Figura 253. Diseño del circuito electrónico ampliado del dispositivo IoT ResQ en Cirkit Designer.</strong>
-
 </p>
 
-<p align="justify">
-
-El proyecto del circuito puede consultarse en el siguiente enlace: [ResQ - Circuit Design en Cirkit Designer](https://app.cirkitdesigner.com/project/3e0f76cd-08f5-4b6b-ac4b-5b528297da13).
-
-</p>
+Proyecto de diseño electrónico: [ResQ - Circuit Design en Cirkit Designer](https://app.cirkitdesigner.com/project/3e0f76cd-08f5-4b6b-ac4b-5b528297da13).
 
 <p align="justify">
-
-Como parte de la revisión del diseño electrónico, se identifican aspectos que deben verificarse antes de realizar el montaje físico. En primer lugar, corresponde comprobar la asignación exacta de GPIO del ESP32 y la correspondencia de las conexiones con los terminales reales de cada módulo. También deben revisarse los niveles de tensión, especialmente en las señales conectadas a entradas del ESP32, cuya lógica opera a 3.3 V, y en los módulos que puedan requerir una alimentación nominal de 5 V. La distribución de GND y la referencia eléctrica común entre los componentes también deben comprobarse.
-
-</p>
-
-<p align="justify">
-
-Asimismo, se debe verificar la capacidad de alimentación para el servomotor y el motor DC, considerando que las cargas motorizadas pueden requerir corrientes superiores a las admitidas por los GPIO del microcontrolador. La etapa de accionamiento mediante MOSFET deberá revisarse en cuanto a su conexión de compuerta, drenador y fuente, así como la orientación del diodo de protección y la compatibilidad con el motor utilizado. Estas comprobaciones son necesarias para evitar interpretar el esquema conceptual como un circuito listo para energizar sin una evaluación eléctrica previa.
-
-</p>
-
-<p align="justify">
-
-En la exportación de Cirkit Designer se observan seis resistencias rotuladas como 200 Ω. Sus valores, funciones y posiciones deberán contrastarse con las hojas técnicas y las necesidades de cada conexión antes del ensamblaje definitivo. De igual manera, deberán revisarse posibles extremos de cableado sin conexión y confirmar la continuidad de las rutas eléctricas correspondientes. No se consideran validados los niveles eléctricos, las conexiones GPIO ni las protecciones únicamente por aparecer representados gráficamente.
-
-</p>
-
-<p align="justify">
-
-La documentación de implementación correspondiente al Sprint 1 presenta el circuito como parte del avance del prototipo IoT, asociado con las Technical Stories TS01 - Capturar mediciones desde los Embedded Systems y TS03 - Procesar reglas de detección localmente. Para acreditar la ejecución completa de estas funcionalidades será necesario contar con firmware, mediciones reproducibles y pruebas que demuestren la adquisición de datos, el procesamiento de reglas y el comportamiento de los dispositivos de salida.
-
+La configuración de interfaces del firmware se detalla en la tabla GPIO de esta sección. El diseño eléctrico considera una referencia GND común, niveles lógicos de 3.3 V compatibles con el ESP32, limitación de corriente en LEDs y protección de cargas inductivas en el circuito conceptual. Las figuras describen el diseño y no certifican las condiciones eléctricas del montaje.
 </p>
 
 #### MVP Interaction Flow
 
 <p align="justify">
-
-El flujo de interacción propuesto para el dispositivo IoT de ResQ se organiza en cuatro etapas principales: adquisición de información, evaluación local, comunicación del estado y respuesta física cuando corresponda. Este flujo busca representar cómo pueden colaborar los sensores, el microcontrolador y los elementos de salida para reconocer condiciones que requieren atención dentro de una edificación.
-
+El dispositivo adquiere las mediciones ambientales y evalúa las condiciones de riesgo mediante los parámetros de ResQConfig. La interfaz local presenta información de operación y los indicadores luminosos y acústicos señalizan las condiciones detectadas. Los escenarios de demostración utilizan el mismo evaluador y publicador de telemetría. El funcionamiento de la alarma local es independiente de la conectividad a Internet.
 </p>
 
 <p align="justify">
-
-Durante la adquisición, el MQ-2 proporciona información relacionada con la presencia de determinados gases combustibles o humo, el DHT22 aporta valores de temperatura y humedad, y el PIR comunica cambios asociados con movimiento. El ESP32 debe recibir y procesar estas entradas mediante un firmware que establezca los mecanismos de lectura y las condiciones necesarias para su interpretación.
-
-</p>
-
-<p align="justify">
-
-En la etapa de evaluación, las mediciones deben contrastarse con reglas y umbrales previamente definidos y validados. Para una condición considerada normal, se propone presentar el estado correspondiente en la pantalla OLED y utilizar el LED verde como señal visual. Cuando se identifique una condición de alerta conforme a las reglas establecidas, el dispositivo podrá mostrar una advertencia en la pantalla OLED, activar el LED rojo y emitir una señal audible mediante el buzzer.
-
-</p>
-
-<p align="justify">
-
-De manera complementaria, el circuito contempla el servomotor y el motor DC como mecanismos para representar respuestas físicas. Su utilización deberá vincularse con escenarios definidos y acciones previamente autorizadas, como el movimiento controlado de un mecanismo de demostración. No se plantea asumir automáticamente que estos actuadores constituyen dispositivos de evacuación, ventilación o control de infraestructura real sin contar con una implementación y validación específica para cada función.
-
-</p>
-
-<p align="justify">
-
-Esta secuencia conceptual permite relacionar los componentes físicos con las capacidades de monitoreo, detección y respuesta de ResQ. Su aplicación práctica depende de completar y verificar el firmware, comprobar las mediciones de cada sensor y validar el comportamiento de las salidas. La captura del circuito acredita el avance en diseño, pero no constituye evidencia suficiente de una ejecución integral del flujo en condiciones físicas reales.
-
+La publicación de las seis variables permite que Monitoring registre mediciones a través del importador ThingSpeak, Risk Detection evalúe las reglas de negocio y Connectivity Management interprete publicaciones recientes como señales de vida. La aplicación web responsive presenta la información mediante los servicios REST del backend. La autorización de respuestas corresponde al flujo de gestión de alertas e incidentes, sin implicar el accionamiento remoto de motores.
 </p>
 
 ### Projected Evolution of the IoT Device
 
 <p align="justify">
-
-La evolución del dispositivo IoT de ResQ contempla su integración progresiva con la arquitectura distribuida definida en el Project Report, organizada mediante Embedded Systems, Edge Computing y Cloud Computing. En este modelo, la Embedded Application tendrá la responsabilidad de adquirir las señales de los sensores y gestionar las interacciones locales del dispositivo, mientras que los servicios Edge permitirán incorporar capacidades complementarias de procesamiento, persistencia temporal y coordinación de operaciones.
-
-</p>
-
-<p align="justify">
-
-El Bounded Context Monitoring gestionará las mediciones recibidas desde los dispositivos, mientras que Risk Detection permitirá evaluar condiciones de riesgo mediante reglas configuradas. Alert & Response Management coordinará las acciones de advertencia y respuesta permitidas, considerando los estados del sistema y las restricciones de autorización. Device Management administrará la identificación, las capacidades y la asignación de los nodos IoT a las zonas supervisadas.
-
-</p>
-
-<p align="justify">
-
-Asimismo, Connectivity Management permitirá supervisar la disponibilidad y comunicación de los dispositivos, mientras que Incident Management registrará y facilitará el seguimiento de situaciones que requieran intervención. Cuando exista conectividad, la arquitectura proyectada permitirá sincronizar información con los servicios Cloud y poner a disposición de la Web Application los estados y registros necesarios para las actividades de supervisión y gestión.
-
-</p>
-
-<p align="justify">
-
-El procesamiento Edge del Sprint 3 reside en el firmware C++ del ESP32. La integración utiliza el canal ThingSpeak y el importador HTTPS del backend; el transporte MQTT/TLS forma parte del diseño de evolución. No se requiere un servicio Flask independiente, una base SQLite ni un gateway Raspberry Pi para el flujo actual. No se presupone almacenamiento persistente local ni reenvío garantizado.
-
-</p>
-
-<p align="justify">
-
-Las siguientes etapas de desarrollo deberán concentrarse en validar las conexiones eléctricas, implementar el firmware de adquisición y procesamiento, calibrar los sensores según su aplicación, comprobar los mecanismos de señalización y verificar el accionamiento seguro de los motores. Posteriormente, será necesario evaluar la comunicación con los servicios Edge y Cloud, así como el comportamiento del sistema ante interrupciones de conectividad. Estos resultados permitirán evolucionar el circuito diseñado durante TB1 hacia un prototipo funcional con evidencias verificables, manteniendo coherencia con los requisitos y objetivos de ResQ.
-
+La arquitectura objetivo incorpora MQTT sobre TLS con el broker administrado por ThingSpeak y mecanismos de autenticación HMAC, control de secuencia y vigencia de mensajes. El procesamiento Edge se mantiene en el ESP32 y la persistencia operacional corresponde al backend con MySQL. El alcance del prototipo se centra en el monitoreo ambiental, la señalización local y la integración de telemetría; los mecanismos de actuación motorizada del diseño inicial representan una extensión conceptual de las capacidades físicas.
 </p>
 
 # Capítulo VI: Product Implementation, Validation & Deployment
@@ -12566,7 +12396,7 @@ La Landing Page se encuentra en el repositorio <code>resq-landing-page</code> y 
 **Despliegue de Web Application:**
 
 <p align="justify">
-La Frontend Web Application se encuentra en el repositorio <code>resq-frontend</code>. Su archivo <code>wrangler.jsonc</code> configura la distribución de los archivos estáticos compilados mediante Cloudflare Workers, incluyendo el tratamiento de rutas como Single Page Application. La configuración de producción define la URL base <code>https://resq-api-79xy.onrender.com</code> mediante <code>src/environments/api-origin.ts</code>. En <code>app.config.ts</code> se registran los diez adaptadores HTTP reales de los Bounded Contexts y el interceptor de autenticación. Wrangler distribuye <code>dist/resq-frontend/browser</code> con resolución de rutas SPA. La configuración del repositorio no demuestra por sí sola que la versión publicada corresponda al último commit ni que todas las operaciones estén validadas.
+La Frontend Web Application se encuentra en el repositorio <code>resq-frontend</code>. Su archivo <code>wrangler.jsonc</code> configura la distribución de los archivos estáticos compilados mediante Cloudflare Workers, incluyendo el tratamiento de rutas como Single Page Application. La configuración de producción define la URL base <code>https://resq-api-79xy.onrender.com</code> mediante <code>src/environments/api-origin.ts</code>. En <code>app.config.ts</code> se registran los diez adaptadores HTTP reales de los Bounded Contexts y el interceptor de autenticación. Wrangler distribuye <code>dist/resq-frontend/browser</code> con resolución de rutas SPA. Esta configuración centraliza el acceso a los servicios REST y mantiene la distribución del frontend independiente del backend.
 </p>
 
 **Despliegue de Web Services:**
@@ -12603,7 +12433,7 @@ La persistencia del Backend se mantiene separada del contenedor de la aplicació
 | <code>ThingSpeak__PublicDemoEnabled</code> | Exposición pública de demostración deshabilitada por defecto. |
 
 <p align="justify">
-El importador requiere identificadores de organización y dispositivo válidos y una configuración de acceso al canal. En el ESP32, la configuración de Arduino IDE selecciona DOIT ESP32 DEVKIT V1; las credenciales Wi-Fi y de escritura se mantienen en <code>secrets.h</code> a partir de <code>secrets.example.h</code>. La rama main revisada utiliza <code>ThingSpeak.writeFields</code>; MQTT/TLS mediante <code>mqtt3.thingspeak.com:8883</code> corresponde al diseño de integración, no a una implementación verificada en esa rama.
+El importador requiere identificadores de organización y dispositivo válidos y una configuración de acceso al canal. En el ESP32, la configuración de Arduino IDE selecciona DOIT ESP32 DEVKIT V1; las credenciales Wi-Fi y de escritura se mantienen en <code>secrets.h</code> a partir de <code>secrets.example.h</code>. La rama principal utiliza <code>ThingSpeak.writeFields</code> para publicar telemetría. El diseño de integración MQTT/TLS utiliza el broker <code>mqtt3.thingspeak.com:8883</code> y el mismo canal de mediciones.
 </p>
 
 **Deployment Diagram — C4 Model:**
@@ -12615,7 +12445,7 @@ El importador requiere identificadores de organización y dispositivo válidos y
 </p>
 
 <p align="justify">
-El diagrama representa a GitHub como origen del código, GitHub Pages y Cloudflare como plataformas de publicación de los productos web, Render como entorno del contenedor del Backend y Aiven como servicio de persistencia. La figura conserva la representación de alojamiento de los productos web y backend. La configuración vigente utiliza HTTPS entre la aplicación web y los Web Services y añade la integración externa ThingSpeak descrita en esta sección y en la Figura 61. La correspondencia entre los commits y los despliegues efectivos se acredita mediante las evidencias de despliegue.
+El diagrama representa a GitHub como origen del código, GitHub Pages y Cloudflare como plataformas de publicación de los productos web, Render como entorno del contenedor del Backend y Aiven como servicio de persistencia. La figura conserva la representación de alojamiento de los productos web y backend. La configuración vigente utiliza HTTPS entre la aplicación web y los Web Services y añade la integración externa ThingSpeak descrita en esta sección y en la Figura 61. Esta vista documenta la configuración de alojamiento y las relaciones entre los productos de ResQ.
 </p>
 
 ## 6.2. Landing Page, Services & Applications Implementation
