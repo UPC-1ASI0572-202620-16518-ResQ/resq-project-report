@@ -7721,7 +7721,7 @@ La unicidad del código de zona se verifica dentro del agregado y mediante UNIQU
 
 #### 4.2.4.5. Bounded Context Software Architecture Component Level Diagrams
 
-![Diagrama de componentes de Building Management](assets/images/chapter-04-solution-software-design/buildings-components.png)
+![Diagrama de componentes de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-components.png)
 
 <p align="center">
   <strong>Figura 72. Diagrama de componentes de Building Management.</strong>
@@ -7735,13 +7735,13 @@ La aplicación web responsive consume los servicios REST de BuildingsController.
 
 ##### 4.2.4.6.1. Bounded Context Domain Layer Class Diagrams
 
-![Diagrama UML del agregado Building](assets/images/chapter-04-solution-software-design/buildings-domain-model.png)
+![Diagrama UML del agregado Building](assets/images/chapter-04-solution-software-design/building-management/buildings-domain-model.png)
 
 <p align="center">
   <strong>Figura 73. Diagrama UML del agregado Building.</strong>
 </p>
 
-![Diagrama UML de contratos de Building Management](assets/images/chapter-04-solution-software-design/buildings-domain-contracts.png)
+![Diagrama UML de contratos de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-domain-contracts.png)
 
 <p align="center">
   <strong>Figura 74. Diagrama UML de contratos de Building Management.</strong>
@@ -7753,7 +7753,7 @@ Building es la raíz y contiene cero o más zonas, cada una perteneciente a una 
 
 ##### 4.2.4.6.2. Bounded Context Database Design Diagram
 
-![Diagrama relacional de Building Management](assets/images/chapter-04-solution-software-design/buildings-database.png)
+![Diagrama relacional de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-database.png)
 
 <p align="center">
   <strong>Figura 75. Diagrama relacional de Building Management.</strong>
@@ -8064,7 +8064,7 @@ El repositorio no publica un método de eliminación física del agregado. Las c
 
 #### 4.2.5.5. Bounded Context Software Architecture Component Level Diagrams
 
-![Diagrama de componentes de Devices](assets/images/chapter-04-solution-software-design/DevicesComponents.png)
+![Diagrama de componentes de Devices](assets/images/chapter-04-solution-software-design/device-management/DevicesComponents.png)
 
 <p align="center">
   <strong>Figura 76. Diagrama de componentes de Devices.</strong>
@@ -8074,14 +8074,14 @@ El repositorio no publica un método de eliminación física del agregado. Las c
 
 ##### 4.2.5.6.1. Bounded Context Domain Layer Class Diagrams
 
-![Diagrama UML del agregado Device](assets/images/chapter-04-solution-software-design/devices-domain-model.png)
+![Diagrama UML del agregado Device](assets/images/chapter-04-solution-software-design/device-management/devices-domain-model.png)
 
 <p align="center">
   <strong>Figura 77. Diagrama UML del agregado Device.</strong>
 </p>
 
 
-![Diagrama UML de contratos de Devices](assets/images/chapter-04-solution-software-design/devices-domain-contracts.png)
+![Diagrama UML de contratos de Devices](assets/images/chapter-04-solution-software-design/device-management/devices-domain-contracts.png)
 
 <p align="center">
   <strong>Figura 78. Diagrama UML de contratos de Devices.</strong>
@@ -8089,7 +8089,7 @@ El repositorio no publica un método de eliminación física del agregado. Las c
 
 ##### 4.2.5.6.2. Bounded Context Database Design Diagram
 
-![Diagrama relacional de Devices](assets/images/chapter-04-solution-software-design/devices-database.png)
+![Diagrama relacional de Devices](assets/images/chapter-04-solution-software-design/device-management/devices-database.png)
 
 <p align="center">
   <strong>Figura 79. Diagrama relacional de Devices.</strong>
@@ -9513,7 +9513,7 @@ El diagrama representa la arquitectura interna del User Bounded Context de ResQ,
 **Flujo principal**
 * Las solicitudes llegan al controlador → pasan a la capa de aplicación → interactúan con el agregado y el repositorio → finalmente se persisten o consultan los datos mediante EF Core y MySQL.
 
-![User Component Level Diagrams](assets/images/chapter-04-solution-software-design/imagen5-user.png)
+![User Component Level Diagrams](assets/images/chapter-04-solution-software-design/user-management/imagen5-user.png)
 
 <p align="center">
   <strong>Figura 84. User Component Level Diagrams.</strong>
@@ -9536,7 +9536,7 @@ El diagrama representa la estructura del perfil de usuario, agrupando su identid
 Esta organización permite encapsular los datos y comportamientos del dominio, manteniendo una estructura modular y coherente.
 </p>
 
-![User Domain Layer Diagrams](assets/images/chapter-04-solution-software-design/imagen6-user.png)
+![User Domain Layer Diagrams](assets/images/chapter-04-solution-software-design/user-management/imagen6-user.png)
 
 <p align="center">
   <strong>Figura 85. User Domain Layer Diagrams.</strong>
@@ -9552,7 +9552,7 @@ Propósito: Representa el esquema físico de persistencia (modelo relacional) di
 - Estrategia de Mapeo (Embedded Pattern): Los atributos que en el dominio están encapsulados en Value Objects (FullName, ContactInformation, UserPreferences) se "aplanan" y se convierten en columnas directas dentro de la misma tabla (ej. first_name, email, pref_language). Esto optimiza las consultas al evitar joins innecesarios.
 - Punto de Integración: Destaca que la llave primaria (id) corresponde al identificador entero del usuario gestionado en el Bounded Context IAM, estableciendo el puente lógico entre la autenticación y los datos personales sin acoplar las tablas.
 
-![User Database Desing Diagram](assets/images/chapter-04-solution-software-design/imagen7-user.png)
+![User Database Desing Diagram](assets/images/chapter-04-solution-software-design/user-management/imagen7-user.png)
 
 <p align="center">
   <strong>Figura 86. User Database Desing Diagram.</strong>
@@ -9788,7 +9788,7 @@ El flujo principal del Incident Bounded Context se desarrolla de manera secuenci
 8. **Respuesta:** El resultado del proceso se transforma de nuevo a un DTO y retorna a través del `IncidentController` hacia el cliente con el estado HTTP correspondiente.
 
 
-![Flujo Process Diagram](assets/images/chapter-04-solution-software-design/imagen2.png)
+![Flujo Process Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen2.png)
 
 <p align="center">
   <strong>Figura 87. Flujo Process Diagram.</strong>
@@ -9810,7 +9810,7 @@ El flujo principal del Incident Bounded Context se desarrolla de manera secuenci
 Las relaciones entre los componentes muestran cómo las solicitudes atraviesan las diferentes capas, manteniendo una separación de responsabilidades y facilitando el mantenimiento y evolución del sistema.
 </p>
 
-![Incident Component Level Diagram](assets/images/chapter-04-solution-software-design/imagen1.png)
+![Incident Component Level Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen1.png)
 
 <p align="center">
   <strong>Figura 88. Incident Component Level Diagram.</strong>
@@ -9841,7 +9841,7 @@ El siguiente diagrama de clases ilustra el modelo de dominio rico, destacando el
 - Comportamientos: Incident encapsula operaciones como asignar un encargado, resolver el incidente y modificar su nivel de riesgo.
 - Relaciones: el agregado mantiene referencias a sus Value Objects y utiliza las enumeraciones para controlar su     comportamiento y estado.
 
-![Incident Layar Class Diagrams](assets/images/chapter-04-solution-software-design/imagen3.png)
+![Incident Layar Class Diagrams](assets/images/chapter-04-solution-software-design/incident-management/imagen3.png)
 
 <p align="center">
   <strong>Figura 89. Incident Layar Class Diagrams.</strong>
@@ -9863,7 +9863,7 @@ El diseño de la base de datos refleja la persistencia del estado de los inciden
 Trazabilidad: esta estructura permite conservar una secuencia histórica de acciones y cambios asociados a cada incidente.
 </p>
 
-![Incident Database Design Diagram](assets/images/chapter-04-solution-software-design/imagen4.png)
+![Incident Database Design Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen4.png)
 
 <p align="center">
   <strong>Figura 90. Incident Database Design Diagram.</strong>
@@ -10077,7 +10077,7 @@ En esta sección se presenta el diagrama de componentes del <strong>Connectivity
 El propósito de este diagrama es proporcionar una visión clara y estructurada de cómo se organizan los componentes dentro del contexto, facilitando la comprensión de su arquitectura y permitiendo identificar puntos de integración y responsabilidades.
 </p>
 
-![Connectivity Management Diagram1](assets/diagram-sources/chapter-04-solution-software-design/Connectivity/Connectivity1.png)
+![Connectivity Management Diagram1](assets/images/chapter-04-solution-software-design/connectivity/Connectivity1.png)
 
 <p align="center">
   <strong>Figura 91. Connectivity Management Diagram1.</strong>
@@ -10115,7 +10115,7 @@ En este apartado se presentan los diagramas que ofrecen un mayor nivel de detall
 El diagrama de clases correspondiente a la <strong>Domain Layer</strong> del <strong>Connectivity Management Bounded Context</strong> incluye las clases principales, como agregados, entidades y objetos de valor, así como las interfaces y enumeraciones que definen el comportamiento del dominio. También se destacan las relaciones entre estos elementos, como asociaciones, composiciones y dependencias.
 </p>
 
-![Connectivity Management Diagram2](assets/diagram-sources/chapter-04-solution-software-design/Connectivity/Connectivity2.png)
+![Connectivity Management Diagram2](assets/images/chapter-04-solution-software-design/connectivity/Connectivity2.png)
 
 <p align="center">
   <strong>Figura 92. Connectivity Management Diagram2.</strong>
@@ -10148,7 +10148,7 @@ El diagrama de clases correspondiente a la <strong>Domain Layer</strong> del <st
 El diseño de la base de datos para el <strong>Connectivity Management Bounded Context</strong> refleja la estructura del dominio, asegurando que las entidades y relaciones definidas en la <strong>Domain Layer</strong> se representen de manera eficiente en el modelo relacional.
 </p>
 
-![Connectivity Management Diagram3](assets/diagram-sources/chapter-04-solution-software-design/Connectivity/Connectivity3.png)
+![Connectivity Management Diagram3](assets/images/chapter-04-solution-software-design/connectivity/Connectivity3.png)
 
 <p align="center">
   <strong>Figura 93. Connectivity Management Diagram3.</strong>
