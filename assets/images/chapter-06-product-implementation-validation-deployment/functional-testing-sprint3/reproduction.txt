@@ -69,8 +69,25 @@ Se utilizó page.screenshot con PNG, viewport definido y animations:disabled, de
 La captura de temperatura de Analytics se renombró desde deployed-analytics.png a pf-10-analytics-temperature.png sin modificar píxeles. Las capturas de exploración redundantes o tomadas antes de la carga completa no se incorporaron al informe.
 Los valores, antigüedad y estado de conectividad pueden variar al repetir los casos; la comparación funcional debe basarse en las respuestas reales de la nueva ejecución.
 
-ALCANCE FINAL
+ALCANCE DE LA EJECUCIÓN INICIAL
 Quince casos ejecutados: trece aprobados, dos fallidos y ninguno no ejecutado.
 Doce casos principales: diez aprobados y dos fallidos. Tres verificacionesresponsive aprobadas.
 Los defectos de PF-02 y PF-08 permanecen abiertos. No se publicaron correcciones del Frontend o Backend.
 La revisión de firmware y el ensayo físico ESP32–ThingSpeak quedaron fuera de esta actividad.
+
+VALIDACIÓN POSTERIOR A LAS CORRECCIONES — 01/12/2026
+El bloque anterior describe exclusivamente la primera ejecución. Las capturas originales de PF-02 y PF-08 y los registros iniciales se conservaron en historical-defects. Las otras trece aprobaciones funcionales mantienen su fecha y evidencia originales; no se ejecutó de nuevo todo el conjunto.
+Frontend corregido: ebe89542ab5a9e5cb8a328f47b81d305e28042ed. Backend sin cambios: 116fe8360d1316e7417ef3ff4f4c7061214d15f6.
+PF-02: una sesión independiente del navegador local envió credenciales incorrectas; se comprobó401 y el mensaje visible Invalid username or password. Se repitió con idioma español y se comprobó Usuario o contraseña incorrectos. Se capturaron ambos mensajes con contraseña enmascarada. En ambos idiomas un intento válido posterior accedió al dashboard y eliminó el error anterior.
+PF-08: se creó una nueva cuenta y organización exclusivamente locales, con contraseña aleatoria en memoria, sin reutilizar la cuenta de producción. En su contexto se registraron edificio, zona y dispositivo sintéticos mediante las APIs reales. Se activó el dispositivo, se configuró FIRE CRITICAL con TEMPERATURE_C>=50 y se ingresó55C, obteniendo una alerta y un incidente correlacionados.
+Se consultó GET /api/v1/alerts/{alertId} antes de verificar la interfaz; context.severityCode fue Critical. Alert Context presentó Critical y dejó de incluir la descripción fija Warning Alert. La comprobación española presentó Crítico. Se crearon también alertas sintéticas Warning e Info por POST /api/v1/alerts; ambas respuestas persistidas y sus GET posteriores coincidieron con el texto de severidad presentado. Sus identificadores de riesgo son referencias sintéticas; estas dos variantes comprueban presentación de severidad y no constituyen una nueva prueba de detección física.
+retest-results.json conserva las respuestas REST locales, los ocho controles de regresión, los tiempos y la comprobación pública; retest-http-observations.json conserva únicamente método, URL, estado y fecha de las respuestas observadas por el navegador, sin encabezados ni cuerpos de autenticación.
+Una primera consulta de preparación intentó leer una alerta de la organización local anterior y devolvió404. Se conservó esa respuesta y se prepararon recursos propios de la nueva cuenta antes de evaluar PF-08. No se alteraron registros de otras organizaciones.
+Comandos de regresión del Frontend:
+npm test -- --watch=false
+npm run build
+Resultado final:16 archivos y96 pruebas aprobadas,0 fallidas y0 omitidas,12.30s. Las10 pruebas nuevas cubren error visible en dos idiomas, recuperación tras fallo, limpieza de sesión parcial por fallo de perfil y las tres severidades en inglés y español. Se utilizaron dobles únicamente en estas pruebas unitarias; las verificaciones funcionales de navegador y API no utilizaron mocks ni interceptaciones.
+La compilación de producción terminó con código0 en23.047s. Las salidas originales se conservaron en frontend-regression-tests.log y frontend-production-build.log. El CI del commit publicado aprobó la compilación; no ejecuta la suite ni acredita despliegue.
+La comprobación pública posterior al commit,01/12/2026 12:00:16 America/Lima, recibió401 y no encontró mensaje visible. La actualización del despliegue no quedó acreditada. Wrangler4.147.0 informó sesiónCloudflare expirada y no pudo efectuar una publicación manual no interactiva. No se cambiaron datos de negocio de producción. Esta condición no invalida la aceptación local, pero mantiene pendiente la aceptación del sitio público.
+Las capturas principales PF-02/PF-08 corresponden al entorno local corregido. Las variantes -es también son locales. Se conservaron19 imágenes vigentes y2 históricas,21 PNG en total; las cuatro imágenes nuevas mantienen1920x1080 y escala1.
+Resultado consolidado acumulado:15/15 aprobadas(100%), frente a13/15(86.67%) iniciales. Esta cifra combina las trece aprobaciones iniciales y las dos repeticiones locales satisfactorias; no afirma quince aprobaciones nuevas en producción.

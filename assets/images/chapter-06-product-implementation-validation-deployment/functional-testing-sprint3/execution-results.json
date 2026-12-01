@@ -11,15 +11,6 @@
       }
     },
     {
-      "name": "pf-02-login-validation.png",
-      "url": "https://resq-frontend.ffaaliceht2003.workers.dev/login",
-      "at": "2026-12-01T16:23:44.890Z",
-      "viewport": {
-        "width": 1920,
-        "height": 1080
-      }
-    },
-    {
       "name": "pf-06-dashboard.png",
       "url": "https://resq-frontend.ffaaliceht2003.workers.dev/dashboard",
       "at": "2026-12-01T16:23:46.287Z",
@@ -68,15 +59,6 @@
       "name": "pf-07-monitoring.png",
       "url": "http://127.0.0.1:4200/devices/f84508df-5b74-4c5c-9728-935dfadde624",
       "at": "2026-12-01T16:28:40.623Z",
-      "viewport": {
-        "width": 1920,
-        "height": 1080
-      }
-    },
-    {
-      "name": "pf-08-alerts.png",
-      "url": "http://127.0.0.1:4200/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f",
-      "at": "2026-12-01T16:28:57.997Z",
       "viewport": {
         "width": 1920,
         "height": 1080
@@ -154,6 +136,42 @@
       },
       "at": "2026-12-01T16:24:43.677Z",
       "note": "Original deployed-analytics.png capture renamed without pixel changes; timestamp from file modification time."
+    },
+    {
+      "name": "pf-02-login-validation.png",
+      "url": "http://127.0.0.1:4200/login",
+      "at": "2026-12-01T16:56:54.395Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-08-alerts.png",
+      "url": "http://127.0.0.1:4200/alerts/64ca0bbc-0531-4204-b0e7-49c7082a5fc8",
+      "at": "2026-12-01T16:57:20.957Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-08-alerts-es.png",
+      "url": "http://127.0.0.1:4200/alerts/64ca0bbc-0531-4204-b0e7-49c7082a5fc8",
+      "at": "2026-12-01T16:57:23.169Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-02-login-validation-es.png",
+      "url": "http://127.0.0.1:4200/login",
+      "at": "2026-12-01T16:57:24.947Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
     }
   ],
   "cases": [
@@ -173,17 +191,27 @@
     },
     {
       "id": "PF-02",
-      "environment": "deployed",
-      "status": "fallido",
+      "environment": "local",
+      "status": "aprobado",
       "expected": "Rechazo 401 con mensaje visible",
-      "actual": "HTTP 401; 0 mensajes .error; permanece /login",
+      "actual": "401 con mensaje visible en inglés/español; acceso válido posterior sin error residual",
       "evidence": [
         "pf-02-login-validation.png"
       ],
-      "completedAt": "2026-12-01T16:23:44.890Z",
+      "completedAt": "2026-12-01T16:56:54.395Z",
       "functionality": "Autenticación inválida",
       "preconditions": "Contexto independiente sin sesión",
-      "action": "Enviar credenciales incorrectas y observar respuesta y formulario"
+      "action": "Enviar credenciales incorrectas y observar respuesta y formulario",
+      "previousResult": {
+        "status": "fallido",
+        "actual": "HTTP 401; 0 mensajes .error; permanece /login",
+        "completedAt": "2026-12-01T16:23:44.890Z",
+        "evidence": [
+          "historical-defects/pf-02-login-validation.png"
+        ]
+      },
+      "retestRecord": "retest-results.json",
+      "frontendCommit": "ebe89542ab5a9e5cb8a328f47b81d305e28042ed"
     },
     {
       "id": "PF-03",
@@ -258,16 +286,26 @@
     {
       "id": "PF-08",
       "environment": "local",
-      "status": "fallido",
+      "status": "aprobado",
       "expected": "Consultar alerta correlacionada con medición y ubicación",
-      "actual": "Alerta FIRE crítica de55°C; detalle con evidencia y zona; texto secundario fijo lo denomina Warning Alert pese a severidad Critical",
+      "actual": "context.severityCode Critical presentado correctamente; Warning e Info coinciden con sus APIs locales; texto fijo eliminado",
       "evidence": [
         "pf-08-alerts.png"
       ],
-      "completedAt": "2026-12-01T16:28:57.997Z",
+      "completedAt": "2026-12-01T16:56:29.447Z",
       "functionality": "Alertas",
       "preconditions": "Regla FIRE CRITICAL TEMPERATURE_C >= 50 y muestra local 55 C",
-      "action": "Abrir alerta correlacionada y contrastar severidad, evidencia y ubicación"
+      "action": "Abrir alerta correlacionada y contrastar severidad, evidencia y ubicación",
+      "previousResult": {
+        "status": "fallido",
+        "actual": "Alerta FIRE crítica de55°C; detalle con evidencia y zona; texto secundario fijo lo denomina Warning Alert pese a severidad Critical",
+        "completedAt": "2026-12-01T16:28:57.997Z",
+        "evidence": [
+          "historical-defects/pf-08-alerts.png"
+        ]
+      },
+      "retestRecord": "retest-results.json",
+      "frontendCommit": "ebe89542ab5a9e5cb8a328f47b81d305e28042ed"
     },
     {
       "id": "PF-09",
@@ -1114,9 +1152,43 @@
     "physicalIot": "not evaluated",
     "responseInterception": false,
     "mocks": false,
-    "implementationChanges": false
+    "implementationChanges": false,
+    "retestFrontendCommit": "ebe89542ab5a9e5cb8a328f47b81d305e28042ed"
   },
   "summary": {
+    "executed": 15,
+    "passed": 15,
+    "failed": 0,
+    "notExecuted": 0,
+    "approvalPercent": 100,
+    "principal": {
+      "executed": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "responsive": {
+      "executed": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "aggregation": "13 previously approved cases retained; PF-02 and PF-08 replaced by local retest; not a full rerun",
+    "pngCount": 21,
+    "currentPngCount": 19,
+    "historicalPngCount": 2
+  },
+  "setupNotes": [
+    {
+      "category": "local schema initialization",
+      "observed": "Initial startup rejected floor_plan_layouts.version default NULL; expected default1",
+      "action": "ALTER COLUMN version SET DEFAULT 1 only in disposable resq_pf_s3; backend source unchanged"
+    },
+    {
+      "category": "fixture precondition",
+      "observed": "An initial administrative-status setup payload used an incorrect property; device remained inactive and measurement returned409",
+      "action": "Reissued using administrativeStatus:active per source contract before PF-07. Original API outcomes retained."
+    }
+  ],
+  "initialSummary": {
     "executed": 15,
     "passed": 13,
     "failed": 2,
@@ -1133,16 +1205,44 @@
     },
     "pngCount": 17
   },
-  "setupNotes": [
-    {
-      "category": "local schema initialization",
-      "observed": "Initial startup rejected floor_plan_layouts.version default NULL; expected default1",
-      "action": "ALTER COLUMN version SET DEFAULT 1 only in disposable resq_pf_s3; backend source unchanged"
+  "history": {
+    "initialResults": "historical-defects/execution-results.json",
+    "initialHttp": "historical-defects/http-observations.json",
+    "initialManifest": "historical-defects/evidence-manifest.json",
+    "initialFrontendCommit": "65683d3e53f360f5d15c31dafd04fd6c7f7a2805"
+  },
+  "retest": {
+    "record": "retest-results.json",
+    "frontendCommit": "ebe89542ab5a9e5cb8a328f47b81d305e28042ed",
+    "checks": 8,
+    "automated": {
+      "framework": "Angular/Vitest4.1.12",
+      "total": 96,
+      "passed": 96,
+      "failed": 0,
+      "skipped": 0,
+      "files": 16,
+      "durationSeconds": 12.3,
+      "command": "npm test -- --watch=false",
+      "log": "frontend-regression-tests.log"
     },
-    {
-      "category": "fixture precondition",
-      "observed": "An initial administrative-status setup payload used an incorrect property; device remained inactive and measurement returned409",
-      "action": "Reissued using administrativeStatus:active per source contract before PF-07. Original API outcomes retained."
-    }
-  ]
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationSeconds": 23.047,
+      "log": "frontend-production-build.log"
+    },
+    "production": {
+      "at": "2026-12-01T17:00:16.826Z",
+      "status": 401,
+      "visibleErrors": [],
+      "updated": false,
+      "url": "https://resq-frontend.ffaaliceht2003.workers.dev/login"
+    },
+    "ci": {
+      "url": "https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/actions/runs/46697665904",
+      "conclusion": "success"
+    },
+    "deployment": "public correction not observed; Cloudflare session expired"
+  }
 }

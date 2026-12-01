@@ -2,6 +2,20 @@
   "algorithm": "SHA-256",
   "files": [
     {
+      "name": "historical-defects/pf-02-login-validation.png",
+      "bytes": 238360,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "02ab5588fb52142f25317d3b8901501685472281a03b5cf1cf6d85806d4e4db6"
+    },
+    {
+      "name": "historical-defects/pf-08-alerts.png",
+      "bytes": 268538,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "8df75b2ebcdcece4fe789f568b8d24f8c4507be04812142c6202987cce4af8d2"
+    },
+    {
       "name": "pf-01-login-success.png",
       "bytes": 355270,
       "width": 1920,
@@ -9,11 +23,18 @@
       "sha256": "6a20a76812e3069e7ca1284477eb02f3135655d83a974da9d0b642943db66ba9"
     },
     {
-      "name": "pf-02-login-validation.png",
-      "bytes": 238360,
+      "name": "pf-02-login-validation-es.png",
+      "bytes": 247654,
       "width": 1920,
       "height": 1080,
-      "sha256": "02ab5588fb52142f25317d3b8901501685472281a03b5cf1cf6d85806d4e4db6"
+      "sha256": "74b78486ba493ca7aabf26d6f295b95b963ba8874e18e4fedb3a5da5fbdcd6ea"
+    },
+    {
+      "name": "pf-02-login-validation.png",
+      "bytes": 239636,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "31c8cf3e26b63caadfcbe8be9d20cbace36feb049c581bdecc6cb2481b964145"
     },
     {
       "name": "pf-03-buildings-management.png",
@@ -51,11 +72,18 @@
       "sha256": "58844b7dadbe88933f63ae57a3703ea8c836881033d7c4b1a2e3b13db2d15348"
     },
     {
-      "name": "pf-08-alerts.png",
-      "bytes": 268538,
+      "name": "pf-08-alerts-es.png",
+      "bytes": 277037,
       "width": 1920,
       "height": 1080,
-      "sha256": "8df75b2ebcdcece4fe789f568b8d24f8c4507be04812142c6202987cce4af8d2"
+      "sha256": "e0da0b903f9b73ee4be29895db46a6313bd9cb0b04b8ba367e6d4997c3244aeb"
+    },
+    {
+      "name": "pf-08-alerts.png",
+      "bytes": 264579,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "01a5f6225ccc6e74a775fef0f70e76d6f98d7365d5a252d299424d5c7401139e"
     },
     {
       "name": "pf-09-incidents-unsafe.png",
