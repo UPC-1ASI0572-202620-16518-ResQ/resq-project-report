@@ -4207,7 +4207,15 @@ Este nivel de diseño permite representar de manera más precisa cómo se implem
 La estructura de cada Bounded Context se documenta mediante sus capas de Domain, Interface, Application e Infrastructure, complementadas con diagramas de componentes, diagramas de clases del dominio y diagramas de diseño de base de datos.
 </p>
 
+<p align="justify">
+Los modelos y diagramas de diseño inicial de esta sección se conservan como referencia conceptual. Las actualizaciones de implementación del Sprint 3 identificadas en cada contexto delimitan las diferencias respecto al código de ResQ.API, particularmente en las integraciones Edge, persistencia y servicios de aplicación. Los diagramas conceptuales no constituyen evidencia de ejecución de componentes no implementados.
+</p>
+
 ### 4.2.1. Bounded Context: Identity and Access Management (IAM)
+
+<p align="justify">
+<strong>Implementación vigente del Sprint 3.</strong> La implementación de IAM en ResQ.API utiliza los agregados User y Organization. User mantiene Id, Username, PasswordHash, Role y OrganizationId; Organization mantiene Id, Name y CreatedAt, y valida el nombre al registrarse. IOrganizationRepository y OrganizationRepository gestionan la persistencia de organizaciones. La autorización de las solicitudes considera la organización del usuario. Los modelos de identidad y asignación de permisos que se presentan en el diseño conceptual de esta sección no equivalen necesariamente a clases implementadas.
+</p>
 
 <p align="justify">
 El Bounded Context <strong>Identity and Access Management (IAM)</strong> es responsable de gestionar la identidad, la autenticación, la asignación de roles, los permisos y los mecanismos de autorización necesarios para proteger la información y las operaciones disponibles en ResQ.
@@ -5271,6 +5279,10 @@ El Database Design Diagram final debe identificar:
 </p>
 
 ### 4.2.2. Bounded Context: Risk Detection
+
+<p align="justify">
+<strong>Implementación vigente del Sprint 3.</strong> En la implementación Cloud, RiskDetectionContextFacade evalúa mediciones por medio de EvaluateMeasurementAsync y permite recuperar la fuente de una detección mediante GetDetectionSourceAsync, incluyendo dispositivo, variable y fecha de la última evidencia. Monitoring utiliza esa referencia para limpiar el riesgo activo de una zona cuando una nueva medición pertinente deja de satisfacer la regla. El procesamiento local del prototipo corresponde al firmware ESP32; el servicio Flask, la distribución de reglas y la persistencia SQLite descritos en el diseño Edge original no forman parte del flujo operativo verificado.
+</p>
 
 <p align="justify">
 El Bounded Context <strong>Risk Detection</strong> es responsable de evaluar la información monitoreada mediante las reglas de detección configuradas para identificar situaciones de riesgo, determinar su tipo y severidad, preservar la evidencia que originó cada detección y mantener el contexto de ubicación necesario para comprender dónde ocurrió la condición detectada.
@@ -6964,6 +6976,10 @@ No debe introducirse ninguna tabla de base de datos para Alert, Incident, Device
 ### 4.2.3. Bounded Context: Alert & Response Management
 
 <p align="justify">
+<strong>Implementación vigente del Sprint 3.</strong> AlertOperationalStatusService calcula el estado operacional ACTIVE o CLEARED sin reescribir el evento histórico Alert. Para alertas de riesgo consulta la fuente de detección y las mediciones posteriores de la misma variable; para alertas de desconexión consulta el estado ONLINE mediante Connectivity. Cuando no existe una fuente resoluble emplea la ventana de correlación. Este estado derivado se expone en los recursos REST de alertas. El registro de una autorización no acredita por sí solo la ejecución física remota ni la entrega efectiva de notificaciones externas.
+</p>
+
+<p align="justify">
 El Bounded Context <strong>Alert & Response Management</strong> registra las alertas tempranas que ResQ genera cuando se detecta un riesgo, conserva los intentos de notificación asociados y gestiona las acciones de respuesta solicitadas sobre los actuadores, incluida la autorización humana de las acciones de alto impacto.
 </p>
 
@@ -7380,6 +7396,10 @@ La persistencia usa tres tablas en la base de datos MySQL de la ResQ Cloud RESTf
 
 
 ### 4.2.4. Bounded Context: Building Management
+
+<p align="justify">
+<strong>Implementación vigente del Sprint 3.</strong> Building Management incorpora Floor como entidad y FloorPlanLayout como agregado independiente asociado a OrganizationId y BuildingId. FloorPlanLayout conserva FloorLabel, LayoutJson, UpdatedByUserId, UpdatedAt y Version; Create y Update validan los datos requeridos y actualizan la versión. FloorPlansController permite consultar y guardar planos mediante GET y PUT, restringidos a la organización y edificación correspondientes. El modelo anterior de Building y Zone debe leerse junto con estas ampliaciones.
+</p>
 
 #### 4.2.4.1. Domain Layer
 
@@ -8066,6 +8086,10 @@ El repositorio no publica un método de eliminación física del agregado. Las c
 <div style="page-break-before: always; break-before: page;"></div>
 
 ### 4.2.6. Bounded Context: Monitoring
+
+<p align="justify">
+<strong>Implementación vigente del Sprint 3.</strong> Monitoring incorpora ThingSpeakFeedClient, ThingSpeakImportWorker, ThingSpeakOptions, ThingSpeakMeasurementMapper y ThingSpeakHeartbeatPolicy en Infrastructure. El importador opcional consulta por HTTPS el canal de ThingSpeak, transforma las seis variables (GAS_ADC/ADC, TEMPERATURE_C/C, WIFI_RSSI/DBM, ALERT_FLAG/BOOLEAN, MOTION/BOOLEAN y HUMIDITY/PERCENT) y utiliza RecordMeasurementCommand para registrar las mediciones mediante EF Core y MySQL. El valor MQ-2 no se interpreta como ppm calibradas. Las publicaciones nuevas y recientes pueden registrar heartbeats mediante la fachada de Connectivity. ZoneMonitoringProfilesController permite consultar y sustituir las reglas por zona después de validar todas las reglas entrantes. El flujo de integración del Sprint 3 utiliza el ESP32 y el broker administrado por ThingSpeak; InfluxDB, PostgreSQL y el buffer SQLite del diseño inicial no corresponden a la persistencia implementada en este flujo.
+</p>
 
 <p align="justify">
 El Bounded Context <strong>Monitoring</strong> es responsable de gestionar las mediciones obtenidas desde los dispositivos IoT y mantener una representación actualizada del estado observado de las edificaciones, zonas y dispositivos monitoreados por ResQ.
@@ -9513,6 +9537,10 @@ Propósito: Representa el esquema físico de persistencia (modelo relacional) di
 ### 4.2.8. Bounded Context: Incident
 
 <p align="justify">
+<strong>Implementación vigente del Sprint 3.</strong> Incident incorpora IncidentHumanAction e IncidentSafetyVerification para conservar las acciones humanas y evidencias de seguridad. La primera registra usuario, código, notas y fecha; la segunda registra responsable, resultado, motivo y referencias opcionales al dispositivo y la medición, junto con valor, fecha y regla utilizada. IncidentCommandService restringe las operaciones a la organización correspondiente y evalúa la seguridad mediante evidencia reciente del dispositivo y las reglas aplicables. Las acciones y verificaciones se persisten mediante EF Core y MySQL. La resolución considera la vigencia de la evidencia; una autorización de respuesta no sustituye la verificación de seguridad.
+</p>
+
+<p align="justify">
 El Bounded Context <strong>Incident</strong> es responsable de gestionar el ciclo de vida de los incidentes generados a partir de las situaciones de riesgo o emergencias (como sismos, fugas de gas o incendios) detectadas en las edificaciones monitoreadas por ResQ.
 Este Bounded Context atiende las necesidades operativas y de seguimiento del sistema, asegurando que cada emergencia crítica tenga un registro formal que permita conocer su estado, asignar personal responsable para su atención, registrar su resolución y proveer un historial confiable para posteriores auditorías o cálculos de métricas de seguridad.
 Sus responsabilidades se derivan principalmente de los requisitos relacionados con la trazabilidad de las emergencias y la gestión humana de las mismas una vez que la plataforma ha emitido las alertas iniciales. En particular, ResQ exige que los administradores y responsables de seguridad puedan coordinar las acciones físicas revisando y actualizando el estado de los incidentes en tiempo real.
@@ -9818,6 +9846,10 @@ Trazabilidad: esta estructura permite conservar una secuencia histórica de acci
 </p>
 
 ### 4.2.9. Bounded Context: Connectivity Management
+
+<p align="justify">
+<strong>Implementación vigente del Sprint 3.</strong> Connectivity integra los heartbeats derivados de publicaciones ThingSpeak a través de IConnectivityContextFacade. ThingSpeakHeartbeatPolicy descarta entradas repetidas, antiguas o con fecha futura fuera de la tolerancia de reloj; utiliza el RSSI del campo 3 cuando es válido. ThingSpeakImportWorker registra la señal de vida del dispositivo asociado a la organización antes de procesar sus mediciones. La recepción de una entrada histórica no constituye prueba de conectividad actual. La conectividad se evalúa según la política de timeout configurada, no como garantía de comunicación instantánea.
+</p>
 
 <p align="justify">
 El Connectivity Management Bounded Context es responsable de gestionar y supervisar el estado de conexión de red de todos los sensores físicos de emergencia (sismos, fugas de gas, temperatura, etc.) en el sistema. Este contexto asegura que los dispositivos mantengan una comunicación constante mediante señales de vida (heartbeats), detectando caídas de red, gestionando reconexiones y garantizando que el sistema central sepa en tiempo real si un área está desprotegida por falta de conectividad.
