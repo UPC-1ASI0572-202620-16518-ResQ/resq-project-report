@@ -12193,7 +12193,7 @@ ResQ incorpora un dispositivo IoT basado en ESP32 para el monitoreo de condicion
 ### Implementación del dispositivo — Sprint 3
 
 <p align="justify">
-El firmware de ResQ se organiza en módulos C++ bajo <code>sketch/</code>. <code>sketch.ino</code> instancia ResQMonitorDevice con la ruta 3 (sensores reales y alarma), que coordina adquisición, evaluación local, interfaz y publicación. GasDetector, TemperatureSensor, MotionDetector, StatusLed, AlarmBuzzer, OledStatusDisplay, PushButton, DemoController, WiFiConnection y ThingSpeakPublisher separan las responsabilidades del dispositivo. La configuración de pines y tiempos se encuentra en sketch.ino y ResQConfig.h. El circuito gráfico de Sprint 1 se conserva como antecedente conceptual, no como plano actualizado del montaje.
+El firmware de ResQ se organiza en módulos C++ bajo <code>sketch/</code>. <code>sketch.ino</code> instancia ResQMonitorDevice con la ruta 3 (sensores reales y alarma), que coordina adquisición, evaluación local, interfaz y publicación. GasDetector, TemperatureSensor, MotionDetector, StatusLed, AlarmBuzzer, OledStatusDisplay, PushButton, DemoController, WiFiConnection y ThingSpeakPublisher separan las responsabilidades del dispositivo. La configuración de pines y tiempos se encuentra en sketch.ino y ResQConfig.h. El circuito de Sprint 3 presentado en esta sección refleja el mapa de pines del firmware actualizado.
 </p>
 
 | Elemento | GPIO configurado en firmware |
@@ -12246,31 +12246,31 @@ El prototipo se organiza en tres grupos funcionales: adquisición de mediciones,
 #### Physical Design
 
 <p align="justify">
-El diseño físico prioriza la visibilidad de la pantalla y los indicadores, la exposición de los sensores al ambiente y el acceso a las conexiones del microcontrolador. La Figura 252 presenta la distribución conceptual del núcleo inicial del MVP, con el ESP32 como unidad de procesamiento y el conjunto de sensado y señalización local. Esta vista corresponde al diseño físico conceptual de Sprint 1.
+El diseño físico del MVP de Sprint 3 utiliza una placa de pruebas y una base de cartón para alojar el ESP32, los sensores y los elementos de señalización local. La distribución prioriza la visibilidad de la pantalla OLED y los indicadores luminosos, la exposición de los sensores al ambiente y el acceso al botón BOOT y a las conexiones del microcontrolador. La Figura 252 presenta el montaje del prototipo físico, destinado al monitoreo ambiental y a la demostración de alertas locales.
 </p>
 
 ![ResQ IoT Device Physical Design](assets/images/chapter-05-solution-ui-ux-design/resq-iot-device-physical-design.png)
 
 <p align="center">
-  <strong>Figura 252. Diseño físico conceptual del núcleo inicial del dispositivo IoT ResQ.</strong>
+  <strong>Figura 252. Prototipo físico del dispositivo IoT ResQ — Sprint 3.</strong>
 </p>
 
 #### Circuit Design
 
 <p align="justify">
-El circuito elaborado en Cirkit Designer representa el diseño electrónico ampliado de Sprint 1. Incluye el ESP32, MQ-2, DHT22, PIR, pantalla OLED, LEDs, buzzer y una etapa conceptual de actuación motorizada con servomotor, motor DC, MOSFET IRLZ44N, diodo y fuente de 5 V. La actuación motorizada pertenece a esta propuesta de diseño y no al mapa GPIO del firmware de Sprint 3.
+El circuito actualizado en Cirkit Designer representa el diseño electrónico del dispositivo IoT de Sprint 3. Integra el ESP32, el sensor MQ-2, el DHT22, el PIR, la pantalla OLED I²C, tres LEDs y el buzzer. Las conexiones de señal corresponden a la tabla GPIO de esta sección. El diseño se limita al monitoreo ambiental y a la señalización local, sin etapas de actuación motorizada.
 </p>
 
-![ResQ IoT Circuit Design](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/iot-circuit.png)
+![ResQ IoT Circuit Design](assets/images/chapter-05-solution-ui-ux-design/resq-iot-circuit-design.png)
 
 <p align="center">
-  <strong>Figura 253. Diseño del circuito electrónico ampliado del dispositivo IoT ResQ en Cirkit Designer.</strong>
+  <strong>Figura 253. Diseño electrónico del dispositivo IoT ResQ en Cirkit Designer — Sprint 3.</strong>
 </p>
 
 Proyecto de diseño electrónico: [ResQ - Circuit Design en Cirkit Designer](https://app.cirkitdesigner.com/project/3e0f76cd-08f5-4b6b-ac4b-5b528297da13).
 
 <p align="justify">
-La configuración de interfaces del firmware se detalla en la tabla GPIO de esta sección. El diseño eléctrico considera una referencia GND común, niveles lógicos de 3.3 V compatibles con el ESP32, limitación de corriente en LEDs y protección de cargas inductivas en el circuito conceptual. Las figuras describen el diseño y no certifican las condiciones eléctricas del montaje.
+El diseño electrónico utiliza una referencia GND común. El MQ-2 se alimenta a 5 V y su salida analógica se conecta a GPIO34 mediante un divisor resistivo de 10 kΩ entre AO y GPIO34 y 15 kΩ entre GPIO34 y GND, que reduce una salida de 5 V a aproximadamente 3.0 V. El DHT22 incorpora una resistencia pull-up de 10 kΩ entre DATA y 3.3 V. Los LEDs verde, rojo y amarillo incluyen resistencias limitadoras de 220 Ω. La pantalla OLED se comunica mediante I²C y el buzzer recibe la señal de GPIO27. En el esquema, el PIR se alimenta a 3.3 V y el piezo se conecta directamente al GPIO; la compatibilidad eléctrica de ambos módulos requiere confirmación según sus especificaciones. La revisión estática del diagrama no sustituye la comprobación de continuidad ni la validación eléctrica del montaje físico.
 </p>
 
 #### MVP Interaction Flow
@@ -12286,7 +12286,7 @@ La publicación de las seis variables permite que Monitoring registre mediciones
 ### Projected Evolution of the IoT Device
 
 <p align="justify">
-La arquitectura objetivo incorpora MQTT sobre TLS con el broker administrado por ThingSpeak y mecanismos de autenticación HMAC, control de secuencia y vigencia de mensajes. El procesamiento Edge se mantiene en el ESP32 y la persistencia operacional corresponde al backend con MySQL. El alcance del prototipo se centra en el monitoreo ambiental, la señalización local y la integración de telemetría; los mecanismos de actuación motorizada del diseño inicial representan una extensión conceptual de las capacidades físicas.
+La arquitectura objetivo incorpora MQTT sobre TLS con el broker administrado por ThingSpeak y mecanismos de autenticación HMAC, control de secuencia y vigencia de mensajes. El procesamiento Edge se mantiene en el ESP32 y la persistencia operacional corresponde al backend con MySQL. El alcance del prototipo se centra en el monitoreo ambiental, la señalización local y la integración de telemetría. La evolución del dispositivo contempla el fortalecimiento de la comunicación y la seguridad de los datos.
 </p>
 
 # Capítulo VI: Product Implementation, Validation & Deployment
