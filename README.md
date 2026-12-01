@@ -14308,6 +14308,221 @@ Como acciones de mejora se propone hacer explícitas las acciones de navegación
 Al contrastar esta inspección técnica con los registros de las seis entrevistas de validación documentadas en la sección 6.3.2, se observan puntos de convergencia relevantes en la claridad de los íconos, el contraste visual en planos, la explicación de conceptos técnicos como el funcionamiento sin conexión y la visibilidad del estado real de dispositivos y gateways. Estas coincidencias respaldan la priorización de mejoras de claridad, retroalimentación y accesibilidad hacia la consolidación final de ResQ.
 </p>
 
+# Conclusión del ciclo de vida del proyecto
+
+<p align="justify">
+El desarrollo de ResQ, propuesta tecnológica de la startup SecurityBear, se realizó siguiendo un enfoque ágil, iterativo, incremental y dirigido por el dominio. A lo largo del proyecto, el equipo pasó por diferentes etapas que permitieron transformar una problemática relacionada con la seguridad en edificaciones en una solución basada en Internet of Things (IoT), Edge Computing y Cloud Computing.
+
+Este proceso comprendió actividades de investigación, análisis de requisitos, diseño, implementación, integración, validación y despliegue, permitiendo aplicar los conocimientos adquiridos durante el curso.
+</p>
+
+## Etapa 1. Investigación y conceptualización de la solución
+
+<p align="justify">
+El proyecto comenzó con la identificación de una problemática relacionada con la fragmentación de los sistemas de seguridad en edificaciones, lo que dificulta el monitoreo centralizado y la coordinación ante emergencias. A partir de esta necesidad surgió ResQ, una solución orientada a integrar tecnologías que faciliten la detección de riesgos y la coordinación de respuestas.
+
+Mediante el enfoque Lean UX, se elaboraron los Problem Statements, Assumptions, Hypothesis Statements y Lean UX Canvas, estableciendo una propuesta de valor dirigida a propietarios y administradores de edificaciones, así como a empresas integradoras de automatización y gestión de edificios inteligentes.
+</p>
+
+![LeanUXCanvas-ResQ](./assets/images/chapter-01-introduction/LeanUXCanvas-ResQ.png)
+
+<p align="center">
+  <strong>Figura 308. Lean UX Canvas de ResQ.</strong>
+</p>
+
+## Etapa 2. Elicitación, análisis y especificación de requisitos
+
+<p align="justify">
+Se realizaron entrevistas y análisis de competidores para comprender las necesidades de los segmentos objetivo. Los resultados se organizaron mediante herramientas de Needfinding, como User Personas, User Task Matrix, User Journey Mapping y Empathy Mapping.
+
+Esta información permitió elaborar las User Stories, el Impact Mapping y el Product Backlog, priorizando funcionalidades relacionadas con la gestión de edificaciones y dispositivos, el monitoreo ambiental, la detección de riesgos, la generación de alertas y la atención de incidentes.
+</p>
+
+![Entrevistas-ResQ](./assets/images/conclusions/Entrevistas-ResQ.png)
+
+<p align="center">
+  <strong>Figura 309. Entrevistas a usuarios objetivos.</strong>
+</p>
+
+## Etapa 3. Diseño de la arquitectura y modelado del dominio
+
+<p align="justify">
+El diseño de ResQ se desarrolló aplicando Domain-Driven Design (DDD) a nivel estratégico y táctico. Mediante técnicas como Big Picture EventStorming y Design-Level EventStorming, se identificaron los procesos del negocio y las responsabilidades de los diferentes Bounded Contexts.
+
+Asimismo, se elaboraron diagramas de arquitectura siguiendo el modelo C4, complementados con diagramas de clases y diseños de bases de datos. Como resultado, se planteó una arquitectura distribuida y modular que integra dispositivos IoT, procesamiento local, servicios en la nube y aplicaciones digitales.
+</p>
+
+![Entrevistas-ResQ](./assets/images/conclusions/BigPictureEventStorming-ResQ.png)
+
+<p align="center">
+  <strong>Figura 310. Big Picture EventStorming de ResQ.</strong>
+</p>
+
+## Etapa 4. Diseño de la experiencia de usuario y del dispositivo IoT
+
+<p align="justify">
+El diseño UX/UI se realizó considerando las necesidades identificadas durante la investigación. Para ello, se elaboraron Style Guidelines, Wireframes, Mock-ups, Wireflows, User Flows y prototipos, priorizando la claridad de la información y la facilidad de navegación.
+
+En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, considerando un microcontrolador ESP32, sensores, pantalla OLED, indicadores LED y un buzzer. A partir de este diseño, se seleccionaron y adquirieron los componentes electrónicos necesarios para la construcción del prototipo físico.
+</p>
+
+![Mockups-ResQ](./assets/images/conclusions/Mockups-ResQ.png)
+
+<p align="center">
+  <strong>Figura 311. Diseño de las interfaces digitales de ResQ.</strong>
+</p>
+
+<br>
+
+![Cirkit-ResQ](./assets/images/conclusions/Cirkit-ResQ.png)
+
+<p align="center">
+  <strong>Figura 312. Diseño electrónico del dispositivo IoT en Cirkit Designer.</strong>
+</p>
+
+<br>
+
+![ComponentesSeleccionados-ResQ](./assets/images/conclusions/ComponentesSeleccionados-ResQ.jpg)
+
+<p align="center">
+  <strong>Figura 313. Componentes electrónicos seleccionados para la construcción del prototipo.</strong>
+</p>
+
+## Etapa 5. Implementación incremental de la solución
+
+<p align="justify">
+La implementación se organizó mediante Sprints, permitiendo desarrollar progresivamente las funcionalidades priorizadas en el Product Backlog.
+
+Durante el Sprint 1 (TB1), se desarrollaron las primeras versiones de la Landing Page, la Frontend Web Application, los Backend Web Services y el prototipo IoT, estableciendo las bases del Minimum Viable Product (MVP).
+</p>
+
+![PrimeraVersion-ResQ](./assets/images/conclusions/PrimeraVersion-ResQ.png)
+
+<p align="center">
+  <strong>Figura 314. Primeras versiones de los productos digitales de ResQ.</strong>
+</p>
+
+<p align="justify">
+En el Sprint 2 (AV2), se incorporaron los Bounded Contexts Connectivity Management, Risk Detection y Monitoring, además de avanzar en la integración de la aplicación web con el backend y el desarrollo del firmware.
+
+La construcción del prototipo comenzó con el montaje de los componentes sobre la protoboard y las conexiones iniciales con el ESP32.
+</p>
+
+![MontajeInicial-ResQ](./assets/images/conclusions/MontajeInicial-ResQ.jpg)
+
+<p align="center">
+  <strong>Figura 315. Montaje inicial del circuito electrónico.</strong>
+</p>
+
+<br>
+
+![PrototipoEnsamblado-ResQ](./assets/images/conclusions/PrototipoEnsamblado-ResQ.jpg)
+
+<p align="center">
+  <strong>Figura 316. Integración de los componentes del prototipo IoT.</strong>
+</p>
+
+<p align="justify">
+Finalmente, el Sprint 3 (TB2) se orientó a consolidar los avances anteriores, atender las oportunidades de mejora y verificar la integración de los componentes de la solución.
+</p>
+
+## Etapa 6. Integración de IoT, Edge Computing y Cloud Computing
+
+<p align="justify">
+El ESP32 incorporó capacidades de procesamiento local para evaluar determinadas condiciones ambientales y activar mecanismos de señalización sin depender continuamente de una conexión a Internet.
+
+Mediante ThingSpeak, se estableció un mecanismo de transmisión de telemetría hacia la nube. El backend incorporó capacidades para consultar y almacenar esta información, mientras que la aplicación web permitió avanzar en su visualización.
+
+Durante las pruebas en modo de simulación, se verificó la presentación de las variables monitoreadas, el estado operativo del dispositivo y la comunicación con la nube mediante la pantalla OLED.
+</p>
+
+![PantallaOled-ResQ](./assets/images/conclusions/PantallaOled-ResQ.jpg)
+
+<p align="center">
+  <strong>Figura 317. Pantalla OLED del dispositivo.</strong>
+</p>
+
+<br>
+
+![iot-thingspeak-graficos](./assets/images/conclusions/iot-thingspeak-graficos.png)
+
+<p align="center">
+  <strong>Figura 318. Registro y visualización de telemetría mediante ThingSpeak.</strong>
+</p>
+
+<p align="justify">
+Esta integración permitió aplicar los conceptos de IoT, Edge Computing y Cloud Computing, aunque todavía se requiere fortalecer la validación física de extremo a extremo en condiciones reales de operación.
+</p>
+
+## Etapa 7. Pruebas y validación de la solución
+
+<p align="justify">
+Durante el desarrollo se incorporaron pruebas unitarias, de integración y de aceptación, además de scripts orientados a verificar los servicios de Connectivity Management, Risk Detection y Monitoring.
+
+También se realizaron entrevistas de validación y evaluaciones heurísticas que permitieron identificar oportunidades de mejora relacionadas con la navegación, la claridad de la información y la visualización del estado de los dispositivos y las alertas.
+
+Los resultados obtenidos sirvieron como retroalimentación para la evolución del producto, reforzando la importancia de realizar actividades de validación durante todo el desarrollo.
+</p>
+
+![TestsBackend-ResQ](./assets/images/conclusions/TestsBackend-ResQ.png)
+
+<p align="center">
+  <strong>Figura 319. Ejecución de las pruebas automatizadas del backend.</strong>
+</p>
+
+<br>
+
+![iot-alarma-local](./assets/images/conclusions/iot-alarma-local.png)
+
+<p align="center">
+  <strong>Figura 320. Prueba de señalización local ante una condición de riesgo simulada.</strong>
+</p>
+
+## Etapa 8. Despliegue de los productos digitales
+
+<p align="justify">
+La Landing Page fue desplegada mediante GitHub Pages, la Frontend Web Application mediante Cloudflare Workers y los Backend Web Services mediante Render, utilizando Docker y una base de datos MySQL administrada en Aiven.
+
+Asimismo, se documentaron los servicios mediante Swagger y OpenAPI, facilitando la consulta y prueba de los endpoints. Las verificaciones de compilación previas al despliegue contribuyeron a reducir errores durante la publicación de nuevas versiones.
+
+Estas actividades permitieron disponer de productos digitales accesibles desde Internet y establecer una infraestructura para la evolución de ResQ.
+</p>
+
+![Deployments-ResQ](./assets/images/conclusions/Deployments-ResQ.png)
+
+<p align="center">
+  <strong>Figura 321. Evidencias de despliegue de los productos digitales de ResQ.</strong>
+</p>
+
+
+## Etapa 9. Gestión del proyecto y colaboración del equipo
+
+<p align="justify">
+Durante todo el ciclo de vida, los integrantes de SecurityBear trabajaron de manera colaborativa, distribuyendo las responsabilidades correspondientes al diseño, desarrollo, pruebas y documentación.
+
+El uso de Jira, Trello y GitHub facilitó la planificación de actividades, el seguimiento de tareas y el control de versiones mediante ramas, commits y pull requests. Asimismo, el Project Report permitió documentar los avances y las evidencias de cada entrega.
+
+Esta experiencia fortaleció las capacidades de comunicación, liderazgo compartido, planificación y trabajo en equipo, en concordancia con el ABET – EAC Student Outcome 5 establecido para el curso.
+</p>
+
+![Contributors-ResQ](./assets/images/conclusions/Contributors-ResQ.png)
+
+<p align="center">
+  <strong>Figura 321. Evidencias de colaboración y contribuciones del equipo en GitHub.</strong>
+</p>
+
+## Conclusión general del ciclo de vida
+
+<p align="justify">
+El desarrollo de ResQ permitió aplicar los conocimientos adquiridos durante el curso en las diferentes etapas del ciclo de vida de una solución IoT, desde la identificación de una problemática hasta la construcción de un prototipo físico y el despliegue de sus componentes de software.
+
+Uno de los principales aprendizajes fue comprender la importancia de coordinar el hardware, el software, los mecanismos de comunicación y las necesidades de los usuarios, considerando la arquitectura, las pruebas y la validación como elementos fundamentales del desarrollo.
+
+Los resultados obtenidos establecen una base tecnológica para continuar mejorando ResQ. Entre los aspectos que deberán fortalecerse se encuentran la confiabilidad de los dispositivos, la precisión de las mediciones, la seguridad de las comunicaciones y la validación integral en condiciones reales.
+
+Finalmente, el proyecto permitió consolidar los conocimientos técnicos y las habilidades de trabajo colaborativo del equipo, estableciendo las bases para la mejora continua y futura evolución de ResQ.
+</p>
+
 # Conclusiones y recomendaciones
 
 <p align="justify">
@@ -14456,6 +14671,38 @@ En el Backend se completaron los Bounded Contexts Connectivity Management, Risk 
 
 <p align="justify">
 Para TB2 se recomienda completar las entrevistas de validación con representantes de los dos segmentos objetivo y contrastar sus resultados con los hallazgos de la evaluación heurística, corregir los problemas de mayor severidad identificados en la interfaz, publicar una nueva versión de la Landing Page alineada con el estado actual del producto y ampliar las pruebas automatizadas hacia los flujos extremo a extremo entre el dispositivo, el Backend y la Frontend Web Application.
+</p>
+
+<p align="justify">
+Durante TB2, ResQ permitió consolidar los avances de las entregas anteriores mediante la integración progresiva de los productos digitales, los servicios backend y el prototipo IoT. La aplicación de Domain-Driven Design facilitó la organización de las funcionalidades y la evolución de los componentes de la solución.
+</p>
+
+<p align="justify">
+La construcción del prototipo físico basado en ESP32 permitió aplicar los conceptos de IoT y Edge Computing mediante la lectura de sensores, el procesamiento local y la señalización de condiciones de riesgo. Asimismo, el uso de ThingSpeak permitió avanzar en la comunicación entre el dispositivo y los servicios en la nube.
+</p>
+
+<p align="justify">
+Las pruebas técnicas, las entrevistas de validación y las evaluaciones heurísticas permitieron identificar oportunidades de mejora relacionadas con el funcionamiento y la experiencia de usuario. Sin embargo, todavía se requiere validar la solución en condiciones reales y comprobar el cumplimiento de los Business Goals definidos durante Lean UX.
+</p>
+
+<p align="justify">
+Finalmente, el desarrollo de ResQ permitió fortalecer los conocimientos técnicos y las habilidades de trabajo colaborativo del equipo. La distribución de responsabilidades, la planificación mediante Sprints y la resolución de dificultades durante la implementación contribuyeron al cumplimiento del Student Outcome 5.
+</p>
+
+<p align="justify">
+Se recomienda completar las pruebas de integración entre el dispositivo IoT, ThingSpeak, el backend y la aplicación web, verificando la transmisión de información y el comportamiento de la solución ante pérdidas de conectividad.
+</p>
+
+<p align="justify">
+Respecto al prototipo físico, se recomienda calibrar los sensores, evaluar la precisión de las mediciones y realizar pruebas de funcionamiento prolongado. También resulta importante fortalecer la arquitectura Edge y la seguridad de las comunicaciones antes de considerar su implementación en edificaciones reales.
+</p>
+
+<p align="justify">
+Se recomienda continuar mejorando la experiencia de usuario a partir de los resultados de las validaciones, avanzar en el desarrollo de la Mobile Application y realizar un piloto que permita evaluar los criterios de éxito establecidos durante Lean UX.
+</p>
+
+<p align="justify">
+Finalmente, se recomienda mantener buenas prácticas de desarrollo y mantenimiento, incluyendo pruebas automatizadas, copias de seguridad, control de versiones y actualización de la documentación técnica, con el propósito de facilitar la evolución y confiabilidad de ResQ.
 </p>
 
 <div style="page-break-before: always; break-before: page;"></div>
