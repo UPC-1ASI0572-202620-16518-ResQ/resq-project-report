@@ -80,6 +80,7 @@ INGENIERÍA DE SOFTWARE
 | 1.18 | 30/11/2026 | Quispe Barzola, Fabricio Fabian | Elaboración de la sección 6.2.3.6. Execution Evidence for Sprint Review, documentación de la conclusión del ciclo de vida de ingeniería de software, actualización de Conclusiones y recomendaciones, Bibliografía en formato APA 7 y Anexos para TB2; preparación del material y guiones de exposición final. |
 | 1.19 | 30/11/2026 | Aliaga Urbina, Wilder Gonzalo | Actualización técnica de las secciones 4.1.3.1 a 4.1.3.4 (diagramas C4), 4.2. Tactical-Level DDD, 5.6. IoT Device Design y 6.1.4. Software Deployment Configuration; elaboración de las secciones 6.2.3.5. Testing Suite Evidence for Sprint Review y 6.2.3.8. Software Deployment Evidence for Sprint Review, pruebas funcionales, integración IoT final y actualización del circuito en Cirkit Designer. |
 | 1.20 | 30/11/2026 | Nanfuñay Liza, Pedro Jesús | Elaboración de las secciones 6.2.3. Sprint 3, 6.2.3.1. Sprint Planning 3, 6.2.3.2. Aspect Leaders and Collaborators, 6.2.3.3. Sprint Backlog 3, 6.2.3.7. Services Documentation Evidence, 6.2.3.9. Team Collaboration Insights y 6.3.3. Evaluaciones según heurísticas; documentación del video About The Team, actualización del Student Outcome, carátula, índice, README del firmware y revisión general del informe. |
+| 1.21 | 01/12/2026 | Aliaga Urbina, Wilder Gonzalo | Grabación, edición y publicación del video About The Product en Microsoft Stream y YouTube; elaboración de la sección 6.4. Video About-the-Product e incorporación del video en el Landing Page. |
 <!-- PENDIENTE: Validar la fecha y el autor de la versión inicial y completar las siguientes versiones con base en el historial real de GitHub. Cada fila debe tener un solo autor y representar una modificación real del documento. -->
 
 # Project Report Collaboration Insights
@@ -484,6 +485,7 @@ Los analíticos acumulados del repositorio del Project Report en GitHub reflejan
     - [6.3.1. Diseño de Entrevistas](#631-diseño-de-entrevistas)
     - [6.3.2. Registro de Entrevistas](#632-registro-de-entrevistas)
     - [6.3.3. Evaluaciones según heurísticas](#633-evaluaciones-según-heurísticas)
+  - [6.4. Video About-the-Product](#64-video-about-the-product)
 - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
@@ -12243,6 +12245,28 @@ Como acciones de mejora se propone hacer explícitas las acciones de navegación
 <p align="justify">
 Al contrastar esta inspección técnica con los registros de las seis entrevistas de validación documentadas en la sección 6.3.2, se observan puntos de convergencia relevantes en la claridad de los íconos, el contraste visual en planos, la explicación de conceptos técnicos como el funcionamiento sin conexión y la visibilidad del estado real de dispositivos y gateways. Estas coincidencias respaldan la priorización de mejoras de claridad, retroalimentación y accesibilidad hacia la consolidación final de ResQ.
 </p>
+
+## 6.4. Video About-the-Product
+
+<p align="justify">
+En esta sección se presenta el video promocional About The Product de ResQ, elaborado por SecurityBear al cierre del Sprint 3. El video resume la problemática de la gestión de emergencias en edificaciones, la propuesta de valor de ResQ y su modelo de negocio orientado a los dos segmentos objetivo: propietarios y administradores de edificaciones, y empresas integradoras de automatización y gestión de edificios inteligentes.
+</p>
+
+<p align="justify">
+A lo largo del video se recorre el Landing Page y la Frontend Web Application en funcionamiento: el panel principal con los indicadores dinámicos de temperatura, humedad, gas (en valores ADC), movimiento y conectividad; el monitoreo por pisos con la zona afectada resaltada en el plano; el detalle de una alerta que explica qué ocurrió, dónde, cuándo y qué verificar; el seguimiento del incidente generado y la analítica histórica con filtros temporales. Para la demostración, las lecturas de los nodos ESP32 se generaron mediante un simulador conectado a un entorno local del backend, reproduciendo un escenario de fuga de gas que escala de precaución a situación crítica. Finalmente, el video incorpora opiniones de representantes de ambos segmentos objetivo obtenidas en las entrevistas de validación descritas en la sección 6.3.2.
+</p>
+
+![AboutTheProduct-ResQ](assets/images/chapter-06-product-implementation-validation-deployment/AboutTheProduct_ResQ.jpg)
+
+<p align="center">
+  <strong>Figura 327. Video About-the-Product de ResQ.</strong>
+</p>
+
+| Información | Detalle |
+|---|---|
+| **Nombre del archivo** | upc-pre-202620-1asi0572-16518-SecurityBear-about-the-product-sprint-3.mp4 |
+| **Enlace (Microsoft Stream)** | [Ver video en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202222001_upc_edu_pe/IQAphOHfdFKqQaHnBg99RYDcAf2TpVxBACHWFqYLDGjGt0M?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=8G3YEZ) |
+| **Enlace (YouTube)** | [https://youtu.be/E9D19_SAaoQ](https://youtu.be/E9D19_SAaoQ) |
 
 # Conclusión del ciclo de vida del proyecto
 
