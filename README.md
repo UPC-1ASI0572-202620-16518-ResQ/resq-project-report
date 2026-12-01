@@ -4176,7 +4176,7 @@ El diagrama de secuencia detalla la adquisición de mediciones del MQ-2 y los de
 #### 4.1.3.4. Software Architecture Deployment Diagrams
 
 <p align="justify">
-El diagrama de despliegue ubica cada contenedor en su nodo de ejecución en el entorno de producción. La Landing Page se publica en <strong>GitHub Pages</strong> mediante GitHub Actions y la Web Application en <strong>Cloudflare Workers</strong>; ambas se ejecutan en el navegador del usuario. La Mobile Application se instala en smartphones Android o iOS. La Cloud RESTful API se ejecuta en un contenedor Docker (imagen <code>mcr.microsoft.com/dotnet/aspnet:10.0</code>) en <strong>Render</strong> y se conecta a un servidor <strong>MySQL 8</strong> y a <strong>InfluxDB Cloud</strong>. En cada edificación del cliente, un <strong>Gateway Edge</strong> (Raspberry Pi 4) aloja el Edge Service, su base SQLite y el broker MQTT, y se comunica por la red Wi-Fi local con los <strong>nodos IoT</strong> (ESP32 DevKit V1 con MQ-2, OLED SSD1306, LEDs y buzzer), de los que el diagrama muestra tres instancias.
+El diagrama de despliegue identifica los nodos físicos y las plataformas de alojamiento de ResQ. La Landing Page se publica en <strong>GitHub Pages</strong> mediante GitHub Actions y la Web Application responsive en <strong>Cloudflare Workers</strong>; ambas aplicaciones Angular se ejecutan en el navegador del usuario, accesible desde computadoras, tabletas y teléfonos. La aplicación web consume la Cloud RESTful API mediante HTTPS. La API ASP.NET Core (.NET 10) se aloja en <strong>Render</strong> mediante un contenedor Docker y accede al servidor <strong>MySQL</strong> mediante EF Core para persistir la información operacional y las mediciones.
 </p>
 
 ![ResQ Deployment Diagram](assets/images/chapter-04-solution-software-design/c4/resq-deployment-diagram.png)
@@ -4186,11 +4186,8 @@ El diagrama de despliegue ubica cada contenedor en su nodo de ejecución en el e
 </p>
 
 <p align="justify">
-La Landing Page, la Web Application y la Cloud RESTful API ya están desplegadas (sección 6.2.1.8). El Gateway Edge, el broker MQTT, InfluxDB y la Mobile Application forman parte de la arquitectura objetivo y se incorporarán en los siguientes sprints, como se indica en la sección 5.6.
+En la edificación del cliente, el nodo IoT ResQ utiliza un ESP32 DevKit V1 que ejecuta el firmware C++ y realiza el procesamiento Edge local. Los sensores MQ-2, DHT22 y PIR, la pantalla OLED, los LEDs y el buzzer se conectan al mismo dispositivo mediante sus interfaces ADC, GPIO e I²C, según corresponda. El diseño de integración del Sprint 3 establece la publicación de telemetría mediante Wi-Fi y MQTT sobre TLS al broker externo administrado por <strong>ThingSpeak</strong> (<code>mqtt3.thingspeak.com</code>, puerto 8883), en el canal 3577021. El importador del backend consulta las mediciones almacenadas mediante la API REST de ThingSpeak sobre HTTPS. No se requiere un broker independiente ni un gateway Edge separado para este flujo. Las plataformas de alojamiento corresponden a la configuración documentada del proyecto; las versiones finales desplegadas y el funcionamiento extremo a extremo de MQTT se comprueban mediante las evidencias de pruebas y despliegue del Sprint 3.
 </p>
-
-
-
 
 ## 4.2. Tactical-Level Domain-Driven Design
 
