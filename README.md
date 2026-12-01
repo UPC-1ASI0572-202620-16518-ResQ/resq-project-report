@@ -4148,16 +4148,16 @@ El diagrama de contenedores organiza la arquitectura de ResQ en cuatro capas fun
 | 4. Dispositivos | Sensores y actuadores del prototipo | MQ-2 · DHT22 · PIR · OLED · LEDs · buzzer · BOOT | Medir las condiciones ambientales, detectar movimiento, señalizar estados y permitir la interacción local con el firmware. |
 | Sistema externo | ThingSpeak (broker MQTT y canal de telemetría) | MQTT 3.1.1 · TLS/8883 · API REST HTTPS | Recibir y almacenar las mediciones del ESP32 en el canal 3577021 y exponerlas al importador del backend. |
 
-##### Container Dynamic Diagram: detección de un riesgo y notificación
+##### Container Dynamic Diagram: detección de un riesgo y revisión de alertas
 
 <p align="justify">
-La vista dinámica recorre, sobre los mismos contenedores, el escenario principal de ResQ: un nodo publica una medición de gas sobre el umbral (1), el broker la entrega al Edge Service (2), que la guarda y evalúa la regla local (3). Luego publica el comando de alarma (4) y el nodo activa LED rojo, buzzer y mensaje en la OLED (5). Después, el Edge sincroniza el riesgo con la Cloud RESTful API (6), que registra la alerta y la respuesta pendiente (7) y solicita SMS y correo (8). El proveedor notifica al Responsable de Seguridad (9), quien revisa la alerta en la Web Application y autoriza la respuesta (10–11).
+La vista dinámica representa el escenario de monitoreo y respuesta del diseño del Sprint 3. Los sensores proporcionan mediciones al ESP32 (1), cuyo firmware evalúa las condiciones de riesgo localmente (2) y activa los indicadores, el buzzer y la pantalla OLED cuando corresponde (3). El diseño de comunicación establece la publicación de telemetría mediante MQTT sobre TLS al broker administrado por ThingSpeak (4), que almacena las mediciones en el canal 3577021 (5). El importador del backend consulta periódicamente la API de ThingSpeak mediante HTTPS (6) y registra las mediciones en MySQL mediante EF Core; las alertas se generan según las reglas de riesgo aplicables (7). La aplicación web consulta las mediciones, alertas e incidentes mediante la API REST (8). El Responsable de Seguridad / Operaciones revisa las alertas y, si existe una respuesta pendiente de autorización, puede autorizarla desde la aplicación web (9); esta remite la decisión al backend para su registro (10). La autorización no implica por sí misma una actuación física remota del dispositivo. La publicación MQTT y el recorrido extremo a extremo se comprueban mediante las pruebas de integración del firmware.
 </p>
 
 ![ResQ Container Dynamic Diagram](assets/images/chapter-04-solution-software-design/c4/resq-container-dynamic-diagram-alert.png)
 
 <p align="center">
-  <strong>Figura 59. ResQ Container Dynamic Diagram: detección de un riesgo y notificación de la alerta.</strong>
+  <strong>Figura 59. ResQ Container Dynamic Diagram: detección de un riesgo y revisión de alertas.</strong>
 </p>
 
 ##### Sequence Diagram: detección de gas, alerta y autorización de la respuesta
