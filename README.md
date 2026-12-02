@@ -6760,622 +6760,187 @@ Los identificadores de organización y sensor constituyen referencias lógicas a
 ### 4.2.10. Bounded Context: Subscriptions
 
 <p align="justify">
-<strong>Implementación vigente del Sprint 3.</strong> El agregado Subscription contiene SubscriptionId, OrganizationId, Status, StartDate y EndDate. Create valida la organización y el intervalo de vigencia; IsActive combina estado y fechas. Cancel y Expire requieren estado activo, y Renew requiere estado expirado y una nueva fecha futura. SubscriptionsController expone las operaciones REST del contexto. Estas operaciones no demuestran una integración de cobros externos.
+El Bounded Context Subscriptions gestiona el ciclo de vida de las suscripciones asociadas a las organizaciones que utilizan ResQ. Su modelo de dominio controla la creación, vigencia, cancelación, expiración y renovación de las suscripciones. La organización se identifica mediante una referencia externa de tipo Guid, obtenida del contexto de autenticación en las operaciones REST.
 </p>
 
-El Bounded Context Subscriptions es responsable de gestionar el ciclo de vida de las suscripciones asociadas a las organizaciones que utilizan ResQ. Su principal propósito es mantener el estado de vigencia de una suscripción y proporcionar las operaciones necesarias para crearla, consultarla, cancelarla, expirar su vigencia y renovarla.
+<p align="justify">
+El contexto se concentra en la administración del período de vigencia y del estado de las suscripciones, sin gestionar las credenciales, los perfiles personales ni los datos propios de las organizaciones. Su alcance comprende las operaciones de administración de suscripciones y no incluye el procesamiento de cobros externos.
+</p>
 
-La suscripción se encuentra asociada a una organización mediante un organizationId, utilizado como referencia externa. De esta manera, el contexto mantiene aislado su modelo de dominio y no incorpora dentro de su propio modelo la información correspondiente a la organización, cuya gestión pertenece a otros componentes de la solución.
+#### Responsabilidades Principales
 
-El Bounded Context Subscriptions utiliza el contexto de autenticación para identificar la organización que realiza una operación. Las operaciones expuestas por el Web Service requieren autenticación y las consultas por identificador validan que la suscripción pertenezca a la organización autenticada.  
+* Crear suscripciones y validar sus fechas de inicio y finalización.
+* Determinar la vigencia de una suscripción a partir de su estado y período.
+* Controlar las transiciones de cancelación, expiración y renovación.
+* Evitar la creación de una suscripción cuando existe otra con estado Active para la organización.
+* Consultar suscripciones por organización o identificador, manteniendo el aislamiento organizacional.
+* Persistir los cambios del ciclo de vida mediante el repositorio correspondiente.
 
-El contexto soporta las siguientes operaciones principales:
-- Crear una suscripción para una organización.
-- Consultar la suscripción de una organización.
-- Consultar una suscripción mediante su identificador.
-- Cancelar una suscripción activa.
-- Expirar una suscripción cuando alcanza su fecha de finalización.
-- Renovar una suscripción que ya se encuentra expirada.
+#### Diccionario de clases
 
-El ciclo de vida de una suscripción se encuentra representado mediante los estados Active, Cancelled y Expired. La creación genera inicialmente una suscripción Active, mientras que las operaciones de cancelación, expiración y renovación producen las transiciones correspondientes.
-
-Subscriptions no administra la autenticación, los datos personales de los usuarios, la información de las organizaciones ni otros conceptos externos. Estos elementos son utilizados mediante identificadores o información obtenida desde el contexto de autenticación.
-
-Los principales conceptos identificados para este Bounded Context son Subscription, SubscriptionId, ESubscriptionStatus, OrganizationId, StartDate y EndDate.
-
-<br>
-
-**Responsabilidades principales:**
-
-Las principales responsabilidades del Bounded Context Subscriptions son:
-- Crear suscripciones asociadas a una organización.
-- Validar las fechas de inicio y finalización de una suscripción.
-- Mantener el estado actual de cada suscripción.
-- Determinar si una suscripción se encuentra actualmente activa.
-- Evitar la creación de una nueva suscripción cuando la organización ya posee una suscripción activa.
-- Cancelar una suscripción que se encuentra activa.
-- Expirar una suscripción únicamente cuando ha alcanzado su fecha de finalización.
-- Renovar una suscripción que se encuentra expirada.
-- Mantener la fecha de inicio y finalización correspondiente al período de vigencia.
-- Consultar una suscripción utilizando su identificador y organización.
-- Mantener el aislamiento entre organizaciones durante las operaciones de consulta y modificación.
-- Persistir el estado de las suscripciones mediante el repositorio correspondiente.
-
-<br>
-
-**Diccionario de clases:**
-
-| Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales |
-|---|---|---|---|---|
-| `Subscription` | Domain | Aggregate Root que representa una suscripción de una organización y controla su ciclo de vida. | `Id`, `OrganizationId`, `Status`, `StartDate`, `EndDate` | `Create()`, `IsActive()`, `Cancel()`, `Expire()`, `Renew()` |
-| `SubscriptionId` | Domain | Value Object que representa el identificador único de una suscripción. | `Value: Guid` | Validación del identificador |
-| `ESubscriptionStatus` | Domain | Enumeración que representa el estado de la suscripción. | `Active`, `Cancelled`, `Expired` | — |
-| `ISubscriptionRepository` | Domain | Contrato para la persistencia y recuperación de suscripciones. | — | `FindByIdAsync()`, `FindByOrganizationIdAsync()`, `ExistsByOrganizationIdAsync()`, `AddAsync()`, `Update()` |
-| `SubscriptionCommandService` | Application | Coordina las operaciones que modifican el estado de una suscripción. | Repositorio, Unit of Work | Crear, cancelar, renovar y expirar |
-| `SubscriptionQueryService` | Application | Coordina las operaciones de consulta. | Repositorio | Consultar por organización e identificador |
-| `CreateSubscriptionCommand` | Application | Representa la intención de crear una suscripción. | `OrganizationId`, `StartDate`, `EndDate` | — |
-| `CancelSubscriptionCommand` | Application | Representa la intención de cancelar una suscripción. | `OrganizationId`, `SubscriptionId` | — |
-| `RenewSubscriptionCommand` | Application | Representa la intención de renovar una suscripción. | `OrganizationId`, `SubscriptionId`, `NewEndDate` | — |
-| `ExpireSubscriptionCommand` | Application | Representa la intención de expirar una suscripción. | `OrganizationId`, `SubscriptionId` | — |
-| `GetSubscriptionByOrganizationQuery` | Application | Solicita la suscripción asociada a una organización. | `OrganizationId` | — |
-| `GetSubscriptionByIdQuery` | Application | Solicita una suscripción específica dentro del ámbito de una organización. | `OrganizationId`, `SubscriptionId` | — |
-| `SubscriptionsController` | Interface | Expone las operaciones del contexto mediante Web Services REST. | Command/Query Services | Crear, consultar, renovar, cancelar y expirar |
-| `SubscriptionResource` | Interface | Representa la suscripción en la comunicación HTTP. | Identificador, organización, estado y fechas | — |
-| `SubscriptionRepository` | Infrastructure | Implementa `ISubscriptionRepository` utilizando Entity Framework Core. | `AppDbContext` | Consultar y persistir suscripciones |
-| `AppDbContext` | Infrastructure | Gestiona la persistencia de las entidades mediante Entity Framework Core. | DbSet / configuración EF | Acceso a base de datos |
+| Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Subscription** | Domain | Aggregate Root que controla la vigencia y el estado de una suscripción. | Id: SubscriptionId, OrganizationId: Guid, Status: ESubscriptionStatus, StartDate: DateTime, EndDate: DateTime | Create, IsActive, Cancel, Expire, Renew | Compone SubscriptionId y utiliza ESubscriptionStatus. |
+| **SubscriptionId** | Domain | Value Object de identificación de la suscripción. | Value: Guid | SubscriptionId(value), New() | Compuesto por Subscription. |
+| **ESubscriptionStatus** | Domain | Enumeración del ciclo de vida. | Active, Cancelled, Expired | — | Utilizada por Subscription. |
+| **ISubscriptionRepository** | Domain | Contrato de recuperación y persistencia. | — | FindByIdAsync, FindByOrganizationIdAsync, ExistsByOrganizationIdAsync | Extiende IBaseRepository de Subscription. |
+| **IBaseRepository** | Domain compartido | Contrato base de persistencia. | — | AddAsync, Update y operaciones compartidas | Especializado por ISubscriptionRepository. |
+| **ISubscriptionCommandService** | Domain | Contrato de operaciones de escritura. | — | Handle para los cuatro comandos | Implementado por SubscriptionCommandService. |
+| **ISubscriptionQueryService** | Domain | Contrato de operaciones de lectura. | — | Handle para las dos consultas | Implementado por SubscriptionQueryService. |
+| **CreateSubscriptionCommand** | Domain | Solicita la creación de una suscripción. | OrganizationId: Guid, StartDate: DateTime, EndDate: DateTime | — | Procesado por SubscriptionCommandService. |
+| **CancelSubscriptionCommand** | Domain | Solicita la cancelación. | OrganizationId: Guid, SubscriptionId: Guid | — | Procesado por SubscriptionCommandService. |
+| **RenewSubscriptionCommand** | Domain | Solicita la renovación. | OrganizationId: Guid, SubscriptionId: Guid, NewEndDate: DateTime | — | Procesado por SubscriptionCommandService. |
+| **ExpireSubscriptionCommand** | Domain | Solicita la expiración. | OrganizationId: Guid, SubscriptionId: Guid | — | Procesado por SubscriptionCommandService. |
+| **GetSubscriptionByOrganizationQuery** | Domain | Solicita la suscripción de una organización. | OrganizationId: Guid | — | Procesado por SubscriptionQueryService. |
+| **GetSubscriptionByIdQuery** | Domain | Solicita una suscripción dentro de una organización. | OrganizationId: Guid, SubscriptionId: Guid | — | Procesado por SubscriptionQueryService. |
+| **SubscriptionCommandService** | Application | Coordina las operaciones que modifican el estado. | ISubscriptionRepository, IUnitOfWork | Handle | Utiliza Subscription y confirma cambios mediante la unidad de trabajo. |
+| **SubscriptionQueryService** | Application | Coordina las consultas de suscripciones. | Repositorio de suscripciones | Handle | Utiliza ISubscriptionRepository. |
+| **SubscriptionsController** | Interface | Expone operaciones REST autenticadas. | ISubscriptionCommandService, ISubscriptionQueryService | Crear, consultar, cancelar, renovar y expirar | Delega a los servicios de aplicación. |
+| **CreateSubscriptionResource / RenewSubscriptionResource** | Interface | Representan las solicitudes HTTP de creación y renovación. | Fechas del período según el recurso | — | Convertidos a comandos mediante assemblers. |
+| **SubscriptionResource** | Interface | Representa la información de una suscripción en HTTP. | Identificador, organización, estado y fechas | — | Construido a partir de Subscription. |
+| **CreateSubscriptionCommandFromResourceAssembler / RenewSubscriptionCommandFromResourceAssembler** | Interface | Transforman recursos HTTP en comandos. | — | ToCommandFromResource | Utilizados por SubscriptionsController. |
+| **SubscriptionResourceFromEntityAssembler** | Interface | Transforma el agregado en un recurso de respuesta. | — | ToResourceFromEntity | Utilizado por SubscriptionsController. |
+| **SubscriptionRepository** | Infrastructure | Implementa el contrato de persistencia mediante EF Core. | AppDbContext | Consultar y persistir suscripciones | Implementa ISubscriptionRepository y extiende BaseRepository de Subscription. |
+| **UnitOfWork / AppDbContext** | Infrastructure compartida | Confirman los cambios y configuran el mapeo relacional. | Contexto de base de datos y configuración de EF Core | CompleteAsync, lectura y escritura | Permiten persistir las suscripciones en MySQL. |
 
 #### 4.2.10.1. Domain Layer
 
-La Domain Layer contiene el modelo y las reglas de negocio relacionadas con el ciclo de vida de las suscripciones. Esta capa es independiente de HTTP, Entity Framework Core y del motor de base de datos.
-
-El principal Aggregate Root es `Subscription`.
+<p align="justify">
+La capa de dominio contiene el agregado Subscription, el objeto de valor SubscriptionId, la enumeración ESubscriptionStatus y los contratos de servicios y persistencia. Subscription concentra las reglas de negocio y mantiene sus propiedades con modificación restringida a las operaciones del agregado.
+</p>
 
 ##### Subscription
 
-**Categoría:** Aggregate Root / Entity.
+El agregado posee un constructor protegido sin parámetros y un constructor privado que inicializa el identificador, la organización, el estado y las fechas. La operación estática Create(organizationId: Guid, startDate: DateTime, endDate: DateTime) valida que el identificador de organización no sea vacío, que la fecha de finalización sea posterior a la de inicio y que se encuentre en el futuro. Una creación válida genera un SubscriptionId y establece el estado Active.
 
-Subscription representa la suscripción perteneciente a una organización y concentra las reglas necesarias para controlar su vigencia y sus transiciones de estado.
+IsActive() evalúa la vigencia utilizando DateTime.UtcNow. Retorna true cuando el estado es Active, la fecha actual es igual o posterior a StartDate y anterior a EndDate. El estado almacenado y la vigencia temporal constituyen condiciones distintas: una suscripción puede conservar el estado Active después de alcanzar EndDate hasta que se ejecute Expire().
 
-**Atributos:**
-- `Id: SubscriptionId`
-- `OrganizationId: Guid`
-- `Status: ESubscriptionStatus`
-- `StartDate: DateTime`
-- `EndDate: DateTime`
+| Estado de origen | Estado de destino | Operación | Condición |
+| :--- | :--- | :--- | :--- |
+| Active | Cancelled | Cancel() | El estado almacenado es Active. |
+| Active | Expired | Expire() | El estado almacenado es Active y se ha alcanzado EndDate. |
+| Expired | Active | Renew(newEndDate: DateTime) | La nueva fecha de finalización es futura. |
 
-`OrganizationId` constituye una referencia externa. El agregado no contiene ni administra la información de la organización.
+La renovación establece StartDate en la fecha actual UTC, actualiza EndDate y devuelve el estado a Active. La cancelación y expiración no modifican el período registrado. El agregado no define una transición de renovación desde Cancelled ni desde Active.
 
-**Operaciones principales:**
-- `Create(organizationId, startDate, endDate)`
-- `IsActive()`
-- `Cancel()`
-- `Expire()`
-- `Renew(newEndDate)`
+##### SubscriptionId y ESubscriptionStatus
 
-La operación `Create` valida que exista una organización válida, que la fecha de finalización sea posterior a la fecha de inicio y que la fecha de finalización se encuentre en el futuro. Cuando la creación es válida, la suscripción inicia con estado `Active`.
+SubscriptionId encapsula un Guid de solo lectura. Su constructor rechaza Guid.Empty y la operación estática New() genera un nuevo identificador. El agregado mantiene una relación de composición uno a uno con SubscriptionId y utiliza ESubscriptionStatus, cuyos valores son Active, Cancelled y Expired.
 
-`IsActive()` determina si la suscripción se encuentra actualmente activa considerando tanto su estado como su período de vigencia. Una suscripción es activa cuando su estado es `Active`, la fecha actual es igual o posterior a StartDate y todavía es anterior a `EndDate`.
+##### Contratos del dominio
 
-`Cancel()` permite realizar la transición:
+ISubscriptionRepository extiende IBaseRepository de Subscription y define las siguientes operaciones específicas:
 
-`Active → Cancelled`
+| Operación | Resultado |
+| :--- | :--- |
+| FindByIdAsync(subscriptionId: Guid, organizationId: Guid) | Task de Subscription opcional; restringe el resultado a la organización indicada. |
+| FindByOrganizationIdAsync(organizationId: Guid) | Task de Subscription opcional; recupera la suscripción priorizada de la organización. |
+| ExistsByOrganizationIdAsync(organizationId: Guid) | Task de bool; comprueba si existe una suscripción con estado Active. |
 
-`Expire()` permite realizar la transición:
-
-`Active → Expired`
-
-pero únicamente cuando la fecha de finalización ya ha sido alcanzada.
-
-Finalmente, Renew(newEndDate) permite renovar una suscripción que se encuentra Expired. La renovación requiere una nueva fecha de finalización válida y devuelve la suscripción al estado Active, actualizando también su fecha de inicio al momento de la renovación.
-
-
-##### SubscriptionId
-
-**Categoría:** Value Object.
-
-`SubscriptionId` encapsula el identificador único de la suscripción. Su valor interno es un Guid y no permite utilizar un identificador vacío.
-
-Esto permite que el dominio trabaje con un identificador propio en lugar de utilizar directamente un Guid en todas sus operaciones.
-
-
-##### ESubscriptionStatus
-
-**Categoría:** Enumeration.
-
-Representa los estados posibles del ciclo de vida de una suscripción:
-
-```text
-Active
-Cancelled
-Expired
-```
-
-Las principales transiciones son:
-
-```text
-                 ┌──────────────┐
-                 │    Active    │
-                 └──────┬───────┘
-                        │
-              ┌─────────┴─────────┐
-              │                   │
-          Cancel()            Expire()
-              │                   │
-              v                   v
-       ┌────────────┐      ┌────────────┐
-       │  Cancelled │      │  Expired   │
-       └────────────┘      └──────┬─────┘
-                                  │
-                              Renew()
-                                  │
-                                  v
-                            ┌────────────┐
-                            │   Active   │
-                            └────────────┘
-```
-
-
-##### ISubscriptionRepository
-
-**Categoría:** Repository Interface.
-Define el contrato que necesita el dominio para recuperar y persistir suscripciones sin depender directamente de Entity Framework Core.
-
-Las principales operaciones son:
-- FindByIdAsync(subscriptionId, organizationId)
-- FindByOrganizationIdAsync(organizationId)
-- ExistsByOrganizationIdAsync(organizationId)
-- AddAsync(subscription)
-- Update(subscription)
-
-La utilización de organizationId en las consultas permite mantener el aislamiento entre las diferentes organizaciones.
-
-**Reglas de negocio:**
-
-El dominio Subscriptions aplica las siguientes reglas:
-1. Una suscripción debe estar asociada a una organización válida.
-2. SubscriptionId no puede contener un Guid.Empty.
-3. La fecha de finalización debe ser posterior a la fecha de inicio.
-4. Una suscripción nueva debe tener una fecha de finalización futura.
-5. Una suscripción creada correctamente inicia en estado Active.
-6. Una suscripción es considerada activa únicamente cuando su estado es Active y la fecha actual se encuentra dentro de su período de vigencia.
-7. Una suscripción Active puede pasar a Cancelled mediante Cancel().
-8. Una suscripción solo puede expirar cuando su fecha de finalización ya ha sido alcanzada.
-9. Una suscripción expirada puede renovarse mediante Renew().
-10. Una renovación requiere una nueva fecha de finalización futura.
-11. Una renovación devuelve la suscripción al estado Active.
-12. Una suscripción Active no puede renovarse directamente.
-13. Una suscripción Active no puede expirar antes de alcanzar su fecha de finalización.
-14. Las operaciones sobre una suscripción deben realizarse dentro del ámbito de la organización correspondiente.
-
+ISubscriptionCommandService define las operaciones Handle para CreateSubscriptionCommand, CancelSubscriptionCommand, ExpireSubscriptionCommand y RenewSubscriptionCommand. ISubscriptionQueryService define las operaciones Handle para GetSubscriptionByOrganizationQuery y GetSubscriptionByIdQuery. Los contratos permiten que la capa de aplicación coordine los casos de uso sin acoplar el dominio a HTTP o EF Core.
 
 #### 4.2.10.2. Interface Layer
 
-La Interface Layer expone las capacidades de Subscriptions mediante Web Services REST. Su responsabilidad consiste en recibir las solicitudes HTTP, obtener la organización desde el contexto de autenticación, transformar los recursos en Commands o Queries y delegar la ejecución a la Application Layer.
-
-El controlador principal es:
-
-`SubscriptionsController`
-
-y se encuentra expuesto mediante:
-
-`/api/v1/subscriptions`
-
-El controlador requiere autenticación y utiliza el OrganizationId disponible en el contexto de la solicitud. 
-
-**Endpoints principales:**
+<p align="justify">
+SubscriptionsController es un controlador ASP.NET Core que expone operaciones REST autenticadas bajo la ruta /api/v1/subscriptions. Obtiene OrganizationId del contexto de autenticación y lo incorpora a los comandos y consultas, evitando depender de un identificador de organización enviado por el cliente.
+</p>
 
 | Método | Endpoint | Operación |
-|---|---|---|
-| `POST` | `/api/v1/subscriptions` | Crear suscripción |
-| `GET` | `/api/v1/subscriptions` | Consultar suscripción de la organización |
-| `GET` | `/api/v1/subscriptions/{id}` | Consultar suscripción por ID |
-| `PUT` | `/api/v1/subscriptions/{id}/renew` | Renovar suscripción |
-| `PUT` | `/api/v1/subscriptions/{id}/cancel` | Cancelar suscripción |
-| `PUT` | `/api/v1/subscriptions/{id}/expire` | Expirar suscripción |
+| :--- | :--- | :--- |
+| POST | /api/v1/subscriptions | Crear una suscripción. |
+| GET | /api/v1/subscriptions | Consultar la suscripción de la organización. |
+| GET | /api/v1/subscriptions/{id} | Consultar una suscripción por identificador. |
+| PUT | /api/v1/subscriptions/{id}/renew | Renovar una suscripción expirada. |
+| PUT | /api/v1/subscriptions/{id}/cancel | Cancelar una suscripción con estado Active. |
+| PUT | /api/v1/subscriptions/{id}/expire | Expirar una suscripción que alcanzó su fecha de finalización. |
 
-La creación utiliza `CreateSubscriptionResource` y transforma la información recibida mediante `CreateSubscriptionCommandFromResourceAssembler`. Una creación exitosa retorna `201 Created`, mientras que una organización que ya posee una suscripción genera `409 Conflict`.
+CreateSubscriptionResource contiene las fechas de inicio y finalización, mientras que RenewSubscriptionResource contiene la nueva fecha de finalización. Los assemblers correspondientes transforman los recursos en comandos y SubscriptionResourceFromEntityAssembler convierte el agregado en SubscriptionResource para la respuesta HTTP.
 
-La consulta general utiliza `GetSubscriptionByOrganizationQuery`, mientras que la consulta específica utiliza `GetSubscriptionByIdQuery`, incluyendo siempre el organizationId para limitar el acceso a la organización autenticada.
-
-Las operaciones de renovación, cancelación y expiración reciben el identificador de la suscripción y delegan la operación a `ISubscriptionCommandService`. Los estados que no permiten una determinada transición se traducen en respuestas `409 Conflict`.
-
-**Resources y Assemblers:**
-
-La Interface Layer utiliza recursos para separar el modelo HTTP del modelo de dominio.
-
-Entre los principales elementos se encuentran:
-- `CreateSubscriptionResource`
-- `RenewSubscriptionResource`
-- `SubscriptionResource`
-- `CreateSubscriptionCommandFromResourceAssembler`
-- `RenewSubscriptionCommandFromResourceAssembler`
-- `SubscriptionResourceFromEntityAssembler`
-
-Los Assemblers permiten transformar:
-
-```text
-HTTP Resource
-      ↓
-Command / Query
-      ↓
-Application Layer
-```
-
-y posteriormente:
-
-```text
-Domain Entity
-      ↓
-Resource
-      ↓
-HTTP Response
-```
-
-De esta manera, `SubscriptionsController` no contiene las reglas de negocio del agregado.
-
+La creación exitosa devuelve 201 Created y las consultas y modificaciones exitosas devuelven 200 OK. La ausencia de organización autenticada produce 401 Unauthorized; las suscripciones inexistentes o ajenas a la organización producen 404 Not Found en las operaciones por identificador. Las fechas inválidas se traducen en 400 Bad Request y las transiciones no permitidas o la existencia de una suscripción con estado Active durante la creación producen 409 Conflict.
 
 #### 4.2.10.3. Application Layer
 
-La Application Layer coordina los casos de uso del Bounded Context. Su función es conectar las solicitudes provenientes de la Interface Layer con el dominio y la persistencia, sin trasladar las reglas de negocio fuera de Subscription.
-
-En la implementación actual se utilizan dos servicios principales:
-- `SubscriptionCommandService`
-- `SubscriptionQueryService`
-
+<p align="justify">
+La capa de aplicación separa los comandos de las consultas. SubscriptionCommandService coordina las operaciones de escritura mediante ISubscriptionRepository e IUnitOfWork. SubscriptionQueryService recupera las suscripciones mediante el contrato de repositorio.
+</p>
 
 ##### SubscriptionCommandService
 
-SubscriptionCommandService coordina las operaciones que modifican el estado de una suscripción.
+* **Creación:** Consulta ExistsByOrganizationIdAsync. Si existe una suscripción con estado Active, devuelve un resultado nulo; de lo contrario, crea el agregado, lo añade al repositorio y confirma los cambios mediante CompleteAsync().
+* **Cancelación:** Recupera la suscripción por identificador y organización, ejecuta Cancel(), actualiza el repositorio y confirma los cambios.
+* **Expiración:** Recupera la suscripción y ejecuta Expire(), que valida la fecha de finalización antes de modificar el estado.
+* **Renovación:** Recupera la suscripción y ejecuta Renew(newEndDate), que valida el estado Expired y actualiza el período de vigencia. El servicio persiste y confirma el cambio.
 
-**Crear suscripción**
-
-El flujo principal es:
-1. Recibir `CreateSubscriptionCommand`.
-2. Verificar si la organización ya posee una suscripción activa.
-3. Crear el Aggregate `Subscription`.
-4. Persistirlo mediante `ISubscriptionRepository`.
-5. Confirmar la operación mediante `IUnitOfWork`.
-6. Retornar la suscripción creada.
-
-<br>
-
-**Cancelar suscripción**
-
-El flujo es:
-1. Recibir CancelSubscriptionCommand.
-2. Buscar la suscripción mediante `SubscriptionId` y `OrganizationId`.
-3. Ejecutar `Cancel()` sobre el Aggregate.
-4. Persistir el nuevo estado.
-5. Confirmar la transacción.
-6. Retornar la suscripción actualizada.
-
-<br>
-
-**Expirar suscripción**
-
-El servicio:
-1. Recupera la suscripción correspondiente.
-2. Ejecuta `Expire()`.
-3. El propio dominio valida que se haya alcanzado `EndDate`.
-4. Persiste el cambio.
-5. Confirma la operación.
-
-<br>
-
-**Renovar suscripción**
-
-El servicio:
-1. Recupera la suscripción.
-2. Ejecuta `Renew(newEndDate)`.
-3. El dominio valida que la suscripción se encuentre `Expired`.
-4. Actualiza el período de vigencia.
-5. Cambia el estado nuevamente a `Active`.
-6. Persiste la suscripción.
-7. Confirma la operación.
-
+Las operaciones de modificación devuelven un resultado nulo si la suscripción no pertenece a la organización o no existe.
 
 ##### SubscriptionQueryService
 
-`SubscriptionQueryService` gestiona las operaciones de consulta.
-
-Sus principales casos de uso son:
-- Obtener una suscripción por organización.
-- Obtener una suscripción por identificador y organización.
-
-El uso combinado de SubscriptionId y OrganizationId evita que una organización pueda consultar una suscripción perteneciente a otra.
+El servicio procesa las consultas por organización y por identificador. La consulta por organización prioriza las suscripciones con estado Active y, dentro de la prioridad correspondiente, ordena por StartDate descendente. La consulta por identificador verifica la pertenencia a la organización autenticada antes de devolver el resultado.
 
 #### 4.2.10.4. Infrastructure Layer
 
-La Infrastructure Layer proporciona la implementación concreta de persistencia requerida por Subscriptions.
+<p align="justify">
+SubscriptionRepository implementa ISubscriptionRepository y extiende BaseRepository de Subscription mediante Entity Framework Core. AppDbContext configura el mapeo del agregado y la unidad de trabajo confirma los cambios de las operaciones de escritura.
+</p>
 
-El repositorio principal es:
+La configuración ApplySubscriptionConfiguration transforma SubscriptionId a Guid para su almacenamiento y establece ValueGeneratedNever(), debido a que el identificador se genera en el dominio. ESubscriptionStatus se convierte a texto y las propiedades OrganizationId, Status, StartDate y EndDate son obligatorias. La convención snake_case establece los nombres físicos de las columnas.
 
-`SubscriptionRepository`
-
-que implementa:
-
-`ISubscriptionRepository`
-
-y utiliza `Entity Framework Core` junto con `AppDbContext`.
-
-<br>
-
-**SubscriptionRepository:**
-
-`SubscriptionRepository` implementa las operaciones de recuperación y persistencia de Subscription.
-
-Entre sus operaciones se encuentran:
-- `FindByIdAsync(subscriptionId, organizationId)`
-- `FindByOrganizationIdAsync(organizationId)`
-- `ExistsByOrganizationIdAsync(organizationId)`
-- `AddAsync(subscription)`
-- `Update(subscription)`
-
-Una característica importante de esta implementación es que las consultas utilizan `OrganizationId` como criterio de aislamiento. De esta manera, una suscripción solo puede recuperarse dentro del contexto organizacional correspondiente.
-
-<br>
-
-**Persistencia mediante Entity Framework Core:**
-El Aggregate `Subscription` se persiste mediante `AppDbContext`.
-
-La entidad se mapea hacia la tabla:
-
-`Subscriptions`
-
-El identificador `SubscriptionId` se convierte a su valor Guid para su almacenamiento. Además, se utiliza `ValueGeneratedNever()` debido a que el identificador es generado por el propio dominio.
-
-El estado `ESubscriptionStatus` se almacena mediante una conversión a texto.
-
-La estructura persistente principal está compuesta por:
-
-| Campo | Tipo conceptual | Restricción |
-|---|---|---|
-| `id` | UUID / GUID | Primary Key |
-| `organization_id` | UUID / GUID | Required |
-| `status` | String | Required |
-| `start_date` | DateTime | Required |
-| `end_date` | DateTime | Required |
-
-`organization_id` representa una referencia externa y no una relación de navegación hacia un Aggregate perteneciente a otro Bounded Context.
-
-El `AppDbContext` utiliza además la convención de nombres `snake_case`, por lo que los nombres persistidos siguen una representación como `organization_id`, `start_date` y `end_date`.
-
-La regla de una suscripción activa por organización se controla desde el dominio/Application Layer mediante `ExistsByOrganizationIdAsync`; en el mapping actual no se configura una restricción única adicional sobre `organization_id`.
+El repositorio comprueba la existencia de una suscripción con estado Active por organización, sin utilizar IsActive() para esa comprobación. El control de duplicidad durante la creación se realiza en la capa de aplicación; el mapeo no configura un índice único adicional sobre organization_id ni una restricción física que garantice esa regla frente a operaciones concurrentes.
 
 #### 4.2.10.5. Bounded Context Software Architecture Component Level Diagrams
 
-El Bounded Context Subscriptions se encuentra concentrado en el ResQ Cloud RESTful API, por lo que, a diferencia de Monitoring, no es necesario dividir el Component Diagram entre Edge y Cloud.
+<p align="justify">
+El diagrama C4 representa Subscriptions dentro de ResQ Cloud RESTful API. Las aplicaciones web y móvil se presentan como clientes de la API REST mediante HTTPS. El componente Subscriptions API corresponde al controlador ASP.NET Core, que delega los comandos a SubscriptionCommandService y las consultas a SubscriptionQueryService.
+</p>
 
-El diagrama debe representar los siguientes componentes:
-- Subscriptions REST API
-- Subscription Application
-- Subscription Domain
-- Subscription Persistence
-- AppDbContext
-- Subscriptions Database
-- Authentication / Organization Context como dependencia externa.
-
-El flujo principal puede representarse de la siguiente manera:
-
-```text
-                 Client Application
-                        |
-                        v
-             Subscriptions REST API
-             (SubscriptionsController)
-                        |
-             +----------+----------+
-             |                     |
-             v                     v
-   Subscription Command     Subscription Query
-        Service                  Service
-             |                     |
-             +----------+----------+
-                        |
-                        v
-               Subscription Domain
-                        |
-                        v
-             ISubscriptionRepository
-                        |
-                        v
-             SubscriptionRepository
-                        |
-                        v
-                   AppDbContext
-                        |
-                        v
-              Subscriptions Table
-```
-
-El contexto de autenticación participa transversalmente para proporcionar el `OrganizationId` utilizado por las operaciones protegidas:
-
-```text
-Authentication Context
-        |
-        | OrganizationId
-        v
-SubscriptionsController
-```
-
-Las operaciones de escritura atraviesan `SubscriptionCommandService`, mientras que las operaciones de lectura atraviesan `SubscriptionQueryService`. Ambos servicios utilizan el mismo modelo de dominio y repositorio, manteniendo separadas las responsabilidades de comandos y consultas.
-
-<br>
-
-**DIAGRAM — Subscriptions Component Level Diagram:**
+<p align="justify">
+El servicio de comandos aplica las reglas del componente Subscription Domain y utiliza Subscription Persistence para almacenar los cambios. El servicio de consultas recupera la información por organización e identificador mediante el mismo componente de persistencia. Subscription Persistence agrupa el acceso relacional mediante Entity Framework Core a la base de datos de ResQ.
+</p>
 
 ![SubscriptionsComponentLevelDiagram](./assets/images/chapter-04-solution-software-design/subscriptions/SubscriptionsComponentLevelDiagram.png)
 
 <p align="center">
-  <strong>Figura 94. SubscriptionsComponentLevelDiagram.</strong>
+  <strong>Figura 94. Subscriptions Component Level Diagram.</strong>
 </p>
 
 #### 4.2.10.6. Bounded Context Software Architecture Code Level Diagrams
 
-Los Code Level Diagrams representan con mayor detalle la estructura interna del Bounded Context Subscriptions.
-
-Para este contexto se elaboran dos diagramas principales:
-
-- Domain Layer Class Diagram, que representa el Aggregate Root, Value Object, enumeración y Repository Interface.
-- Database Design Diagram, que representa la estructura física utilizada para almacenar las suscripciones.
-
-A diferencia de otros Bounded Contexts, Subscriptions posee un modelo de dominio pequeño y concentrado en un único Aggregate Root.
+Los diagramas de código representan la estructura del modelo de dominio y el esquema relacional utilizado para persistir las suscripciones.
 
 ##### 4.2.10.6.1. Bounded Context Domain Layer Class Diagrams
 
-El Domain Layer Class Diagram debe representar los siguientes elementos.
-
-**Aggregate Root / Entity:**
-- Subscription
-
-**Value Object:**
-- SubscriptionId
-
-**Enumeration:**
-- ESubscriptionStatus
-
-**Repository Interface:**
-- ISubscriptionRepository
-
-Las principales relaciones son:
-
-```text
-Subscription "1" *-- "1" SubscriptionId
-
-Subscription "1" --> "1" ESubscriptionStatus
-
-ISubscriptionRepository ..> Subscription : persists
-```
-
-Subscription mantiene como referencia externa:
-
-`OrganizationId : Guid`
-
-<br>
-
-Por lo tanto, Organization no debe modelarse como un Aggregate perteneciente a Subscriptions.
-
-El diagrama también debe mostrar los principales atributos y comportamientos:
-
-```text
-Subscription
---------------------------------
-- Id : SubscriptionId
-- OrganizationId : Guid
-- Status : ESubscriptionStatus
-- StartDate : DateTime
-- EndDate : DateTime
---------------------------------
-+ Create(...)
-+ IsActive()
-+ Cancel()
-+ Expire()
-+ Renew(...)
-```
-
-`SubscriptionId:`
-
-```text
-SubscriptionId
--------------------------
-- Value : Guid
--------------------------
-+ Value
-```
-
-`ESubscriptionStatus:`
-
-```text
-ESubscriptionStatus
--------------------------
-Active
-Cancelled
-Expired
-```
-
-<br>
-
-El diagrama debe representar:
-
-- Atributos.
-- Métodos.
-- Visibilidad UML.
-- Composición entre Subscription y SubscriptionId.
-- Dependencia con ESubscriptionStatus.
-- Dependencia de ISubscriptionRepository.
-- Referencia externa mediante OrganizationId.
-
-<br>
-
-**DIAGRAM — Subscriptions Domain Layer Class Diagram:**
+<p align="justify">
+El diagrama presenta Subscription como Aggregate Root, con una relación de composición uno a uno con SubscriptionId y una dependencia de ESubscriptionStatus. ISubscriptionRepository define las operaciones específicas de recuperación y extiende el contrato compartido IBaseRepository de Subscription. OrganizationId se mantiene como una referencia externa de tipo Guid, sin incorporar la organización al agregado.
+</p>
 
 ![SubscriptionsDomainLayerClassDiagram](./assets/images/chapter-04-solution-software-design/subscriptions/SubscriptionsDomainLayerClassDiagram.png)
 
 <p align="center">
-  <strong>Figura 95. SubscriptionsDomainLayerClassDiagram.</strong>
+  <strong>Figura 95. Subscriptions Domain Layer Class Diagram.</strong>
 </p>
 
-##### 4.2.10.6.2. Bounded Context Database Diagram
+##### 4.2.10.6.2. Bounded Context Database Design Diagram
 
-La persistencia de Subscriptions se concentra en una única estructura principal:
+<p align="justify">
+El diseño relacional presenta la tabla subscriptions con cinco columnas obligatorias. SubscriptionId se almacena como identificador de la fila y el estado del agregado se representa mediante texto. El esquema mantiene organization_id como referencia lógica externa, sin una llave foránea física configurada hacia el agregado de organización.
+</p>
 
-`Subscriptions`
+| Columna | Tipo de dato representado | Restricción | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| id | CHAR(36) | PK, NOT NULL | Identificador generado por el dominio. |
+| organization_id | CHAR(36) | NOT NULL | Identificador de la organización propietaria. |
+| status | VARCHAR(20) | NOT NULL | Estado Active, Cancelled o Expired. |
+| start_date | DATETIME | NOT NULL | Inicio del período de vigencia. |
+| end_date | DATETIME | NOT NULL | Finalización del período de vigencia. |
 
-La tabla almacena el estado persistente del Aggregate Subscription.
-
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| `id` | UUID / GUID | PRIMARY KEY | Identificador único de la suscripción. |
-| `organization_id` | UUID / GUID | NOT NULL | Identificador externo de la organización propietaria. |
-| `status` | VARCHAR | NOT NULL | Estado actual: `Active`, `Cancelled` o `Expired`. |
-| `start_date` | DATETIME | NOT NULL | Inicio del período de vigencia. |
-| `end_date` | DATETIME | NOT NULL | Finalización del período de vigencia. |
-
-Conceptualmente, la persistencia puede representarse como:
-
-```text
-             SUBSCRIPTIONS DATABASE
-                       |
-                       v
-               ┌───────────────────┐
-               │   Subscriptions   │
-               ├───────────────────┤
-               │ id                │ PK
-               │ organization_id   │
-               │ status            │
-               │ start_date        │
-               │ end_date          │
-               └───────────────────┘
-```
-
-`organization_id` no debe representarse como una Foreign Key hacia una tabla de organizaciones perteneciente a otro Bounded Context. Se mantiene como identificador externo para conservar el aislamiento entre contextos.
-
-La relación conceptual entre el modelo de dominio y la persistencia es:
-
-```text
-Subscription
-     |
-     | EF Core Mapping
-     v
-Subscriptions
-     |
-     +-- id
-     +-- organization_id
-     +-- status
-     +-- start_date
-     +-- end_date
-```
-
-El identificador `SubscriptionId` se convierte a Guid para su almacenamiento, mientras que `ESubscriptionStatus` se convierte a una representación textual.
-
-<br>
-
-**DIAGRAM — Subscriptions Database Design Diagram:**
+<p align="justify">
+La regla de evitar una nueva suscripción cuando existe otra con estado Active se aplica mediante la comprobación del repositorio durante la creación. El diseño no establece una restricción única sobre organization_id, lo que permite conservar suscripciones canceladas o expiradas de una misma organización.
+</p>
 
 ![SubscriptionsDatabaseDesignDiagram](./assets/images/chapter-04-solution-software-design/subscriptions/SubscriptionsDatabaseDesignDiagram.png)
 
 <p align="center">
-  <strong>Figura 96. SubscriptionsDatabaseDesignDiagram.</strong>
+  <strong>Figura 96. Subscriptions Database Design Diagram.</strong>
 </p>
 
 # Capítulo V: Solution UI/UX Design
