@@ -11151,7 +11151,7 @@ Al contrastar esta inspección técnica con los registros de las seis entrevista
 #### UX Heuristics & Principles Evaluation — TB2
 
 <p align="justify">
-La inspección conserva los hallazgos H01–H08 como línea base y contrasta su evolución con <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/2240171">la revisión 2240171 del frontend</a> y <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/commit/7977f58">la revisión 7977f58 de la Landing Page</a>. Los recorridos públicos se comprobaron en Chrome el 29 de noviembre de 2026 y las vistas protegidas se analizaron mediante sus rutas, plantillas, traducciones y orígenes de datos. Las capturas recuperadas se incorporan como referencias históricas de la interfaz. El análisis de las interacciones y la semántica de los controles se sustenta en la revisión del código citado. Se aplicaron Usability, Inclusive Design e Information Architecture. Las observaciones de entrevista de 6.3.2 aportan contexto independiente sobre claridad de iconos y estados.
+La inspección conserva los hallazgos H01–H08 como línea base y contrasta su evolución con <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/2240171">la revisión 2240171 del frontend</a> y <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/commit/7977f58">la revisión 7977f58 de la Landing Page</a>. La línea base se comprobó en Chrome el 29 de noviembre de 2026 y las vistas protegidas se analizaron mediante sus rutas, plantillas, traducciones y orígenes de datos. Las capturas recuperadas se incorporan como referencias históricas de la interfaz. El análisis de las interacciones y la semántica de los controles se sustenta en la revisión del código citado. Se aplicaron Usability, Inclusive Design e Information Architecture. Las observaciones de entrevista de 6.3.2 aportan contexto independiente sobre claridad de iconos y estados.
 </p>
 
 | Campo | Descripción |
@@ -11190,10 +11190,10 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 | H01 | Acción de detalle poco visible en la tabla de alertas | 2 | Usability · reconocimiento. Information Architecture · facilidad de localización | E02 | Persiste en código |
 | H02 | Procedencia sintética de lecturas sin identificación en el Dashboard | 3 | Usability · visibilidad y correspondencia con el mundo real | E01, I02 | Mitigado en código |
 | H03 | Buscador de incidentes con nombre accesible dependiente del marcado | 3 | Inclusive Design · experiencias comparables | E03 | Persiste en código |
-| H04 | Formulario de acceso sin mensaje tras la respuesta 401 | 3 | Usability · recuperación. Inclusive Design · retroalimentación perceptible | Previo a E01–E03 | Reproducido en despliegue |
+| H04 | Formulario de acceso sin mensaje tras la respuesta 401 | 3 | Usability · recuperación. Inclusive Design · retroalimentación perceptible | Previo a E01–E03 | Histórico; corrección integrada y repetición local aprobada |
 | H05 | Cambio de idioma entre la Landing Page y el acceso | 2 | Information Architecture · comprensibilidad. Usability · consistencia | C02 | Reproducido en despliegue |
 | H06 | Métricas y periodos sin estado seleccionado accesible | 2 | Inclusive Design · información perceptible y controles operables | E01, I02 | Persiste en código |
-| H07 | El estado vacío atribuye siempre la falta de incidentes a los filtros | 2 | Usability · visibilidad y recuperación | E03 | Mitigado en código |
+| H07 | El estado vacío atribuye siempre la falta de incidentes a los filtros | 2 | Usability · visibilidad y recuperación | E03 | Limitación de UX observada; recuperación del servicio verificada |
 | H08 | Cifras estáticas en el acceso que parecen métricas operativas | 2 | Usability · correspondencia con el mundo real | Previo a E01, I01 | Reproducido en despliegue |
 | H09 | Acceso al prototipo en vivo con telemetría deshabilitada | 3 | Information Architecture · facilidad de acceso. Usability · visibilidad | C02, I02 | Reproducido en despliegue |
 
@@ -11356,7 +11356,7 @@ La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>. El lista
 </p>
 
 <p align="justify">
-En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026 devolvió HTTP 500. La figura 326 conserva la evidencia visual del error de carga. En un esquema MySQL aislado se reprodujo un fallo de consulta porque Entity Framework solicitaba <code>IncidentId</code> en dos tablas relacionadas que definen <code>incident_id</code>. La corrección del mapeo permitió recuperar la lista vacía en la prueba local. La confirmación en Render queda pendiente del despliegue y de una nueva consulta autenticada. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pull/18">Corrección del backend y verificación</a>.
+En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026 devolvió HTTP 500. La figura 326 conserva la evidencia visual del error de carga. En un esquema MySQL aislado se reprodujo un fallo de consulta porque Entity Framework solicitaba <code>IncidentId</code> en dos tablas relacionadas que definen <code>incident_id</code>. La corrección del mapeo permitió recuperar la lista vacía en la prueba local. Tras integrar la corrección, el equipo comprobó la consulta autenticada con HTTP 200 en Render. El mensaje del estado vacío conserva su limitación de usabilidad. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pull/18">Corrección del backend y verificación</a>.
 </p>
 
 <p align="center">
@@ -11396,7 +11396,7 @@ En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026
 </p>
 
 <p align="justify">
-La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2. El acceso y la visita al prototipo aportan observaciones directas. Los componentes de la aplicación muestran mejoras en los estados parciales del Dashboard y en la distinción entre carga y error en Incidents. Las pruebas autenticadas comprobaron la correspondencia de las lecturas, el nombre calculado del buscador, el foco de una fila y el estado accesible del selector. La procedencia de las lecturas requiere trazabilidad independiente. La prueba local confirmó el estado vacío de Incidents y la comprobación en Render requiere el despliegue de la corrección.
+La línea base agrupó cuatro hallazgos de severidad 3 y cinco de severidad 2. La revisión final conserva esas severidades como registro de las condiciones en que se observaron. El acceso y la visita al prototipo aportan observaciones directas. Los componentes de la aplicación muestran mejoras en los estados parciales del Dashboard y en la distinción entre carga y error en Incidents. Las pruebas autenticadas comprobaron la correspondencia de las lecturas, el nombre calculado del buscador, el foco de una fila y el estado accesible del selector. La procedencia de las lecturas requiere trazabilidad independiente. La prueba local confirmó el estado vacío de Incidents y la comprobación en Render requiere el despliegue de la corrección.
 </p>
 
 <p align="center">
@@ -11421,6 +11421,12 @@ La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2
 
 <p align="center">
   <strong>Figura 335. Selección de Humedad junto con su gráfico histórico tras una interacción real en el Dashboard.</strong>
+</p>
+
+
+
+<p align="justify">
+El frontend de cierre incorporó la <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/ebe8954">corrección del mensaje de autenticación y de la severidad de alertas</a>. El caso funcional PF-02 de la sección 6.2.3.6 confirma el mensaje ante HTTP 401 en el entorno local. La recuperación de la consulta de incidentes corresponde al servicio. La identificación accesible del buscador, la distinción de estados vacíos y la exposición de la procedencia de la telemetría se conservan como hallazgos en su contexto de observación. La disponibilidad pública del prototipo depende de la configuración del entorno.
 </p>
 
 ## 6.4. Video About-the-Product
