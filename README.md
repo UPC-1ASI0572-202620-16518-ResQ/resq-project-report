@@ -4461,1276 +4461,235 @@ La relación entre las tablas es de uno a muchos y se establece lógicamente med
 ### 4.2.2. Bounded Context: Risk Detection
 
 <p align="justify">
-<strong>Implementación vigente del Sprint 3.</strong> En la implementación Cloud, RiskDetectionContextFacade evalúa mediciones por medio de EvaluateMeasurementAsync y permite recuperar la fuente de una detección mediante GetDetectionSourceAsync, incluyendo dispositivo, variable y fecha de la última evidencia. Monitoring utiliza esa referencia para limpiar el riesgo activo de una zona cuando una nueva medición pertinente deja de satisfacer la regla. El procesamiento local del prototipo corresponde al firmware ESP32; el servicio Flask, la distribución de reglas y la persistencia SQLite descritos en el diseño Edge original no forman parte del flujo operativo verificado.
+El Bounded Context <strong>Risk Detection</strong> evalúa las mediciones ambientales mediante reglas de detección para identificar condiciones de riesgo, determinar su severidad y conservar la evidencia y ubicación asociadas. Cada regla y detección pertenece a una organización, lo que permite delimitar la evaluación y la consulta de información dentro de ResQ.
 </p>
 
 <p align="justify">
-El Bounded Context <strong>Risk Detection</strong> es responsable de evaluar la información monitoreada mediante las reglas de detección configuradas para identificar situaciones de riesgo, determinar su tipo y severidad, preservar la evidencia que originó cada detección y mantener el contexto de ubicación necesario para comprender dónde ocurrió la condición detectada.
+Este contexto se relaciona con US06, US07, US08 y US09, correspondientes a la identificación y consulta de riesgos; US24, relacionada con la configuración de condiciones de detección; y US28 y TS03, orientadas al procesamiento local de funciones críticas.
 </p>
 
 <p align="justify">
-Este Bounded Context representa el conocimiento de dominio involucrado en transformar mediciones monitoreadas válidas en detecciones de riesgo significativas. No posee los sensores físicos que producen las mediciones, los dispositivos asociados con esos sensores, los edificios y zonas en los que se instalan los dispositivos ni las alertas y respuestas ejecutadas después de detectar un riesgo.
+La detección de riesgos se desarrolla en dos entornos complementarios. ResQ Cloud RESTful API administra las reglas, evalúa las mediciones recibidas desde Monitoring y conserva el historial de detecciones. El firmware del ESP32 evalúa las condiciones ambientales mediante parámetros locales y activa la señalización visual y sonora sin depender de la conexión a Internet. La telemetría del dispositivo se publica hacia ThingSpeak cuando existe conectividad.
 </p>
 
 <p align="justify">
-El Bounded Context Risk Detection soporta principalmente <strong>US06 — Conocer el tipo de riesgo detectado</strong>, <strong>US07 — Conocer el nivel de riesgo</strong>, <strong>US08 — Conocer la ubicación del riesgo</strong>, <strong>US09 — Consultar el contexto de detección</strong>, <strong>US24 — Configurar una condición de detección</strong>, <strong>US28 — Mantener funciones críticas sin Internet</strong> y <strong>TS03 — Procesar reglas de detección localmente</strong>.
-</p>
-
-<p align="justify">
-Risk Detection consume mediciones válidas producidas por el flujo de monitoreo y las evalúa utilizando reglas de detección activas. Cuando se satisface una condición, el Bounded Context crea o actualiza una detección de riesgo y genera la información necesaria para que el resto de la plataforma ResQ continúe el flujo de gestión de emergencias.
-</p>
-
-<p align="justify">
-Un requisito arquitectónico central de este Bounded Context es que la detección crítica debe permanecer disponible incluso cuando se interrumpe la conectividad a Internet con los servicios Cloud. Por esa razón, las reglas de detección activas requeridas para la operación crítica también deben estar disponibles en el entorno Edge, donde las mediciones pueden evaluarse localmente.
-</p>
-
-<p align="justify">
-Por lo tanto, el Bounded Context participa en dos entornos principales de ejecución:
-</p>
-
-- **ResQ Cloud RESTful API**, donde los usuarios autorizados configuran reglas de detección y consultan detecciones de riesgo persistidas y sus evidencias.
-- **ResQ Edge Service**, donde las reglas de detección activas están disponibles localmente y las mediciones entrantes pueden evaluarse sin depender permanentemente de la conectividad con Cloud.
-
-<p align="justify">
-Risk Detection no genera notificaciones para los usuarios, no ejecuta comandos de actuadores, no gestiona el ciclo de vida de los incidentes ni posee las colas de recuperación de conectividad. Estas responsabilidades pertenecen a otros Bounded Contexts, como Alert & Response Management, Incident y Connectivity.
-</p>
-
-<p align="justify">
-Asimismo, Risk Detection no reproduce los modelos completos de Measurement, Device, Building o Zone. Solo mantiene las referencias externas y la evidencia necesarias para justificar una decisión de detección de riesgo.
-</p>
-
-<p align="justify">
-Los principales conceptos identificados para el Bounded Context Risk Detection son <strong>Detection Rule</strong>, <strong>Detection Condition</strong>, <strong>Risk Detection</strong>, <strong>Detection Evidence</strong>, <strong>Risk Location</strong>, <strong>Risk Type</strong>, <strong>Severity Level</strong> y <strong>Severity Change</strong>.
+Risk Detection utiliza la información de ubicación proporcionada por Device Management y comunica los riesgos detectados a Alert &amp; Response Management e Incident Management. Estos contextos gestionan las alertas y los incidentes correspondientes, mientras que Risk Detection conserva las reglas y la evidencia que sustentan la evaluación.
 </p>
 
 #### Diccionario de clases
 
-<p align="justify">
-La siguiente tabla resume las principales clases e interfaces identificadas para el Bounded Context Risk Detection.
-</p>
-
-| Clase / Interfaz | Capa | Entorno de ejecución | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
-|---|---|---|---|---|---|---|
-| `DetectionRule` | Domain | Cloud / Edge | Aggregate Root que representa una regla activa o inactiva utilizada para determinar si un valor monitoreado representa una condición de riesgo. | `ruleId: UUID`, `riskType: RiskType`, `severityLevel: SeverityLevel`, `condition: DetectionCondition`, `status: DetectionRuleStatus` | `updateCondition(condition)`, `activate()`, `deactivate()`, `isActive()`, `supports(variableType)` | Compone un `DetectionCondition`, un `RiskType`, un `SeverityLevel` y un `DetectionRuleStatus`. |
-| `DetectionCondition` | Domain | Cloud / Edge | Value Object que define la comparación que debe realizarse sobre una variable monitoreada. | `variableType: String`, `operator: ComparisonOperator`, `threshold: Decimal` | `isValid()`, `matches(variableType, value)` | Pertenece a `DetectionRule`; utiliza `ComparisonOperator`. |
-| `RiskDetection` | Domain | Cloud / Edge | Aggregate Root que representa un riesgo detectado junto con su severidad actual, ubicación, evidencia y trazabilidad de los cambios de severidad. | `riskDetectionId: UUID`, `ruleId: UUID`, `riskType: RiskType`, `currentSeverity: SeverityLevel`, `location: RiskLocation`, `detectedAt: Instant`, `evidence: List<DetectionEvidence>`, `severityChanges: List<SeverityChange>` | `addEvidence(evidence)`, `updateSeverity(newSeverity, changedAt)`, `hasSeverity(severity)` | Compone `RiskLocation`, `DetectionEvidence`, `SeverityChange`, `RiskType` y `SeverityLevel`; referencia una `DetectionRule` mediante `ruleId`. |
-| `DetectionEvidence` | Domain | Cloud / Edge | Value Object que contiene la información monitoreada utilizada como evidencia para una decisión de detección de riesgo. | `measurementId: UUID`, `deviceId: UUID`, `variableType: String`, `value: Decimal`, `measuredAt: Instant` | `matchesVariable(variableType)` | Pertenece a `RiskDetection`; referencia Measurement y Device mediante identificadores externos. |
-| `RiskLocation` | Domain | Cloud / Edge | Value Object que representa el contexto de ubicación conocido de una detección sin reproducir el modelo de dominio de Building. | `buildingId: UUID?`, `zoneId: UUID?`, `resolutionStatus: LocationResolutionStatus` | `isResolved()` | Pertenece a `RiskDetection`; utiliza identificadores externos de Building/Zone. |
-| `SeverityChange` | Domain | Cloud | Entity perteneciente a `RiskDetection` que preserva una transición entre niveles de severidad. | `severityChangeId: UUID`, `previousSeverity: SeverityLevel`, `newSeverity: SeverityLevel`, `changedAt: Instant` | — | Pertenece a `RiskDetection`; utiliza valores `SeverityLevel`. |
-| `RiskType` | Domain | Cloud / Edge | Value Object que representa el tipo de riesgo identificado por una regla de detección. | `code: String` | `code()`, `equals(other)` | Utilizado por `DetectionRule` y `RiskDetection`. |
-| `SeverityLevel` | Domain | Cloud / Edge | Value Object que representa la severidad asignada a un riesgo sin imponer un catálogo fijo de severidad que no está definido por los requisitos actuales. | `code: String` | `code()`, `equals(other)` | Utilizado por `DetectionRule`, `RiskDetection` y `SeverityChange`. |
-| `DetectionRuleStatus` | Domain | Cloud / Edge | Enumeración que representa si una regla de detección puede participar en la evaluación. | `ACTIVE`, `INACTIVE` | — | Utilizada por `DetectionRule`. |
-| `ComparisonOperator` | Domain | Cloud / Edge | Enumeración que representa la operación de comparación realizada por una condición de detección. | `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `EQUAL` | — | Utilizada por `DetectionCondition`. |
-| `LocationResolutionStatus` | Domain | Cloud / Edge | Enumeración que indica si la ubicación de un riesgo detectado pudo resolverse a partir del contexto disponible del dispositivo. | `RESOLVED`, `UNRESOLVED` | — | Utilizada por `RiskLocation`. |
-| `DetectionRuleRepository` | Domain | Cloud / Edge | Abstracción de Repository para recuperar y persistir reglas de detección. | — | `findById(ruleId)`, `findActiveByVariableType(variableType)`, `save(rule)` | Persiste y recupera agregados `DetectionRule`. |
-| `RiskDetectionRepository` | Domain | Cloud | Abstracción de Repository para detecciones de riesgo persistidas. | — | `findById(riskDetectionId)`, `save(riskDetection)` | Persiste y recupera agregados `RiskDetection`. |
-| `RiskEvaluationService` | Domain | Edge | Domain Service responsable de determinar si una regla de detección activa se satisface mediante evidencia válida de detección. | — | `matches(rule, evidence)` | Evalúa `DetectionRule` utilizando `DetectionEvidence`. |
-| `RiskDetectedEvent` | Domain | Edge | Domain Event producido cuando se satisface una regla de detección y una detección de riesgo debe continuar por el flujo distribuido de ResQ. | `riskDetectionId: UUID`, `ruleId: UUID`, `riskType: String`, `severity: String`, `buildingId: UUID?`, `zoneId: UUID?`, `occurredAt: Instant` | — | Generado a partir de `RiskDetection` y publicado mediante una abstracción de aplicación. |
-| `ConfigureDetectionRuleCommand` | Application | Cloud | Representa la solicitud para configurar una regla de detección. | `riskTypeCode: String`, `severityCode: String`, `variableType: String`, `operator: String`, `threshold: Decimal` | — | Gestionado por `ConfigureDetectionRuleCommandHandler`. |
-| `ConfigureDetectionRuleCommandHandler` | Application | Cloud | Coordina la creación o configuración de reglas de detección. | Dependencias de `DetectionRuleRepository` y `DetectionRuleDistributor` | `handle(command)` | Crea/actualiza `DetectionRule` y solicita su distribución hacia Edge. |
-| `ChangeDetectionRuleStatusCommand` | Application | Cloud | Representa una solicitud para activar o desactivar una regla de detección existente. | `ruleId: UUID`, `active: boolean` | — | Gestionado por `ChangeDetectionRuleStatusCommandHandler`. |
-| `ChangeDetectionRuleStatusCommandHandler` | Application | Cloud | Coordina la activación/desactivación de reglas preservando su validez. | Dependencias de `DetectionRuleRepository` y `DetectionRuleDistributor` | `handle(command)` | Modifica `DetectionRule` y distribuye el estado resultante. |
-| `MeasurementReceivedEventHandler` | Application | Edge | Gestiona una medición monitoreada válida entregada a Risk Detection y coordina su evaluación local. | Dependencias de `DetectionRuleRepository`, `RiskLocationResolver`, `RiskEvaluationService`, `RiskDetectionEventPublisher` | `handle(event)` | Evalúa la evidencia de medición utilizando agregados locales activos `DetectionRule`. |
-| `UpdateLocalDetectionRuleEventHandler` | Application | Edge | Aplica una actualización de regla de detección recibida desde Cloud a la réplica de la regla en Edge. | Dependencia de `DetectionRuleRepository` | `handle(event)` | Persiste la representación de `DetectionRule` en Edge. |
-| `RiskDetectionReceivedEventHandler` | Application | Cloud | Procesa la información sincronizada de detección de riesgos recibida desde el flujo Edge y persiste el estado de detección correspondiente. | Dependencia de `RiskDetectionRepository` | `handle(event)` | Reconstruye o actualiza `RiskDetection`. |
-| `GetRiskDetectionQuery` | Application | Cloud | Representa una solicitud de la información actual de una detección de riesgo persistida. | `riskDetectionId: UUID` | — | Gestionada por `GetRiskDetectionQueryHandler`. |
-| `GetRiskDetectionQueryHandler` | Application | Cloud | Recupera una detección de riesgo persistida para los clientes de la aplicación. | Dependencia de `RiskDetectionRepository` | `handle(query)` | Lee `RiskDetection`. |
-| `GetRiskDetectionEvidenceQuery` | Application | Cloud | Representa una solicitud de la evidencia asociada con una detección. | `riskDetectionId: UUID` | — | Gestionada por `GetRiskDetectionEvidenceQueryHandler`. |
-| `GetRiskDetectionEvidenceQueryHandler` | Application | Cloud | Recupera la evidencia y la trazabilidad de severidad asociadas con una detección. | Dependencia de `RiskDetectionRepository` | `handle(query)` | Lee `RiskDetection`, `DetectionEvidence` y `SeverityChange`. |
-| `DetectionRuleDistributor` | Application | Cloud | Abstracción utilizada para distribuir el estado de las reglas requerido por el entorno de ejecución Edge. | — | `distribute(rule)` | Implementada por `DetectionRuleDistributionAdapter`. |
-| `RiskLocationResolver` | Application | Edge | Abstracción utilizada para resolver identificadores de Building y Zone a partir del dispositivo asociado con una medición. | — | `resolve(deviceId)` | Implementada por `RiskLocationIntegrationAdapter`. |
-| `RiskDetectionEventPublisher` | Application | Edge | Abstracción utilizada para publicar un evento de detección de riesgo generado localmente sin acoplar la Application Layer a un intermediario de mensajes ni a un mecanismo de conectividad. | — | `publish(event)` | Implementada por `RiskDetectionEventPublisherAdapter`. |
-| `DetectionRuleController` | Interface | Cloud | Recibe solicitudes REST autorizadas para configurar y activar/desactivar reglas de detección. | Dependencias de los Command Handlers de reglas de detección | `configure(request)`, `changeStatus(ruleId, request)` | Delega a los Command Handlers de la Application Layer. |
-| `RiskDetectionController` | Interface | Cloud | Expone la información persistida de detección de riesgos y su evidencia a los clientes autorizados. | Dependencias de los Query Handlers de detección de riesgos | `getById(id)`, `getEvidence(id)` | Delega a los Query Handlers de la Application Layer. |
-| `RiskDetectionEventConsumer` | Interface | Cloud | Recibe eventos sincronizados de detección de riesgos producidos por el flujo distribuido de Edge. | Dependencia de `RiskDetectionReceivedEventHandler` | `consume(event)` | Delega los eventos entrantes de detección a la Application Layer. |
-| `MeasurementConsumer` | Interface | Edge | Recibe mediciones válidas del flujo local de monitoreo y las remite para la evaluación de reglas. | Dependencia de `MeasurementReceivedEventHandler` | `consume(measurement)` | Delega los eventos entrantes de medición a la Application Layer de Edge. |
-| `DetectionRuleReplicaConsumer` | Interface | Edge | Recibe actualizaciones de reglas distribuidas desde Cloud. | Dependencia de `UpdateLocalDetectionRuleEventHandler` | `consume(ruleUpdate)` | Delega las actualizaciones de reglas a la Application Layer de Edge. |
-| `DetectionRuleRepositoryAdapter` | Infrastructure | Cloud | Implementa `DetectionRuleRepository` utilizando la tecnología de persistencia Cloud seleccionada por el equipo. | Dependencia de persistencia | `findById()`, `findActiveByVariableType()`, `save()` | Implementa `DetectionRuleRepository`. |
-| `RiskDetectionRepositoryAdapter` | Infrastructure | Cloud | Implementa `RiskDetectionRepository` para detecciones de riesgo, evidencias y cambios de severidad. | Dependencia de persistencia | `findById()`, `save()` | Implementa `RiskDetectionRepository`. |
-| `DetectionRuleDistributionAdapter` | Infrastructure | Cloud | Implementa la distribución de reglas de detección hacia el entorno de ejecución Edge. | Dependencia de mensajería/integración | `distribute(rule)` | Implementa `DetectionRuleDistributor`. |
-| `EdgeDetectionRuleRepositoryAdapter` | Infrastructure | Edge | Implementa la persistencia local de reglas de detección utilizando la pila de persistencia Edge. | Dependencia de Peewee / SQLite | `findById()`, `findActiveByVariableType()`, `save()` | Implementación Edge de `DetectionRuleRepository`. |
-| `RiskLocationIntegrationAdapter` | Infrastructure | Edge | Obtiene las referencias de Building y Zone asociadas con el dispositivo sin convertir a Risk Detection en propietario de esos dominios. | Dependencia de integración | `resolve(deviceId)` | Implementa `RiskLocationResolver`. |
-| `RiskDetectionEventPublisherAdapter` | Infrastructure | Edge | Publica eventos de riesgo detectados localmente hacia las etapas posteriores del flujo distribuido. | Dependencia de mensajería/conectividad | `publish(event)` | Implementa `RiskDetectionEventPublisher`. |
-
-<p align="justify">
-El diseño separa deliberadamente la propiedad de los conceptos de detección de riesgos de la información perteneciente a otros Bounded Contexts.
-</p>
-
-<p align="justify">
-<code>DetectionEvidence</code> contiene <code>measurementId</code> y <code>deviceId</code> como referencias externas y como instantáneas de evidencia, pero Risk Detection no gestiona los agregados completos Measurement o Device.
-</p>
-
-<p align="justify">
-<code>RiskLocation</code> mantiene <code>buildingId</code> y <code>zoneId</code> únicamente como referencias externas de ubicación. El ciclo de vida de los edificios y zonas permanece fuera de Risk Detection.
-</p>
-
-<p align="justify">
-Del mismo modo, <code>RiskDetectedEvent</code> comunica que se ha detectado un riesgo, pero Risk Detection no construye alertas, no envía notificaciones, no ejecuta actuadores ni gestiona el ciclo de vida de un incidente. En la implementación Cloud, el evento se entrega a Alert & Response Management mediante su fachada ACL <code>IAlertsContextFacade</code>, y es ese Bounded Context el que genera la alerta asociada al <code>riskDetectionId</code>.
-</p>
-
-#### Implementación en ResQ Cloud RESTful API
-
-<p align="justify">
-La parte Cloud de Risk Detection está implementada en el backend <strong>ResQ.API</strong> (.NET 10, ASP.NET Core, Entity Framework Core y MySQL), en la carpeta <code>Risk-Detection/</code>, con las capas Domain, Application, Infrastructure e Interfaces. Los identificadores son <code>Guid</code> y cada agregado pertenece a una organización (<code>OrganizationId</code>). Los componentes Edge de las vistas conceptuales corresponden al modelo inicial; en la arquitectura del Sprint 3, el procesamiento local reside en el firmware ESP32.
-</p>
-
-| Concepto del diseño | Implementación en ResQ.API |
-|---|---|
-| `DetectionRule`, `RiskDetection` | Agregados `DetectionRule` y `RiskDetection` (`Domain/Model/Aggregates`). |
-| `DetectionEvidence`, `SeverityChange` | Entidades del agregado `RiskDetection`; la evidencia es inmutable y solo tiene `Id` para la persistencia. |
-| `DetectionCondition`, `RiskLocation` | Value Objects persistidos como columnas embebidas (*owned types*). |
-| `DetectionRuleStatus`, `ComparisonOperator`, `LocationResolutionStatus` | Enumeraciones `EDetectionRuleStatus`, `EComparisonOperator` y `ELocationResolutionStatus`, expuestas como `ACTIVE`, `GREATER_THAN`, `RESOLVED`, etc. |
-| `RiskType`, `SeverityLevel` | Códigos normalizados por `RiskCodes`: `riskTypeCode` en UPPER_SNAKE_CASE y `severityCode` en `Info`, `Warning` o `Critical`. |
-| `RiskEvaluationService` | Domain Service `RiskEvaluationService` (`Matches`, `SelectSatisfiedRules`). |
-| `RiskDetectedEvent` | `RiskDetectedEvent` y `RiskSeverityEscalatedEvent`. |
-| Command/Query Handlers | `DetectionRuleCommandService`, `DetectionRuleQueryService`, `RiskDetectionCommandService` y `RiskDetectionQueryService`. |
-| `MeasurementReceivedEventHandler` | `RiskDetectionCommandService.Handle(EvaluateMeasurementCommand)`, invocado por REST o por la fachada `IRiskDetectionContextFacade`. |
-| `RiskLocationResolver` | `IRiskLocationResolver`, implementado por `DeviceRiskLocationResolver` con `IDevicesContextFacade`. |
-| `RiskDetectionEventPublisher` | `IRiskDetectionEventPublisher`, implementado por `AlertManagementRiskDetectionEventPublisher` con `IAlertsContextFacade`. |
-| `DetectionRuleController`, `RiskDetectionController` | `DetectionRulesController` y `RiskDetectionsController`. |
-| Repository Adapters | `DetectionRuleRepository` y `RiskDetectionRepository` sobre EF Core; mapeo en `ModelBuilderExtensions.ApplyRiskDetectionConfiguration`. |
-| `DetectionRuleDistributor`, `RiskDetectionEventConsumer` y componentes Edge | Componentes del diseño conceptual inicial. |
-
----
+| Clase / Interfaz | Capa | Responsabilidad | Atributos u operaciones principales |
+|---|---|---|---|
+| `DetectionRule` | Domain | Aggregate Root que administra una regla de detección. | Id, OrganizationId, ZoneId, RiskTypeCode, SeverityCode, Condition, Status, ConfiguredAt; Configure(), UpdateCondition(), Activate(), Deactivate(), IsActive(), Supports(). |
+| `RiskDetection` | Domain | Aggregate Root que conserva una detección, su ubicación, evidencia y severidad. | Id, OrganizationId, RuleId, RiskTypeCode, CurrentSeverityCode, Location, DetectedAt, LastEvidenceAt, Evidence, SeverityChanges, DomainEvents; Detect(), AddEvidence(), UpdateSeverity(), HasSeverity(). |
+| `DetectionEvidence` | Domain | Entity que registra la medición utilizada como evidencia. | Id, MeasurementId, DeviceId, VariableType, Value, MeasuredAt; Create(), MatchesVariable(). |
+| `SeverityChange` | Domain | Entity que conserva una transición de severidad. | Id, PreviousSeverityCode, NewSeverityCode, ChangedAt. |
+| `DetectionCondition` | Domain | Value Object que define una comparación sobre una variable. | VariableType, Operator, Threshold; Create(), IsValid(), Supports(), Matches(). |
+| `RiskLocation` | Domain | Value Object que representa la ubicación de una detección. | BuildingId, ZoneId, ResolutionStatus; Resolved(), Unresolved(), IsResolved(). |
+| `RiskCodes` | Domain | Utilidad para normalizar códigos y ordenar severidades. | Severities; NormalizeRiskTypeCode(), NormalizeSeverityCode(), NormalizeVariableType(), SeverityRank(). |
+| `EDetectionRuleStatus` | Domain | Estado operativo de una regla. | Active, Inactive. |
+| `EComparisonOperator` | Domain | Operadores de comparación. | GreaterThan, GreaterThanOrEqual, LessThan, LessThanOrEqual, Equal. |
+| `ELocationResolutionStatus` | Domain | Estado de resolución de la ubicación. | Resolved, Unresolved. |
+| `RiskEvaluationService` | Domain | Evalúa condiciones y selecciona reglas satisfechas. | Matches(), SelectSatisfiedRules(). |
+| `IRiskDetectionDomainEvent` | Domain | Contrato de los eventos de detección. | RiskDetectionId, OccurredAt. |
+| `RiskDetectedEvent` | Domain | Representa una nueva detección de riesgo. | RiskDetectionId, RuleId, RiskType, Severity, BuildingId, ZoneId, OccurredAt. |
+| `RiskSeverityEscalatedEvent` | Domain | Representa un incremento de severidad. | RiskDetectionId, RuleId, RiskType, PreviousSeverity, NewSeverity, BuildingId, ZoneId, OccurredAt. |
+| `IDetectionRuleRepository` | Domain | Contrato de recuperación de reglas. | FindByIdAsync(), FindActiveByVariableTypeAsync(), FindByZoneAsync(), FindAllAsync(). |
+| `IRiskDetectionRepository` | Domain | Contrato de recuperación y correlación de detecciones. | FindByIdAsync(), FindAllAsync(), FindOpenAsync(). |
+| `DetectionRuleCommandService`, `DetectionRuleQueryService` | Application | Coordinan la configuración y consulta de reglas. | Operaciones de comando y consulta. |
+| `RiskDetectionCommandService`, `RiskDetectionQueryService` | Application | Coordinan la evaluación de mediciones y consulta de detecciones. | Handle(EvaluateMeasurementCommand) y consultas de detección. |
+| `IRiskLocationResolver`, `DeviceRiskLocationResolver` | Application | Resuelven la ubicación mediante Device Management. | Consulta de información del dispositivo. |
+| `IRiskDetectionEventPublisher`, `AlertManagementRiskDetectionEventPublisher` | Application | Comunican los eventos de riesgo a los contextos de alertas e incidentes. | Publicación de eventos de detección. |
+| `DetectionRulesController`, `RiskDetectionsController` | Interface | Exponen las operaciones REST del contexto. | Configuración, consulta y evaluación. |
+| `RiskDetectionContextFacade` | Interface | Integra la evaluación de mediciones con Monitoring. | EvaluateMeasurementAsync(), GetDetectionSourceAsync(). |
+| `DetectionRuleRepository`, `RiskDetectionRepository` | Infrastructure | Implementan la persistencia del contexto con EF Core. | Recuperación y almacenamiento de agregados. |
+| `ResQMonitorDevice` | Application (Edge) | Coordina adquisición, evaluación local, señalización y telemetría. | Procesamiento del firmware ESP32. |
+| `ResQConfig.h` | Domain (Edge) | Define los parámetros locales de operación. | Umbrales e intervalos de muestreo. |
 
 #### 4.2.2.1. Domain Layer
 
 <p align="justify">
-La <strong>Domain Layer</strong> representa las reglas y conceptos requeridos para transformar información cuantitativa monitoreada en una detección de riesgo significativa.
-</p>
-
-<p align="justify">
-La Domain Layer permanece independiente de HTTP, Flask, frameworks Cloud, SQLite, tecnologías de mensajería y servicios externos.
-</p>
-
-<p align="justify">
-Los principales Aggregate Roots son <code>DetectionRule</code> y <code>RiskDetection</code>.
+La Domain Layer de Cloud contiene los agregados, entidades, objetos de valor, enumeraciones, contratos y servicios que definen las reglas de detección y la trazabilidad de los riesgos. En Edge, la lógica de evaluación se ejecuta en C++ mediante los parámetros configurados en ResQConfig.h.
 </p>
 
 ##### DetectionRule
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root.
-</p>
+**Categoría:** Aggregate Root.
 
-<p align="justify">
-<strong>Propósito:</strong> Representar una regla configurable que determina si una variable monitoreada satisface una condición asociada con un tipo y una severidad específicos de riesgo.
-</p>
+Representa una condición de detección configurada para una organización y, cuando corresponde, una zona específica.
 
-**Atributos:**
-
-- `ruleId: UUID` — Identificador único de la regla de detección.
-- `riskType: RiskType` — Tipo de riesgo representado por la regla.
-- `severityLevel: SeverityLevel` — Severidad producida cuando se satisface la regla.
-- `condition: DetectionCondition` — Condición cuantitativa evaluada sobre la información monitoreada.
-- `status: DetectionRuleStatus` — Indica si la regla participa en la evaluación.
-
-**Operaciones:**
-
-- `updateCondition(condition)` — Reemplaza la condición de detección actual por una condición válida.
-- `activate()` — Activa la regla únicamente cuando su configuración es válida.
-- `deactivate()` — Impide que la regla participe en evaluaciones futuras.
-- `isActive()` — Indica si la regla puede evaluarse actualmente.
-- `supports(variableType)` — Indica si la regla se aplica a la variable monitoreada especificada.
-
-<p align="justify">
-Una regla que contiene una condición inválida no debe activarse.
-</p>
-
-##### DetectionCondition
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la comparación realizada sobre un valor monitoreado.
-</p>
-
-**Atributos:**
-
-- `variableType: String`
-- `operator: ComparisonOperator`
-- `threshold: Decimal`
+| Atributo | Tipo | Descripción |
+|---|---|---|
+| Id | Guid | Identificador de la regla. |
+| OrganizationId | Guid | Organización propietaria. |
+| ZoneId | Guid? | Zona a la que se aplica la regla, cuando corresponde. |
+| RiskTypeCode | string | Código normalizado del tipo de riesgo. |
+| SeverityCode | string | Severidad asociada a la regla. |
+| Condition | DetectionCondition | Condición de comparación. |
+| Status | EDetectionRuleStatus | Estado operativo. |
+| ConfiguredAt | DateTimeOffset | Momento de configuración. |
 
 **Operaciones:**
 
-- `isValid()` — Valida que la condición contenga la información requerida para la evaluación.
-- `matches(variableType, value)` — Determina si el valor monitoreado proporcionado satisface la condición.
-
-<p align="justify">
-La condición no contiene información sobre un modelo de sensor físico. Opera utilizando la variable y el valor monitoreados para que el dominio de detección permanezca independiente de hardware específico.
-</p>
+- `Configure(organizationId, riskTypeCode, severityCode, condition, zoneId)`: configura una regla.
+- `UpdateCondition(condition)`: actualiza la condición.
+- `Activate()` y `Deactivate()`: modifican su estado.
+- `IsActive()`: verifica su disponibilidad para evaluación.
+- `Supports(variableType)`: comprueba la variable monitoreada.
 
 ##### RiskDetection
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root.
-</p>
+**Categoría:** Aggregate Root.
 
-<p align="justify">
-<strong>Propósito:</strong> Representar un riesgo detectado y preservar la información contextual requerida para explicar la detección.
-</p>
+Representa una detección y conserva las mediciones que sustentan su evaluación, el contexto de ubicación y el historial de incrementos de severidad.
 
-**Atributos:**
-
-- `riskDetectionId: UUID`
-- `ruleId: UUID`
-- `riskType: RiskType`
-- `currentSeverity: SeverityLevel`
-- `location: RiskLocation`
-- `detectedAt: Instant`
-- `evidence: List<DetectionEvidence>`
-- `severityChanges: List<SeverityChange>`
-
-**Operaciones:**
-
-- `addEvidence(evidence)` — Añade evidencia monitoreada asociada con la misma detección.
-- `updateSeverity(newSeverity, changedAt)` — Actualiza la severidad actual y preserva el valor anterior como parte del historial de cambios de severidad.
-- `hasSeverity(severity)` — Indica si la detección tiene actualmente la severidad especificada.
-
-<p align="justify">
-Una Risk Detection no se convierte en un Incident. El ciclo de vida y el seguimiento operativo de Incident pertenecen al Bounded Context Incident.
-</p>
-
-##### DetectionEvidence
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Preservar la información monitoreada relevante utilizada para justificar el resultado del proceso de detección.
-</p>
-
-**Atributos:**
-
-- `measurementId: UUID`
-- `deviceId: UUID`
-- `variableType: String`
-- `value: Decimal`
-- `measuredAt: Instant`
-
-**Operación:**
-
-- `matchesVariable(variableType)`
-
-<p align="justify">
-El objeto mantiene los identificadores de medición y dispositivo como referencias externas. Risk Detection no modifica la Measurement o el Device de origen.
-</p>
-
-##### RiskLocation
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la ubicación asociada con una detección de riesgo.
-</p>
-
-**Atributos:**
-
-- `buildingId: UUID?`
-- `zoneId: UUID?`
-- `resolutionStatus: LocationResolutionStatus`
-
-**Operación:**
-
-- `isResolved()`
-
-<p align="justify">
-Cuando el contexto disponible del dispositivo permite determinar la ubicación, el estado es <code>RESOLVED</code>.
-</p>
-
-<p align="justify">
-Cuando no puede determinarse una ubicación válida, Risk Detection debe representar ese hecho explícitamente mediante <code>UNRESOLVED</code> en lugar de inventar una ubicación.
-</p>
-
-##### SeverityChange
-
-<p align="justify">
-<strong>Categoría:</strong> Entity perteneciente a <code>RiskDetection</code>.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Preservar la trazabilidad cuando cambia la severidad asociada con una detección existente.
-</p>
-
-**Atributos:**
-
-- `severityChangeId: UUID`
-- `previousSeverity: SeverityLevel`
-- `newSeverity: SeverityLevel`
-- `changedAt: Instant`
-
-<p align="justify">
-Esta entidad atiende directamente el requisito de que una actualización de severidad debe preservar la trazabilidad del estado anterior.
-</p>
-
-##### RiskType
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Identificar el tipo de riesgo representado por una regla y una detección.
-</p>
-
-**Atributo:**
-
-- `code: String`
-
-<p align="justify">
-No se impone intencionalmente una enumeración cerrada de riesgos de incendio, gas, sismos u otros, porque los requisitos actuales no definen un catálogo fijo exhaustivo.
-</p>
-
-##### SeverityLevel
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la severidad asociada con un riesgo.
-</p>
-
-**Atributo:**
-
-- `code: String`
-
-<p align="justify">
-El dominio no impone una enumeración fija <code>LOW/MEDIUM/HIGH</code> porque los requisitos actuales establecen la existencia de un nivel de riesgo, pero no definen una escala obligatoria de severidad.
-</p>
-
-<p align="justify">
-En la implementación Cloud, <code>SeverityLevel</code> se restringe al catálogo que acepta Alert & Response Management: <code>Info</code>, <code>Warning</code> y <code>Critical</code>, de menor a mayor. Así toda detección puede continuar como alerta.
-</p>
-
-##### DetectionRuleStatus
-
-<p align="justify">
-<strong>Categoría:</strong> Enumeración.
-</p>
-
-**Valores:**
-
-- `ACTIVE`
-- `INACTIVE`
-
-<p align="justify">
-Solo las reglas activas participan en la evaluación de mediciones.
-</p>
-
-##### ComparisonOperator
-
-<p align="justify">
-<strong>Categoría:</strong> Enumeración.
-</p>
-
-**Valores:**
-
-- `GREATER_THAN`
-- `GREATER_THAN_OR_EQUAL`
-- `LESS_THAN`
-- `LESS_THAN_OR_EQUAL`
-- `EQUAL`
-
-<p align="justify">
-Estos operadores permiten comparar un valor cuantitativo monitoreado con un umbral configurado sin acoplar el dominio a un sensor particular.
-</p>
-
-##### LocationResolutionStatus
-
-<p align="justify">
-<strong>Categoría:</strong> Enumeración.
-</p>
-
-**Valores:**
-
-- `RESOLVED`
-- `UNRESOLVED`
-
-##### DetectionRuleRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Proporcionar operaciones de persistencia para <code>DetectionRule</code>, manteniendo la Domain Layer independiente de las tecnologías de persistencia Cloud o Edge.
-</p>
+| Atributo | Tipo | Descripción |
+|---|---|---|
+| Id | Guid | Identificador de la detección. |
+| OrganizationId | Guid | Ámbito organizacional. |
+| RuleId | Guid | Referencia lógica a la regla. |
+| RiskTypeCode | string | Tipo de riesgo. |
+| CurrentSeverityCode | string | Severidad actual. |
+| Location | RiskLocation | Ubicación resuelta o no resuelta. |
+| DetectedAt | DateTimeOffset | Momento de detección. |
+| LastEvidenceAt | DateTimeOffset | Momento de la última evidencia. |
+| Evidence | IReadOnlyCollection<DetectionEvidence> | Evidencias asociadas. |
+| SeverityChanges | IReadOnlyCollection<SeverityChange> | Historial de transiciones. |
+| DomainEvents | IReadOnlyCollection<IRiskDetectionDomainEvent> | Eventos de dominio registrados por el agregado. |
 
 **Operaciones:**
 
-- `findById(ruleId)`
-- `findActiveByVariableType(variableType)`
-- `save(rule)`
+- `Detect(rule, location, evidence)`: crea una detección a partir de una regla satisfecha.
+- `AddEvidence(evidence)`: incorpora evidencia sin duplicar una medición.
+- `UpdateSeverity(ruleId, newSeverityCode, changedAt)`: actualiza la severidad cuando corresponde y registra la transición.
+- `HasSeverity(severityCode)`: comprueba la severidad actual.
 
-<p align="justify">
-La misma abstracción puede tener diferentes implementaciones de Infrastructure para la persistencia Cloud y la persistencia SQLite de Edge.
-</p>
+##### DetectionEvidence y SeverityChange
 
-##### RiskDetectionRepository
+Ambas entidades forman parte del agregado RiskDetection y poseen un identificador propio.
 
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
+| Entidad | Atributos | Operaciones |
+|---|---|---|
+| DetectionEvidence | Id: Guid, MeasurementId: Guid, DeviceId: Guid, VariableType: string, Value: decimal, MeasuredAt: DateTimeOffset | Create(), MatchesVariable(). |
+| SeverityChange | Id: Guid, PreviousSeverityCode: string, NewSeverityCode: string, ChangedAt: DateTimeOffset | Conservación de la transición de severidad. |
 
-<p align="justify">
-<strong>Propósito:</strong> Persistir y recuperar agregados <code>RiskDetection</code> en el entorno de persistencia Cloud.
-</p>
+MeasurementId y DeviceId identifican la medición y el dispositivo de origen, sin transferir la propiedad de esos agregados a Risk Detection.
 
-**Operaciones:**
+##### Value Objects
 
-- `findById(riskDetectionId)`
-- `save(riskDetection)`
-- `findOpen(riskTypeCode, location, since)`: recupera la detección más reciente del mismo tipo y ubicación cuya última evidencia está dentro de la ventana de correlación.
+| Objeto de valor | Atributos | Operaciones |
+|---|---|---|
+| DetectionCondition | VariableType: string, Operator: EComparisonOperator, Threshold: decimal | Create(), IsValid(), Supports(), Matches(). |
+| RiskLocation | BuildingId: Guid?, ZoneId: Guid?, ResolutionStatus: ELocationResolutionStatus | Resolved(), Unresolved(), IsResolved(). |
 
-##### RiskEvaluationService
+DetectionCondition encapsula la comparación de un valor ambiental con el umbral de una regla. RiskLocation conserva las referencias disponibles a la edificación y la zona asociadas a una detección.
 
-<p align="justify">
-<strong>Categoría:</strong> Domain Service.
-</p>
+##### Enumeraciones y normalización
 
-<p align="justify">
-<strong>Propósito:</strong> Evaluar si un elemento válido de evidencia monitoreada satisface una regla de detección activa.
-</p>
+| Elemento | Valores o responsabilidad |
+|---|---|
+| EDetectionRuleStatus | Active, Inactive. |
+| EComparisonOperator | GreaterThan, GreaterThanOrEqual, LessThan, LessThanOrEqual, Equal. |
+| ELocationResolutionStatus | Resolved, Unresolved. |
+| RiskCodes | Normaliza los códigos de riesgo, severidad y variable; ordena las severidades Info, Warning y Critical. |
 
-**Operación:**
+##### Servicios y contratos de dominio
 
-- `matches(rule, evidence)`
+RiskEvaluationService evalúa la evidencia con `Matches(rule, evidence)` y selecciona las reglas satisfechas mediante `SelectSatisfiedRules(rules, evidence)`.
 
-<p align="justify">
-El servicio coordina la comparación de dominio cuando la evaluación requiere tanto una <code>DetectionRule</code> como <code>DetectionEvidence</code>.
-</p>
+| Contrato | Operaciones |
+|---|---|
+| IDetectionRuleRepository | FindByIdAsync(organizationId, ruleId), FindActiveByVariableTypeAsync(organizationId, variableType, zoneId), FindByZoneAsync(organizationId, zoneId), FindAllAsync(organizationId, status, variableType). |
+| IRiskDetectionRepository | FindByIdAsync(organizationId, riskDetectionId), FindAllAsync(organizationId, buildingId, zoneId, riskTypeCode), FindOpenAsync(organizationId, riskTypeCode, location, since). |
 
-<p align="justify">
-Cuando varias reglas activas del mismo tipo de riesgo se satisfacen con la misma medición, se aplica la regla más severa. Por ejemplo, con <code>GAS_LEAK</code> <code>Warning</code> &gt; 300 y <code>GAS_LEAK</code> <code>Critical</code> &gt;= 600, una medición de 700 aplica la regla <code>Critical</code>.
-</p>
+##### Eventos de dominio
 
-##### RiskDetectedEvent
+`RiskDetectedEvent` representa una nueva detección y `RiskSeverityEscalatedEvent` representa un incremento de severidad. Ambos implementan IRiskDetectionDomainEvent y conservan el identificador de la detección y el momento del evento, junto con los datos de riesgo y ubicación correspondientes.
 
-<p align="justify">
-<strong>Categoría:</strong> Domain Event.
-</p>
+##### Evaluación local en Edge
 
-<p align="justify">
-<strong>Propósito:</strong> Representar el hecho de que se detectó localmente una condición de riesgo configurada y que debe continuar por el flujo distribuido de ResQ.
-</p>
-
-**Atributos:**
-
-- `riskDetectionId: UUID`
-- `ruleId: UUID`
-- `riskType: String`
-- `severity: String`
-- `buildingId: UUID?`
-- `zoneId: UUID?`
-- `occurredAt: Instant`
-
-<p align="justify">
-El evento comunica el resultado de detección, pero no define la alerta, notificación, comando de actuador o incidente que otros Bounded Contexts pueden crear posteriormente.
-</p>
-
-<p align="justify">
-En Cloud, además de <code>RiskDetectedEvent</code> (detección nueva), el agregado emite <code>RiskSeverityEscalatedEvent</code> cuando sube la severidad de una detección existente. Ambos eventos se entregan a Alert & Response Management. Añadir evidencia o bajar la severidad no genera una nueva alerta.
-</p>
+La lógica de evaluación del firmware utiliza las mediciones ambientales, los umbrales, la histéresis y los parámetros locales definidos en ResQConfig.h. La evaluación permite determinar las condiciones de alerta y continuar con la señalización del dispositivo aun cuando la red no esté disponible.
 
 ##### Reglas de negocio
 
-<p align="justify">
-El dominio de Risk Detection aplica las siguientes reglas de negocio:
-</p>
-
-1. Una regla de detección debe contener una condición de detección válida antes de poder activarse.
-
-2. Una regla de detección inactiva no debe participar en la evaluación de mediciones.
-
-3. Una regla de detección solo puede evaluar información monitoreada correspondiente al tipo de variable definido en su condición.
-
-4. Solo la información monitoreada válida entregada a Risk Detection puede participar en la evaluación.
-
-5. Cuando un valor monitoreado no satisface la condición configurada, Risk Detection no debe crear una detección positiva de riesgo a partir de esa regla.
-
-6. Cuando se satisface una regla de detección activa, la detección resultante utiliza el `RiskType` y el `SeverityLevel` definidos por esa regla.
-
-7. Toda detección positiva de riesgo debe preservar la evidencia monitoreada relevante que originó la decisión.
-
-8. La evidencia debe conservar el identificador de medición, el identificador de dispositivo, la variable monitoreada, el valor y el momento original de la medición.
-
-9. Cuando múltiples mediciones relevantes participan en la evolución de la misma detección, la evidencia correspondiente debe permanecer asociada con esa detección.
-
-10. Risk Detection debe intentar resolver el Building y la Zone asociados con el dispositivo de origen.
-
-11. Cuando la ubicación no puede resolverse utilizando información válida, la detección debe marcarse con una ubicación no resuelta en lugar de asignarle una ubicación no verificada.
-
-12. Cuando cambia la severidad de una detección existente, la severidad anterior, la nueva severidad y el momento del cambio deben permanecer trazables.
-
-13. Las reglas de detección críticas requeridas para la operación local deben permanecer disponibles en el entorno Edge para que la evaluación de mediciones no dependa permanentemente de la conectividad con Cloud.
-
-14. Una evaluación local satisfactoria de riesgo genera la información de dominio requerida para continuar el flujo distribuido de procesamiento de emergencias.
-
-15. Risk Detection no construye Alerts, Notifications, Actuator Commands ni Incidents. Publica sus eventos de detección, y Alert & Response Management genera la alerta asociada al `riskDetectionId` a través de su fachada ACL `IAlertsContextFacade`.
-
-16. El almacenamiento temporal y la sincronización posterior de eventos remotos durante una interrupción de Internet no pertenecen a Risk Detection; esas responsabilidades pertenecen al flujo de Connectivity.
-
----
+- Las reglas y detecciones se delimitan por OrganizationId.
+- Solo las reglas activas y compatibles con la variable monitoreada participan en la evaluación.
+- La condición compara la medición con el umbral mediante el operador configurado.
+- Cada detección conserva al menos una evidencia y una ubicación, que puede estar resuelta o no resuelta.
+- Una medición duplicada no se incorpora nuevamente al agregado.
+- Los incrementos de severidad se registran en el historial y generan el evento correspondiente.
 
 #### 4.2.2.2. Interface Layer
 
 <p align="justify">
-La <strong>Interface Layer</strong> expone las capacidades de Risk Detection a clientes externos y recibe información de otras partes de la arquitectura distribuida de ResQ.
+En Cloud, la Interface Layer expone las operaciones REST de configuración y consulta de riesgos y proporciona una fachada de integración para Monitoring.
 </p>
 
-<p align="justify">
-Como Risk Detection participa en la ejecución tanto en Cloud como en Edge, la Interface Layer contiene diferentes puntos de entrada según el entorno de ejecución.
-</p>
+| Componente | Responsabilidad |
+|---|---|
+| DetectionRulesController | Permite crear y consultar reglas y actualizar su estado operativo. |
+| RiskDetectionsController | Expone las detecciones, su evidencia y las operaciones de evaluación de mediciones. |
+| RiskDetectionContextFacade | Recibe solicitudes de evaluación mediante EvaluateMeasurementAsync y proporciona información sobre la fuente de una detección mediante GetDetectionSourceAsync. |
 
 <p align="justify">
-La Interface Layer de Cloud expone operaciones autorizadas de configuración y consulta.
-</p>
-
-<p align="justify">
-La Interface Layer de Edge recibe mediciones monitoreadas y réplicas de reglas de detección activas requeridas para la evaluación local.
-</p>
-
-<p align="justify">
-Las reglas de negocio no se implementan en la Interface Layer.
-</p>
-
-##### DetectionRuleController
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>DetectionRuleController</code> recibe solicitudes REST autorizadas relacionadas con la configuración de reglas de detección.
-</p>
-
-<p align="justify">
-Sus responsabilidades incluyen:
-</p>
-
-- recibir la información requerida para configurar una regla de detección;
-- validar la representación básica de la solicitud;
-- crear un `ConfigureDetectionRuleCommand`;
-- crear un `ChangeDetectionRuleStatusCommand`;
-- delegar las operaciones a los manejadores correspondientes de la Application Layer.
-
-Endpoints implementados en ResQ.API (`DetectionRulesController`):
-
-```text
-POST  /api/v1/risk-detection/rules
-GET   /api/v1/risk-detection/rules?status=&variableType=
-GET   /api/v1/risk-detection/rules/{ruleId}
-PATCH /api/v1/risk-detection/rules/{ruleId}/status
-```
-
-<p align="justify">
-<code>POST</code> recibe <code>{ riskTypeCode, severityCode, variableType, operator, threshold }</code> y crea la regla en estado <code>ACTIVE</code>. <code>PATCH</code> recibe <code>{ active }</code>. Los dos <code>GET</code> se agregaron para que el frontend pueda listar y consultar las reglas configuradas.
-</p>
-
-<p align="justify">
-El controlador no determina directamente si una condición es válida ni persiste reglas directamente.
-</p>
-
-##### RiskDetectionController
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>RiskDetectionController</code> proporciona acceso autorizado a las detecciones de riesgo persistidas y sus evidencias.
-</p>
-
-Endpoints implementados en ResQ.API (`RiskDetectionsController`):
-
-```text
-GET  /api/v1/risk-detections?buildingId=&zoneId=&riskTypeCode=
-GET  /api/v1/risk-detections/{riskDetectionId}
-GET  /api/v1/risk-detections/{riskDetectionId}/evidence
-POST /api/v1/risk-detections/evaluations
-```
-
-<p align="justify">
-El detalle y la evidencia devuelven la detección con <code>location</code> (<code>RESOLVED</code>/<code>UNRESOLVED</code>), <code>evidence[]</code> y <code>severityChanges[]</code>. El listado se agregó para el frontend.
-</p>
-
-<p align="justify">
-<code>POST /api/v1/risk-detections/evaluations</code> recibe <code>{ deviceId, variableType, value, measuredAt, measurementId? }</code>. Es el punto de entrada provisional de mediciones mientras no exista el Bounded Context Monitoring, que luego utilizará la fachada ACL <code>IRiskDetectionContextFacade.EvaluateMeasurementAsync(...)</code>. La respuesta indica las detecciones creadas o actualizadas y los identificadores de las alertas generadas.
-</p>
-
-<p align="justify">
-El controlador delega la ejecución de consultas a <code>GetRiskDetectionQueryHandler</code> y <code>GetRiskDetectionEvidenceQueryHandler</code>.
-</p>
-
-<p align="justify">
-No accede directamente a la base de datos.
-</p>
-
-##### RiskDetectionEventConsumer
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>RiskDetectionEventConsumer</code> recibe información sincronizada de detección de riesgos producida por el flujo distribuido de Edge.
-</p>
-
-<p align="justify">
-<em>Componente del diseño conceptual inicial:</em> describe la distribución de reglas en una arquitectura Edge independiente.
-</p>
-
-<p align="justify">
-Su responsabilidad es convertir una representación entrante de integración en la representación de aplicación esperada por <code>RiskDetectionReceivedEventHandler</code>.
-</p>
-
-<p align="justify">
-El consumidor no implementa lógica de reintentos de sincronización porque la preservación temporal de eventos y el comportamiento de reconexión corresponden a la responsabilidad de Connectivity.
-</p>
-
-##### MeasurementConsumer
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>MeasurementConsumer</code> recibe información monitoreada válida del flujo local de procesamiento de mediciones.
-</p>
-
-<p align="justify">
-Transforma la representación entrante en la información esperada por <code>MeasurementReceivedEventHandler</code>.
-</p>
-
-<p align="justify">
-El consumidor no evalúa reglas de detección directamente.
-</p>
-
-##### DetectionRuleReplicaConsumer
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>DetectionRuleReplicaConsumer</code> recibe actualizaciones de reglas de detección distribuidas desde Cloud.
-</p>
-
-<p align="justify">
-Delega la actualización a <code>UpdateLocalDetectionRuleEventHandler</code>, permitiendo que el entorno de ejecución Edge mantenga la información local de reglas requerida para la detección autónoma.
-</p>
-
-<p align="justify">
-La Interface Layer permanece independiente de la implementación interna de persistencia utilizada para esas reglas.
+En Edge, Measurement Acquisition agrupa los componentes GasDetector, TemperatureSensor y MotionDetector, responsables de adquirir las mediciones del MQ-2, DHT22 y PIR. Local Interaction agrupa PushButton y DemoController, que reciben las acciones de los botones físicos y las entradas de los escenarios de demostración.
 </p>
 
 #### 4.2.2.3. Application Layer
 
+##### Procesamiento Cloud
+
+| Componente | Responsabilidad |
+|---|---|
+| DetectionRuleCommandService | Coordina la configuración y los cambios de estado de las reglas. |
+| DetectionRuleQueryService | Recupera las reglas correspondientes a los criterios de consulta. |
+| RiskDetectionCommandService | Evalúa mediciones mediante EvaluateMeasurementCommand, correlaciona detecciones y registra la evidencia y los cambios de severidad. |
+| RiskDetectionQueryService | Recupera detecciones y su contexto de evaluación. |
+| DeviceRiskLocationResolver | Implementa IRiskLocationResolver y consulta IDevicesContextFacade para obtener la ubicación del dispositivo. |
+| AlertManagementRiskDetectionEventPublisher | Implementa IRiskDetectionEventPublisher y coordina la generación de alertas y la creación de incidentes aplicables mediante las fachadas de los contextos correspondientes. |
+
 <p align="justify">
-La Application Layer coordina los casos de uso de Risk Detection en los entornos de ejecución Cloud y Edge.
+Monitoring solicita la evaluación de una medición mediante RiskDetectionContextFacade. El servicio de aplicación recupera las reglas activas pertinentes, resuelve la ubicación del dispositivo y utiliza RiskEvaluationService para determinar las condiciones satisfechas. El resultado se incorpora a una detección nueva o correlacionada, conservando la evidencia y registrando los incrementos de severidad cuando corresponde. Los eventos permiten continuar el flujo de alertas e incidentes según las reglas aplicables.
 </p>
 
 <p align="justify">
-Utiliza objetos de la Domain Layer y abstracciones de repositorios, manteniéndose independiente de motores de bases de datos, intermediarios de mensajes, frameworks Cloud y detalles de implementación de persistencia Edge.
+La consulta de la fuente de detección permite a Monitoring identificar el dispositivo, la variable y el momento de la última evidencia. Esta información permite actualizar el riesgo activo de una zona cuando una medición pertinente deja de satisfacer la condición.
 </p>
 
-<p align="justify">
-Las principales capacidades de aplicación son:
-</p>
-
-- configuración de reglas de detección;
-- activación y desactivación de reglas de detección;
-- distribución de reglas de detección hacia Edge;
-- evaluación local de mediciones;
-- resolución de ubicación;
-- publicación de riesgos detectados localmente;
-- persistencia en Cloud de detecciones sincronizadas;
-- consulta de detecciones y sus evidencias.
+##### Procesamiento Edge
 
 <p align="justify">
-En ResQ.API, los Command y Query Handlers se implementan como servicios de aplicación: <code>DetectionRuleCommandService</code>, <code>DetectionRuleQueryService</code>, <code>RiskDetectionCommandService</code> y <code>RiskDetectionQueryService</code>. Cada uno expone un método <code>Handle(...)</code> por comando o consulta y se registra en <code>RiskDetectionContextDependencyInjection</code>.
-</p>
-
-##### ConfigureDetectionRuleCommand
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Representa una solicitud para configurar una regla de detección.
-</p>
-
-**Atributos:**
-
-- `riskTypeCode: String`
-- `severityCode: String`
-- `variableType: String`
-- `operator: String`
-- `threshold: Decimal`
-
-##### ConfigureDetectionRuleCommandHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Coordina la configuración de reglas de detección.
-</p>
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Recibir un `ConfigureDetectionRuleCommand`.
-2. Construir el `RiskType` correspondiente.
-3. Construir el `SeverityLevel` correspondiente.
-4. Construir una `DetectionCondition`.
-5. Validar la condición de detección.
-6. Crear o actualizar la `DetectionRule`.
-7. Persistir el agregado mediante `DetectionRuleRepository`.
-8. Solicitar la distribución de la regla mediante `DetectionRuleDistributor`. Este paso pertenece al flujo conceptual de distribución de reglas.
-
-<p align="justify">
-Las condiciones inválidas no deben producir una regla de detección activa.
-</p>
-
-##### ChangeDetectionRuleStatusCommand
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Representa una solicitud para activar o desactivar una regla de detección.
-</p>
-
-**Atributos:**
-
-- `ruleId: UUID`
-- `active: boolean`
-
-##### ChangeDetectionRuleStatusCommandHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Coordina los cambios en el estado operativo de una regla de detección.
-</p>
-
-<p align="justify">
-El manejador:
-</p>
-
-1. Recupera la `DetectionRule`.
-2. Cuando se solicita la activación, delega al agregado la aplicación de las condiciones de validez.
-3. Activa o desactiva la regla.
-4. Persiste el estado resultante de la regla.
-5. Solicita la distribución del nuevo estado hacia el entorno de ejecución Edge.
-
-<p align="justify">
-El manejador no duplica la invariante de validez de la regla fuera de la Domain Layer.
-</p>
-
-##### MeasurementReceivedEventHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-Coordina la evaluación local de una medición monitoreada entrante.
-</p>
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Recibir la representación de la medición válida desde `MeasurementConsumer`.
-2. Construir la `DetectionEvidence` correspondiente.
-3. Recuperar las reglas de detección activas compatibles con la variable de medición utilizando `DetectionRuleRepository`.
-4. Solicitar la ubicación asociada con el `deviceId` de origen mediante `RiskLocationResolver`.
-5. Evaluar cada regla aplicable mediante `RiskEvaluationService`.
-6. Ignorar las reglas cuyas condiciones no se satisfagan.
-7. Cuando se satisface una regla, crear o actualizar la información de dominio `RiskDetection` correspondiente.
-8. Asociar la evidencia de medición con la detección.
-9. Preservar los cambios de severidad cuando la severidad actual difiera de la nueva severidad.
-10. Crear un `RiskDetectedEvent`.
-11. Publicar el evento mediante `RiskDetectionEventPublisher`.
-
-<p align="justify">
-Este flujo está diseñado para ejecutarse localmente y, por lo tanto, no requiere una solicitud a Cloud para realizar la evaluación crítica de reglas.
-</p>
-
-##### EvaluateMeasurementCommand
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud (implementado en ResQ.API).
-</p>
-
-<p align="justify">
-Representa una medición válida que debe evaluarse en Cloud. La gestiona <code>RiskDetectionCommandService</code>, que aplica en Cloud el mismo flujo de <code>MeasurementReceivedEventHandler</code>.
-</p>
-
-**Atributos:**
-
-- `organizationId: Guid`
-- `measurementId: Guid`
-- `deviceId: Guid`
-- `variableType: String`
-- `value: Decimal`
-- `measuredAt: DateTimeOffset`
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Construir la `DetectionEvidence`, validando los identificadores, la variable y que `measuredAt` no esté en el futuro.
-2. Recuperar las reglas `ACTIVE` de esa variable y, por cada tipo de riesgo, seleccionar la regla satisfecha más severa.
-3. Resolver la ubicación del dispositivo mediante `IRiskLocationResolver` (`IDevicesContextFacade`). Si el dispositivo no existe, la ubicación queda `UNRESOLVED`.
-4. Buscar una detección del mismo tipo y ubicación cuya última evidencia esté dentro de `RiskDetectionSettings:CorrelationWindowMinutes` (30 minutos por defecto). Si existe, añadirle la evidencia y registrar un `SeverityChange` si la severidad cambia; si no existe, crear una nueva `RiskDetection`.
-5. Persistir los cambios mediante `IUnitOfWork`.
-6. Si `RiskDetectionSettings:RaiseAlerts` está activo, publicar los eventos mediante `IRiskDetectionEventPublisher` y devolver los identificadores de las alertas generadas.
-
-##### UpdateLocalDetectionRuleEventHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-Coordina la aplicación local de una actualización de regla de detección distribuida desde Cloud.
-</p>
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Recibir la representación distribuida de la regla de detección.
-2. Reconstruir la `DetectionRule` correspondiente.
-3. Persistir el estado actual de la regla mediante la implementación Edge de `DetectionRuleRepository`.
-
-<p align="justify">
-Esto permite que el entorno de ejecución Edge continúe evaluando reglas críticas incluso durante una pérdida temporal de conectividad con Cloud.
-</p>
-
-##### RiskDetectionReceivedEventHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Coordina la persistencia de un evento de detección de riesgo recibido desde el flujo Edge.
-</p>
-
-<p align="justify">
-Sus responsabilidades son:
-</p>
-
-- Recibir la información sincronizada de detección.
-- Reconstruir o actualizar la `RiskDetection` correspondiente.
-- Preservar la evidencia de detección incluida en el flujo de eventos.
-- Preservar la información de cambios de severidad cuando corresponda.
-- Persistir el agregado resultante mediante `RiskDetectionRepository`.
-
-<p align="justify">
-El manejador no implementa colas de eventos sin conexión ni políticas de retransmisión.
-</p>
-
-##### GetRiskDetectionQuery
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-**Atributo:**
-
-- `riskDetectionId: UUID`
-
-<p align="justify">
-Representa una solicitud para obtener la información actual persistida asociada con una detección de riesgo.
-</p>
-
-##### GetRiskDetectionQueryHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Recupera la <code>RiskDetection</code> correspondiente mediante <code>RiskDetectionRepository</code> y proporciona su representación actual de dominio a la Interface Layer.
-</p>
-
-##### GetRiskDetectionEvidenceQuery
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-**Atributo:**
-
-- `riskDetectionId: UUID`
-
-<p align="justify">
-Representa una solicitud para obtener la evidencia y la trazabilidad asociadas con una detección.
-</p>
-
-##### GetRiskDetectionEvidenceQueryHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Recupera la <code>RiskDetection</code> correspondiente y expone:
-</p>
-
-- evidencia de medición;
-- referencias al dispositivo de origen;
-- tipo de riesgo actual;
-- severidad actual;
-- ubicación resuelta o no resuelta;
-- cambios de severidad.
-
-##### DetectionRuleDistributor
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Abstracción de aplicación responsable de solicitar la distribución de la información de reglas requerida por Edge.
-</p>
-
-**Operación:**
-
-- `distribute(rule)`
-
-<p align="justify">
-La Application Layer no depende del mecanismo de transporte utilizado para la distribución.
-</p>
-
-##### RiskLocationResolver
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-Abstracción de aplicación utilizada para resolver la ubicación asociada con el dispositivo de origen.
-</p>
-
-<p align="justify">
-En Cloud se implementa como <code>IRiskLocationResolver</code> / <code>DeviceRiskLocationResolver</code>, que consulta Device Management mediante <code>IDevicesContextFacade</code> para obtener <code>buildingId</code> y <code>zoneId</code>.
-</p>
-
-**Operación:**
-
-- `resolve(deviceId)`
-
-<p align="justify">
-Devuelve una <code>RiskLocation</code> sin transferir la propiedad de Device, Building o Zone al Bounded Context Risk Detection.
-</p>
-
-##### RiskDetectionEventPublisher
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-Abstracción de aplicación responsable de publicar un <code>RiskDetectedEvent</code>.
-</p>
-
-**Operación:**
-
-- `publish(event)`
-
-<p align="justify">
-La interfaz aísla la Application Layer de las tecnologías de mensajería y conectividad.
-</p>
-
-<p align="justify">
-En Cloud se implementa como <code>IRiskDetectionEventPublisher</code> / <code>AlertManagementRiskDetectionEventPublisher</code>. Este publicador entrega <code>RiskDetectedEvent</code> y <code>RiskSeverityEscalatedEvent</code> a Alert & Response Management mediante <code>IAlertsContextFacade.GenerateAlertAsync(...)</code>, con el <code>riskDetectionId</code>, el tipo, la severidad, el edificio, la zona y la fecha de detección. Si Alert & Response rechaza la alerta, la detección ya persistida se mantiene.
+ResQMonitorDevice coordina la adquisición de mediciones, la evaluación local, la señalización y la publicación de telemetría. También recibe las acciones locales de los botones y los escenarios de demostración. Los resultados de la evaluación se utilizan para actualizar los indicadores visuales y sonoros y la información presentada en la pantalla OLED.
 </p>
 
 #### 4.2.2.4. Infrastructure Layer
 
+##### Infraestructura Cloud
+
 <p align="justify">
-Las clases de distribución y almacenamiento Edge descritas en esta capa pertenecen al diseño inicial. La infraestructura operativa del Sprint 3 utiliza EF Core y MySQL en Cloud y el firmware C++ del ESP32 para procesamiento local.
+DetectionRuleRepository y RiskDetectionRepository implementan los contratos de persistencia mediante Entity Framework Core sobre MySQL. La configuración relacional integra DetectionCondition en el registro de la regla y RiskLocation en el registro de la detección. Las entidades DetectionEvidence y SeverityChange se almacenan en tablas dependientes del agregado RiskDetection.
 </p>
 
-<p align="justify">
-La Infrastructure Layer contiene las implementaciones técnicas requeridas para la persistencia, la propagación distribuida de reglas, la integración de ubicación y la publicación de eventos de detección de riesgos.
-</p>
+##### Infraestructura Edge
+
+| Componente | Responsabilidad |
+|---|---|
+| StatusLed / AlarmBuzzer | Controlan los indicadores visuales y sonoros según las condiciones locales de riesgo. |
+| OledStatusDisplay | Presenta mediciones, alertas e información de conectividad. |
+| WiFiConnection | Gestiona la disponibilidad de la red inalámbrica y la reconexión. |
+| ThingSpeakPublisher | Publica las mediciones ambientales y los indicadores de alarma hacia ThingSpeak mediante la conectividad disponible. |
 
 <p align="justify">
-Cloud y Edge utilizan diferentes implementaciones de infraestructura, manteniendo los mismos conceptos de dominio.
-</p>
-
-##### DetectionRuleRepositoryAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>DetectionRuleRepositoryAdapter</code> implementa <code>DetectionRuleRepository</code> utilizando la tecnología de persistencia seleccionada para ResQ Cloud RESTful API.
-</p>
-
-<p align="justify">
-En ResQ.API corresponde a <code>DetectionRuleRepository</code> (<code>Infrastructure/Persistence/EFC/Repositories</code>), que extiende <code>BaseRepository</code> sobre Entity Framework Core y MySQL y persiste en la tabla <code>detection_rules</code>. La condición se guarda en las columnas <code>variable_type</code>, <code>operator</code> y <code>threshold</code>.
-</p>
-
-<p align="justify">
-Sus responsabilidades son:
-</p>
-
-- recuperar reglas de detección por identificador;
-- recuperar reglas activas según su variable monitoreada;
-- reconstruir agregados `DetectionRule`;
-- persistir la configuración y el estado de las reglas de detección.
-
-<p align="justify">
-El framework de persistencia Cloud debe mantener la consistencia con la tecnología de Web Services seleccionada por el equipo. En ResQ.API es Entity Framework Core 10 con MySQL; el mapeo está en <code>ModelBuilderExtensions.ApplyRiskDetectionConfiguration</code> y usa la convención de nombres snake_case.
-</p>
-
-##### RiskDetectionRepositoryAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>RiskDetectionRepositoryAdapter</code> implementa <code>RiskDetectionRepository</code>.
-</p>
-
-<p align="justify">
-Sus responsabilidades incluyen la persistencia y reconstrucción de:
-</p>
-
-- `RiskDetection`;
-- `DetectionEvidence`;
-- `SeverityChange`;
-- severidad actual;
-- referencias de ubicación resueltas o no resueltas.
-
-<p align="justify">
-En ResQ.API corresponde a <code>RiskDetectionRepository</code>, que persiste en las tablas <code>risk_detections</code>, <code>detection_evidences</code> y <code>severity_changes</code>. La ubicación se guarda embebida en <code>risk_detections</code>, en las columnas <code>building_id</code>, <code>zone_id</code> y <code>location_resolution_status</code>. Si estas tablas no existen, se crean automáticamente al iniciar la API.
-</p>
-
-##### DetectionRuleDistributionAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>DetectionRuleDistributionAdapter</code> implementa <code>DetectionRuleDistributor</code>.
-</p>
-
-<p align="justify">
-<em>Componente del diseño conceptual inicial.</em>
-</p>
-
-<p align="justify">
-Comunica los cambios de reglas de detección hacia el entorno de ejecución Edge utilizando el mecanismo de integración seleccionado por la arquitectura general de ResQ.
-</p>
-
-<p align="justify">
-Su responsabilidad se limita a entregar la representación de las reglas requerida por Edge.
-</p>
-
-<p align="justify">
-El transporte exacto debe permanecer alineado con el Context Mapping final y la arquitectura de Container.
-</p>
-
-##### EdgeDetectionRuleRepositoryAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>EdgeDetectionRuleRepositoryAdapter</code> implementa <code>DetectionRuleRepository</code> utilizando la pila de persistencia Edge requerida para el proyecto.
-</p>
-
-<p align="justify">
-Para la implementación de Edge Services, el enunciado del proyecto establece:
-</p>
-
-- Python como lenguaje de programación;
-- Flask para Edge Services;
-- Peewee ORM;
-- SQLite.
-
-<p align="justify">
-Por lo tanto, el adaptador proporciona la persistencia local de las reglas de detección requeridas para la operación autónoma.
-</p>
-
-<p align="justify">
-Sus responsabilidades incluyen:
-</p>
-
-- almacenar el último estado distribuido de las reglas;
-- recuperar reglas locales activas por variable monitoreada;
-- preservar la disponibilidad de las reglas durante una pérdida temporal de conectividad con Cloud.
-
-##### RiskLocationIntegrationAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>RiskLocationIntegrationAdapter</code> implementa <code>RiskLocationResolver</code>.
-</p>
-
-<p align="justify">
-Obtiene el contexto mínimo de ubicación del dispositivo requerido para identificar:
-</p>
-
-- `buildingId`;
-- `zoneId`;
-- si pudo resolverse la ubicación.
-
-<p align="justify">
-El adaptador no reproduce ni modifica los agregados Building, Zone o Device.
-</p>
-
-<p align="justify">
-Su mecanismo final de integración debe mantener la consistencia con el Context Mapping definido por el equipo.
-</p>
-
-##### RiskDetectionEventPublisherAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>RiskDetectionEventPublisherAdapter</code> implementa <code>RiskDetectionEventPublisher</code>.
-</p>
-
-<p align="justify">
-Publica objetos <code>RiskDetectedEvent</code> generados localmente hacia el flujo distribuido de ResQ.
-</p>
-
-<p align="justify">
-El adaptador no posee:
-</p>
-
-- las políticas de reintentos de eventos;
-- las colas de eventos pendientes durante una interrupción de red;
-- el ciclo de vida de sincronización.
-
-<p align="justify">
-Estas responsabilidades pertenecen al mecanismo de conectividad utilizado por ResQ.
-</p>
-
-##### Consideraciones de persistencia
-
-<p align="justify">
-Risk Detection requiere diferentes responsabilidades de persistencia en Cloud y Edge.
-</p>
-
-<p align="justify">
-La persistencia Cloud almacena la configuración autoritativa de reglas de detección y el historial de detección de riesgos requerido por las aplicaciones destinadas a los usuarios.
-</p>
-
-<p align="justify">
-Persiste:
-</p>
-
-- reglas de detección;
-- estado actual de detección;
-- evidencia asociada con las detecciones;
-- trazabilidad de cambios de severidad.
-
-<p align="justify">
-La persistencia Edge almacena la representación local de las reglas requerida para evaluar condiciones críticas sin conectividad permanente con Cloud.
-</p>
-
-<p align="justify">
-No necesita duplicar el historial completo de detección de riesgos de Cloud.
-</p>
-
-<p align="justify">
-Esta separación permite que el Bounded Context soporte la evaluación crítica local sin asignar responsabilidades de sincronización de conectividad a Risk Detection.
+El procesamiento local y la señalización del ESP32 son independientes de la disponibilidad de la red. ThingSpeak recibe y almacena la telemetría publicada, que posteriormente puede ser consultada por el backend mediante su integración de monitoreo.
 </p>
 
 #### 4.2.2.5. Bounded Context Software Architecture Component Level Diagrams
 
-<p align="justify">
-El Bounded Context Risk Detection participa en más de un Container desplegable. Por esa razón, su arquitectura de Component Level se representa mediante C4 Component Diagrams separados para los entornos Cloud y Edge.
-</p>
-
-<p align="justify">
-Los diagramas deben preservar los mismos límites de dominio, representando las responsabilidades desplegadas en cada Container.
-</p>
-
 ##### Risk Detection — ResQ Cloud RESTful API Component Diagram
 
 <p align="justify">
-El Cloud Component Diagram representa los componentes dentro de ResQ Cloud RESTful API que participan en Risk Detection.
+El diagrama de componentes Cloud presenta las interfaces REST de detecciones y reglas, junto con Risk Detection Context Facade, que recibe solicitudes de Monitoring. Risk Detection Application coordina la evaluación y utiliza Risk Detection Domain para aplicar las reglas de negocio. Device Risk Location Resolver consulta Device Management y Risk Detection Event Publisher comunica los resultados a Alert Management e Incident Management. Cloud Risk Detection Persistence conserva las reglas, detecciones, evidencias e historial de severidad mediante Entity Framework Core y MySQL.
 </p>
-
-<p align="justify">
-Los principales componentes son:
-</p>
-
-- Detection Rule API, responsable de recibir operaciones autorizadas de configuración de reglas de detección.
-- Risk Detection Query API, responsable de exponer la información persistida de detección y su evidencia.
-- Risk Detection Event Consumer, responsable de recibir eventos sincronizados de detección producidos por Edge.
-- Risk Detection Application, responsable de coordinar los casos de uso de Cloud.
-- Risk Detection Domain, que contiene el modelo de dominio utilizado por las capacidades de Cloud.
-- Cloud Risk Detection Persistence, que implementa la persistencia de reglas y detecciones.
-- Detection Rule Distribution, responsable de propagar los cambios de reglas hacia Edge.
-
-<p align="justify">
-Conceptualmente, el flujo principal de Cloud es:
-</p>
-
-```text
-Web Application
-          |
-          v
-Detection Rule API / Risk Detection Query API
-          |
-          v
-Risk Detection Application
-          |
-          v
-Risk Detection Domain
-          |
-          +------------------------+
-          |                        |
-          v                        v
-Cloud Persistence       Detection Rule Distribution
-          |                        |
-          v                        v
-ResQ Cloud Database          Edge Runtime
-```
-
-<p align="justify">
-Los eventos de detección de riesgos sincronizados desde Edge ingresan mediante Risk Detection Event Consumer, son procesados por la Application Layer y se persisten utilizando la Domain Layer y la Infrastructure Layer.
-</p>
-
-<p align="justify">
-El diagrama C4 final debe mostrar la tecnología Cloud concreta una vez que el equipo seleccione oficialmente la pila de Web Services.
-</p>
-
-**DIAGRAMA — Risk Detection Cloud Component Level Diagram**
 
 ![Risk Detection Cloud Component Level Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-cloud-component-level-diagram.png)
 
@@ -5738,76 +4697,11 @@ El diagrama C4 final debe mostrar la tecnología Cloud concreta una vez que el e
   <strong>Figura 65. Risk Detection Cloud Component Level Diagram.</strong>
 </p>
 
-##### Risk Detection — ResQ Edge Service Component Diagram
+##### Risk Detection — ResQ ESP32 Firmware Component Diagram
 
 <p align="justify">
-El Edge Component Diagram representa los componentes responsables de la evaluación local de riesgos dentro de ResQ Edge Service.
+El diagrama Edge representa el procesamiento dentro del firmware del ESP32. Measurement Acquisition y Local Interaction proporcionan las mediciones y entradas locales a ResQMonitorDevice. Este componente utiliza Risk Evaluation Logic y Local Risk Configuration para evaluar las condiciones ambientales y actualizar la señalización y la pantalla. Wi-Fi Connectivity y Telemetry Publisher permiten comunicar las mediciones e indicadores de alarma a ThingSpeak.
 </p>
-
-<p align="justify">
-Los principales componentes son:
-</p>
-
-- Measurement Consumer, responsable de recibir mediciones válidas disponibles localmente.
-- Detection Rule Replica Consumer, responsable de recibir los estados actuales de las reglas de detección desde Cloud.
-- Edge Risk Detection Application, responsable de coordinar la evaluación local.
-- Risk Evaluation Domain, que contiene la lógica de dominio de reglas de detección y evaluación de riesgos.
-- Local Detection Rule Persistence, responsable de almacenar réplicas locales de reglas utilizando Peewee y SQLite.
-- Risk Location Integration, responsable de obtener las referencias de ubicación asociadas con un dispositivo de origen.
-- Risk Detection Event Publisher, responsable de publicar el resultado de una detección local satisfactoria.
-
-<p align="justify">
-El flujo principal de ejecución local es:
-</p>
-
-```text
-Local Measurement Flow
-          |
-          v
-Measurement Consumer
-          |
-          v
-Edge Risk Detection Application
-          |
-          v
-Risk Evaluation Domain
-      /            \
-     v              v
-Local Rule      Risk Location
-Persistence     Integration
-     |
-     v
-Risk Detection Event
-     |
-     v
-Risk Detection Event Publisher
-     |
-     v
-Distributed ResQ Flow
-```
-
-<p align="justify">
-El flujo de actualización de reglas en Edge es:
-</p>
-
-```text
-Cloud Rule Distribution
-          |
-          v
-Detection Rule Replica Consumer
-          |
-          v
-Edge Risk Detection Application
-          |
-          v
-Local Detection Rule Persistence
-```
-
-<p align="justify">
-La implementación Edge debe utilizar la tecnología establecida por el enunciado del proyecto para Edge Services: Python, Flask, Peewee ORM y SQLite.
-</p>
-
-**DIAGRAMA Risk Detection Edge Component Level Diagram**
 
 ![Risk Detection Edge Component Level Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-edge-component-level-diagram.png)
 
@@ -5818,146 +4712,20 @@ La implementación Edge debe utilizar la tecnología establecida por el enunciad
 #### 4.2.2.6. Bounded Context Software Architecture Code Level Diagrams
 
 <p align="justify">
-Los Code Level Diagrams proporcionan una representación más detallada de la estructura orientada a la implementación del Bounded Context Risk Detection.
-</p>
-
-<p align="justify">
-Para Risk Detection, el Code Level se representa mediante:
-</p>
-
-- Domain Layer Class Diagram, que describe el modelo de dominio orientado a objetos, incluidos Aggregate Roots, Entities, Value Objects, enumeraciones, Domain Services, interfaces de Repository, atributos, métodos, visibilidad, relaciones y multiplicidades.
-- Database Design Diagram, que describe las estructuras de persistencia relacional requeridas por las partes Cloud y Edge del Bounded Context.
-
-<p align="justify">
-Los diagramas deben mantener la consistencia con el diseño de cuatro capas descrito anteriormente.
+Los diagramas de código describen el modelo de dominio de Risk Detection en Cloud y su representación en MySQL.
 </p>
 
 ##### 4.2.2.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El Domain Layer Class Diagram representa la estructura orientada a la implementación del modelo de dominio de Risk Detection.
+El diagrama de clases representa los agregados DetectionRule y RiskDetection. Cada regla contiene una DetectionCondition y utiliza EDetectionRuleStatus. RiskDetection referencia la regla mediante RuleId, contiene una RiskLocation y conserva una o más entidades DetectionEvidence, cero o más SeverityChange y los eventos de dominio correspondientes.
 </p>
 
 <p align="justify">
-El diagrama debe incluir los siguientes elementos.
+RiskEvaluationService evalúa las reglas y las evidencias, mientras que RiskCodes normaliza los códigos y establece el orden de severidad. Los repositorios IDetectionRuleRepository e IRiskDetectionRepository definen las operaciones de recuperación de los agregados dentro de su ámbito organizacional. Los eventos RiskDetectedEvent y RiskSeverityEscalatedEvent implementan IRiskDetectionDomainEvent.
 </p>
 
-**Aggregate Roots**
-
-- `DetectionRule`
-- `RiskDetection`
-
-**Entity**
-
-- `SeverityChange`
-
-**Value Objects**
-
-- `DetectionCondition`
-- `DetectionEvidence`
-- `RiskLocation`
-- `RiskType`
-- `SeverityLevel`
-
-**Enumeraciones**
-
-- `DetectionRuleStatus`
-- `ComparisonOperator`
-- `LocationResolutionStatus`
-
-**Repository Interfaces**
-
-- `DetectionRuleRepository`
-- `RiskDetectionRepository`
-
-**Domain Service**
-
-- `RiskEvaluationService`
-
-**Domain Event**
-
-- `RiskDetectedEvent`
-
-<p align="justify">
-Las principales relaciones que deben representarse son:
-</p>
-
-- `DetectionRule` compone exactamente un `DetectionCondition`.
-- `DetectionRule` compone exactamente un `RiskType`.
-- `DetectionRule` compone exactamente un `SeverityLevel`.
-- `DetectionRule` utiliza exactamente un `DetectionRuleStatus`.
-- `DetectionCondition` utiliza exactamente un `ComparisonOperator`.
-- `RiskDetection` compone exactamente un `RiskType`.
-- `RiskDetection` compone exactamente un `SeverityLevel` actual.
-- `RiskDetection` compone exactamente un `RiskLocation`.
-- `RiskDetection` posee uno o más valores `DetectionEvidence`.
-- `RiskDetection` posee cero o más entidades `SeverityChange`.
-- `RiskLocation` utiliza exactamente un `LocationResolutionStatus`.
-- `SeverityChange` referencia un `SeverityLevel` anterior y uno nuevo.
-- `RiskDetection` referencia su `DetectionRule` de origen mediante `ruleId`.
-- `DetectionRuleRepository` persiste y recupera `DetectionRule`.
-- `RiskDetectionRepository` persiste y recupera `RiskDetection`.
-- `RiskEvaluationService` evalúa `DetectionRule` y `DetectionEvidence`.
-- `RiskDetectedEvent` se produce a partir de una evaluación satisfactoria de Risk Detection.
-
-<p align="justify">
-El diagrama debe mostrar las convenciones de visibilidad UML:
-</p>
-
-- `+` para miembros públicos;
-- `-` para miembros privados;
-- `#` para miembros protegidos cuando corresponda.
-
-<p align="justify">
-Una referencia conceptual de multiplicidad es:
-</p>
-
-```text
-DetectionRule "1" *-- "1" DetectionCondition
-DetectionRule "1" *-- "1" RiskType
-DetectionRule "1" *-- "1" SeverityLevel
-DetectionRule "1" --> "1" DetectionRuleStatus
-
-DetectionCondition "1" --> "1" ComparisonOperator
-
-RiskDetection "1" *-- "1" RiskType
-RiskDetection "1" *-- "1" SeverityLevel
-RiskDetection "1" *-- "1" RiskLocation
-RiskDetection "1" *-- "1..*" DetectionEvidence
-RiskDetection "1" *-- "0..*" SeverityChange
-
-RiskLocation "1" --> "1" LocationResolutionStatus
-
-SeverityChange --> SeverityLevel : previous/new
-
-RiskDetection ..> DetectionRule : references by ruleId
-
-DetectionRuleRepository ..> DetectionRule : persists
-RiskDetectionRepository ..> RiskDetection : persists
-
-RiskEvaluationService ..> DetectionRule : evaluates
-RiskEvaluationService ..> DetectionEvidence : evaluates
-```
-
-<p align="justify">
-Los siguientes conceptos no deben aparecer como clases de dominio propias dentro de Risk Detection:
-</p>
-
-- Measurement
-- Device
-- Building
-- Zone
-- Alert
-- Incident
-- Actuator
-
-<p align="justify">
-Sus identificadores pueden aparecer como referencias externas cuando el proceso de detección los requiera.
-</p>
-
-**DIAGRAMA — Risk Detection Domain Layer Class Diagram**
-
- ![Risk Detection Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-domain-layer-class-diagram.png)
+![Risk Detection Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-domain-layer-class-diagram.png)
 
 <p align="center">
   <strong>Figura 67. Risk Detection Domain Layer Class Diagram.</strong>
@@ -5966,196 +4734,79 @@ Sus identificadores pueden aparecer como referencias externas cuando el proceso 
 ##### 4.2.2.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-El Database Design de Risk Detection representa la persistencia requerida por el Bounded Context en los entornos de ejecución Cloud y Edge.
+El diseño relacional de Risk Detection comprende cuatro tablas en MySQL. La condición y la ubicación se almacenan como columnas embebidas en sus respectivos agregados.
 </p>
 
-<p align="justify">
-La persistencia Cloud almacena las definiciones autoritativas de reglas de detección y el historial de detección persistido.
-</p>
+###### `detection_rules`
 
-<p align="justify">
-La persistencia Edge almacena las réplicas locales de reglas de detección requeridas para la evaluación autónoma.
-</p>
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NULL |
+| risk_type_code | VARCHAR(50) | NOT NULL |
+| severity_code | VARCHAR(20) | NOT NULL |
+| variable_type | VARCHAR(50) | NOT NULL |
+| operator | VARCHAR(30) | NOT NULL |
+| threshold | DECIMAL(18,4) | NOT NULL |
+| status | VARCHAR(16) | NOT NULL |
+| configured_at | DATETIME(6) | NOT NULL |
 
-<p align="justify">
-El modelo de persistencia evita deliberadamente crear dependencias de claves foráneas hacia tablas pertenecientes a otros Bounded Contexts.
-</p>
-
-###### Persistencia Cloud
-
-###### `risk_detection_rules`
-
-<p align="justify">
-Almacena la configuración autoritativa de reglas de detección.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `rule_id` | UUID | PRIMARY KEY | Identificador único de la regla de detección. |
-| `risk_type_code` | VARCHAR(100) | NOT NULL | Tipo de riesgo producido cuando se satisface la condición. |
-| `severity_code` | VARCHAR(50) | NOT NULL | Severidad asociada con la regla. |
-| `variable_type` | VARCHAR(100) | NOT NULL | Variable monitoreada evaluada por la regla. |
-| `comparison_operator` | VARCHAR(40) | NOT NULL | Operador de comparación aplicado al valor monitoreado. |
-| `threshold` | DECIMAL(12,4) | NOT NULL | Umbral cuantitativo utilizado por la condición. |
-| `status` | VARCHAR(20) | NOT NULL | Estado actual de la regla (ACTIVE o INACTIVE). |
-
-<p align="justify">
-DetectionCondition, RiskType y SeverityLevel son Value Objects y, por lo tanto, sus valores persistentes se integran en el registro de la regla de detección en lugar de modelarse como tablas de agregados independientes.
-</p>
+La tabla posee un índice compuesto por organization_id y zone_id. Los estados almacenados son Active e Inactive, y las severidades son Info, Warning y Critical.
 
 ###### `risk_detections`
 
-<p align="justify">
-Almacena las detecciones de riesgo persistidas recibidas desde el flujo distribuido de Edge.
-</p>
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| rule_id | CHAR(36) | NOT NULL |
+| risk_type_code | VARCHAR(50) | NOT NULL |
+| current_severity_code | VARCHAR(20) | NOT NULL |
+| building_id | CHAR(36) | NULL |
+| zone_id | CHAR(36) | NULL |
+| location_resolution_status | VARCHAR(16) | NOT NULL |
+| detected_at | DATETIME(6) | NOT NULL |
+| last_evidence_at | DATETIME(6) | NOT NULL |
 
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `risk_detection_id` | UUID | PRIMARY KEY | Identificador único del riesgo detectado. |
-| `rule_id` | UUID | NOT NULL, FOREIGN KEY | Referencia `risk_detection_rules.rule_id`. |
-| `risk_type_code` | VARCHAR(100) | NOT NULL | Tipo de riesgo identificado en el momento de la detección. |
-| `current_severity_code` | VARCHAR(50) | NOT NULL | Severidad actual de la detección. |
-| `building_id` | UUID | NULL | Referencia externa a Building cuando puede resolverse la ubicación. |
-| `zone_id` | UUID | NULL | Referencia externa a Zone cuando puede resolverse la ubicación. |
-| `location_status` | VARCHAR(20) | NOT NULL | Indica si se resolvió la ubicación de la detección. |
-| `detected_at` | TIMESTAMP | NOT NULL | Momento original de detección. |
+La tabla posee un índice compuesto por organization_id y risk_type_code. RuleId establece una referencia lógica a detection_rules, sin una clave foránea explícita. Los estados de resolución de ubicación son Resolved y Unresolved. Los eventos de dominio no se almacenan en esta tabla.
 
-<p align="justify">
-building_id y zone_id se mantienen intencionalmente sin claves foráneas hacia tablas pertenecientes a otros Bounded Contexts.
-</p>
+###### `detection_evidences`
 
-###### `risk_detection_evidence`
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| risk_detection_id | CHAR(36) | FOREIGN KEY, NOT NULL |
+| measurement_id | CHAR(36) | NOT NULL |
+| device_id | CHAR(36) | NOT NULL |
+| variable_type | VARCHAR(50) | NOT NULL |
+| value | DECIMAL(18,4) | NOT NULL |
+| measured_at | DATETIME(6) | NOT NULL |
 
-<p align="justify">
-Almacena la evidencia monitoreada asociada con cada detección de riesgo persistida.
-</p>
+Cada evidencia posee su propia clave primaria. La relación con risk_detections utiliza risk_detection_id y eliminación en cascada. MeasurementId y DeviceId son referencias externas.
 
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `risk_detection_id` | UUID | PRIMARY KEY, FOREIGN KEY | Referencia `risk_detections.risk_detection_id`. |
-| `measurement_id` | UUID | PRIMARY KEY | Identificador externo de la medición monitoreada. |
-| `device_id` | UUID | NOT NULL | Identificador externo del dispositivo de origen. |
-| `variable_type` | VARCHAR(100) | NOT NULL | Variable monitoreada representada por la evidencia. |
-| `measured_value` | DECIMAL(12,4) | NOT NULL | Valor utilizado durante la evaluación. |
-| `measured_at` | TIMESTAMP | NOT NULL | Momento original de medición. |
+###### `severity_changes`
 
-<p align="justify">
-La clave primaria compuesta:
-</p>
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| risk_detection_id | CHAR(36) | FOREIGN KEY, NOT NULL |
+| previous_severity_code | VARCHAR(20) | NOT NULL |
+| new_severity_code | VARCHAR(20) | NOT NULL |
+| changed_at | DATETIME(6) | NOT NULL |
 
-`(risk_detection_id, measurement_id)`
-
-<p align="justify">
-impide que la misma evidencia monitoreada se asocie más de una vez con la misma detección de riesgo.
-</p>
+La tabla conserva las transiciones de severidad y se relaciona con risk_detections mediante risk_detection_id, con eliminación en cascada.
 
 <p align="justify">
-measurement_id y device_id son referencias externas y, por lo tanto, no crean relaciones directas de propiedad en la base de datos con la persistencia de Monitoring o Device.
+Una regla puede estar referenciada por varias detecciones; cada detección conserva una o más evidencias y puede registrar múltiples cambios de severidad. Esta estructura permite consultar el contexto y la evolución de los riesgos registrados.
 </p>
-
-###### `risk_severity_changes`
-
-<p align="justify">
-Almacena las transiciones de severidad asociadas con las detecciones de riesgo persistidas.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `severity_change_id` | UUID | PRIMARY KEY | Identificador único de la entidad de cambio de severidad. |
-| `risk_detection_id` | UUID | NOT NULL, FOREIGN KEY | Referencia `risk_detections.risk_detection_id`. |
-| `previous_severity_code` | VARCHAR(50) | NOT NULL | Severidad anterior al cambio. |
-| `new_severity_code` | VARCHAR(50) | NOT NULL | Severidad posterior al cambio. |
-| `changed_at` | TIMESTAMP | NOT NULL | Momento en el que ocurrió el cambio de severidad. |
-
-<p align="justify">
-Esta tabla preserva la trazabilidad requerida cuando cambia la severidad de un riesgo.
-</p>
-
-###### Persistencia Edge
-
-###### `edge_detection_rules`
-
-<p align="justify">
-Almacena la representación de reglas de detección requerida para la evaluación local en la base de datos SQLite de Edge.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `rule_id` | UUID | PRIMARY KEY | Identificador de la regla de detección de Cloud representada localmente. |
-| `risk_type_code` | VARCHAR(100) | NOT NULL | Tipo de riesgo producido por la regla. |
-| `severity_code` | VARCHAR(50) | NOT NULL | Severidad asociada con la regla. |
-| `variable_type` | VARCHAR(100) | NOT NULL | Variable monitoreada evaluada localmente. |
-| `comparison_operator` | VARCHAR(40) | NOT NULL | Operador de comparación utilizado por la condición local. |
-| `threshold` | DECIMAL(12,4) | NOT NULL | Umbral cuantitativo utilizado para la evaluación. |
-| `status` | VARCHAR(20) | NOT NULL | Estado actual de la regla local. |
-
-<p align="justify">
-Esta tabla no es una fuente independiente de propiedad de las reglas. Es la representación local de Edge requerida para que las reglas críticas puedan seguir evaluándose sin conectividad permanente con Cloud.
-</p>
-
-<p align="justify">
-La implementación de persistencia Edge debe utilizar SQLite con Peewee ORM, de acuerdo con la tecnología de Edge Services requerida por el enunciado del proyecto.
-</p>
-
-<p align="justify">
-Conceptualmente, las relaciones internas de Cloud son:
-</p>
-
-```text
-risk_detection_rules
-        |
-        | 1
-        |
-        | 0..*
-        v
-risk_detections
-        |
-        +------------------------+
-        |                        |
-        | 1                      | 1
-        |                        |
-        | 1..*                   | 0..*
-        v                        v
-risk_detection_evidence    risk_severity_changes
-```
-
-<p align="justify">
-El Database Design Diagram final debe distinguir claramente:
-</p>
-
-- Persistencia Cloud
-  - `risk_detection_rules`
-  - `risk_detections`
-  - `risk_detection_evidence`
-  - `risk_severity_changes`
-
-- Edge SQLite
-  - `edge_detection_rules`
-
-<p align="justify">
-El diagrama debe identificar:
-</p>
-
-- todas las tablas;
-- todas las columnas;
-- las claves primarias;
-- las claves foráneas;
-- las claves compuestas;
-- las referencias externas que admiten valores nulos;
-- las cardinalidades;
-- los límites de persistencia de Cloud y Edge.
-
-<p align="justify">
-No debe introducirse ninguna tabla de base de datos para Alert, Incident, Device, Measurement, Building, Zone, Actuator o eventos pendientes de Connectivity dentro de los límites de persistencia de Risk Detection.
-</p>
-
-**DIAGRAMA — Risk Detection Database Design Diagram**
 
 ![Risk Detection Database Design Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-database-design-diagram.png)
 
 <p align="center">
   <strong>Figura 68. Risk Detection Database Design Diagram.</strong>
 </p>
+
 
 ### 4.2.3. Bounded Context: Alert & Response Management
 
