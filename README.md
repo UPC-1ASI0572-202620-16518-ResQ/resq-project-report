@@ -10269,7 +10269,9 @@ La evaluación funcional permitió comprobar la gestión de infraestructura, la 
 El recorrido de ejecución de la aplicación web abarca el acceso al sistema, la consulta del dashboard, la gestión de edificaciones, espacios y dispositivos, el monitoreo ambiental y la consulta de alertas, incidentes e indicadores analíticos. La demostración se orienta a las funcionalidades disponibles para el usuario y a la interacción de la interfaz con los servicios del Backend.
 </p>
 
-**Video de ejecución web**
+<p align="justify">
+Los resultados del recorrido web se documentan en la tabla de pruebas de esta sección. La demostración publicada en la sección 6.4 ilustra el flujo de monitoreo y alertas del producto.
+</p>
 
 ##### Video de integración IoT
 
@@ -10277,7 +10279,9 @@ El recorrido de ejecución de la aplicación web abarca el acceso al sistema, la
 El recorrido de integración IoT abarca el prototipo físico basado en ESP32, la adquisición de mediciones mediante los sensores MQ-2, DHT22 y PIR, la visualización en la pantalla OLED y la señalización local mediante LEDs y buzzer. La ruta de telemetría comprende la publicación en ThingSpeak, la consulta de los servicios REST del Backend y la presentación de los datos en la aplicación web. Los valores de gas se expresan en unidades ADC y los escenarios DEMO se distinguen de las lecturas reales del dispositivo.
 </p>
 
-**Video de integración IoT**
+<p align="justify">
+Las evidencias del dispositivo físico, el montaje y la señalización local se documentan en la sección 5.6. La configuración utilizada para publicar y consultar telemetría se describe en las secciones 6.1.4 y 6.2.3.7.
+</p>
 
 #### 6.2.3.7. Services Documentation Evidence for Sprint Review
 
@@ -10466,7 +10470,7 @@ Durante el Sprint 3 se documentó la disponibilidad de los tres productos digita
 La Landing Page presenta la propuesta de valor de ResQ, sus beneficios y el acceso a la aplicación. La Figura 324 muestra la página publicada bajo el dominio de GitHub Pages utilizado en esta entrega.
 </p>
 
-**Enlace:** https://educmz.github.io/resq-landing-page/
+**Enlace vigente:** [Landing Page de ResQ](https://upc-1asi0572-202620-16518-resq.github.io/resq-landing-page/)
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/landing-page-deployment.png" alt="Landing Page de ResQ en GitHub Pages" width="85%">
@@ -11441,6 +11445,10 @@ A lo largo del video se recorre el Landing Page y la Frontend Web Application en
 
 ![AboutTheProduct-ResQ](assets/images/chapter-06-product-implementation-validation-deployment/AboutTheProduct_ResQ.png)
 
+<p align="justify">
+El video está disponible en YouTube. El <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/pull/1">PR #1 del sitio</a> incorporó su referencia en el código fuente. El sitio de GitHub Pages consultado al cierre reproducía un archivo local y no utilizaba la referencia de YouTube incorporada por ese PR. Los enlaces de esta sección permiten consultar el video directamente.
+</p>
+
 <p align="center">
   <strong>Figura 327. Video About-the-Product de ResQ.</strong>
 </p>
@@ -11666,7 +11674,7 @@ Los resultados obtenidos establecen una base tecnológica para continuar mejoran
 Finalmente, el proyecto permitió consolidar los conocimientos técnicos y las habilidades de trabajo colaborativo del equipo, estableciendo las bases para la mejora continua y futura evolución de ResQ.
 
 <p align="justify">
-El cierre del proyecto comprendió la sustentación y la consolidación de sus evidencias académicas.
+El equipo completó la sustentación del proyecto. Las evidencias técnicas, de validación y de colaboración fundamentan los resultados presentados en la sesión.
 </p>
 
 # Conclusiones y recomendaciones
@@ -11866,22 +11874,16 @@ Enlace: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe
 ## Video About-the-Team — TB2
 
 <p align="justify">
-La retrospectiva de SecurityBear recorre la evolución de ResQ desde el descubrimiento de necesidades y el diseño de la solución hasta la implementación y revisión del prototipo. El Sprint 1 consolidó la propuesta digital, las vistas iniciales y los primeros servicios. En el Sprint 2, el equipo relacionó el procesamiento local del ESP32 con la consulta en la aplicación y documentó los flujos de alertas, incidentes y monitoreo. En el Sprint 3, la organización del trabajo se orientó a verificar condiciones de uso, integración de telemetría y comunicación del producto.
+El guion preparado para la retrospectiva de SecurityBear recorre la evolución de ResQ desde el descubrimiento de necesidades y el diseño de la solución hasta la implementación y revisión del prototipo. El Sprint 1 consolidó la propuesta digital, las vistas iniciales y los primeros servicios. En el Sprint 2, el equipo relacionó el procesamiento local del ESP32 con la consulta en la aplicación y documentó los flujos de alertas, incidentes y monitoreo. En el Sprint 3, la organización del trabajo se orientó a verificar condiciones de uso, integración de telemetría y comunicación del producto.
 </p>
 
 <p align="justify">
-La distribución de responsabilidades muestra cómo los integrantes se complementan en interfaz, servicios, firmware y validación. Los artefactos de Scrum y las revisiones técnicas permiten explicar las decisiones sobre la integración, la accesibilidad y la representación de los datos. Esta retrospectiva se vincula con Student Outcome 5 mediante los aportes individuales y la coordinación que sustenta el objetivo común de TB2.
+La distribución de responsabilidades muestra cómo los integrantes se complementan en interfaz, servicios, firmware y validación. Los artefactos de Scrum y las revisiones técnicas permiten explicar las decisiones sobre la integración, la accesibilidad y la representación de los datos. El guion vincula esta retrospectiva con Student Outcome 5 mediante los aportes individuales y la coordinación que sustenta el objetivo común de TB2.
 </p>
 
-<!--
-<p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/team-sprint3/about-the-team-tb2.png" alt="Cuadro representativo del video About-the-Team de TB2" width="80%">
+<p align="justify">
+El material de preparación comprendió la retrospectiva grupal, la voz en off y los testimonios previstos de los cinco integrantes. La referencia audiovisual disponible en esta sección corresponde a AV2.
 </p>
-
-<p align="center">
-  <strong>Figura 336. Video About-the-Team del equipo SecurityBear para TB2 – Release Review.</strong>
-</p>
--->
 
 # Bibliografía
 
@@ -11968,4 +11970,10 @@ En este apartado se presenta el video de exposición correspondiente a la entreg
 
 <p align="justify">
 <strong>Duración:</strong> 29:50
+</p>
+
+### Anexo A — TB2 — Release Review
+
+<p align="justify">
+La sustentación final de SecurityBear presentó la evolución del producto ResQ, el diseño y montaje del prototipo ESP32, la integración con ThingSpeak y los servicios web, las pruebas del Sprint 3 y los resultados de colaboración vinculados con ABET 5. La presentación elaborada para la sustentación se titula <em>ResQ_SustentacionFinal_v2</em>.
 </p>
