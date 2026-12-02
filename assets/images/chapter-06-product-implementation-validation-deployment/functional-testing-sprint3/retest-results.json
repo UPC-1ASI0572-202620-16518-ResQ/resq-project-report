@@ -1,0 +1,468 @@
+{
+  "startedAt": "2026-12-01T16:55:40.050Z",
+  "checks": [
+    {
+      "id": "PF-08",
+      "environment": "local",
+      "backendSeverity": "Critical",
+      "display": "Alert severity:Critical",
+      "status": "aprobado",
+      "evidence": "pf-08-alerts.png",
+      "at": "2026-12-01T16:56:29.447Z"
+    },
+    {
+      "id": "PF-02",
+      "environment": "local",
+      "http": 401,
+      "message": "Invalid username or password",
+      "status": "aprobado",
+      "evidence": "pf-02-login-validation.png",
+      "at": "2026-12-01T16:56:54.395Z"
+    },
+    {
+      "id": "PF-01-regression",
+      "environment": "local",
+      "status": "aprobado",
+      "actual": "Valid login after rejected attempt opened dashboard without stale error",
+      "at": "2026-12-01T16:56:54.736Z"
+    },
+    {
+      "id": "PF-08-Warning",
+      "environment": "local",
+      "status": "aprobado",
+      "backendSeverity": "Warning",
+      "displayed": "Warning",
+      "at": "2026-12-01T16:57:18.650Z"
+    },
+    {
+      "id": "PF-08-Info",
+      "environment": "local",
+      "status": "aprobado",
+      "backendSeverity": "Info",
+      "displayed": "Info",
+      "at": "2026-12-01T16:57:19.091Z"
+    },
+    {
+      "id": "PF-08-es",
+      "environment": "local",
+      "status": "aprobado",
+      "actual": "Severidad de la alerta: Crítico",
+      "at": "2026-12-01T16:57:23.169Z"
+    },
+    {
+      "id": "PF-02-es",
+      "environment": "local",
+      "status": "aprobado",
+      "actual": "Usuario o contraseña incorrectos",
+      "at": "2026-12-01T16:57:24.947Z"
+    },
+    {
+      "id": "PF-01-es-regression",
+      "environment": "local",
+      "status": "aprobado",
+      "actual": "Autenticación válida posterior al error en español; acceso a dashboard",
+      "at": "2026-12-01T16:59:02.201Z"
+    }
+  ],
+  "responses": [
+    {
+      "at": "2026-12-01T16:55:46.059Z",
+      "method": "GET",
+      "path": "/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f",
+      "status": 404,
+      "body": {
+        "message": "Alert not found."
+      }
+    },
+    {
+      "at": "2026-12-01T16:56:00.115Z",
+      "method": "GET",
+      "path": "/api/v1/buildings?page=0&size=100",
+      "status": 200,
+      "body": {
+        "items": [],
+        "page": 0,
+        "size": 100,
+        "totalElements": 0,
+        "totalPages": 0
+      }
+    },
+    {
+      "at": "2026-12-01T16:56:00.129Z",
+      "method": "GET",
+      "path": "/api/v1/alerts",
+      "status": 200,
+      "body": []
+    },
+    {
+      "at": "2026-12-01T16:56:26.292Z",
+      "method": "POST",
+      "path": "/api/v1/buildings",
+      "status": 201,
+      "body": {
+        "id": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+        "organizationId": "6085a873-43b6-4ec0-9291-98d7806c184c",
+        "buildingCode": "PF_FIXES_20261201",
+        "name": "Regresión PF-02 y PF-08",
+        "description": "Datos sintéticos locales de validación posterior",
+        "address": {
+          "streetAddress": "Laboratorio de pruebas",
+          "district": "Surco",
+          "city": "Lima",
+          "countryCode": "PE"
+        },
+        "administrativeStatus": "active",
+        "floors": [
+          {
+            "id": "ff215795-abd4-4e5a-8a2f-90d847c3fbdd",
+            "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+            "label": "Floor 1",
+            "level": 1,
+            "createdAt": "2026-12-01T16:56:26.132528+00:00",
+            "updatedAt": "2026-12-01T16:56:26.132528+00:00"
+          }
+        ],
+        "zones": [],
+        "createdAt": "2026-12-01T16:56:26.130964+00:00",
+        "updatedAt": "2026-12-01T16:56:26.132847+00:00",
+        "version": 2
+      }
+    },
+    {
+      "at": "2026-12-01T16:56:26.437Z",
+      "method": "POST",
+      "path": "/api/v1/buildings/dfb4eea2-9a05-48fe-9d92-192c50b1e4ef/zones",
+      "status": 201,
+      "body": {
+        "id": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+        "organizationId": "6085a873-43b6-4ec0-9291-98d7806c184c",
+        "buildingCode": "PF_FIXES_20261201",
+        "name": "Regresión PF-02 y PF-08",
+        "description": "Datos sintéticos locales de validación posterior",
+        "address": {
+          "streetAddress": "Laboratorio de pruebas",
+          "district": "Surco",
+          "city": "Lima",
+          "countryCode": "PE"
+        },
+        "administrativeStatus": "active",
+        "floors": [
+          {
+            "id": "ff215795-abd4-4e5a-8a2f-90d847c3fbdd",
+            "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+            "label": "Floor 1",
+            "level": 1,
+            "createdAt": "2026-12-01T16:56:26+00:00",
+            "updatedAt": "2026-12-01T16:56:26+00:00"
+          }
+        ],
+        "zones": [
+          {
+            "id": "add13669-283c-405c-a07a-af79490bf078",
+            "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+            "zoneCode": "PF_FIX_ZONE",
+            "name": "Zona de regresión local",
+            "description": null,
+            "floorLabel": "Floor 1",
+            "administrativeStatus": "active",
+            "availableForAssignment": true,
+            "createdAt": "2026-12-01T16:56:26.3774404+00:00",
+            "updatedAt": "2026-12-01T16:56:26.3774404+00:00"
+          }
+        ],
+        "createdAt": "2026-12-01T16:56:26+00:00",
+        "updatedAt": "2026-12-01T16:56:26.377824+00:00",
+        "version": 3
+      }
+    },
+    {
+      "at": "2026-12-01T16:56:26.577Z",
+      "method": "POST",
+      "path": "/api/v1/devices",
+      "status": 201,
+      "body": {
+        "id": "2105a37c-8d0f-450c-a80d-91d573f9f262",
+        "organizationId": "6085a873-43b6-4ec0-9291-98d7806c184c",
+        "deviceCode": "PF_FIX_MULTI",
+        "name": "Multisensor — Regresión local",
+        "description": "Software fixture; sin dispositivo físico",
+        "specifications": {
+          "manufacturer": "Prueba local",
+          "model": "Software fixture",
+          "serialNumber": null
+        },
+        "assignment": {
+          "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+          "zoneId": "add13669-283c-405c-a07a-af79490bf078"
+        },
+        "externalReference": null,
+        "administrativeStatus": "inactive",
+        "capabilities": [
+          {
+            "id": "b219e680-0494-4740-b90f-81729c589b10",
+            "code": "TEMPERATURE_C",
+            "kind": "measurement",
+            "unit": "C"
+          }
+        ],
+        "createdAt": "2026-12-01T16:56:26.4864154+00:00",
+        "updatedAt": "2026-12-01T16:56:26.4864154+00:00",
+        "version": 1
+      }
+    },
+    {
+      "at": "2026-12-01T16:56:26.649Z",
+      "method": "PUT",
+      "path": "/api/v1/devices/2105a37c-8d0f-450c-a80d-91d573f9f262/administrative-status",
+      "status": 200,
+      "body": {
+        "id": "2105a37c-8d0f-450c-a80d-91d573f9f262",
+        "organizationId": "6085a873-43b6-4ec0-9291-98d7806c184c",
+        "deviceCode": "PF_FIX_MULTI",
+        "name": "Multisensor — Regresión local",
+        "description": "Software fixture; sin dispositivo físico",
+        "specifications": {
+          "manufacturer": "Prueba local",
+          "model": "Software fixture",
+          "serialNumber": null
+        },
+        "assignment": {
+          "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+          "zoneId": "add13669-283c-405c-a07a-af79490bf078"
+        },
+        "externalReference": null,
+        "administrativeStatus": "active",
+        "capabilities": [
+          {
+            "id": "b219e680-0494-4740-b90f-81729c589b10",
+            "code": "TEMPERATURE_C",
+            "kind": "measurement",
+            "unit": "C"
+          }
+        ],
+        "createdAt": "2026-12-01T16:56:26+00:00",
+        "updatedAt": "2026-12-01T16:56:26.6346032+00:00",
+        "version": 2
+      }
+    },
+    {
+      "at": "2026-12-01T16:56:26.795Z",
+      "method": "PUT",
+      "path": "/api/v1/monitoring/zones/add13669-283c-405c-a07a-af79490bf078/profile",
+      "status": 200,
+      "body": {
+        "zoneId": "add13669-283c-405c-a07a-af79490bf078",
+        "source": "ZONE_OVERRIDE",
+        "rules": [
+          {
+            "ruleId": "55e8ed59-48ef-4b7b-8919-d5cc947236f9",
+            "zoneId": "add13669-283c-405c-a07a-af79490bf078",
+            "riskTypeCode": "FIRE",
+            "severityCode": "Critical",
+            "condition": {
+              "variableType": "TEMPERATURE_C",
+              "operator": "GREATER_THAN_OR_EQUAL",
+              "threshold": 50
+            },
+            "status": "ACTIVE"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-01T16:56:26.890Z",
+      "method": "POST",
+      "path": "/api/v1/connectivity/heartbeats",
+      "status": 200,
+      "body": {
+        "sensorId": "2105a37c-8d0f-450c-a80d-91d573f9f262",
+        "status": "ONLINE",
+        "lastHeartbeatTime": "2026-12-01T16:56:26.8174303+00:00",
+        "signalStrength": -55
+      }
+    },
+    {
+      "at": "2026-12-01T16:56:27.492Z",
+      "method": "POST",
+      "path": "/api/v1/monitoring/measurements",
+      "status": 201,
+      "body": {
+        "measurementId": "eba1c33b-3e53-495d-ab2e-77f5f2b8d5a6",
+        "deviceId": "2105a37c-8d0f-450c-a80d-91d573f9f262",
+        "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+        "zoneId": "add13669-283c-405c-a07a-af79490bf078",
+        "variableType": "TEMPERATURE_C",
+        "measurementValue": {
+          "value": 55,
+          "unit": "C"
+        },
+        "measuredAt": "2026-12-01T16:56:26.89+00:00",
+        "recordedAt": "2026-12-01T16:56:26.9208978+00:00",
+        "riskDetectionIds": [
+          "2fe05466-cf3f-438a-8152-af1892350fc5"
+        ],
+        "generatedAlertIds": [
+          "64ca0bbc-0531-4204-b0e7-49c7082a5fc8"
+        ],
+        "generatedIncidentIds": [
+          "d3b04aa6-af28-46d9-b9b8-a472ffe3fa93"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-01T16:56:27.577Z",
+      "method": "GET",
+      "path": "/api/v1/alerts/64ca0bbc-0531-4204-b0e7-49c7082a5fc8",
+      "status": 200,
+      "body": {
+        "alertId": "64ca0bbc-0531-4204-b0e7-49c7082a5fc8",
+        "organizationId": "6085a873-43b6-4ec0-9291-98d7806c184c",
+        "context": {
+          "riskDetectionId": "2fe05466-cf3f-438a-8152-af1892350fc5",
+          "riskTypeCode": "FIRE",
+          "severityCode": "Critical",
+          "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+          "zoneId": "add13669-283c-405c-a07a-af79490bf078",
+          "detectedAt": "2026-12-01T16:56:26+00:00"
+        },
+        "generatedAt": "2026-12-01T16:56:27+00:00",
+        "deliveries": [],
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "at": "2026-12-01T16:57:18.276Z",
+      "method": "POST",
+      "path": "/api/v1/alerts",
+      "status": 201,
+      "body": {
+        "alertId": "ccdfaf3a-8cf6-445e-af1f-f8c3ec51d5be",
+        "organizationId": "6085a873-43b6-4ec0-9291-98d7806c184c",
+        "context": {
+          "riskDetectionId": "7d6a80c6-51c7-4f4d-a22d-0885cdbcea91",
+          "riskTypeCode": "FUNCTIONAL_REGRESSION",
+          "severityCode": "Warning",
+          "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+          "zoneId": "add13669-283c-405c-a07a-af79490bf078",
+          "detectedAt": "2026-12-01T16:57:18.224+00:00"
+        },
+        "generatedAt": "2026-12-01T16:57:18.2623007+00:00",
+        "deliveries": [],
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "at": "2026-12-01T16:57:18.291Z",
+      "method": "GET",
+      "path": "/api/v1/alerts/ccdfaf3a-8cf6-445e-af1f-f8c3ec51d5be",
+      "status": 200,
+      "body": {
+        "alertId": "ccdfaf3a-8cf6-445e-af1f-f8c3ec51d5be",
+        "organizationId": "6085a873-43b6-4ec0-9291-98d7806c184c",
+        "context": {
+          "riskDetectionId": "7d6a80c6-51c7-4f4d-a22d-0885cdbcea91",
+          "riskTypeCode": "FUNCTIONAL_REGRESSION",
+          "severityCode": "Warning",
+          "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+          "zoneId": "add13669-283c-405c-a07a-af79490bf078",
+          "detectedAt": "2026-12-01T16:57:18+00:00"
+        },
+        "generatedAt": "2026-12-01T16:57:18+00:00",
+        "deliveries": [],
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "at": "2026-12-01T16:57:18.679Z",
+      "method": "POST",
+      "path": "/api/v1/alerts",
+      "status": 201,
+      "body": {
+        "alertId": "7ffb92f7-bcca-44a1-a9be-8aabce7f4a26",
+        "organizationId": "6085a873-43b6-4ec0-9291-98d7806c184c",
+        "context": {
+          "riskDetectionId": "32113f9c-9e71-49c1-add4-f85827e86452",
+          "riskTypeCode": "FUNCTIONAL_REGRESSION",
+          "severityCode": "Info",
+          "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+          "zoneId": "add13669-283c-405c-a07a-af79490bf078",
+          "detectedAt": "2026-12-01T16:57:18.65+00:00"
+        },
+        "generatedAt": "2026-12-01T16:57:18.6634367+00:00",
+        "deliveries": [],
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "at": "2026-12-01T16:57:18.695Z",
+      "method": "GET",
+      "path": "/api/v1/alerts/7ffb92f7-bcca-44a1-a9be-8aabce7f4a26",
+      "status": 200,
+      "body": {
+        "alertId": "7ffb92f7-bcca-44a1-a9be-8aabce7f4a26",
+        "organizationId": "6085a873-43b6-4ec0-9291-98d7806c184c",
+        "context": {
+          "riskDetectionId": "32113f9c-9e71-49c1-add4-f85827e86452",
+          "riskTypeCode": "FUNCTIONAL_REGRESSION",
+          "severityCode": "Info",
+          "buildingId": "dfb4eea2-9a05-48fe-9d92-192c50b1e4ef",
+          "zoneId": "add13669-283c-405c-a07a-af79490bf078",
+          "detectedAt": "2026-12-01T16:57:18+00:00"
+        },
+        "generatedAt": "2026-12-01T16:57:18+00:00",
+        "deliveries": [],
+        "status": "ACTIVE"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "pf-02-login-validation.png",
+      "url": "http://127.0.0.1:4200/login",
+      "at": "2026-12-01T16:56:54.395Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-08-alerts.png",
+      "url": "http://127.0.0.1:4200/alerts/64ca0bbc-0531-4204-b0e7-49c7082a5fc8",
+      "at": "2026-12-01T16:57:20.957Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-08-alerts-es.png",
+      "url": "http://127.0.0.1:4200/alerts/64ca0bbc-0531-4204-b0e7-49c7082a5fc8",
+      "at": "2026-12-01T16:57:23.169Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-02-login-validation-es.png",
+      "url": "http://127.0.0.1:4200/login",
+      "at": "2026-12-01T16:57:24.947Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  ],
+  "productionCheck": {
+    "at": "2026-12-01T17:00:16.826Z",
+    "status": 401,
+    "visibleErrors": [],
+    "updated": false,
+    "url": "https://resq-frontend.ffaaliceht2003.workers.dev/login"
+  },
+  "frontendCommit": "ebe89542ab5a9e5cb8a328f47b81d305e28042ed",
+  "backendCommit": "116fe8360d1316e7417ef3ff4f4c7061214d15f6",
+  "browserVersion": "153.0.8010.12",
+  "playwright": "1.63.0",
+  "finishedAt": "2026-12-01T17:00:16.826Z"
+}

@@ -1,0 +1,1148 @@
+{
+  "startedAt": "2026-12-01T16:19:51.836Z",
+  "screenshots": [
+    {
+      "name": "pf-01-login-success.png",
+      "url": "https://resq-frontend.ffaaliceht2003.workers.dev/dashboard",
+      "at": "2026-12-01T16:21:59.154Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-02-login-validation.png",
+      "url": "https://resq-frontend.ffaaliceht2003.workers.dev/login",
+      "at": "2026-12-01T16:23:44.890Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-06-dashboard.png",
+      "url": "https://resq-frontend.ffaaliceht2003.workers.dev/dashboard",
+      "at": "2026-12-01T16:23:46.287Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-10-analytics.png",
+      "url": "https://resq-frontend.ffaaliceht2003.workers.dev/analytics",
+      "at": "2026-12-01T16:25:42.518Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-03-buildings-management.png",
+      "url": "http://127.0.0.1:4200/buildings/b3842067-02dd-438d-a540-d768341adfff",
+      "at": "2026-12-01T16:26:20.879Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-04-spaces-management.png",
+      "url": "http://127.0.0.1:4200/spaces",
+      "at": "2026-12-01T16:26:59.798Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-05-devices-management.png",
+      "url": "http://127.0.0.1:4200/devices",
+      "at": "2026-12-01T16:28:05.223Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-07-monitoring.png",
+      "url": "http://127.0.0.1:4200/devices/f84508df-5b74-4c5c-9728-935dfadde624",
+      "at": "2026-12-01T16:28:40.623Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-08-alerts.png",
+      "url": "http://127.0.0.1:4200/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f",
+      "at": "2026-12-01T16:28:57.997Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-09-incidents-unsafe.png",
+      "url": "http://127.0.0.1:4200/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+      "at": "2026-12-01T16:29:15.177Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-09-incidents.png",
+      "url": "http://127.0.0.1:4200/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+      "at": "2026-12-01T16:31:02.482Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-11-data-persistence.png",
+      "url": "http://127.0.0.1:4200/buildings/b3842067-02dd-438d-a540-d768341adfff",
+      "at": "2026-12-01T16:31:04.864Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-12-api-validation.png",
+      "url": "http://127.0.0.1:5058/swagger/index.html",
+      "at": "2026-12-01T16:32:07.152Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "pf-15-incidents-responsive.png",
+      "url": "http://127.0.0.1:4200/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+      "at": "2026-12-01T16:32:44.964Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "pf-13-dashboard-responsive.png",
+      "url": "https://resq-frontend.ffaaliceht2003.workers.dev/dashboard",
+      "at": "2026-12-01T16:34:08.670Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "pf-14-devices-responsive.png",
+      "url": "http://127.0.0.1:4200/devices",
+      "at": "2026-12-01T16:34:10.466Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "pf-10-analytics-temperature.png",
+      "url": "https://resq-frontend.ffaaliceht2003.workers.dev/analytics",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "at": "2026-12-01T16:24:43.677Z",
+      "note": "Original deployed-analytics.png capture renamed without pixel changes; timestamp from file modification time."
+    }
+  ],
+  "cases": [
+    {
+      "id": "PF-01",
+      "environment": "deployed",
+      "status": "aprobado",
+      "expected": "Acceso autenticado a dashboard y perfil",
+      "actual": "POST sign-in 200, GET profiles/me 200 y ruta /dashboard",
+      "evidence": [
+        "pf-01-login-success.png"
+      ],
+      "completedAt": "2026-12-01T16:21:59.154Z",
+      "functionality": "Autenticación válida",
+      "preconditions": "Cuenta autorizada en producto desplegado",
+      "action": "Completar formulario e iniciar sesión"
+    },
+    {
+      "id": "PF-02",
+      "environment": "deployed",
+      "status": "fallido",
+      "expected": "Rechazo 401 con mensaje visible",
+      "actual": "HTTP 401; 0 mensajes .error; permanece /login",
+      "evidence": [
+        "pf-02-login-validation.png"
+      ],
+      "completedAt": "2026-12-01T16:23:44.890Z",
+      "functionality": "Autenticación inválida",
+      "preconditions": "Contexto independiente sin sesión",
+      "action": "Enviar credenciales incorrectas y observar respuesta y formulario"
+    },
+    {
+      "id": "PF-03",
+      "environment": "local",
+      "status": "aprobado",
+      "expected": "Creación 201 y consulta del edificio con dos pisos",
+      "actual": "POST 201, edificio b3842067-02dd-438d-a540-d768341adfff",
+      "evidence": [
+        "pf-03-buildings-management.png"
+      ],
+      "completedAt": "2026-12-01T16:26:20.879Z",
+      "functionality": "Edificaciones",
+      "preconditions": "Cuenta local y base desechable",
+      "action": "Completar asistente y crear edificio de dos pisos; consultar detalle"
+    },
+    {
+      "id": "PF-04",
+      "environment": "local",
+      "status": "aprobado",
+      "expected": "Crear zona y visualizarla en Spaces",
+      "actual": "POST 201; zona PF_ZONE_01 visible en Spaces",
+      "evidence": [
+        "pf-04-spaces-management.png"
+      ],
+      "completedAt": "2026-12-01T16:26:59.798Z",
+      "functionality": "Espacios",
+      "preconditions": "Edificio local creado",
+      "action": "Registrar zona y navegar a Spaces"
+    },
+    {
+      "id": "PF-05",
+      "environment": "local",
+      "status": "aprobado",
+      "expected": "Registrar, consultar y asignar dispositivo a edificio/zona",
+      "actual": "POST 201; PF_MULTI_01 con seis capacidades y asignación",
+      "evidence": [
+        "pf-05-devices-management.png"
+      ],
+      "completedAt": "2026-12-01T16:28:05.223Z",
+      "functionality": "Dispositivos",
+      "preconditions": "Edificio y zona locales",
+      "action": "Registrar dispositivo con seis capacidades y seleccionar ubicación"
+    },
+    {
+      "id": "PF-06",
+      "environment": "deployed",
+      "status": "aprobado",
+      "expected": "Indicadores y mediciones reales con frescura",
+      "actual": "4edificios,2dispositivos,9alertas,2incidentes abiertos; valores Stale y APIs200",
+      "evidence": [
+        "pf-06-dashboard.png"
+      ],
+      "completedAt": "2026-12-01T16:23:46.287Z",
+      "functionality": "Dashboard",
+      "preconditions": "Sesión desplegada y catálogos existentes",
+      "action": "Esperar sincronización y contrastar indicadores con respuestas REST"
+    },
+    {
+      "id": "PF-07",
+      "environment": "local",
+      "status": "aprobado",
+      "expected": "Consultar cuatro variables desde API real",
+      "actual": "26.5°C,55%,600ADC y movimiento0 persistidos y visibles; datos sintéticos locales",
+      "evidence": [
+        "pf-07-monitoring.png"
+      ],
+      "completedAt": "2026-12-01T16:28:40.623Z",
+      "functionality": "Monitoreo",
+      "preconditions": "Dispositivo local ACTIVE, seis capacidades, heartbeat y muestras sintéticas",
+      "action": "Ingresar muestras por REST local y consultar detalle de dispositivo"
+    },
+    {
+      "id": "PF-08",
+      "environment": "local",
+      "status": "fallido",
+      "expected": "Consultar alerta correlacionada con medición y ubicación",
+      "actual": "Alerta FIRE crítica de55°C; detalle con evidencia y zona; texto secundario fijo lo denomina Warning Alert pese a severidad Critical",
+      "evidence": [
+        "pf-08-alerts.png"
+      ],
+      "completedAt": "2026-12-01T16:28:57.997Z",
+      "functionality": "Alertas",
+      "preconditions": "Regla FIRE CRITICAL TEMPERATURE_C >= 50 y muestra local 55 C",
+      "action": "Abrir alerta correlacionada y contrastar severidad, evidencia y ubicación"
+    },
+    {
+      "id": "PF-09",
+      "environment": "local",
+      "status": "aprobado",
+      "expected": "Asignar,acción,verificaciones negativa/positiva,resolver,cerrar y recargar",
+      "actual": "Closed persistido; una acción y dos verificaciones(false/true)",
+      "evidence": [
+        "pf-09-incidents-unsafe.png",
+        "pf-09-incidents.png"
+      ],
+      "completedAt": "2026-12-01T16:31:02.482Z",
+      "functionality": "Incidentes",
+      "preconditions": "Incidente local crítico correlacionado",
+      "action": "Asignar,registrar acción,verificar inseguro,ingresar25 C y heartbeat,verificar seguro,resolver,cerrar y recargar"
+    },
+    {
+      "id": "PF-10",
+      "environment": "deployed",
+      "status": "aprobado",
+      "expected": "Filtro cambia serie y unidad",
+      "actual": "HUMIDITY:33 lecturas, última77.2%, rango76.9–77.3%; temperatura anterior34 lecturas en°C",
+      "evidence": [
+        "pf-10-analytics-temperature.png",
+        "pf-10-analytics.png"
+      ],
+      "completedAt": "2026-12-01T16:25:42.518Z",
+      "functionality": "Analítica",
+      "preconditions": "Historial desplegado disponible",
+      "action": "Seleccionar Humidity después de Temperature y comparar tabla/gráfico/unidades"
+    },
+    {
+      "id": "PF-11",
+      "environment": "local",
+      "status": "aprobado",
+      "expected": "Conservar datos después de reload",
+      "actual": "Identificadores,2pisos,1zona,asignación y estadoClosed conservados",
+      "evidence": [
+        "pf-11-data-persistence.png",
+        "pf-09-incidents.png"
+      ],
+      "completedAt": "2026-12-01T16:31:04.864Z",
+      "functionality": "Persistencia",
+      "preconditions": "Recursos locales creados e incidente cerrado",
+      "action": "Recargar páginas y consultar de nuevo recursos REST"
+    },
+    {
+      "id": "PF-12",
+      "environment": "local+deployed",
+      "status": "aprobado",
+      "expected": "HTTP/data correctos y rechazo sin autenticación",
+      "actual": "GET dispositivo200 enSwagger,asignación/capacidades verificadas,historial8registros,GET sinJWT401 y tráfico real Render200",
+      "evidence": [
+        "pf-12-api-validation.png"
+      ],
+      "completedAt": "2026-12-01T16:32:07.152Z",
+      "functionality": "API REST",
+      "preconditions": "Recursos locales y sesión autorizada; solicitud adicional sin autenticación",
+      "action": "Ejecutar GET en Swagger,contrastar asignación/capacidades/historial y rechazo401"
+    },
+    {
+      "id": "PF-13",
+      "environment": "deployed",
+      "status": "aprobado",
+      "expected": "Dashboard móvil legible y sin desbordamiento de página",
+      "actual": "{\"width\":390,\"scroll\":390}",
+      "evidence": [
+        "pf-13-dashboard-responsive.png"
+      ],
+      "completedAt": "2026-12-01T16:34:08.670Z",
+      "functionality": "Dashboard responsive",
+      "preconditions": "Sesión desplegada,viewport390x844",
+      "action": "Consultar indicadores cargados y medir ancho de documento"
+    },
+    {
+      "id": "PF-14",
+      "environment": "local",
+      "status": "aprobado",
+      "expected": "Información principal accesible en viewport móvil sin desbordamiento de página",
+      "actual": "{\"width\":390,\"scroll\":390}; contenido confirmado",
+      "evidence": [
+        "pf-14-devices-responsive.png"
+      ],
+      "completedAt": "2026-12-01T16:34:10.466Z",
+      "functionality": "Dispositivos responsive",
+      "preconditions": "Dispositivo local,viewport390x844",
+      "action": "Consultar filtros y localizar registro; medir ancho de documento"
+    },
+    {
+      "id": "PF-15",
+      "environment": "local",
+      "status": "aprobado",
+      "expected": "Información principal accesible en viewport móvil sin desbordamiento de página",
+      "actual": "{\"width\":390,\"scroll\":390}; contenido confirmado",
+      "evidence": [
+        "pf-15-incidents-responsive.png"
+      ],
+      "completedAt": "2026-12-01T16:32:44.964Z",
+      "functionality": "Incidente responsive",
+      "preconditions": "Incidente local cerrado,viewport390x844",
+      "action": "Consultar estado y guía; medir ancho de documento"
+    }
+  ],
+  "localApi": [
+    {
+      "at": "2026-12-01T16:28:22.973Z",
+      "method": "PUT",
+      "path": "/api/v1/devices/f84508df-5b74-4c5c-9728-935dfadde624/administrative-status",
+      "status": 200,
+      "body": {
+        "id": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "organizationId": "3f3769bb-5fbe-4cc6-8c70-a2c2c7b487e6",
+        "deviceCode": "PF_MULTI_01",
+        "name": "Multisensor PF — Sprint 3",
+        "description": null,
+        "specifications": {
+          "manufacturer": "Prueba local",
+          "model": "Software fixture",
+          "serialNumber": null
+        },
+        "assignment": {
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff"
+        },
+        "externalReference": null,
+        "administrativeStatus": "inactive",
+        "capabilities": [
+          {
+            "id": "58c067e4-0ef9-40de-aa84-0dd443fad02c",
+            "code": "GAS_ADC",
+            "kind": "measurement",
+            "unit": "ADC"
+          },
+          {
+            "id": "5c4d0eb4-f891-44b5-ad9b-bd0e4eaf5b99",
+            "code": "ALERT_FLAG",
+            "kind": "measurement",
+            "unit": "BOOLEAN"
+          },
+          {
+            "id": "9305f245-21f1-4220-8f8e-3976b591182e",
+            "code": "HUMIDITY",
+            "kind": "measurement",
+            "unit": "PERCENT"
+          },
+          {
+            "id": "e329795d-96ef-4745-a06d-8ca48c98a75d",
+            "code": "MOTION",
+            "kind": "measurement",
+            "unit": "BOOLEAN"
+          },
+          {
+            "id": "e36e0598-4f0f-49bd-9994-4137d808e028",
+            "code": "TEMPERATURE_C",
+            "kind": "measurement",
+            "unit": "C"
+          },
+          {
+            "id": "ec21fc27-f675-4e3f-8416-14fbf8466ae5",
+            "code": "WIFI_RSSI",
+            "kind": "measurement",
+            "unit": "DBM"
+          }
+        ],
+        "createdAt": "2026-12-01T16:28:03+00:00",
+        "updatedAt": "2026-12-01T16:28:03+00:00",
+        "version": 1
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:23.244Z",
+      "method": "PUT",
+      "path": "/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+      "status": 200,
+      "body": {
+        "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+        "source": "ZONE_OVERRIDE",
+        "rules": [
+          {
+            "ruleId": "23f2d85d-f841-49db-b601-123e5b7eae0d",
+            "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+            "riskTypeCode": "FIRE",
+            "severityCode": "Critical",
+            "condition": {
+              "variableType": "TEMPERATURE_C",
+              "operator": "GREATER_THAN_OR_EQUAL",
+              "threshold": 50
+            },
+            "status": "ACTIVE"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:23.401Z",
+      "method": "POST",
+      "path": "/api/v1/connectivity/heartbeats",
+      "status": 200,
+      "body": {
+        "sensorId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "status": "ONLINE",
+        "lastHeartbeatTime": "2026-12-01T16:28:23.2788472+00:00",
+        "signalStrength": -55
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:23.450Z",
+      "method": "POST",
+      "path": "/api/v1/monitoring/measurements",
+      "status": 409,
+      "body": {
+        "message": "The device must be active to receive measurements."
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:36.907Z",
+      "method": "PUT",
+      "path": "/api/v1/devices/f84508df-5b74-4c5c-9728-935dfadde624/administrative-status",
+      "status": 200,
+      "body": {
+        "id": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "organizationId": "3f3769bb-5fbe-4cc6-8c70-a2c2c7b487e6",
+        "deviceCode": "PF_MULTI_01",
+        "name": "Multisensor PF — Sprint 3",
+        "description": null,
+        "specifications": {
+          "manufacturer": "Prueba local",
+          "model": "Software fixture",
+          "serialNumber": null
+        },
+        "assignment": {
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff"
+        },
+        "externalReference": null,
+        "administrativeStatus": "active",
+        "capabilities": [
+          {
+            "id": "58c067e4-0ef9-40de-aa84-0dd443fad02c",
+            "code": "GAS_ADC",
+            "kind": "measurement",
+            "unit": "ADC"
+          },
+          {
+            "id": "5c4d0eb4-f891-44b5-ad9b-bd0e4eaf5b99",
+            "code": "ALERT_FLAG",
+            "kind": "measurement",
+            "unit": "BOOLEAN"
+          },
+          {
+            "id": "9305f245-21f1-4220-8f8e-3976b591182e",
+            "code": "HUMIDITY",
+            "kind": "measurement",
+            "unit": "PERCENT"
+          },
+          {
+            "id": "e329795d-96ef-4745-a06d-8ca48c98a75d",
+            "code": "MOTION",
+            "kind": "measurement",
+            "unit": "BOOLEAN"
+          },
+          {
+            "id": "e36e0598-4f0f-49bd-9994-4137d808e028",
+            "code": "TEMPERATURE_C",
+            "kind": "measurement",
+            "unit": "C"
+          },
+          {
+            "id": "ec21fc27-f675-4e3f-8416-14fbf8466ae5",
+            "code": "WIFI_RSSI",
+            "kind": "measurement",
+            "unit": "DBM"
+          }
+        ],
+        "createdAt": "2026-12-01T16:28:03+00:00",
+        "updatedAt": "2026-12-01T16:28:36.8937714+00:00",
+        "version": 2
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:36.945Z",
+      "method": "POST",
+      "path": "/api/v1/connectivity/heartbeats",
+      "status": 200,
+      "body": {
+        "sensorId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "status": "ONLINE",
+        "lastHeartbeatTime": "2026-12-01T16:28:36.9167041+00:00",
+        "signalStrength": -55
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:37.176Z",
+      "method": "POST",
+      "path": "/api/v1/monitoring/measurements",
+      "status": 201,
+      "body": {
+        "measurementId": "a0d94a73-d34d-4dc5-8b6b-61ef581c34ed",
+        "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+        "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+        "variableType": "TEMPERATURE_C",
+        "measurementValue": {
+          "value": 26.5,
+          "unit": "C"
+        },
+        "measuredAt": "2026-12-01T16:28:36.945+00:00",
+        "recordedAt": "2026-12-01T16:28:36.9623515+00:00",
+        "riskDetectionIds": [],
+        "generatedAlertIds": [],
+        "generatedIncidentIds": []
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:37.260Z",
+      "method": "POST",
+      "path": "/api/v1/monitoring/measurements",
+      "status": 201,
+      "body": {
+        "measurementId": "fb2cf917-2a8a-4510-9784-01953a208ea4",
+        "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+        "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+        "variableType": "HUMIDITY",
+        "measurementValue": {
+          "value": 55,
+          "unit": "PERCENT"
+        },
+        "measuredAt": "2026-12-01T16:28:37.176+00:00",
+        "recordedAt": "2026-12-01T16:28:37.1908847+00:00",
+        "riskDetectionIds": [],
+        "generatedAlertIds": [],
+        "generatedIncidentIds": []
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:37.305Z",
+      "method": "POST",
+      "path": "/api/v1/monitoring/measurements",
+      "status": 201,
+      "body": {
+        "measurementId": "5618306b-8621-4097-8294-f4e1242c4ea6",
+        "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+        "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+        "variableType": "GAS_ADC",
+        "measurementValue": {
+          "value": 600,
+          "unit": "ADC"
+        },
+        "measuredAt": "2026-12-01T16:28:37.26+00:00",
+        "recordedAt": "2026-12-01T16:28:37.2718473+00:00",
+        "riskDetectionIds": [],
+        "generatedAlertIds": [],
+        "generatedIncidentIds": []
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:37.348Z",
+      "method": "POST",
+      "path": "/api/v1/monitoring/measurements",
+      "status": 201,
+      "body": {
+        "measurementId": "47687934-80b3-490b-b862-4a12e40fe1cd",
+        "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+        "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+        "variableType": "MOTION",
+        "measurementValue": {
+          "value": 0,
+          "unit": "BOOLEAN"
+        },
+        "measuredAt": "2026-12-01T16:28:37.305+00:00",
+        "recordedAt": "2026-12-01T16:28:37.3149439+00:00",
+        "riskDetectionIds": [],
+        "generatedAlertIds": [],
+        "generatedIncidentIds": []
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:37.397Z",
+      "method": "POST",
+      "path": "/api/v1/monitoring/measurements",
+      "status": 201,
+      "body": {
+        "measurementId": "a7d2fd5b-3128-4612-a409-93bce790b81d",
+        "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+        "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+        "variableType": "WIFI_RSSI",
+        "measurementValue": {
+          "value": -55,
+          "unit": "DBM"
+        },
+        "measuredAt": "2026-12-01T16:28:37.348+00:00",
+        "recordedAt": "2026-12-01T16:28:37.3613506+00:00",
+        "riskDetectionIds": [],
+        "generatedAlertIds": [],
+        "generatedIncidentIds": []
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:37.440Z",
+      "method": "POST",
+      "path": "/api/v1/monitoring/measurements",
+      "status": 201,
+      "body": {
+        "measurementId": "82c7e2e5-8047-450e-8e09-9b2f645ba81f",
+        "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+        "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+        "variableType": "ALERT_FLAG",
+        "measurementValue": {
+          "value": 0,
+          "unit": "BOOLEAN"
+        },
+        "measuredAt": "2026-12-01T16:28:37.397+00:00",
+        "recordedAt": "2026-12-01T16:28:37.4087536+00:00",
+        "riskDetectionIds": [],
+        "generatedAlertIds": [],
+        "generatedIncidentIds": []
+      }
+    },
+    {
+      "at": "2026-12-01T16:28:55.043Z",
+      "method": "POST",
+      "path": "/api/v1/monitoring/measurements",
+      "status": 201,
+      "body": {
+        "measurementId": "f38d79dc-e7a3-4162-9283-71882b46e59f",
+        "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+        "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+        "variableType": "TEMPERATURE_C",
+        "measurementValue": {
+          "value": 55,
+          "unit": "C"
+        },
+        "measuredAt": "2026-12-01T16:28:54.388+00:00",
+        "recordedAt": "2026-12-01T16:28:54.4134627+00:00",
+        "riskDetectionIds": [
+          "aab36aeb-d23a-40d5-a18c-7ae6654e431e"
+        ],
+        "generatedAlertIds": [
+          "ee90f7db-5214-476f-96ce-650e7b65f71f"
+        ],
+        "generatedIncidentIds": [
+          "89834a2b-c96f-4afd-a9a8-793d92786f04"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-01T16:29:38.502Z",
+      "method": "POST",
+      "path": "/api/v1/connectivity/heartbeats",
+      "status": 200,
+      "body": {
+        "sensorId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "status": "ONLINE",
+        "lastHeartbeatTime": "2026-12-01T16:29:38.4839363+00:00",
+        "signalStrength": -55
+      }
+    },
+    {
+      "at": "2026-12-01T16:29:38.572Z",
+      "method": "POST",
+      "path": "/api/v1/monitoring/measurements",
+      "status": 201,
+      "body": {
+        "measurementId": "54738e69-34ba-4268-a66f-1eb8bc35bf39",
+        "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+        "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+        "variableType": "TEMPERATURE_C",
+        "measurementValue": {
+          "value": 25,
+          "unit": "C"
+        },
+        "measuredAt": "2026-12-01T16:29:38.502+00:00",
+        "recordedAt": "2026-12-01T16:29:38.5211988+00:00",
+        "riskDetectionIds": [],
+        "generatedAlertIds": [],
+        "generatedIncidentIds": []
+      }
+    },
+    {
+      "at": "2026-12-01T16:31:02.506Z",
+      "method": "GET",
+      "path": "/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+      "status": 200,
+      "body": {
+        "id": "89834a2b-c96f-4afd-a9a8-793d92786f04",
+        "organizationId": "3f3769bb-5fbe-4cc6-8c70-a2c2c7b487e6",
+        "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+        "riskDetectionId": "aab36aeb-d23a-40d5-a18c-7ae6654e431e",
+        "alertId": "ee90f7db-5214-476f-96ce-650e7b65f71f",
+        "type": "Fire",
+        "level": "Critical",
+        "status": "Closed",
+        "assignedTo": null,
+        "assignedUserId": 1,
+        "assignedAt": "2026-12-01T16:29:13+00:00",
+        "createdAt": "2026-12-01T16:28:55+00:00",
+        "resolvedAt": "2026-12-01T16:30:04+00:00",
+        "resolvedByUserId": 1,
+        "closedAt": "2026-12-01T16:31:00+00:00",
+        "closedByUserId": 1,
+        "resolutionNotes": "Prueba funcional local: condición sintética55°C, verificación negativa, nueva lectura25°C y verificación segura del servidor; sin actuación física.",
+        "safetyVerified": true,
+        "humanActions": [
+          {
+            "id": "6e57560f-7c2f-40b0-bb31-99d456e5eb03",
+            "userId": 1,
+            "actionCode": "ZONE_INSPECTED",
+            "notes": "Acción sintética de prueba funcional local; no representa una inspección física real.",
+            "performedAt": "2026-12-01T16:29:38+00:00"
+          }
+        ],
+        "safetyVerifications": [
+          {
+            "id": "63177a38-69df-4b27-8576-43c179e3b8e5",
+            "verifiedByUserId": 1,
+            "safe": false,
+            "reason": "The latest fresh measurement still satisfies the linked risk rule.",
+            "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+            "measurementId": "f38d79dc-e7a3-4162-9283-71882b46e59f",
+            "measuredValue": 55,
+            "measuredAt": "2026-12-01T16:28:54+00:00",
+            "ruleSnapshot": "TEMPERATURE_C|GreaterThanOrEqual|50.0000",
+            "verifiedAt": "2026-12-01T16:29:13+00:00",
+            "linkedRuleId": "23f2d85d-f841-49db-b601-123e5b7eae0d",
+            "linkedRuleSuperseded": false,
+            "evaluatedRuleIds": [
+              "23f2d85d-f841-49db-b601-123e5b7eae0d"
+            ]
+          },
+          {
+            "id": "37086eb7-94f0-4ce6-b465-93424d3226cc",
+            "verifiedByUserId": 1,
+            "safe": true,
+            "reason": "Fresh server-side evidence is within the safe side of the linked rule.",
+            "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+            "measurementId": "54738e69-34ba-4268-a66f-1eb8bc35bf39",
+            "measuredValue": 25,
+            "measuredAt": "2026-12-01T16:29:38+00:00",
+            "ruleSnapshot": "TEMPERATURE_C|GreaterThanOrEqual|50.0000",
+            "verifiedAt": "2026-12-01T16:29:38+00:00",
+            "linkedRuleId": "23f2d85d-f841-49db-b601-123e5b7eae0d",
+            "linkedRuleSuperseded": false,
+            "evaluatedRuleIds": [
+              "23f2d85d-f841-49db-b601-123e5b7eae0d"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-01T16:31:04.891Z",
+      "method": "GET",
+      "path": "/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff",
+      "status": 200,
+      "body": {
+        "id": "b3842067-02dd-438d-a540-d768341adfff",
+        "organizationId": "3f3769bb-5fbe-4cc6-8c70-a2c2c7b487e6",
+        "buildingCode": "BLDG_RESQ_PF_SPRINT_3_PRUEBAS_MX4WSO02",
+        "name": "ResQ PF Sprint 3 — Pruebas",
+        "description": "Datos sintéticos exclusivos de la instancia local desechable para PF-03 a PF-12.",
+        "address": {
+          "streetAddress": "Laboratorio de pruebas",
+          "district": "Surco",
+          "city": "Lima",
+          "countryCode": "PE"
+        },
+        "administrativeStatus": "active",
+        "floors": [
+          {
+            "id": "4794677c-882a-4659-a549-771e5ffec879",
+            "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+            "label": "Floor 1",
+            "level": 1,
+            "createdAt": "2026-12-01T16:26:17+00:00",
+            "updatedAt": "2026-12-01T16:26:17+00:00"
+          },
+          {
+            "id": "6facbebf-6f0b-4469-887f-d90781d83ceb",
+            "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+            "label": "Floor 2",
+            "level": 2,
+            "createdAt": "2026-12-01T16:26:17+00:00",
+            "updatedAt": "2026-12-01T16:26:17+00:00"
+          }
+        ],
+        "zones": [
+          {
+            "id": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+            "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+            "zoneCode": "PF_ZONE_01",
+            "name": "Laboratorio PF — Sprint 3",
+            "description": "Zona sintética creada por la interfaz en base local.",
+            "floorLabel": "Floor 1",
+            "administrativeStatus": "active",
+            "availableForAssignment": true,
+            "createdAt": "2026-12-01T16:26:58+00:00",
+            "updatedAt": "2026-12-01T16:26:58+00:00"
+          }
+        ],
+        "createdAt": "2026-12-01T16:26:17+00:00",
+        "updatedAt": "2026-12-01T16:26:58+00:00",
+        "version": 4
+      }
+    },
+    {
+      "at": "2026-12-01T16:31:04.906Z",
+      "method": "GET",
+      "path": "/api/v1/devices/f84508df-5b74-4c5c-9728-935dfadde624",
+      "status": 200,
+      "body": {
+        "id": "f84508df-5b74-4c5c-9728-935dfadde624",
+        "organizationId": "3f3769bb-5fbe-4cc6-8c70-a2c2c7b487e6",
+        "deviceCode": "PF_MULTI_01",
+        "name": "Multisensor PF — Sprint 3",
+        "description": null,
+        "specifications": {
+          "manufacturer": "Prueba local",
+          "model": "Software fixture",
+          "serialNumber": null
+        },
+        "assignment": {
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff"
+        },
+        "externalReference": null,
+        "administrativeStatus": "active",
+        "capabilities": [
+          {
+            "id": "58c067e4-0ef9-40de-aa84-0dd443fad02c",
+            "code": "GAS_ADC",
+            "kind": "measurement",
+            "unit": "ADC"
+          },
+          {
+            "id": "5c4d0eb4-f891-44b5-ad9b-bd0e4eaf5b99",
+            "code": "ALERT_FLAG",
+            "kind": "measurement",
+            "unit": "BOOLEAN"
+          },
+          {
+            "id": "9305f245-21f1-4220-8f8e-3976b591182e",
+            "code": "HUMIDITY",
+            "kind": "measurement",
+            "unit": "PERCENT"
+          },
+          {
+            "id": "e329795d-96ef-4745-a06d-8ca48c98a75d",
+            "code": "MOTION",
+            "kind": "measurement",
+            "unit": "BOOLEAN"
+          },
+          {
+            "id": "e36e0598-4f0f-49bd-9994-4137d808e028",
+            "code": "TEMPERATURE_C",
+            "kind": "measurement",
+            "unit": "C"
+          },
+          {
+            "id": "ec21fc27-f675-4e3f-8416-14fbf8466ae5",
+            "code": "WIFI_RSSI",
+            "kind": "measurement",
+            "unit": "DBM"
+          }
+        ],
+        "createdAt": "2026-12-01T16:28:03+00:00",
+        "updatedAt": "2026-12-01T16:28:37+00:00",
+        "version": 2
+      }
+    },
+    {
+      "at": "2026-12-01T16:31:29.525Z",
+      "method": "GET",
+      "path": "/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+      "status": 200,
+      "body": [
+        {
+          "measurementId": "54738e69-34ba-4268-a66f-1eb8bc35bf39",
+          "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+          "variableType": "TEMPERATURE_C",
+          "measurementValue": {
+            "value": 25,
+            "unit": "C"
+          },
+          "measuredAt": "2026-12-01T16:29:38+00:00",
+          "recordedAt": "2026-12-01T16:29:38+00:00"
+        },
+        {
+          "measurementId": "f38d79dc-e7a3-4162-9283-71882b46e59f",
+          "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+          "variableType": "TEMPERATURE_C",
+          "measurementValue": {
+            "value": 55,
+            "unit": "C"
+          },
+          "measuredAt": "2026-12-01T16:28:54+00:00",
+          "recordedAt": "2026-12-01T16:28:54+00:00"
+        },
+        {
+          "measurementId": "82c7e2e5-8047-450e-8e09-9b2f645ba81f",
+          "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+          "variableType": "ALERT_FLAG",
+          "measurementValue": {
+            "value": 0,
+            "unit": "BOOLEAN"
+          },
+          "measuredAt": "2026-12-01T16:28:37+00:00",
+          "recordedAt": "2026-12-01T16:28:37+00:00"
+        },
+        {
+          "measurementId": "a7d2fd5b-3128-4612-a409-93bce790b81d",
+          "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+          "variableType": "WIFI_RSSI",
+          "measurementValue": {
+            "value": -55,
+            "unit": "DBM"
+          },
+          "measuredAt": "2026-12-01T16:28:37+00:00",
+          "recordedAt": "2026-12-01T16:28:37+00:00"
+        },
+        {
+          "measurementId": "47687934-80b3-490b-b862-4a12e40fe1cd",
+          "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+          "variableType": "MOTION",
+          "measurementValue": {
+            "value": 0,
+            "unit": "BOOLEAN"
+          },
+          "measuredAt": "2026-12-01T16:28:37+00:00",
+          "recordedAt": "2026-12-01T16:28:37+00:00"
+        },
+        {
+          "measurementId": "5618306b-8621-4097-8294-f4e1242c4ea6",
+          "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+          "variableType": "GAS_ADC",
+          "measurementValue": {
+            "value": 600,
+            "unit": "ADC"
+          },
+          "measuredAt": "2026-12-01T16:28:37+00:00",
+          "recordedAt": "2026-12-01T16:28:37+00:00"
+        },
+        {
+          "measurementId": "fb2cf917-2a8a-4510-9784-01953a208ea4",
+          "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+          "variableType": "HUMIDITY",
+          "measurementValue": {
+            "value": 55,
+            "unit": "PERCENT"
+          },
+          "measuredAt": "2026-12-01T16:28:37+00:00",
+          "recordedAt": "2026-12-01T16:28:37+00:00"
+        },
+        {
+          "measurementId": "a0d94a73-d34d-4dc5-8b6b-61ef581c34ed",
+          "deviceId": "f84508df-5b74-4c5c-9728-935dfadde624",
+          "buildingId": "b3842067-02dd-438d-a540-d768341adfff",
+          "zoneId": "fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff",
+          "variableType": "TEMPERATURE_C",
+          "measurementValue": {
+            "value": 26.5,
+            "unit": "C"
+          },
+          "measuredAt": "2026-12-01T16:28:36+00:00",
+          "recordedAt": "2026-12-01T16:28:36+00:00"
+        }
+      ]
+    }
+  ],
+  "closeConfirmation": "Close this resolved incident? This transition is final in the current workflow.",
+  "deniedApi": {
+    "method": "GET",
+    "path": "/api/v1/devices",
+    "status": 401,
+    "authenticated": false
+  },
+  "deployedReadCheck": {
+    "at": "2026-12-01T16:33:16.281Z",
+    "historyStatus": 200,
+    "historyCount": 200,
+    "variables": [
+      "GAS_ADC",
+      "TEMPERATURE_C",
+      "ALERT_FLAG",
+      "WIFI_RSSI",
+      "HUMIDITY",
+      "MOTION"
+    ],
+    "alertsStatus": 200,
+    "alertCount": 15,
+    "buildingsStatus": 200,
+    "buildingCount": 4
+  },
+  "browserVersion": "153.0.8010.12",
+  "finishedAt": "2026-12-01T16:34:46.862Z",
+  "environment": {
+    "date": "2026-12-01",
+    "timezone": "America/Lima",
+    "playwright": "1.63.0",
+    "chromium": "153.0.8010.12",
+    "desktop": {
+      "width": 1920,
+      "height": 1080,
+      "scale": 1
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "scale": 1
+    },
+    "frontendCommit": "65683d3e53f360f5d15c31dafd04fd6c7f7a2805",
+    "backendCommit": "116fe8360d1316e7417ef3ff4f4c7061214d15f6",
+    "deployedCommit": "not independently verified",
+    "localFrontend": "http://127.0.0.1:4200",
+    "localBackend": "http://127.0.0.1:5058",
+    "database": {
+      "engine": "MySQL 8.0.46",
+      "host": "127.0.0.1",
+      "port": 34061,
+      "name": "resq_pf_s3",
+      "isolation": "separate initialized datadir under work/pf-mysql; no existing database used"
+    },
+    "productionWrites": "Only authentication POST; business resources queried using GET",
+    "physicalIot": "not evaluated",
+    "responseInterception": false,
+    "mocks": false,
+    "implementationChanges": false
+  },
+  "summary": {
+    "executed": 15,
+    "passed": 13,
+    "failed": 2,
+    "notExecuted": 0,
+    "principal": {
+      "executed": 12,
+      "passed": 10,
+      "failed": 2
+    },
+    "responsive": {
+      "executed": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "pngCount": 17
+  },
+  "setupNotes": [
+    {
+      "category": "local schema initialization",
+      "observed": "Initial startup rejected floor_plan_layouts.version default NULL; expected default1",
+      "action": "ALTER COLUMN version SET DEFAULT 1 only in disposable resq_pf_s3; backend source unchanged"
+    },
+    {
+      "category": "fixture precondition",
+      "observed": "An initial administrative-status setup payload used an incorrect property; device remained inactive and measurement returned409",
+      "action": "Reissued using administrativeStatus:active per source contract before PF-07. Original API outcomes retained."
+    }
+  ]
+}
