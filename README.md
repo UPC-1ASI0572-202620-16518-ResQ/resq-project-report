@@ -6324,48 +6324,149 @@ La llave primaria id establece una referencia lógica con el usuario de IAM sin 
 
 ### 4.2.8. Bounded Context: Incident
 
-Incident Management gestiona el ciclo de vida de los incidentes asociados a situaciones de riesgo en las edificaciones monitoreadas. Permite registrar incidentes, asignar responsables, documentar intervenciones, verificar las condiciones de seguridad, resolver y cerrar los casos. Mantiene referencias a las organizaciones, zonas, detecciones de riesgo y alertas sin asumir la administración de dichos contextos.
+<p align="justify">
+El Bounded Context Incident gestiona el ciclo de vida de los incidentes asociados a situaciones de riesgo en las edificaciones monitoreadas por ResQ. Permite registrar incidentes, asignar responsables, documentar intervenciones humanas, verificar las condiciones de seguridad, resolver y cerrar los casos. Mantiene referencias lógicas a organizaciones, zonas, detecciones de riesgo y alertas, sin asumir las responsabilidades de los contextos que administran dicha información.
+</p>
 
 El contexto da soporte a las historias US14 a US19 y TS09 relacionadas con la atención, consulta histórica y trazabilidad de incidentes.
 
+#### Responsabilidades Principales
+
+* **Gestión de incidentes:** Registrar incidentes y controlar las transiciones de su ciclo de vida.
+* **Asignación de responsables:** Asociar incidentes a responsables y registrar su liberación.
+* **Trazabilidad operativa:** Conservar las intervenciones humanas, los usuarios responsables, las notas y las fechas.
+* **Verificación de seguridad:** Evaluar las mediciones actuales y las reglas de detección aplicables antes de resolver incidentes críticos.
+* **Consulta histórica:** Recuperar detalles e historiales de incidentes dentro del ámbito de una organización.
+* **Integración:** Obtener información de zonas, dispositivos, detecciones y mediciones de los contextos correspondientes.
+
 #### Diccionario de clases
 
-| Clase / Interfaz | Capa | Responsabilidad |
-| :--- | :--- | :--- |
-| `Incident` | Domain | Aggregate Root que controla estados, asignaciones y resolución. |
-| `IncidentHumanAction` | Domain | Registra intervenciones humanas y liberaciones. |
-| `IncidentSafetyVerification` | Domain | Conserva resultados y evidencias de verificación de seguridad. |
-| `IncidentId`, `ZoneId`, `AttendantId` | Domain | Value Objects de identificación. |
-| `ERiskType`, `ERiskLevel`, `EIncidentStatus` | Domain | Enumeraciones de clasificación y estado. |
-| `IIncidentCommandService`, `IIncidentQueryService` | Domain | Contratos de operaciones de escritura y consulta. |
-| `IIncidentRepository` | Domain | Contrato de persistencia y recuperación. |
-| `IncidentCommandService`, `IncidentQueryService` | Application | Coordinan los casos de uso. |
-| `IncidentsController`, `IncidentContextFacade` | Interface | Exponen operaciones REST e integración entre contextos. |
-| `IncidentRepository`, `UnitOfWork`, `AppDbContext` | Infrastructure | Implementan la persistencia relacional con EF Core. |
+| Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Incident** | Domain | Aggregate Root que controla el ciclo de vida del incidente. | Id: IncidentId, ZoneId: ZoneId, OrganizationId: Guid, RiskDetectionId: Guid?, AlertId: Guid?, Type: ERiskType, Level: ERiskLevel, Status: EIncidentStatus, AssignedTo: AttendantId?, AssignedUserId: int?, ResolutionNotes: string? | Create, AssignAttendant, AssignCurrentUser, Release, ResolveIncident, AddHumanAction, RecordSafetyVerification, HasValidSafetyVerification, ChangeStatus, ChangeRiskLevel | Compone identificadores, acciones humanas y verificaciones. |
+| **IncidentHumanAction** | Domain | Entidad que registra intervenciones humanas. | Id: Guid, IncidentId: IncidentId, UserId: int, ActionCode: string, Notes: string?, PerformedAt: DateTimeOffset | Create | Pertenece a Incident. |
+| **IncidentSafetyVerification** | Domain | Entidad que conserva el resultado y evidencia de seguridad. | Id: Guid, IncidentId: IncidentId, VerifiedByUserId: int, Safe: bool, Reason: string, DeviceId: Guid?, MeasurementId: Guid?, MeasuredValue: decimal?, MeasuredAt: DateTimeOffset?, RuleSnapshot: string?, LinkedRuleId: Guid?, LinkedRuleSuperseded: bool, EvaluatedRuleIds: string?, VerifiedAt: DateTimeOffset | Create | Pertenece a Incident y referencia mediciones y reglas. |
+| **IncidentId** | Domain | Value Object de identificación del incidente. | Value: Guid | IncidentId(value), New() | Compuesto por Incident; referenciado por sus entidades. |
+| **ZoneId** | Domain | Value Object de identificación de la zona. | Value: Guid | ZoneId(value) | Compuesto por Incident. |
+| **AttendantId** | Domain | Value Object del identificador de responsable utilizado por el modelo de asignación previo. | Value: Guid | AttendantId(value) | Composición opcional en Incident. |
+| **ERiskType** | Domain | Enumeración de tipos de riesgo. | Earthquake, Fire, GasLeak, Unknown | — | Utilizada por Incident. |
+| **ERiskLevel** | Domain | Enumeración de niveles de riesgo. | Low, Medium, High, Critical | — | Utilizada por Incident. |
+| **EIncidentStatus** | Domain | Enumeración de estados del incidente. | Active, InProgress, Resolved, Closed | — | Utilizada por Incident. |
+| **IIncidentCommandService** | Domain | Contrato de las operaciones de escritura. | — | Handle para los diez comandos | Implementado por IncidentCommandService. |
+| **IIncidentQueryService** | Domain | Contrato de las consultas. | — | Handle para GetIncidentByIdQuery y GetHistoricalIncidentsQuery | Implementado por IncidentQueryService. |
+| **IIncidentRepository** | Domain | Contrato de persistencia y recuperación de incidentes. | — | FindByIncidentIdAsync, FindByRiskDetectionIdAsync, FindAllByZoneIdAsync, FindAllAsync | Extiende IBaseRepository de Incident. |
+| **IBaseRepository** | Domain compartido | Contrato base de persistencia. | — | AddAsync, FindByIdAsync, Update, Remove, ListAsync | Especializado por IIncidentRepository. |
+| **IncidentCommandService** | Application | Coordina los casos de uso de escritura y verificación de seguridad. | Repositorio, unidad de trabajo y dependencias de otros contextos | Handle de comandos | Utiliza el agregado, el repositorio y los componentes de integración. |
+| **IncidentQueryService** | Application | Recupera detalles e historial por organización. | Repositorio de incidentes | Handle de consultas | Utiliza IIncidentRepository. |
+| **IncidentsController** | Interface | Expone operaciones REST autenticadas de gestión y consulta. | Servicios de comandos y consultas | Gestión del ciclo de vida y consultas | Delega a los servicios de aplicación. |
+| **IncidentContextFacade** | Interface | Fachada de integración para crear incidentes desde otros contextos. | Servicio de comandos | Solicitud de creación de incidentes | Utilizada por AlertManagementRiskDetectionEventPublisher. |
+| **IncidentRepository** | Infrastructure | Implementa la persistencia de incidentes y sus entidades. | Contexto de base de datos | Recuperación y persistencia | Implementa IIncidentRepository y utiliza AppDbContext. |
+| **UnitOfWork** | Infrastructure | Confirma los cambios y evidencias operativas. | Contexto de base de datos | Confirmación de cambios | Utiliza AppDbContext. |
+| **AppDbContext** | Infrastructure | Configura el mapeo relacional del agregado y sus entidades. | Configuración de EF Core | Lectura y escritura de datos | Se conecta a MySQL. |
 
 #### 4.2.8.1. Domain Layer
 
-El agregado `Incident` controla las transiciones entre Active, InProgress, Resolved y Closed. Conserva el responsable asignado, las fechas del ciclo de vida y las notas de resolución. Las entidades `IncidentHumanAction` e `IncidentSafetyVerification` registran las acciones humanas y la evidencia utilizada para determinar la seguridad.
+<p align="justify">
+La capa de dominio contiene el agregado Incident, las entidades IncidentHumanAction e IncidentSafetyVerification, los objetos de valor de identificación, las enumeraciones y los contratos de comandos, consultas y persistencia. El agregado mantiene la consistencia del estado y las reglas de asignación y resolución.
+</p>
 
-Los incidentes críticos requieren asignación y una verificación de seguridad válida antes de su resolución. La verificación tiene una vigencia de diez minutos; una detección posterior a la evidencia de seguridad puede impedir la resolución. La autorización de una respuesta no sustituye esta comprobación.
+##### Incident
+
+El agregado conserva los identificadores de organización, zona, detección y alerta; la clasificación del riesgo; las asignaciones y las fechas de creación, asignación, resolución y cierre. AssignedTo conserva el identificador de responsable de tipo AttendantId, mientras que AssignedUserId identifica al usuario autenticado de IAM mediante un entero. ResolvedByUserId y ClosedByUserId permiten identificar a los usuarios que realizan las operaciones correspondientes. Las fechas del dominio utilizan DateTimeOffset.
+
+El estado inicial es Active. Las transiciones permitidas son:
+
+| Estado de origen | Estado de destino | Operación |
+| :--- | :--- | :--- |
+| Active | InProgress | Inicio de atención. |
+| Active | Resolved | Resolución conforme a las reglas del dominio. |
+| InProgress | Resolved | Resolución del incidente en atención. |
+| InProgress | Active | Liberación del incidente. |
+| Resolved | Closed | Cierre del incidente. |
+
+Las notas de resolución son obligatorias. Los incidentes críticos requieren asignación y una verificación de seguridad válida antes de su resolución. La operación HasValidSafetyVerification evalúa la vigencia de la evidencia y el agregado impide modificaciones incompatibles con un incidente cerrado.
+
+##### IncidentHumanAction
+
+Registra las intervenciones del usuario asignado mediante su identificador, código de acción, notas opcionales y fecha de ejecución. Los códigos se normalizan a mayúsculas. La liberación del incidente también se registra como una acción humana.
+
+##### IncidentSafetyVerification
+
+Conserva el resultado de seguridad, el motivo, el usuario que realiza la verificación y las evidencias utilizadas. Incluye referencias opcionales al dispositivo, medición y regla vinculada, así como el valor medido, su fecha, la representación de la regla original y los identificadores de las reglas evaluadas.
+
+Una verificación exitosa tiene una vigencia de diez minutos. La aparición de evidencia de riesgo más reciente puede impedir la resolución de un incidente crítico. Cuando dos verificaciones tienen la misma fecha y hora, prevalece el resultado inseguro. La autorización de una respuesta no sustituye la verificación de seguridad.
+
+##### Value Objects y enumeraciones
+
+IncidentId, ZoneId y AttendantId encapsulan valores Guid de solo lectura. IncidentId permite generar nuevos identificadores mediante New(). El agregado contiene un IncidentId, un ZoneId y un AttendantId opcional. Las colecciones de acciones humanas y verificaciones se exponen como colecciones de solo lectura.
+
+Las enumeraciones ERiskType, ERiskLevel y EIncidentStatus representan respectivamente el tipo de riesgo, su nivel de severidad y el estado del incidente.
+
+##### Contratos del dominio
+
+| Comando | Atributos | Responsabilidad |
+| :--- | :--- | :--- |
+| CreateIncidentCommand | OrganizationId: Guid, ZoneId: Guid, Type: string, Level: string, RiskDetectionId: Guid?, AlertId: Guid? | Crear un incidente asociado a una zona y una posible detección o alerta. |
+| AssignIncidentCommand | OrganizationId: Guid, IncidentId: Guid, AttendantId: Guid | Asignar un responsable. |
+| ChangeIncidentStatusCommand | IncidentId: IncidentId, Status: EIncidentStatus | Solicitar una transición de estado. |
+| ResolveIncidentCommand | IncidentId: Guid, ResolutionNotes: string | Resolver un incidente con notas. |
+| AssignIncidentToCurrentUserCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int | Asignar el incidente al usuario autenticado. |
+| ReleaseIncidentCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int, Reason: string? | Liberar el incidente y registrar la intervención. |
+| RecordIncidentHumanActionCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int, ActionCode: string, Notes: string? | Registrar una acción humana. |
+| ResolveIncidentAsCurrentUserCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int, ResolutionNotes: string | Resolver el incidente como usuario autenticado. |
+| ChangeIncidentStatusAsCurrentUserCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int, Status: EIncidentStatus | Cambiar el estado como usuario autenticado. |
+| VerifyIncidentSafetyCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int | Solicitar una verificación de seguridad en el servidor. |
+
+IIncidentCommandService define las operaciones Handle de los diez comandos. Las operaciones de registro de acciones humanas y verificación devuelven respectivamente IncidentHumanAction e IncidentSafetyVerification de forma asíncrona; las demás devuelven un Incident opcional.
+
+| Consulta | Atributos | Responsabilidad |
+| :--- | :--- | :--- |
+| GetIncidentByIdQuery | OrganizationId: Guid, IncidentId: Guid | Recuperar un incidente dentro de una organización. |
+| GetHistoricalIncidentsQuery | OrganizationId: Guid, ZoneId: Guid?, StartDate: DateOnly?, EndDate: DateOnly?, Status: string? | Solicitar el historial de incidentes. |
+
+IIncidentQueryService define las operaciones Handle para ambas consultas, con resultados asíncronos de un incidente opcional o una colección de incidentes. El contrato histórico incluye filtros de zona, fechas y estado; el servicio aplica el ámbito de organización y el filtro de zona.
+
+IIncidentRepository extiende IBaseRepository de Incident y define búsquedas por identificador de incidente, por organización e identificador de incidente, por organización y detección de riesgo, por zona y por organización con zona opcional. La búsqueda por detección permite evitar la creación de incidentes duplicados. Las búsquedas específicas utilizan identificadores Guid, mientras que el contrato base compartido incluye FindByIdAsync con identificador entero.
 
 #### 4.2.8.2. Interface Layer
 
-`IncidentsController` expone las operaciones REST autenticadas de consulta y gestión del ciclo de vida. `IncidentContextFacade` permite solicitar la creación de incidentes desde otros contextos, incluyendo Risk Detection.
+<p align="justify">
+IncidentsController es el controlador ASP.NET Core que expone operaciones REST autenticadas de consulta y gestión del ciclo de vida. La aplicación web desarrollada con Angular y TypeScript consume estas operaciones mediante HTTPS, JSON y JWT para visualizar incidentes, asignar responsables, registrar acciones humanas, verificar la seguridad, resolver y cerrar casos.
+</p>
+
+<p align="justify">
+IncidentContextFacade actúa como capa anticorrupción para la integración con otros contextos. AlertManagementRiskDetectionEventPublisher, perteneciente a Risk Detection, solicita mediante esta fachada la creación de incidentes para las detecciones que cumplen las condiciones correspondientes.
+</p>
 
 #### 4.2.8.3. Application Layer
 
-`IncidentCommandService` coordina la creación, asignación, liberación, registro de acciones humanas, verificación de seguridad, resolución y cierre. Consulta los contextos de Building Management, Device Management, Risk Detection y Monitoring para validar la ubicación y obtener las mediciones y reglas aplicables.
+<p align="justify">
+La capa de aplicación separa las operaciones de escritura y consulta mediante los servicios IncidentCommandService e IncidentQueryService. El servicio de comandos coordina la creación, asignación, liberación, registro de acciones, verificación, resolución y cierre de incidentes, aplicando las reglas del agregado y confirmando los cambios mediante UnitOfWork. El servicio de consultas recupera los detalles y registros históricos dentro del ámbito de la organización.
+</p>
 
-`IncidentQueryService` recupera los detalles y registros históricos de incidentes. La separación lógica de comandos y consultas permite distinguir las operaciones que modifican el estado de las que recuperan información.
+La coordinación de los casos de uso utiliza los siguientes componentes externos:
+
+| Componente | Bounded Context | Responsabilidad |
+| :--- | :--- | :--- |
+| BuildingsContextFacade | Building Management | Validar la existencia de la zona dentro de la organización. |
+| DevicesContextFacade | Device Management | Obtener el registro, estado administrativo y ubicación del dispositivo de origen. |
+| RiskDetectionQueryService | Risk Detection | Recuperar la detección de riesgo y sus evidencias. |
+| DetectionRuleQueryService | Risk Detection | Obtener las reglas vinculadas y las reglas activas aplicables. |
+| MonitoringQueryService | Monitoring | Consultar mediciones actuales y disponibilidad efectiva de dispositivos. |
+
+La verificación de seguridad se ejecuta en el servidor utilizando las mediciones actuales y las reglas de detección aplicables. El resultado y la evidencia se incorporan al agregado para mantener la trazabilidad de la evaluación.
 
 #### 4.2.8.4. Infrastructure Layer
 
-`IncidentRepository` implementa el contrato `IIncidentRepository` mediante Entity Framework Core. `UnitOfWork` y `AppDbContext` coordinan la persistencia de los cambios en MySQL. Las acciones humanas y verificaciones se conservan junto con el incidente mediante relaciones de persistencia.
+<p align="justify">
+IncidentRepository implementa IIncidentRepository mediante Entity Framework Core y recupera los incidentes junto con sus acciones humanas y verificaciones de seguridad. UnitOfWork confirma los cambios del ciclo de vida y las evidencias operativas. AppDbContext configura el mapeo del agregado y sus entidades a las tablas relacionales de MySQL.
+</p>
 
 #### 4.2.8.5. Bounded Context Software Architecture Component Level Diagrams
 
-El diagrama C4 de componentes presenta las cuatro capas del contexto dentro de ResQ Cloud RESTful API, sus dependencias con otros contextos y la persistencia en MySQL.
+<p align="justify">
+El diagrama C4 presenta las cuatro capas del contexto dentro de ResQ Cloud RESTful API. Las solicitudes de creación procedentes de Risk Detection ingresan por IncidentContextFacade, mientras que las operaciones autenticadas de la aplicación web ingresan por IncidentsController. Los servicios de aplicación coordinan las reglas del agregado, las consultas a otros contextos y el acceso al contrato de persistencia. IncidentRepository y UnitOfWork utilizan AppDbContext para consultar y almacenar los incidentes y sus evidencias en MySQL.
+</p>
 
 ![Incident Component Level Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen1.png)
 
@@ -6375,9 +6476,13 @@ El diagrama C4 de componentes presenta las cuatro capas del contexto dentro de R
 
 #### 4.2.8.6. Bounded Context Software Architecture Code Level Diagrams
 
+Los diagramas de código representan el modelo de dominio, los contratos de servicios y persistencia y el esquema relacional de Incident.
+
 ##### 4.2.8.6.1. Bounded Context Domain Layer Class Diagrams
 
-El modelo de dominio representa el agregado Incident, sus entidades, objetos de valor, enumeraciones y relaciones de composición.
+<p align="justify">
+El modelo de dominio presenta a Incident como Aggregate Root, con relaciones de composición de uno a cero o muchos hacia IncidentHumanAction e IncidentSafetyVerification. Incluye tres Value Objects de identificación y las enumeraciones de tipo, nivel de riesgo y estado. Las operaciones del agregado controlan las transiciones, la asignación de responsables y las condiciones de seguridad requeridas para la resolución.
+</p>
 
 ![Incident Domain Model Class Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen3.png)
 
@@ -6385,7 +6490,9 @@ El modelo de dominio representa el agregado Incident, sus entidades, objetos de 
   <strong>Figura 89. Incident Domain Model Class Diagram.</strong>
 </p>
 
-El diagrama de contratos representa los diez comandos, dos consultas, interfaces de servicios y repositorios utilizados en las operaciones del contexto.
+<p align="justify">
+El diagrama de contratos presenta los diez comandos, las dos consultas, las interfaces IIncidentCommandService e IIncidentQueryService y el contrato IIncidentRepository. Los comandos de operación del usuario autenticado incluyen su identificador entero y el ámbito de organización. El repositorio extiende las operaciones compartidas y proporciona búsquedas específicas por identificador, detección, zona y organización.
+</p>
 
 ![Incident Domain Contracts Class Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen2.png)
 
@@ -6395,7 +6502,19 @@ El diagrama de contratos representa los diez comandos, dos consultas, interfaces
 
 ##### 4.2.8.6.2. Bounded Context Database Design Diagram
 
-El modelo relacional utiliza las tablas `incidents`, `incident_human_actions` e `incident_safety_verifications`. Las dos tablas dependientes se vinculan a `incidents` mediante claves foráneas con eliminación en cascada. El índice único compuesto por organización y detección de riesgo permite evitar registros duplicados asociados a una detección.
+<p align="justify">
+El modelo relacional utiliza MySQL con el motor InnoDB y tres tablas. Los identificadores Guid se representan mediante CHAR(36), los identificadores de usuarios IAM mediante INT y las fechas mediante DATETIME(6).
+</p>
+
+| Tabla | Columnas | Restricciones e índices |
+| :--- | :--- | :--- |
+| incidents | id, organization_id, zone_id, risk_detection_id, alert_id: CHAR(36); type, level, status, resolution_notes: LONGTEXT; assigned_to: CHAR(36); assigned_user_id, resolved_by_user_id, closed_by_user_id: INT; assigned_at, created_at, resolved_at, closed_at: DATETIME(6) | PK id; índice único (organization_id, risk_detection_id). |
+| incident_human_actions | id, incident_id: CHAR(36); user_id: INT; action_code: VARCHAR(80); notes: VARCHAR(1000); performed_at: DATETIME(6) | PK id; FK incident_id hacia incidents.id; índice (incident_id, performed_at). |
+| incident_safety_verifications | id, incident_id, device_id, measurement_id, linked_rule_id: CHAR(36); verified_by_user_id: INT; safe, linked_rule_superseded: TINYINT(1); reason, evaluated_rule_ids: VARCHAR(1000); rule_snapshot: VARCHAR(2000); measured_value: DECIMAL(18,4); measured_at, verified_at: DATETIME(6) | PK id; FK incident_id hacia incidents.id; índice (incident_id, verified_at); linked_rule_superseded con valor predeterminado 0. |
+
+Las claves foráneas de las dos tablas dependientes se relacionan con incidents.id y utilizan eliminación en cascada. Las referencias a organizaciones, zonas, detecciones, alertas, usuarios, dispositivos, mediciones y reglas son referencias lógicas externas. El índice único compuesto de incidents evita duplicados para una misma detección dentro de una organización cuando risk_detection_id tiene valor; MySQL admite múltiples valores NULL en índices únicos.
+
+Las columnas opcionales permiten representar incidentes sin detección o alerta vinculada, sin asignación o que todavía no se han resuelto o cerrado. Las verificaciones conservan los identificadores de reglas evaluadas como una cadena separada por comas y permiten almacenar evidencias opcionales de mediciones y reglas. Las notas de las acciones humanas también son opcionales.
 
 ![Incident Database Design Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen4.png)
 
