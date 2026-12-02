@@ -4220,813 +4220,180 @@ La sección presenta el diseño táctico de los Bounded Contexts y su correspond
 ### 4.2.1. Bounded Context: Identity and Access Management (IAM)
 
 <p align="justify">
-<strong>Implementación vigente del Sprint 3.</strong> La implementación de IAM en ResQ.API utiliza los agregados User y Organization. User mantiene Id, Username, PasswordHash, Role y OrganizationId; Organization mantiene Id, Name y CreatedAt, y valida el nombre al registrarse. IOrganizationRepository y OrganizationRepository gestionan la persistencia de organizaciones. La autorización de las solicitudes considera la organización del usuario. Los modelos de identidad y asignación de permisos que se presentan en el diseño conceptual de esta sección no equivalen necesariamente a clases implementadas.
+El Bounded Context <strong>Identity and Access Management (IAM)</strong> gestiona el registro y la autenticación de los usuarios de ResQ, así como su identificación, rol y ámbito organizacional. Mediante este contexto, las solicitudes a los recursos protegidos de la plataforma se vinculan con una identidad autenticada y con la organización a la que pertenece.
 </p>
 
 <p align="justify">
-El Bounded Context <strong>Identity and Access Management (IAM)</strong> es responsable de gestionar la identidad, la autenticación, la asignación de roles, los permisos y los mecanismos de autorización necesarios para proteger la información y las operaciones disponibles en ResQ.
+El modelo de dominio está conformado por los agregados <code>User</code> y <code>Organization</code>. El primero conserva la información necesaria para el acceso a la plataforma, mientras que el segundo identifica la organización dentro de la cual opera el usuario. La información personal se gestiona mediante el contexto User (Profiles), con el que IAM se integra durante el registro.
 </p>
 
 <p align="justify">
-Este Bounded Context atiende las necesidades de control de acceso de la plataforma, asegurando que solo las identidades autenticadas puedan interactuar con recursos protegidos y que cada operación se ejecute de acuerdo con los permisos asociados a los roles asignados al usuario.
-</p>
-
-<p align="justify">
-Sus responsabilidades se derivan principalmente de los requisitos relacionados con el acceso autenticado y la autorización basada en roles. En particular, ResQ exige que los usuarios se autentiquen antes de acceder a capacidades protegidas y que las operaciones se restrinjan según los roles y permisos asignados a cada identidad.
-</p>
-
-<p align="justify">
-El Bounded Context Identity and Access Management soporta principalmente <strong>US26 — Asignar roles y responsabilidades</strong>, <strong>US27 — Acceso autenticado</strong> y la restricción de autorización definida por <strong>TS06 — Proporcionar servicios mediante la API RESTful</strong>.
-</p>
-
-<p align="justify">
-El Bounded Context IAM no gestiona información del perfil personal, como nombres, números de teléfono, preferencias u otra información específica del usuario. Estas responsabilidades pertenecen al <strong>Bounded Context User</strong>. IAM solo mantiene la información necesaria para identificar, autenticar y autorizar a un usuario.
-</p>
-
-<p align="justify">
-Asimismo, IAM no gestiona edificios, zonas, dispositivos, mediciones, incidentes, alertas ni reglas de detección de riesgos. Solo proporciona los mecanismos de autenticación y autorización que otros Bounded Contexts pueden utilizar cuando sus operaciones requieren control de acceso.
-</p>
-
-<p align="justify">
-Las principales responsabilidades de este Bounded Context son:
-</p>
-
-- Autenticar una identidad utilizando credenciales válidas.
-- Rechazar los intentos de autenticación cuando las credenciales sean inválidas.
-- Mantener el estado de una identidad relacionado con la autenticación.
-- Asociar identidades con roles dentro de un ámbito organizacional.
-- Determinar los permisos otorgados por cada rol.
-- Evitar asignaciones de roles duplicadas dentro de la misma organización.
-- Verificar si una identidad autenticada está autorizada para realizar una operación protegida.
-- Rechazar las operaciones protegidas cuando la identidad autenticada no tenga el permiso requerido.
-- Mantener el modelo de dominio de IAM independiente de la información personal gestionada por el Bounded Context User.
-
-<p align="justify">
-Los principales conceptos identificados para el Bounded Context Identity and Access Management son <strong>Identity</strong>, <strong>Role</strong>, <strong>Role Assignment</strong>, <strong>Permission</strong>, <strong>Login Identifier</strong>, <strong>Credential Hash</strong> e <strong>Identity Status</strong>.
+IAM contribuye a los requisitos de control de acceso de US26 y US27 y a la protección de los servicios RESTful contemplada en TS06. Sus responsabilidades comprenden el registro de cuentas, la autenticación, la consulta de usuarios y la identificación del contexto organizacional de las solicitudes.
 </p>
 
 #### Diccionario de clases
 
-<p align="justify">
-La siguiente tabla resume las principales clases e interfaces que conforman el Bounded Context Identity and Access Management.
-</p>
-
-| Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
-|---|---|---|---|---|---|
-| `Identity` | Domain | Representa la identidad de autenticación y autorización asociada con un usuario de ResQ. Es el Aggregate Root responsable de mantener el estado de autenticación y las asignaciones de roles. | `identityId: UUID`, `userId: UUID`, `loginIdentifier: LoginIdentifier`, `credentialHash: CredentialHash`, `status: IdentityStatus`, `roleAssignments: Set<RoleAssignment>` | `assignRole(roleId, organizationId)`, `hasRole(roleId, organizationId)`, `roleIdsFor(organizationId)`, `isActive()` | Posee `RoleAssignment`; compone `LoginIdentifier` y `CredentialHash`; utiliza `IdentityStatus`. |
-| `Role` | Domain | Representa un rol de autorización con nombre y los permisos otorgados por ese rol. | `roleId: UUID`, `name: String`, `permissions: Set<Permission>` | `grants(permissionCode)`, `getPermissions()` | Compone valores `Permission`. |
-| `RoleAssignment` | Domain | Representa la asignación de un rol a una identidad dentro de una organización específica. | `assignmentId: UUID`, `roleId: UUID`, `organizationId: UUID` | `matches(roleId, organizationId)` | Pertenece a `Identity`; referencia `Role` mediante `roleId`; utiliza `organizationId` como referencia externa al ámbito de autorización. |
-| `LoginIdentifier` | Domain | Value Object que representa el identificador utilizado por una identidad durante la autenticación. El formato exacto se mantiene independiente del perfil personal gestionado por el Bounded Context User. | `value: String` | `value()` | Compuesto por `Identity`. |
-| `CredentialHash` | Domain | Value Object que representa la forma protegida del secreto de autenticación. Las credenciales en texto plano nunca se almacenan en el modelo de dominio. | `value: String` | `value()` | Compuesto por `Identity`. |
-| `Permission` | Domain | Value Object que identifica una capacidad requerida para ejecutar una operación protegida. | `code: String` | `code()`, `equals()` | Compuesto por `Role`. |
-| `IdentityStatus` | Domain | Enumeración que representa si una identidad puede utilizarse actualmente para la autenticación. | `ACTIVE`, `DISABLED` | — | Utilizada por `Identity`. |
-| `IdentityRepository` | Domain | Abstracción de Repository utilizada para recuperar y persistir agregados Identity sin acoplar la Domain Layer a una tecnología de persistencia. | — | `findById(identityId)`, `findByLoginIdentifier(loginIdentifier)`, `save(identity)` | Persiste y recupera agregados `Identity`. |
-| `RoleRepository` | Domain | Abstracción de Repository utilizada para recuperar roles y sus permisos asociados. | — | `findById(roleId)`, `findAllByIds(roleIds)` | Recupera agregados `Role`. |
-| `AuthorizationService` | Domain | Domain Service responsable de evaluar si los roles asignados a una identidad otorgan un permiso requerido dentro de un ámbito organizacional. | — | `isAuthorized(identity, roles, permissionCode, organizationId)` | Evalúa los datos de `Identity` y `Role` utilizando `permissionCode` y `organizationId`. |
-| `AuthenticateCommand` | Application | Representa una solicitud para autenticar una identidad. | `loginIdentifier: String`, `credentialSecret: String` | — | Gestionado por `AuthenticateCommandHandler`. |
-| `AuthenticateCommandHandler` | Application | Coordina el caso de uso de autenticación utilizando el modelo de dominio y las abstracciones de infraestructura requeridas. | Dependencias de `IdentityRepository`, `CredentialVerifier`, `AuthenticationSessionProvider` | `handle(command)` | Utiliza `IdentityRepository`, `CredentialVerifier` y `AuthenticationSessionProvider`. |
-| `AssignRoleCommand` | Application | Representa una solicitud para asignar un rol válido a una identidad dentro de una organización. | `identityId: UUID`, `roleId: UUID`, `organizationId: UUID` | — | Gestionado por `AssignRoleCommandHandler`. |
-| `AssignRoleCommandHandler` | Application | Coordina la asignación de roles y valida las condiciones requeridas antes de modificar el agregado Identity. | Dependencias de `IdentityRepository`, `RoleRepository`, `OrganizationMembershipValidator` | `handle(command)` | Utiliza `IdentityRepository`, `RoleRepository` y `OrganizationMembershipValidator`. |
-| `CheckPermissionQuery` | Application | Representa una solicitud de autorización para una identidad, un permiso y una organización. | `identityId: UUID`, `permissionCode: String`, `organizationId: UUID` | — | Gestionada por `CheckPermissionQueryHandler`. |
-| `CheckPermissionQueryHandler` | Application | Recupera la identidad y sus roles y delega la decisión de autorización a la Domain Layer. | Dependencias de `IdentityRepository`, `RoleRepository`, `AuthorizationService` | `handle(query)` | Utiliza `IdentityRepository`, `RoleRepository` y `AuthorizationService`. |
-| `AuthenticationResult` | Application | Representa el resultado satisfactorio de un proceso de autenticación sin exponer información de las credenciales. | `identityId: UUID`, `sessionToken: String` | — | Devuelto por `AuthenticateCommandHandler`. |
-| `CredentialVerifier` | Application | Abstracción utilizada para comparar una credencial recibida durante la autenticación con la representación protegida de la credencial almacenada. | — | `matches(rawCredential, credentialHash)` | Utilizada por `AuthenticateCommandHandler`; implementada por `CredentialHashVerifier`. |
-| `AuthenticationSessionProvider` | Application | Abstracción responsable de generar la representación necesaria para mantener una sesión autenticada. | — | `createSession(identityId)` | Utilizada por `AuthenticateCommandHandler`; implementada por `AuthenticationSessionProviderAdapter`. |
-| `OrganizationMembershipValidator` | Application | Abstracción utilizada para validar que el usuario objetivo pertenece a la organización en la que se asigna un rol. | — | `belongsToOrganization(userId, organizationId)` | Utilizada por `AssignRoleCommandHandler`; implementada por `OrganizationMembershipAdapter`. |
-| `AuthenticationController` | Interface | Recibe solicitudes de autenticación y las delega al Command Handler correspondiente de la Application Layer. | Dependencia de `AuthenticateCommandHandler` | `authenticate(request)` | Delega a `AuthenticateCommandHandler`. |
-| `RoleAssignmentController` | Interface | Recibe solicitudes autorizadas de asignación de roles y delega la operación a la Application Layer. | Dependencia de `AssignRoleCommandHandler` | `assignRole(identityId, request)` | Delega a `AssignRoleCommandHandler`. |
-| `AuthorizationFilter` | Interface | Intercepta solicitudes protegidas y verifica que la identidad autenticada tenga el permiso requerido por la operación solicitada. | Dependencia de `CheckPermissionQueryHandler` | `authorize(requestContext)` | Delega las verificaciones de autorización a `CheckPermissionQueryHandler`. |
-| `IdentityRepositoryAdapter` | Infrastructure | Implementa `IdentityRepository` utilizando el mecanismo de persistencia seleccionado para ResQ Cloud RESTful API. | Dependencia de persistencia | `findById()`, `findByLoginIdentifier()`, `save()` | Implementa `IdentityRepository`. |
-| `RoleRepositoryAdapter` | Infrastructure | Implementa `RoleRepository` y reconstruye los roles junto con sus permisos a partir del almacenamiento persistente. | Dependencia de persistencia | `findById()`, `findAllByIds()` | Implementa `RoleRepository`. |
-| `CredentialHashVerifier` | Infrastructure | Implementa la verificación de credenciales utilizando el mecanismo de seguridad adoptado por la implementación del backend. | Dependencia de biblioteca de seguridad | `matches()` | Implementa `CredentialVerifier`. |
-| `AuthenticationSessionProviderAdapter` | Infrastructure | Implementa la creación de la representación de la sesión autenticada consumida por las aplicaciones cliente. | Dependencia de seguridad/sesión | `createSession()` | Implementa `AuthenticationSessionProvider`. |
-| `OrganizationMembershipAdapter` | Infrastructure | Proporciona el mecanismo necesario para verificar la pertenencia a una organización sin transferir a IAM la propiedad de la información del usuario o de la organización. | Dependencia de la fuente responsable de la información sobre pertenencia a una organización | `belongsToOrganization()` | Implementa `OrganizationMembershipValidator`. |
-
-<p align="justify">
-Las relaciones entre estas clases preservan los límites del Bounded Context. <code>Identity</code> mantiene únicamente el <code>userId</code> que referencia al usuario asociado con la identidad de autenticación. El perfil de User no se duplica dentro de IAM.
-</p>
-
-<p align="justify">
-Del mismo modo, <code>RoleAssignment</code> utiliza un <code>organizationId</code> para indicar el ámbito de autorización de la asignación, pero IAM no modela ni administra la organización en sí.
-</p>
-
----
+| Clase / Interfaz | Capa | Responsabilidad | Atributos u operaciones principales |
+|---|---|---|---|
+| `User` | Domain | Aggregate Root que representa una cuenta de acceso. | `Id`, `Username`, `PasswordHash`, `Role`, `OrganizationId`; `UpdateUsername()`, `UpdatePasswordHash()`. |
+| `Organization` | Domain | Aggregate Root que representa el ámbito organizacional. | `Id`, `Name`, `CreatedAt`; `Register()`. |
+| `Roles` | Domain | Enumeración de roles de usuario. | `Citizen`, `Volunteer`. |
+| `SignUpCommand` | Domain | Contiene los datos para registrar una cuenta y su perfil asociado. | `FirstName`, `LastName`, `Email`, `Username`, `Password`, `Role`. |
+| `SignInCommand` | Domain | Contiene las credenciales de autenticación. | `Username`, `Password`. |
+| `GetUserByIdQuery` | Domain | Solicita un usuario por identificador. | `Id`. |
+| `GetAllUsersQuery` | Domain | Solicita la colección de usuarios. | — |
+| `GetUserByUsernameQuery` | Domain | Solicita un usuario por nombre de usuario. | `Username`. |
+| `GetUserByRoleQuery` | Domain | Solicita usuarios asociados a un rol. | `Role`. |
+| `IUserCommandService` | Domain | Define los contratos de registro y autenticación. | `Handle(SignUpCommand)`, `Handle(SignInCommand)`. |
+| `IUserQueryService` | Domain | Define los contratos de consulta de usuarios. | `Handle()` para las cuatro consultas del dominio. |
+| `IUserRepository` | Domain | Define las operaciones de acceso a las cuentas. | `FindByUsernameAsync()`, `ExistsByUsername()`, `FindByRoleAsync()`. |
+| `IOrganizationRepository` | Domain | Define el registro y la recuperación de organizaciones. | `AddAsync()`, `FindByIdAsync()`. |
+| `UserCommandService` | Application | Coordina el registro y la autenticación de usuarios. | Procesamiento de comandos. |
+| `UserQueryService` | Application | Coordina las consultas de usuarios. | Procesamiento de consultas. |
+| `IamContextFacade` | Application | Expone operaciones de usuario a otros Bounded Contexts. | Delegación de operaciones a los servicios de aplicación. |
+| `AuthenticationController` | Interface | Expone las operaciones REST de registro y autenticación. | Registro e inicio de sesión. |
+| `UsersController` | Interface | Expone consultas de usuarios mediante la API REST. | Consulta por identificador y rol. |
+| `OrganizationRepository` | Infrastructure | Implementa la persistencia de organizaciones. | Registro y recuperación de organizaciones. |
 
 #### 4.2.1.1. Domain Layer
 
 <p align="justify">
-La <strong>Domain Layer</strong> contiene los conceptos, reglas y abstracciones de negocio que definen la gestión de identidad y acceso dentro de ResQ. Esta capa no depende de HTTP, motores de bases de datos, bibliotecas de seguridad ni frameworks de aplicación.
+La Domain Layer contiene los agregados, enumeraciones, comandos, consultas y contratos que definen el modelo de identidad y acceso de ResQ. Las reglas del dominio se mantienen independientes de HTTP, Entity Framework Core y los mecanismos de generación de tokens.
 </p>
 
-<p align="justify">
-El principal Aggregate Root es <code>Identity</code>.
-</p>
+##### User
 
-<p align="justify">
-Una <code>Identity</code> representa la identidad de seguridad asociada con un usuario de ResQ. Contiene la información mínima necesaria para autenticar al usuario y determinar los roles asignados a esa identidad.
-</p>
+**Categoría:** Aggregate Root.
 
-<p align="justify">
-El atributo <code>userId</code> actúa únicamente como referencia externa al usuario representado en el Bounded Context User. La información personal se excluye deliberadamente del modelo de dominio de IAM.
-</p>
+Representa la cuenta de acceso de un usuario y conserva su rol y pertenencia organizacional.
 
-<p align="justify">
-<code>Identity</code> posee su colección de objetos <code>RoleAssignment</code>. Una asignación de rol establece que la identidad tiene un rol específico dentro de una organización.
-</p>
-
-<p align="justify">
-El Aggregate Root <code>Identity</code> es responsable de proteger la consistencia de estas asignaciones. En particular, no debe asignarse el mismo rol más de una vez a la misma identidad dentro de la misma organización.
-</p>
-
-##### Identity
-
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root / Entity.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la identidad de seguridad utilizada para autenticar a un usuario de ResQ y mantener las asignaciones de roles asociadas con esa identidad.
-</p>
-
-**Atributos:**
-
-- `identityId: UUID` — Identificador único de la identidad.
-- `userId: UUID` — Referencia externa al usuario correspondiente.
-- `loginIdentifier: LoginIdentifier` — Identificador utilizado durante la autenticación.
-- `credentialHash: CredentialHash` — Representación protegida de la credencial de autenticación.
-- `status: IdentityStatus` — Estado actual de autenticación de la identidad.
-- `roleAssignments: Set<RoleAssignment>` — Roles asignados a la identidad en diferentes organizaciones.
+| Atributo | Tipo | Descripción |
+|---|---|---|
+| `Id` | int | Identificador de la cuenta, de solo lectura. |
+| `Username` | string | Nombre utilizado para identificar la cuenta. |
+| `PasswordHash` | string | Representación protegida de la contraseña. |
+| `Role` | Roles | Rol asociado a la cuenta, de solo lectura. |
+| `OrganizationId` | Guid | Identificador de la organización del usuario. |
 
 **Operaciones:**
 
-- `assignRole(roleId, organizationId)` — Añade una asignación de rol válida evitando duplicaciones.
-- `hasRole(roleId, organizationId)` — Indica si la identidad ya tiene el rol especificado dentro de la organización.
-- `roleIdsFor(organizationId)` — Obtiene los identificadores de los roles que se aplican a un ámbito organizacional.
-- `isActive()` — Indica si la identidad está habilitada para la autenticación.
+- `UpdateUsername(username: string): User` — Actualiza el nombre de usuario.
+- `UpdatePasswordHash(passwordHash: string): User` — Actualiza la representación protegida de la contraseña.
 
-##### Role
+##### Organization
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root / Entity.
-</p>
+**Categoría:** Aggregate Root.
 
-<p align="justify">
-<strong>Propósito:</strong> Representar un rol de autorización que contiene los permisos que habilitan operaciones protegidas específicas.
-</p>
+Representa una organización y establece el ámbito organizacional de las cuentas asociadas.
 
-**Atributos:**
-
-- `roleId: UUID`
-- `name: String`
-- `permissions: Set<Permission>`
-
-**Operaciones:**
-
-- `grants(permissionCode)` — Indica si el rol contiene el permiso solicitado.
-- `getPermissions()` — Devuelve los permisos asociados con el rol.
-
-<p align="justify">
-El alcance actual requiere la asignación y evaluación de roles válidos. La creación o modificación administrativa de roles no se incluye como caso de uso porque ninguna User Story actual requiere esa capacidad.
-</p>
-
-##### RoleAssignment
-
-<p align="justify">
-<strong>Categoría:</strong> Entity perteneciente a <code>Identity</code>.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la asociación entre una identidad, un rol y la organización en la que se aplica el rol.
-</p>
-
-**Atributos:**
-
-- `assignmentId: UUID`
-- `roleId: UUID`
-- `organizationId: UUID`
-
-**Operaciones:**
-
-- `matches(roleId, organizationId)` — Determina si la asignación corresponde a un rol y una organización específicos.
-
-<p align="justify">
-<code>organizationId</code> se trata como referencia externa. IAM no posee el ciclo de vida de la organización.
-</p>
-
-##### LoginIdentifier
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Encapsular el identificador presentado durante la autenticación.
-</p>
-
-**Atributo:**
-
-- `value: String`
-
-<p align="justify">
-El valor se mantiene independiente del perfil de User porque la identidad de autenticación y la información del perfil personal corresponden a responsabilidades diferentes.
-</p>
-
-##### CredentialHash
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la forma protegida de una credencial de autenticación.
-</p>
-
-**Atributo:**
-
-- `value: String`
-
-<p align="justify">
-Las credenciales en texto plano nunca deben persistirse como parte del estado del dominio.
-</p>
-
-##### Permission
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar una capacidad de autorización requerida para ejecutar una operación protegida.
-</p>
-
-**Atributo:**
-
-- `code: String`
-
-<p align="justify">
-Los permisos se asocian con los roles. Por lo tanto, la autorización se determina a partir de los permisos otorgados por los roles asignados a la identidad.
-</p>
-
-##### IdentityStatus
-
-<p align="justify">
-<strong>Categoría:</strong> Enumeración.
-</p>
-
-**Valores:**
-
-- `ACTIVE`
-- `DISABLED`
-
-<p align="justify">
-Solo una identidad activa puede completar satisfactoriamente el proceso de autenticación.
-</p>
-
-##### IdentityRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Definir las operaciones de persistencia requeridas por la Domain Layer y la Application Layer sin depender de una tecnología específica de base de datos.
-</p>
-
-**Operaciones:**
-
-- `findById(identityId)`
-- `findByLoginIdentifier(loginIdentifier)`
-- `save(identity)`
-
-##### RoleRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Recuperar los roles y permisos requeridos durante la asignación de roles y la autorización.
-</p>
-
-**Operaciones:**
-
-- `findById(roleId)`
-- `findAllByIds(roleIds)`
-
-##### AuthorizationService
-
-<p align="justify">
-<strong>Categoría:</strong> Domain Service.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Evaluar la autorización cuando la decisión requiere información de la identidad y de uno o más roles.
-</p>
+| Atributo | Tipo | Descripción |
+|---|---|---|
+| `Id` | Guid | Identificador generado por el dominio. |
+| `Name` | string | Nombre de la organización. |
+| `CreatedAt` | DateTime | Fecha de creación registrada en UTC. |
 
 **Operación:**
 
-- `isAuthorized(identity, roles, permissionCode, organizationId)`
+- `Register(name: string): Organization` — Registra una organización con un nombre válido.
 
-<p align="justify">
-El servicio considera únicamente los roles asignados a la identidad dentro de la organización asociada con la operación protegida.
-</p>
+##### Roles
+
+**Categoría:** Enumeración.
+
+Define los valores `Citizen` y `Volunteer` utilizados para clasificar las cuentas. Cada usuario tiene un rol asociado.
+
+##### Comandos y consultas
+
+| Clase | Datos | Propósito |
+|---|---|---|
+| `SignUpCommand` | FirstName, LastName, Email, Username, Password, Role | Solicitar el registro de un usuario. |
+| `SignInCommand` | Username, Password | Solicitar la autenticación. |
+| `GetUserByIdQuery` | Id | Recuperar una cuenta por identificador. |
+| `GetAllUsersQuery` | — | Recuperar la colección de usuarios. |
+| `GetUserByUsernameQuery` | Username | Recuperar una cuenta por nombre de usuario. |
+| `GetUserByRoleQuery` | Role | Recuperar usuarios de un rol determinado. |
+
+##### Contratos de dominio
+
+| Interfaz | Operaciones | Responsabilidad |
+|---|---|---|
+| `IUserCommandService` | `Handle(SignInCommand): Task<(User, string)>`; `Handle(SignUpCommand): Task<int>` | Procesar el inicio de sesión y el registro. |
+| `IUserQueryService` | `Handle(GetUserByIdQuery): Task<User?>`; `Handle(GetAllUsersQuery): Task<IEnumerable<User>>`; `Handle(GetUserByUsernameQuery): Task<User?>`; `Handle(GetUserByRoleQuery): Task<IEnumerable<User>>` | Recuperar usuarios según los criterios de consulta. |
+| `IUserRepository` | `FindByUsernameAsync(username)`, `ExistsByUsername(username)`, `FindByRoleAsync(role)` | Consultar las cuentas y verificar la existencia de nombres de usuario. |
+| `IOrganizationRepository` | `AddAsync(organization, cancellationToken)`, `FindByIdAsync(organizationId, cancellationToken)` | Registrar y recuperar organizaciones. |
 
 ##### Reglas de negocio
 
-<p align="justify">
-El dominio de Identity and Access Management aplica las siguientes reglas de negocio:
-</p>
-
-1. Una identidad debe existir antes de poder autenticarse.
-
-2. Solo una identidad con estado `ACTIVE` puede completar satisfactoriamente la autenticación.
-
-3. La autenticación tiene éxito únicamente cuando la credencial proporcionada por el usuario corresponde a la representación protegida de la credencial almacenada para la identidad.
-
-4. Las credenciales inválidas no deben establecer una sesión autenticada.
-
-5. Solo puede asignarse un rol cuando tanto la identidad como el rol son válidos.
-
-6. Antes de asignar un rol en una organización, el usuario asociado debe pertenecer a esa organización.
-
-7. No puede asignarse el mismo rol más de una vez a la misma identidad dentro de la misma organización.
-
-8. Una asignación de rol es válida únicamente para el ámbito organizacional asociado con la asignación.
-
-9. Una operación protegida se autoriza únicamente cuando al menos un rol asignado a la identidad en la organización correspondiente otorga el permiso requerido.
-
-10. Cuando no se dispone del permiso requerido, debe rechazarse la operación protegida.
-
-<p align="justify">
-Estas reglas permiten que el Bounded Context IAM implemente el acceso autenticado y basado en roles, manteniendo la información sobre perfiles de usuario, edificios, dispositivos, monitoreo, incidentes y gestión de riesgos fuera de los límites de su dominio.
-</p>
-
----
+- Cada cuenta posee un identificador, un nombre de usuario, una contraseña protegida, un rol y un identificador de organización.
+- El registro comprueba la disponibilidad del nombre de usuario.
+- La autenticación requiere credenciales válidas.
+- El nombre de una organización es obligatorio y admite hasta 120 caracteres en la persistencia.
+- La relación entre User y Organization se establece mediante OrganizationId.
+- Los datos personales del perfil se gestionan en Profiles.
 
 #### 4.2.1.2. Interface Layer
 
 <p align="justify">
-La <strong>Interface Layer</strong> expone las capacidades del Bounded Context Identity and Access Management a los clientes y a otras partes de la plataforma ResQ.
+La Interface Layer permite la interacción entre la aplicación web de ResQ y los servicios de IAM mediante la API REST. Los controladores reciben las solicitudes y delegan su procesamiento a los servicios de aplicación.
 </p>
 
-<p align="justify">
-Su responsabilidad es recibir solicitudes, validar su representación básica, convertirlas en Commands o Queries de la Application Layer y convertir las respuestas resultantes en la representación esperada por el cliente.
-</p>
+| Componente | Responsabilidad |
+|---|---|
+| `AuthenticationController` | Recibe las solicitudes de registro e inicio de sesión y coordina la creación del perfil asociado después del registro. |
+| `UsersController` | Atiende las consultas de usuarios por identificador y rol. |
 
 <p align="justify">
-Las reglas de negocio no se implementan en esta capa.
-</p>
-
-<p align="justify">
-Los principales componentes son <code>AuthenticationController</code>, <code>RoleAssignmentController</code> y <code>AuthorizationFilter</code>.
-</p>
-
-##### AuthenticationController
-
-<p align="justify">
-<code>AuthenticationController</code> recibe solicitudes de autenticación de las aplicaciones cliente de ResQ.
-</p>
-
-<p align="justify">
-Su principal responsabilidad es construir un <code>AuthenticateCommand</code> utilizando los datos de autenticación recibidos del cliente y delegar su ejecución a <code>AuthenticateCommandHandler</code>.
-</p>
-
-<p align="justify">
-El controlador no compara directamente las credenciales ni consulta la base de datos.
-</p>
-
-<p align="justify">
-Conceptualmente, la interacción RESTful representa la creación de una sesión autenticada.
-</p>
-
-Recurso de ejemplo:
-
-```text
-POST /api/v1/auth/sessions
-```
-
-<p align="justify">
-La solicitud contiene el identificador de inicio de sesión y la credencial de autenticación.
-</p>
-
-<p align="justify">
-Una respuesta satisfactoria representa la identidad autenticada y la información de sesión generada por la plataforma.
-</p>
-
-<p align="justify">
-Las credenciales inválidas se devuelven como un fallo de autenticación sin revelar si una credencial específica o un registro interno causó el fallo.
-</p>
-
-##### RoleAssignmentController
-
-<p align="justify">
-<code>RoleAssignmentController</code> recibe solicitudes para asociar un rol válido con una identidad dentro de una organización.
-</p>
-
-<p align="justify">
-Conceptualmente, la operación se representa como la creación de un recurso de asignación de rol.
-</p>
-
-Recurso de ejemplo:
-
-```text
-POST /api/v1/iam/identities/{identityId}/role-assignments
-```
-
-<p align="justify">
-La solicitud identifica:
-</p>
-
-- el rol que se debe asignar;
-- la organización en la que debe aplicarse el rol.
-
-<p align="justify">
-El controlador delega la operación a <code>AssignRoleCommandHandler</code>.
-</p>
-
-<p align="justify">
-El propio endpoint es una operación protegida y, por lo tanto, solo puede ejecutarse cuando quien realiza la solicitud está autenticado y tiene el permiso requerido para asignar roles.
-</p>
-
-##### AuthorizationFilter
-
-<p align="justify">
-<code>AuthorizationFilter</code> protege las operaciones de la API RESTful que requieren una identidad autenticada y autorizada.
-</p>
-
-<p align="justify">
-Antes de que una solicitud protegida llegue a su controlador correspondiente, el filtro identifica:
-</p>
-
-- la identidad autenticada;
-- la organización asociada con la solicitud;
-- el permiso requerido por la operación protegida.
-
-<p align="justify">
-Luego crea una <code>CheckPermissionQuery</code> y delega la decisión de autorización a <code>CheckPermissionQueryHandler</code>.
-</p>
-
-<p align="justify">
-Si el resultado indica que no se dispone del permiso requerido, la solicitud se rechaza antes de ejecutar la operación protegida.
-</p>
-
-<p align="justify">
-Este comportamiento atiende el requisito de que las solicitudes no autorizadas no deben ejecutar operaciones protegidas.
+La comunicación con la aplicación web utiliza HTTPS. Las solicitudes protegidas incorporan el token JWT, cuya validación se realiza mediante el middleware de autorización antes de acceder a las operaciones correspondientes.
 </p>
 
 #### 4.2.1.3. Application Layer
 
 <p align="justify">
-La Application Layer coordina los casos de uso soportados por IAM.
+La Application Layer coordina los casos de uso de IAM a través de UserCommandService y UserQueryService, utilizando los agregados y contratos del dominio.
 </p>
 
-<p align="justify">
-Esta capa orquesta objetos de dominio, repositorios y abstracciones externas, pero no contiene detalles de implementación de persistencia o criptografía específicos de la infraestructura.
-</p>
+##### UserCommandService
+
+Procesa los comandos de registro y autenticación. Durante el registro verifica la disponibilidad del nombre de usuario, protege la contraseña mediante BCrypt y persiste la cuenta. Durante el inicio de sesión recupera la cuenta, verifica las credenciales y genera el token JWT asociado a la autenticación.
+
+##### UserQueryService
+
+Procesa las consultas de usuarios por identificador, nombre de usuario y rol, así como la recuperación de la colección de usuarios. Utiliza el repositorio de usuarios para acceder a la información requerida.
+
+##### IamContextFacade
+
+Expone operaciones de usuario a los demás Bounded Contexts y delega su procesamiento a los servicios de aplicación.
 
 <p align="justify">
-Se consideran tres flujos principales de aplicación:
-</p>
-
-- Autenticación.
-- Asignación de roles.
-- Verificación de autorización.
-
-##### AuthenticateCommand
-
-<p align="justify">
-<code>AuthenticateCommand</code> representa un intento de autenticación.
-</p>
-
-**Atributos:**
-
-- `loginIdentifier: String`
-- `credentialSecret: String`
-
-<p align="justify">
-La credencial en texto plano existe únicamente durante la solicitud de autenticación y nunca se almacena como parte del estado del dominio.
-</p>
-
-##### AuthenticateCommandHandler
-
-<p align="justify">
-<code>AuthenticateCommandHandler</code> coordina el proceso de autenticación.
-</p>
-
-<p align="justify">
-El manejador realiza la siguiente secuencia:
-</p>
-
-1. Recibe un `AuthenticateCommand`.
-2. Construye o valida el `LoginIdentifier` correspondiente.
-3. Utiliza `IdentityRepository` para localizar la identidad asociada con el identificador de inicio de sesión.
-4. Verifica que la identidad exista.
-5. Verifica que la identidad esté activa.
-6. Delega la comparación de credenciales a `CredentialVerifier`.
-7. Rechaza la operación si la credencial es inválida.
-8. Solicita la creación de una sesión autenticada mediante `AuthenticationSessionProvider`.
-9. Devuelve un `AuthenticationResult`.
-
-<p align="justify">
-El manejador no conoce qué algoritmo de hash, formato de sesión o biblioteca de seguridad del backend se utiliza.
-</p>
-
-##### AuthenticationResult
-
-<p align="justify">
-<code>AuthenticationResult</code> representa el resultado de un proceso de autenticación satisfactorio.
-</p>
-
-**Atributos:**
-
-- `identityId: UUID`
-- `sessionToken: String`
-
-<p align="justify">
-<code>sessionToken</code> representa una credencial de sesión opaca desde el punto de vista de la Application Layer. Su implementación concreta depende del mecanismo de seguridad seleccionado para el backend.
-</p>
-
-##### AssignRoleCommand
-
-<p align="justify">
-<code>AssignRoleCommand</code> representa la asignación de un rol a una identidad en una organización específica.
-</p>
-
-**Atributos:**
-
-- `identityId: UUID`
-- `roleId: UUID`
-- `organizationId: UUID`
-
-##### AssignRoleCommandHandler
-
-<p align="justify">
-<code>AssignRoleCommandHandler</code> coordina el caso de uso de asignación de roles.
-</p>
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Recibir el `AssignRoleCommand`.
-2. Recuperar la `Identity` objetivo desde `IdentityRepository`.
-3. Recuperar el `Role` solicitado desde `RoleRepository`.
-4. Verificar mediante `OrganizationMembershipValidator` que el usuario referenciado por la identidad pertenezca a la organización especificada.
-5. Verificar mediante el Aggregate Root `Identity` que la misma asignación de rol no exista previamente.
-6. Invocar `Identity.assignRole(roleId, organizationId)`.
-7. Persistir el agregado modificado mediante `IdentityRepository`.
-
-<p align="justify">
-La autorización del usuario que solicita esta operación se realiza antes de ejecutar la operación protegida mediante el mecanismo de autorización de IAM.
-</p>
-
-##### CheckPermissionQuery
-
-<p align="justify">
-<code>CheckPermissionQuery</code> representa una solicitud para determinar si una identidad puede ejecutar una operación protegida.
-</p>
-
-**Atributos:**
-
-- `identityId: UUID`
-- `permissionCode: String`
-- `organizationId: UUID`
-
-##### CheckPermissionQueryHandler
-
-<p align="justify">
-<code>CheckPermissionQueryHandler</code> coordina la verificación de autorización.
-</p>
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Recuperar la `Identity`.
-2. Rechazar la autorización cuando la identidad no exista o esté inactiva.
-3. Obtener los identificadores de los roles asignados a la identidad dentro de la organización solicitada.
-4. Recuperar los agregados `Role` correspondientes.
-5. Delegar la evaluación a `AuthorizationService`.
-6. Devolver si se otorga el permiso requerido.
-
-<p align="justify">
-Este diseño centraliza la evaluación de autorización e impide que cada Bounded Context protegido vuelva a implementar las reglas de IAM de manera independiente.
-</p>
-
-##### CredentialVerifier
-
-<p align="justify">
-<code>CredentialVerifier</code> es una abstracción de la Application Layer que evita que los casos de uso de autenticación dependan directamente de un framework criptográfico o de seguridad.
-</p>
-
-**Operación:**
-
-- `matches(rawCredential, credentialHash)`
-
-##### AuthenticationSessionProvider
-
-<p align="justify">
-<code>AuthenticationSessionProvider</code> es responsable de abstraer la creación de sesiones.
-</p>
-
-**Operación:**
-
-- `createSession(identityId)`
-
-<p align="justify">
-La representación exacta de la sesión es un aspecto de implementación de la Infrastructure Layer.
-</p>
-
-##### OrganizationMembershipValidator
-
-<p align="justify">
-<code>OrganizationMembershipValidator</code> representa la dependencia requerida para verificar el criterio de aceptación según el cual solo puede asignarse un rol a un usuario que pertenezca a la organización correspondiente.
-</p>
-
-**Operación:**
-
-- `belongsToOrganization(userId, organizationId)`
-
-<p align="justify">
-Esta validación no convierte al Bounded Context IAM en responsable de gestionar organizaciones o perfiles de usuario. Solo consume la información mínima necesaria para proteger la invariante de asignación de roles.
+El registro se integra con <code>ProfilesContextFacade</code>, perteneciente al contexto Profiles, para crear el perfil asociado a la cuenta. Esta colaboración permite separar la información de acceso de los datos personales.
 </p>
 
 #### 4.2.1.4. Infrastructure Layer
 
 <p align="justify">
-La Infrastructure Layer contiene las implementaciones técnicas requeridas por el Bounded Context Identity and Access Management.
+La Infrastructure Layer implementa los mecanismos de persistencia, protección de credenciales y autenticación requeridos por IAM.
 </p>
+
+| Componente | Tecnología | Responsabilidad |
+|---|---|---|
+| IAM Persistence | Entity Framework Core / MySQL | Recupera y persiste las cuentas y organizaciones mediante repositorios. |
+| Credential Security | BCrypt | Genera hashes de contraseñas y verifica las credenciales recibidas durante la autenticación. |
+| Authentication Session | JWT | Genera y valida tokens de autenticación firmados. |
+| Authorization Middleware | ASP.NET Core Middleware | Valida los tokens JWT, recupera la identidad autenticada y establece el contexto del usuario y su organización. |
 
 <p align="justify">
-Implementa las abstracciones de repositorios y servicios definidas por la Domain Layer y la Application Layer y encapsula los detalles de persistencia, seguridad de credenciales, generación de sesiones autenticadas e integración.
+La base de datos de ResQ conserva las cuentas, los hashes de contraseña, los roles y las organizaciones. Los repositorios encapsulan el acceso a MySQL, mientras que los servicios de seguridad permiten mantener las operaciones criptográficas fuera del modelo de dominio.
 </p>
-
-<p align="justify">
-Los principales componentes de infraestructura son IdentityRepositoryAdapter, RoleRepositoryAdapter, CredentialHashVerifier, AuthenticationSessionProviderAdapter y OrganizationMembershipAdapter.
-</p>
-
-##### IdentityRepositoryAdapter
-
-<p align="justify">
-<code>IdentityRepositoryAdapter</code> implementa la interfaz <code>IdentityRepository</code>.
-</p>
-
-<p align="justify">
-Sus responsabilidades son:
-</p>
-
-- recuperar una `Identity` utilizando su identificador;
-- recuperar una `Identity` utilizando su identificador de inicio de sesión;
-- reconstruir el Aggregate `Identity` a partir de los datos persistidos;
-- persistir las modificaciones de `Identity` y sus Role Assignments.
-
-<p align="justify">
-Por lo tanto, la Domain Layer es independiente de la tecnología de base de datos seleccionada para el backend de ResQ.
-</p>
-
-##### RoleRepositoryAdapter
-
-<p align="justify">
-<code>RoleRepositoryAdapter</code> implementa <code>RoleRepository</code>.
-</p>
-
-<p align="justify">
-Recupera:
-</p>
-
-- la información de los roles;
-- los permisos asociados con un rol;
-- los múltiples roles requeridos durante la evaluación de autorización.
-
-<p align="justify">
-El adaptador reconstruye la representación de dominio de Role antes de devolverla a la Application Layer.
-</p>
-
-##### CredentialHashVerifier
-
-<p align="justify">
-<code>CredentialHashVerifier</code> implementa <code>CredentialVerifier</code>.
-</p>
-
-<p align="justify">
-Su responsabilidad es comparar la credencial recibida durante la autenticación con la representación protegida de la credencial asociada con la identidad.
-</p>
-
-<p align="justify">
-La comparación debe implementarse mediante el mecanismo de seguridad seleccionado para el backend.
-</p>
-
-<p align="justify">
-Las credenciales de autenticación en texto plano no se persisten.
-</p>
-
-##### AuthenticationSessionProviderAdapter
-
-<p align="justify">
-<code>AuthenticationSessionProviderAdapter</code> implementa <code>AuthenticationSessionProvider</code>.
-</p>
-
-<p align="justify">
-Su responsabilidad es generar la representación de sesión que permitirá que las solicitudes posteriores identifiquen una identidad autenticada.
-</p>
-
-<p align="justify">
-La tecnología concreta de token o sesión permanece encapsulada en la Infrastructure Layer y no se expone como dependencia de la Domain Layer.
-</p>
-
-##### OrganizationMembershipAdapter
-
-<p align="justify">
-<code>OrganizationMembershipAdapter</code> implementa <code>OrganizationMembershipValidator</code>.
-</p>
-
-<p align="justify">
-Obtiene la información mínima necesaria para determinar si el usuario asociado con una identidad pertenece a la organización en la que se solicita una asignación de rol.
-</p>
-
-<p align="justify">
-IAM no persiste ni modifica el perfil completo del usuario ni el modelo de la organización.
-</p>
-
-<p align="justify">
-El mecanismo final de comunicación utilizado por este adaptador debe mantener la consistencia con el Context Mapping definido para ResQ.
-</p>
-
-##### Consideraciones de persistencia
-
-<p align="justify">
-El modelo de persistencia de IAM debe mantener la integridad referencial entre los objetos que pertenecen a IAM, evitando la propiedad directa de objetos pertenecientes a otros Bounded Contexts.
-</p>
-
-<p align="justify">
-Por esa razón:
-</p>
-
-- `user_id` se almacena como identificador externo y no se utiliza para reproducir el agregado User dentro de IAM.
-- `organization_id` se almacena como identificador externo del ámbito de autorización.
-- las relaciones entre identidades, roles, permisos y asignaciones de roles se gestionan internamente en IAM.
-- las credenciales se almacenan únicamente en su representación protegida.
-- las asignaciones de roles duplicadas para la misma identidad, rol y organización deben evitarse mediante una invariante de dominio y una restricción de unicidad en la persistencia.
 
 #### 4.2.1.5. Bounded Context Software Architecture Component Level Diagrams
 
 <p align="justify">
-El Component Level Diagram del Bounded Context Identity and Access Management presenta los componentes internos que colaboran dentro del contenedor ResQ Cloud RESTful API para proporcionar capacidades de autenticación y autorización.
+El diagrama de componentes presenta la organización interna de IAM dentro de ResQ Cloud RESTful API. La aplicación web utiliza Authentication API para registrar y autenticar usuarios, mientras que Users API permite consultar las cuentas. Ambas interfaces delegan sus operaciones a IAM Application, que utiliza los agregados y contratos de IAM Domain.
 </p>
 
 <p align="justify">
-El diagrama debe representar los siguientes componentes principales:
+IAM Context Facade facilita la comunicación con otros Bounded Contexts y Profiles Context Facade permite crear el perfil asociado al registro. Los componentes de infraestructura proporcionan persistencia mediante Entity Framework Core y MySQL, protección de credenciales con BCrypt y autenticación mediante JWT. Authorization Middleware valida los tokens de las solicitudes protegidas y establece el contexto organizacional del usuario.
 </p>
-
-- Authentication Interface Component, responsable de recibir solicitudes de autenticación.
-- Role Assignment Interface Component, responsable de recibir solicitudes de asignación de roles.
-- Authorization Interface Component, responsable de proteger las operaciones que requieren autorización.
-- IAM Application Component, que contiene los casos de uso de autenticación, asignación de roles y autorización.
-- IAM Domain Component, que contiene Identity, Role, Permission, Role Assignment y las reglas de negocio de autorización.
-- IAM Persistence Component, que implementa repositorios para identidades, roles, permisos y asignaciones de roles.
-- Credential Security Component, responsable de verificar las credenciales.
-- Authentication Session Component, responsable de generar la representación de la sesión autenticada.
-- Organization Membership Integration Component, responsable de obtener la información externa mínima necesaria para validar la pertenencia a una organización.
-
-<p align="justify">
-El flujo principal de interacción representado en el diagrama es:
-</p>
-
-```text
-Client Application
-        |
-        v
-IAM Interface Components
-        |
-        v
-IAM Application Component
-        |
-        v
-IAM Domain Component
-        |
-        +----------------------+
-        |                      |
-        v                      v
-Persistence Component   Infrastructure Security/
-                        Integration Components
-        |
-        v
-IAM Persistence Storage
-```
-
-<p align="justify">
-Las solicitudes de autenticación ingresan mediante Authentication Interface Component y son coordinadas por la Application Layer. La verificación de credenciales se delega a la Infrastructure Layer, mientras que el Aggregate Identity sigue siendo responsable de su estado de autenticación.
-</p>
-
-<p align="justify">
-Las operaciones protegidas pasan por Authorization Interface Component. La Application Layer recupera la identidad y los roles involucrados, mientras que la Domain Layer evalúa si se otorga el permiso correspondiente.
-</p>
-
-<p align="justify">
-Las solicitudes de asignación de roles también se procesan mediante la Application Layer y deben satisfacer tanto las reglas de autorización como la restricción de pertenencia a una organización antes de modificar el Aggregate Identity.
-</p>
-
-**DIAGRAMA — IAM Component Level Diagram**
 
 ![Identity and Access Management Component Level Diagram](assets/images/chapter-04-solution-software-design/iam/iam-component-level-diagram.png)
 
@@ -5037,102 +4404,18 @@ Las solicitudes de asignación de roles también se procesan mediante la Applica
 #### 4.2.1.6. Bounded Context Software Architecture Code Level Diagrams
 
 <p align="justify">
-Los Code Level Diagrams proporcionan una representación detallada de la estructura orientada a la implementación del Bounded Context Identity and Access Management.
-</p>
-
-<p align="justify">
-Para IAM, este nivel se representa mediante dos diagramas complementarios:
-</p>
-
-- Domain Layer Class Diagram, que representa las clases, interfaces, enumeraciones, métodos, atributos, relaciones, direcciones y multiplicidades que conforman el modelo de dominio.
-- Database Design Diagram, que representa las estructuras de persistencia requeridas para almacenar identidades, roles, permisos y asignaciones de roles.
-
-<p align="justify">
-Los dos diagramas representan perspectivas diferentes del mismo Bounded Context. El diagrama de clases describe el modelo de dominio orientado a objetos, mientras que el diagrama de base de datos describe cómo se almacena el estado persistente requerido por ese modelo.
+Los diagramas de código describen la estructura del modelo de dominio de IAM y su representación en la base de datos relacional.
 </p>
 
 ##### 4.2.1.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El Domain Layer Class Diagram representa la estructura orientada a la implementación del modelo de dominio de IAM.
+El diagrama de clases representa los agregados User y Organization y la enumeración Roles. Cada usuario referencia una organización mediante OrganizationId, mientras que una organización puede estar asociada a cero o más usuarios. User conserva los datos de acceso y Organization gestiona su identificador, nombre y fecha de creación.
 </p>
 
 <p align="justify">
-El diagrama debe incluir los siguientes elementos:
+IUserCommandService define las operaciones asociadas a SignUpCommand y SignInCommand. IUserQueryService establece las cuatro consultas del contexto. IUserRepository e IOrganizationRepository definen las operaciones de persistencia correspondientes a las cuentas y organizaciones, respectivamente.
 </p>
-
-**Aggregate Roots y Entities**
-
-- `Identity`
-- `Role`
-- `RoleAssignment`
-
-**Value Objects**
-
-- `LoginIdentifier`
-- `CredentialHash`
-- `Permission`
-
-**Enumeración**
-
-- `IdentityStatus`
-
-**Repository Interfaces**
-
-- `IdentityRepository`
-- `RoleRepository`
-
-**Domain Service**
-
-- `AuthorizationService`
-
-<p align="justify">
-Las principales relaciones que deben representarse son:
-</p>
-
-- `Identity` se asocia con exactamente un `LoginIdentifier`.
-- `Identity` se asocia con exactamente un `CredentialHash`.
-- `Identity` tiene exactamente un `IdentityStatus`.
-- `Identity` contiene cero o más entidades `RoleAssignment`.
-- Cada `RoleAssignment` referencia un `Role` mediante `roleId`.
-- Cada `RoleAssignment` se aplica a una organización mediante `organizationId`.
-- `Role` contiene cero o más Value Objects `Permission`.
-- `IdentityRepository` gestiona la persistencia de `Identity`.
-- `RoleRepository` recupera agregados `Role`.
-- `AuthorizationService` evalúa los datos de `Identity` y `Role` utilizando `permissionCode` y `organizationId`; no depende directamente de `Permission`.
-
-<p align="justify">
-El diagrama de clases debe mostrar la visibilidad de los atributos y operaciones utilizando las convenciones UML:
-</p>
-
-- `+` para público.
-- `-` para privado.
-- `#` para protegido.
-
-<p align="justify">
-También debe indicar la dirección y multiplicidad de las relaciones cuando corresponda.
-</p>
-
-<p align="justify">
-Las multiplicidades del modelo conceptual se representan de la siguiente manera:
-</p>
-
-```text
-Identity "1" *-- "0..*" RoleAssignment
-Identity "1" *-- "1" LoginIdentifier
-Identity "1" *-- "1" CredentialHash
-Identity "1" --> "1" IdentityStatus
-
-Role "1" *-- "0..*" Permission
-
-RoleAssignment ..> Role : references by roleId
-```
-
-<p align="justify">
-organizationId y userId se representan como identificadores externos en lugar de relaciones entre objetos con agregados pertenecientes a otros Bounded Contexts.
-</p>
-
-**DIAGRAMA — IAM Domain Layer Class Diagram**
 
 ![Identity and Access Management Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/iam/iam-domain-layer-class-diagram.png)
 
@@ -5143,146 +4426,37 @@ organizationId y userId se representan como identificadores externos en lugar de
 ##### 4.2.1.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-El Database Design de Identity and Access Management persiste únicamente la información que pertenece a IAM.
+El diseño relacional de IAM está conformado por las tablas <code>organizations</code> y <code>users</code>.
 </p>
 
-<p align="justify">
-El modelo lógico de persistencia propuesto contiene las siguientes tablas:
-</p>
-
-###### `iam_identities`
-
-<p align="justify">
-Almacena la identidad de autenticación asociada con un usuario de ResQ.
-</p>
+###### `organizations`
 
 | Columna | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| `identity_id` | UUID | PRIMARY KEY | Identificador único de la identidad de IAM. |
-| `user_id` | UUID | NOT NULL, UNIQUE | Referencia externa al usuario correspondiente. |
-| `login_identifier` | VARCHAR | NOT NULL, UNIQUE | Identificador utilizado durante la autenticación. |
-| `credential_hash` | VARCHAR | NOT NULL | Representación protegida de la credencial de autenticación. |
-| `status` | VARCHAR | NOT NULL | Estado actual de la identidad. |
+| `id` | CHAR(36) | PRIMARY KEY | Identificador generado por el dominio. |
+| `name` | VARCHAR(120) | NOT NULL | Nombre de la organización. |
+| `created_at` | DATETIME(6) | NOT NULL | Fecha de creación en UTC. |
 
-<p align="justify">
-La tabla no almacena nombres, números de teléfono, preferencias ni otra información del perfil de User.
-</p>
-
-###### `iam_roles`
-
-<p align="justify">
-Almacena los roles disponibles para la autorización de IAM.
-</p>
+###### `users`
 
 | Columna | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| `role_id` | UUID | PRIMARY KEY | Identificador único del rol. |
-| `name` | VARCHAR | NOT NULL, UNIQUE | Nombre del rol. |
+| `id` | INT | PRIMARY KEY, AUTO_INCREMENT | Identificador de la cuenta. |
+| `username` | TEXT | NOT NULL | Nombre de usuario. |
+| `password_hash` | TEXT | NOT NULL | Hash de contraseña generado con BCrypt. |
+| `role` | TEXT | NOT NULL | Rol almacenado como Citizen o Volunteer. |
+| `organization_id` | CHAR(36) | NOT NULL | Identificador del ámbito organizacional. |
 
 <p align="justify">
-El diseño actual requiere que los roles existan y puedan asignarse, pero no define una User Story para la creación o administración de roles.
+La relación entre las tablas es de uno a muchos y se establece lógicamente mediante organization_id. La configuración de persistencia de IAM no define explícitamente una restricción de clave foránea para esta relación. La unicidad del nombre de usuario se valida en el servicio de aplicación.
 </p>
-
-###### `iam_permissions`
-
-<p align="justify">
-Almacena los permisos de autorización utilizados para proteger las operaciones de ResQ.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `code` | VARCHAR(150) | PRIMARY KEY | Código estable de permiso utilizado por las reglas de autorización y que constituye la identidad del valor Permission persistido. |
-
-###### `iam_role_permissions`
-
-<p align="justify">
-Representa la relación de muchos a muchos entre roles y permisos.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `role_id` | UUID | PRIMARY KEY, FOREIGN KEY | Referencia `iam_roles.role_id`. |
-| `permission_code` | VARCHAR(150) | PRIMARY KEY, FOREIGN KEY | Referencia `iam_permissions.code`. |
-
-<p align="justify">
-La clave primaria compuesta <code>(role_id, permission_code)</code> impide que el mismo permiso se asocie con el mismo rol más de una vez. Las claves foráneas conectan <code>role_id</code> con <code>iam_roles.role_id</code> y <code>permission_code</code> con <code>iam_permissions.code</code>.
-</p>
-
-###### `iam_role_assignments`
-
-<p align="justify">
-Almacena las asignaciones de roles realizadas a identidades dentro de una organización.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `assignment_id` | UUID | PRIMARY KEY | Identificador único de la asignación. |
-| `identity_id` | UUID | NOT NULL, FOREIGN KEY | Referencia `iam_identities.identity_id`. |
-| `role_id` | UUID | NOT NULL, FOREIGN KEY | Referencia `iam_roles.role_id`. |
-| `organization_id` | UUID | NOT NULL | Identificador externo de la organización en la que se aplica el rol. |
-
-<p align="justify">
-Debe definirse una restricción de unicidad sobre:
-</p>
-
-`(identity_id, role_id, organization_id)`
-
-<p align="justify">
-Esta restricción complementa la invariante de dominio que impide asignaciones de roles duplicadas para la misma identidad dentro de la misma organización.
-</p>
-
-<p align="justify">
-Las relaciones internas de la base de datos son:
-</p>
-
-```text
-iam_identities
-      |
-      | 1
-      |
-      | 0..*
-      v
-iam_role_assignments
-      |
-      | *               *
-      +-------> iam_roles --------+
-                    |              |
-                    | *            | *
-                    |              |
-                    v              |
-             iam_role_permissions |
-             (role_id,             |
-              permission_code)     |
-                    |              |
-                    | *            |
-                    v              |
-             iam_permissions <-----+
-             (code PK)
-```
-
-<p align="justify">
-user_id y organization_id se tratan intencionalmente como referencias externas en lugar de claves foráneas a tablas pertenecientes a otros Bounded Contexts. Esto evita acoplar el modelo de persistencia de IAM directamente con la representación interna de la base de datos de otros contextos de dominio.
-</p>
-
-<p align="justify">
-El Database Design Diagram final debe identificar:
-</p>
-
-- las tablas;
-- las columnas;
-- las claves primarias;
-- las claves foráneas;
-- las restricciones de unicidad;
-- las cardinalidades;
-- las relaciones entre las tablas de IAM.
-
-**DIAGRAMA — IAM Database Design Diagram**
 
 ![Identity and Access Management Database Design Diagram](assets/images/chapter-04-solution-software-design/iam/iam-database-design-diagram.png)
 
 <p align="center">
   <strong>Figura 64. Identity and Access Management Database Design Diagram.</strong>
 </p>
+
 
 ### 4.2.2. Bounded Context: Risk Detection
 
