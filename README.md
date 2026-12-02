@@ -5212,320 +5212,287 @@ Una alerta puede tener cero o más intentos de notificación y cero o más ejecu
 ### 4.2.4. Bounded Context: Building Management
 
 <p align="justify">
-<strong>Implementación vigente del Sprint 3.</strong> Building Management incorpora Floor como entidad y FloorPlanLayout como agregado independiente asociado a OrganizationId y BuildingId. FloorPlanLayout conserva FloorLabel, LayoutJson, UpdatedByUserId, UpdatedAt y Version; Create y Update validan los datos requeridos y actualizan la versión. FloorPlansController permite consultar y guardar planos mediante GET y PUT, restringidos a la organización y edificación correspondientes. El modelo anterior de Building y Zone debe leerse junto con estas ampliaciones.
+El Bounded Context <strong>Building Management</strong> administra las edificaciones, pisos, zonas y planos de las organizaciones que utilizan ResQ. Su propósito es representar la distribución física de los espacios monitoreados y proporcionar referencias de ubicación para la asignación de dispositivos y la identificación de condiciones de riesgo.
 </p>
+
+<p align="justify">
+El contexto permite registrar edificaciones, actualizar sus datos, gestionar sus estados administrativos y organizar sus espacios mediante pisos y zonas. Asimismo, permite conservar la distribución gráfica de cada piso mediante planos almacenados en formato JSON. Estas capacidades contribuyen a los requisitos de gestión de edificaciones y zonas definidos en US21 y US22.
+</p>
+
+#### Diccionario de clases
+
+| Clase / Interfaz | Capa | Responsabilidad |
+|---|---|---|
+| `Building` | Domain | Aggregate Root que administra una edificación, sus pisos y zonas. |
+| `FloorPlanLayout` | Domain | Aggregate Root independiente que conserva el plano de un piso. |
+| `Floor` | Domain | Entity que identifica un piso por etiqueta y nivel. |
+| `Zone` | Domain | Entity que representa un espacio físico de la edificación. |
+| `BuildingCode`, `ZoneCode`, `BuildingAddress` | Domain | Value Objects que encapsulan los códigos y la dirección. |
+| `LocationAdministrativeStatus` | Domain | Enumeración de estados administrativos. |
+| `FloorDefinition` | Domain | Datos de etiqueta y nivel para el registro de pisos. |
+| `PagedResult<T>` | Domain | Resultado paginado de consultas. |
+| `RegisterBuildingCommand`, `UpdateBuildingDetailsCommand`, `ChangeBuildingAdministrativeStatusCommand` | Domain | Comandos de gestión de edificaciones. |
+| `AddZoneToBuildingCommand`, `UpdateZoneCommand`, `ChangeZoneAdministrativeStatusCommand` | Domain | Comandos de gestión de zonas. |
+| `AddFloorCommand`, `UpdateFloorCommand`, `RemoveFloorCommand` | Domain | Comandos de gestión de pisos. |
+| `GetBuildingByIdQuery`, `GetBuildingsQuery`, `GetZonesByBuildingIdQuery`, `GetZoneByIdQuery`, `GetBuildingByZoneIdQuery` | Domain | Consultas de edificaciones y zonas. |
+| `IBuildingCommandService`, `IBuildingQueryService` | Domain | Contratos de servicios de comandos y consultas. |
+| `IBuildingRepository` | Domain | Contrato de persistencia y recuperación de edificaciones y zonas. |
+| `BuildingCommandService` | Application | Coordina las operaciones de registro y actualización. |
+| `BuildingQueryService` | Application | Recupera edificaciones y zonas dentro de la organización. |
+| `BuildingsController` | Interface | Expone operaciones REST de edificaciones, pisos y zonas. |
+| `FloorPlansController` | Interface | Permite consultar y guardar planos de pisos. |
+| `BuildingsContextFacade` | Interface | Valida ubicaciones para otros Bounded Contexts. |
+| `BuildingRepository` | Infrastructure | Implementa la persistencia y las consultas mediante Entity Framework Core. |
+| `UnitOfWork`, `AppDbContext` | Infrastructure | Coordinan la persistencia de cambios y el acceso a MySQL. |
 
 #### 4.2.4.1. Domain Layer
 
-**Aggregates**
-
-`Building`
-
 <p align="justify">
-Raíz del aggregate que representa una edificación de una organización. Mantiene su identificación, dirección, estado administrativo y zonas. Todas las modificaciones de una zona se realizan a través de Building.
+La Domain Layer contiene los agregados, entidades, objetos de valor y contratos que definen la estructura de las edificaciones y las reglas de administración de sus espacios.
 </p>
 
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador interno e inmutable de la edificación. |
-| organizationId | Guid | Private | Organización a la que pertenece la edificación. |
-| buildingCode | BuildingCode | Private | Código único dentro de la organización. |
-| name | string | Private | Nombre de la edificación, entre 1 y 120 caracteres. |
-| description | string? | Private | Descripción opcional de hasta 500 caracteres. |
-| address | BuildingAddress | Private | Dirección física de la edificación. |
-| administrativeStatus | LocationAdministrativeStatus | Private | Estado administrativo ACTIVE o INACTIVE. |
-| zones | List\<Zone\> | Private | Zonas de la edificación; puede estar vacía al registrarse. |
-| createdAt | DateTimeOffset | Private | Fecha y hora UTC de registro. |
-| updatedAt | DateTimeOffset | Private | Fecha y hora UTC de la última modificación del agregado. |
-| version | long | Private | Versión del agregado, incluidos los cambios en sus zonas. |
+##### Building
 
-| Método | Tipo de retorno | Descripción |
+**Categoría:** Aggregate Root.
+
+Representa una edificación perteneciente a una organización. Administra las colecciones de pisos y zonas y controla los cambios de su estado administrativo.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| Register(...) | Building | Registra una edificación activa, inicialmente sin zonas. |
-| UpdateDetails(name, description, address) | void | Actualiza los datos descriptivos y la dirección. |
-| ChangeAdministrativeStatus(status) | void | Activa o desactiva administrativamente la edificación. |
-| AddZone(zoneCode, name, description, floorLabel) | Zone | Agrega una zona activa a una edificación activa y verifica que su código no se repita. |
-| UpdateZone(zoneId, name, description, floorLabel) | void | Modifica los datos de una zona perteneciente a la edificación. |
-| ChangeZoneAdministrativeStatus(zoneId, status) | void | Cambia el estado de una zona; su activación exige una edificación activa. |
-| IsAvailableForAssignment(zoneId?) | bool | Comprueba si la edificación y, cuando se indica, la zona están disponibles para asignar dispositivos. |
+| Id | Guid | Identificador de la edificación. |
+| OrganizationId | Guid | Organización propietaria. |
+| BuildingCode | BuildingCode | Código de identificación dentro de la organización. |
+| Name | string | Nombre de la edificación. |
+| Description | string? | Descripción opcional. |
+| Address | BuildingAddress | Dirección física. |
+| AdministrativeStatus | LocationAdministrativeStatus | Estado administrativo. |
+| Zones | IReadOnlyCollection<Zone> | Colección de zonas. |
+| Floors | IReadOnlyCollection<Floor> | Colección de pisos. |
+| CreatedAt | DateTimeOffset | Fecha de registro. |
+| UpdatedAt | DateTimeOffset | Fecha de actualización. |
+| Version | long | Versión del agregado. |
 
-**Entities**
+Las colecciones se conservan internamente mediante las listas privadas `_zones` y `_floors`.
 
-`Zone`
-
-<p align="justify">
-<strong>Descripción:</strong> Área física de una edificación, como una cocina, un almacén o una sala técnica. Tiene identidad propia y pertenece a un único Building. No contiene dispositivos, mediciones ni reglas de detección.
-</p>
-
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador interno e inmutable de la zona. |
-| zoneCode | ZoneCode | Private | Código único dentro de la edificación. |
-| name | string | Private | Nombre de la zona, entre 1 y 120 caracteres. |
-| description | string? | Private | Descripción opcional de hasta 500 caracteres. |
-| floorLabel | string? | Private | Referencia opcional del nivel, hasta 50 caracteres; por ejemplo, Piso 2 o Sótano 1. |
-| administrativeStatus | LocationAdministrativeStatus | Private | Estado administrativo propio de la zona. |
-| createdAt | DateTimeOffset | Private | Fecha y hora UTC de creación. |
-| updatedAt | DateTimeOffset | Private | Fecha y hora UTC de su última modificación. |
-
-<p align="justify">
-El nivel es un dato descriptivo; esta propuesta no incorpora un agregado Floor ni una jerarquía de zonas. Zone no tiene repositorio independiente ni cambia de edificación. Si el área física se reemplaza, se registra otra zona y se desactiva la anterior para conservar sus referencias.
-</p>
-
-**Value Objects**
-
-| Value Object (`record`) | Atributos | Validación y significado |
+| Operación | Retorno | Responsabilidad |
 |---|---|---|
-| BuildingCode | value: string | Entre 1 y 64 caracteres; letras ASCII, números, guion y guion bajo. Se eliminan espacios exteriores y se convierte a mayúsculas. |
-| ZoneCode | value: string | Aplica la misma normalización que BuildingCode; su unicidad se limita a la edificación. |
-| BuildingAddress | streetAddress: string, district: string, city: string, countryCode: string | Dirección de hasta 200 caracteres; distrito y ciudad de hasta 100; código de país de dos letras mayúsculas, por ejemplo PE. Todos los campos son obligatorios. |
+| Register(...) | Building | Registra una edificación. |
+| UpdateDetails(...) | void | Actualiza sus datos descriptivos y dirección. |
+| ChangeAdministrativeStatus(status) | void | Modifica el estado administrativo. |
+| AddZone(...) | Zone | Incorpora una zona a la edificación. |
+| UpdateZone(...) | void | Actualiza los datos de una zona. |
+| ChangeZoneAdministrativeStatus(...) | void | Modifica el estado administrativo de una zona. |
+| AddFloor(label, level) | Floor | Incorpora un piso con etiqueta y nivel únicos. |
+| UpdateFloor(floorId, label, level) | void | Actualiza un piso y las referencias de sus zonas cuando cambia la etiqueta. |
+| RemoveFloor(floorId) | void | Elimina un piso que no contiene zonas. |
+| IsAvailableForAssignment(zoneId?) | bool | Verifica la disponibilidad administrativa de la ubicación. |
+| RegisterChange() | void | Registra internamente los cambios del agregado. |
 
-<p align="justify">
-Los identificadores rechazan <code>Guid.Empty</code>. Los códigos, la organización y la pertenencia de una zona son inmutables. Las propiedades públicas de records en C# utilizan PascalCase; los campos de los contratos JSON se presentan en camelCase.
-</p>
+##### FloorPlanLayout
 
-**Enumerations**
+**Categoría:** Aggregate Root.
 
-| Enumeración | Valores | Significado |
+Representa el plano de un piso de una edificación. Su información se conserva de manera independiente del agregado Building y se vincula a la ubicación mediante BuildingId y FloorLabel.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| LocationAdministrativeStatus | ACTIVE, INACTIVE | Ubicación habilitada o deshabilitada administrativamente para nuevas asignaciones. |
+| Id | Guid | Identificador del plano. |
+| OrganizationId | Guid | Organización propietaria. |
+| BuildingId | Guid | Edificación asociada. |
+| FloorLabel | string | Etiqueta del piso. |
+| LayoutJson | string | Distribución del plano representada en JSON. |
+| UpdatedByUserId | int | Usuario responsable de la actualización. |
+| UpdatedAt | DateTimeOffset | Fecha de actualización. |
+| Version | long | Versión del plano. |
 
-<p align="justify">
-Desactivar una edificación impide nuevas asignaciones tanto a ella como a sus zonas, pero conserva el estado propio de cada zona. Al reactivarla, solo quedan disponibles las zonas que conservan ACTIVE. No se eliminan asociaciones existentes ni se confirma ninguna acción sobre equipos físicos. Estos estados y las reglas de normalización son decisiones de diseño propuestas para desarrollar US21 y US22; no se presentan como requisitos explícitos de sus criterios de aceptación.
-</p>
+**Operaciones:**
 
-**Commands**
+- `Create(...): FloorPlanLayout` crea el plano y valida los datos requeridos.
+- `Update(floorLabel, layoutJson, userId): void` actualiza la distribución y registra los datos de actualización y la versión.
 
-<p align="justify">
-<code>organizationId</code> procede del contexto autorizado. <code>expectedVersion</code> corresponde siempre a la versión de Building, incluso al modificar una zona.
-</p>
+##### Floor
 
-| Command (`record`) | Datos |
+**Categoría:** Entity perteneciente a Building.
+
+Representa un piso dentro de una edificación y permite organizar sus espacios por etiqueta y nivel.
+
+| Atributo | Tipo |
 |---|---|
-| RegisterBuildingCommand | organizationId, buildingCode, name, description?, address |
-| UpdateBuildingDetailsCommand | organizationId, buildingId, name, description?, address, expectedVersion |
-| ChangeBuildingAdministrativeStatusCommand | organizationId, buildingId, administrativeStatus, expectedVersion |
-| AddZoneToBuildingCommand | organizationId, buildingId, zoneCode, name, description?, floorLabel?, expectedVersion |
-| UpdateZoneCommand | organizationId, buildingId, zoneId, name, description?, floorLabel?, expectedVersion |
-| ChangeZoneAdministrativeStatusCommand | organizationId, buildingId, zoneId, administrativeStatus, expectedVersion |
+| Id | Guid |
+| BuildingId | Guid |
+| Label | string |
+| Level | int |
+| CreatedAt | DateTimeOffset |
+| UpdatedAt | DateTimeOffset |
 
-**Queries**
+La operación `Update(label, level)` modifica los datos del piso. La validación interna comprueba que la etiqueta tenga como máximo 50 caracteres y que el nivel se encuentre entre -20 y 200.
 
-| Query (`record`) | Datos | Resultado |
+##### Zone
+
+**Categoría:** Entity perteneciente a Building.
+
+Representa un espacio físico, como una cocina, un almacén o una sala técnica. Puede asociarse a un piso mediante FloorLabel.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| GetBuildingByIdQuery | organizationId, buildingId | Building? |
-| GetBuildingsQuery | organizationId, administrativeStatus?, page, size | PagedResult\<Building\> |
-| GetZonesByBuildingIdQuery | organizationId, buildingId, administrativeStatus?, page, size | PagedResult\<Zone\> |
-| GetZoneByIdQuery | organizationId, buildingId, zoneId | Zone? |
+| Id | Guid | Identificador de la zona. |
+| BuildingId | Guid | Edificación a la que pertenece. |
+| ZoneCode | ZoneCode | Código de la zona. |
+| Name | string | Nombre de la zona. |
+| Description | string? | Descripción opcional. |
+| FloorLabel | string? | Etiqueta del piso asociado. |
+| AdministrativeStatus | LocationAdministrativeStatus | Estado administrativo propio. |
+| CreatedAt | DateTimeOffset | Fecha de registro. |
+| UpdatedAt | DateTimeOffset | Fecha de actualización. |
 
-**Services**
+Las operaciones internas UpdateDetails, ChangeAdministrativeStatus y UpdateFloorLabel permiten modificar la información de la zona a través del agregado Building.
 
-| Interfaz | Método | Tipo de retorno |
+##### Value Objects y enumeraciones
+
+| Elemento | Atributos o valores | Responsabilidad |
 |---|---|---|
-| IBuildingCommandService | Handle(RegisterBuildingCommand) | Building |
-| IBuildingCommandService | Handle(UpdateBuildingDetailsCommand) | Building |
-| IBuildingCommandService | Handle(ChangeBuildingAdministrativeStatusCommand) | Building |
-| IBuildingCommandService | Handle(AddZoneToBuildingCommand) | Building |
-| IBuildingCommandService | Handle(UpdateZoneCommand) | Building |
-| IBuildingCommandService | Handle(ChangeZoneAdministrativeStatusCommand) | Building |
-| IBuildingQueryService | Handle(GetBuildingByIdQuery) | Building? |
-| IBuildingQueryService | Handle(GetBuildingsQuery) | PagedResult\<Building\> |
-| IBuildingQueryService | Handle(GetZonesByBuildingIdQuery) | PagedResult\<Zone\> |
-| IBuildingQueryService | Handle(GetZoneByIdQuery) | Zone? |
+| BuildingCode | Value: string | Encapsula el código de la edificación y su normalización mediante Create(). |
+| ZoneCode | Value: string | Encapsula el código de la zona y su normalización mediante Create(). |
+| BuildingAddress | StreetAddress, District, City, CountryCode | Representa la dirección física de la edificación. |
+| LocationAdministrativeStatus | Active, Inactive | Determina el estado administrativo de edificaciones y zonas. |
 
-<p align="justify">
-<code>IBuildingRepository</code> declara el contrato de persistencia del agregado. <code>BuildingReadScope</code> representa las edificaciones y zonas visibles para el solicitante; <code>BuildingFilters</code> y <code>ZoneFilters</code> contienen los filtros de consulta. Estos contratos no dependen del framework web ni de clases internas de IAM. <code>PagedResult&lt;T&gt;</code> contiene Items, Page, Size, TotalElements y TotalPages.
-</p>
+##### Comandos
 
-**Domain Events**
-
-| Evento | Se produce cuando |
+| Comando | Datos |
 |---|---|
-| BuildingRegistered | Se registra una edificación. |
-| BuildingDetailsUpdated | Cambian sus datos descriptivos o dirección. |
-| BuildingAdministrativeStatusChanged | Cambia el estado administrativo de la edificación. |
-| ZoneAddedToBuilding | Se agrega una zona. |
-| ZoneDetailsUpdated | Cambian los datos descriptivos de una zona. |
-| ZoneAdministrativeStatusChanged | Cambia el estado administrativo de una zona. |
+| RegisterBuildingCommand | OrganizationId, BuildingCode, Name, Description?, Address, Floors? |
+| UpdateBuildingDetailsCommand | OrganizationId, BuildingId, Name?, Description?, StreetAddress?, District?, City?, CountryCode? |
+| ChangeBuildingAdministrativeStatusCommand | OrganizationId, BuildingId, AdministrativeStatus |
+| AddZoneToBuildingCommand | OrganizationId, BuildingId, ZoneCode, Name, Description?, FloorLabel? |
+| UpdateZoneCommand | OrganizationId, BuildingId, ZoneId, Name?, Description?, FloorLabel? |
+| ChangeZoneAdministrativeStatusCommand | OrganizationId, BuildingId, ZoneId, AdministrativeStatus |
+| AddFloorCommand | OrganizationId, BuildingId, Label, Level |
+| UpdateFloorCommand | OrganizationId, BuildingId, FloorId, Label, Level |
+| RemoveFloorCommand | OrganizationId, BuildingId, FloorId |
 
-<p align="justify">
-Cada cambio efectivo incrementa una vez la versión de Building y genera un evento. Repetir valores existentes no produce un cambio adicional. El mensaje de integración contiene eventId, eventType, schemaVersion, organizationId, buildingId, aggregateVersion, occurredAt y una instantánea de la edificación con sus zonas. Los cambios de zona incluyen además affectedZoneId. La aplicación conserva el mensaje mediante una outbox para informar a los consumidores sin compartir tablas.
-</p>
+RegisterBuildingCommand admite una colección opcional de FloorDefinition, cuyos atributos son Label y Level. IBuildingCommandService define una operación Handle para cada uno de los nueve comandos, con retorno Task&lt;Building&gt;.
+
+##### Consultas
+
+| Consulta | Datos | Resultado |
+|---|---|---|
+| GetBuildingByIdQuery | OrganizationId, BuildingId | Task&lt;Building?&gt; |
+| GetBuildingsQuery | OrganizationId, AdministrativeStatus?, Page, Size | Task&lt;PagedResult&lt;Building&gt;&gt; |
+| GetZonesByBuildingIdQuery | OrganizationId, BuildingId, AdministrativeStatus?, Page, Size | Task&lt;PagedResult&lt;Zone&gt;&gt; |
+| GetZoneByIdQuery | OrganizationId, BuildingId, ZoneId | Task&lt;Zone?&gt; |
+| GetBuildingByZoneIdQuery | OrganizationId, ZoneId | Task&lt;Building?&gt; |
+
+IBuildingQueryService define una operación Handle para cada consulta. PagedResult&lt;T&gt; contiene Items, Page, Size, TotalElements y TotalPages.
+
+##### Contrato de persistencia
+
+IBuildingRepository extiende IBaseRepository&lt;Building&gt; y define las operaciones de consulta específicas del contexto.
+
+| Operación | Responsabilidad |
+|---|---|
+| FindByIdAndOrganizationIdAsync | Recupera una edificación dentro de la organización. |
+| ExistsByOrganizationIdAndBuildingCodeAsync | Verifica la existencia de un código de edificación. |
+| FindPageAsync | Recupera una página de edificaciones. |
+| FindZonesPageAsync | Recupera una página de zonas. |
+| FindZoneByIdAsync | Recupera una zona por su identificador. |
+| FindByZoneIdAndOrganizationIdAsync | Recupera la edificación asociada a una zona dentro de la organización. |
+
+##### Reglas de negocio
+
+- Cada edificación pertenece a una organización y posee un código único dentro de ella.
+- Los códigos de zona son únicos dentro de su edificación.
+- Las etiquetas y los niveles de los pisos son únicos dentro de la edificación.
+- El cambio de etiqueta de un piso actualiza las referencias de las zonas asociadas.
+- Los pisos que contienen zonas no pueden eliminarse.
+- La asignación de dispositivos requiere ubicaciones administrativamente activas.
+- Los planos conservan su distribución en JSON y cuentan con una versión independiente de Building.
 
 #### 4.2.4.2. Interface Layer
 
-**REST Controllers**
-
-`BuildingsController`
-
 <p align="justify">
-<strong>Descripción:</strong> Expone el registro y consulta de edificaciones y zonas. Construye comandos y consultas, aplica el contrato HTTP y transforma los resultados en recursos. Las rutas anidadas expresan que cada zona pertenece a una edificación.
+La Interface Layer expone los servicios REST utilizados por la aplicación web de ResQ y proporciona una fachada para validar ubicaciones desde otros contextos.
 </p>
 
-| Método | Ruta | Descripción | Respuesta exitosa |
-|---|---|---|---|
-| RegisterBuilding() | POST /api/v1/buildings | Registra una edificación. | 201, BuildingResource, Location y ETag |
-| GetBuildings() | GET /api/v1/buildings | Lista edificaciones; admite administrativeStatus, page y size. | 200, BuildingPageResource |
-| GetBuildingById() | GET /api/v1/buildings/{buildingId} | Consulta una edificación y sus zonas visibles. | 200, BuildingResource y ETag |
-| UpdateBuildingDetails() | PUT /api/v1/buildings/{buildingId}/details | Actualiza nombre, descripción y dirección. | 200, BuildingResource y ETag |
-| ChangeBuildingAdministrativeStatus() | PUT /api/v1/buildings/{buildingId}/administrative-status | Activa o desactiva la edificación. | 200, BuildingResource y ETag |
-| AddZoneToBuilding() | POST /api/v1/buildings/{buildingId}/zones | Agrega una zona a la edificación. | 201, BuildingResource, Location de la zona y ETag |
-| GetZonesByBuildingId() | GET /api/v1/buildings/{buildingId}/zones | Lista zonas; admite administrativeStatus, page y size. | 200, ZonePageResource |
-| GetZoneById() | GET /api/v1/buildings/{buildingId}/zones/{zoneId} | Consulta una zona de la edificación indicada. | 200, ZoneResource |
-| UpdateZone() | PUT /api/v1/buildings/{buildingId}/zones/{zoneId}/details | Actualiza los datos de una zona. | 200, BuildingResource y ETag |
-| ChangeZoneAdministrativeStatus() | PUT /api/v1/buildings/{buildingId}/zones/{zoneId}/administrative-status | Activa o desactiva una zona. | 200, BuildingResource y ETag |
+##### BuildingsController
 
-<p align="justify">
-Los PUT y el POST de creación de una zona requieren <code>If-Match</code> con el ETag de Building, obtenido en GET /buildings/{buildingId}. Los comandos devuelven el agregado actualizado y su nuevo ETag; una zona no tiene versión independiente. La paginación comienza en cero, con tamaño predeterminado 20 y máximo 100, y utiliza un orden estable por createdAt e id. No se exponen operaciones DELETE.
-</p>
+Recibe las operaciones de registro, consulta y actualización de edificaciones, pisos y zonas. Delega las modificaciones a BuildingCommandService y las consultas a BuildingQueryService.
 
-**Resources**
+| Operación HTTP | Ruta | Responsabilidad |
+|---|---|---|
+| POST | /api/v1/buildings | Registra una edificación. |
+| GET | /api/v1/buildings | Consulta edificaciones. |
+| GET | /api/v1/buildings/{buildingId} | Recupera una edificación. |
+| PUT | /api/v1/buildings/{buildingId}/details | Actualiza sus datos descriptivos. |
+| PUT | /api/v1/buildings/{buildingId}/administrative-status | Modifica su estado administrativo. |
+| POST | /api/v1/buildings/{buildingId}/zones | Incorpora una zona. |
+| GET | /api/v1/buildings/{buildingId}/zones | Consulta las zonas de la edificación. |
+| GET | /api/v1/buildings/{buildingId}/zones/{zoneId} | Recupera una zona. |
+| PUT | /api/v1/buildings/{buildingId}/zones/{zoneId}/details | Actualiza los datos de una zona. |
+| PUT | /api/v1/buildings/{buildingId}/zones/{zoneId}/administrative-status | Modifica el estado de una zona. |
 
-| Resource (`record`) | Contenido |
-|---|---|
-| RegisterBuildingResource | buildingCode, name, description?, address |
-| UpdateBuildingDetailsResource | name, description?, address |
-| ChangeBuildingAdministrativeStatusResource | administrativeStatus |
-| AddZoneToBuildingResource | zoneCode, name, description?, floorLabel? |
-| UpdateZoneResource | name, description?, floorLabel? |
-| ChangeZoneAdministrativeStatusResource | administrativeStatus |
-| BuildingAddressResource | streetAddress, district, city, countryCode |
-| BuildingResource | id, organizationId, buildingCode, name, description?, address, administrativeStatus, zones, createdAt, updatedAt, version |
-| ZoneResource | id, buildingId, zoneCode, name, description?, floorLabel?, administrativeStatus, availableForAssignment, createdAt, updatedAt |
-| BuildingPageResource | items: List\<BuildingResource\>, page, size, totalElements, totalPages |
-| ZonePageResource | items: List\<ZoneResource\>, page, size, totalElements, totalPages |
-| ErrorResource | code, message, fieldErrors?, traceId |
+El controlador también expone las operaciones de incorporación, actualización y eliminación de pisos, coordinadas mediante AddFloorCommand, UpdateFloorCommand y RemoveFloorCommand. La gestión de las ubicaciones se restringe a la organización correspondiente.
 
-<p align="justify">
-<code>availableForAssignment</code> se calcula con el estado de Building y Zone; no se almacena como columna. Los filtros de estado de zonas se refieren a su estado propio. Los recursos de entrada no aceptan organizationId, IDs generados, fechas ni versión como campos editables. Todas las salidas, incluidas las zonas anidadas y los totales, respetan el alcance autorizado.
-</p>
+##### FloorPlansController
 
-**Assemblers**
+Permite recuperar y guardar los planos mediante operaciones GET y PUT. Verifica la pertenencia de la edificación mediante BuildingQueryService y utiliza FloorPlanLayout para crear o actualizar la distribución almacenada. Los planos se consultan y persisten mediante AppDbContext.
 
-| Assembler | Responsabilidad |
-|---|---|
-| RegisterBuildingCommandFromResourceAssembler | Construye RegisterBuildingCommand con el recurso y la organización autorizada. |
-| UpdateBuildingDetailsCommandFromResourceAssembler | Construye UpdateBuildingDetailsCommand con el recurso, buildingId y versión esperada. |
-| ChangeBuildingAdministrativeStatusCommandFromResourceAssembler | Construye ChangeBuildingAdministrativeStatusCommand. |
-| AddZoneToBuildingCommandFromResourceAssembler | Construye AddZoneToBuildingCommand usando la versión de Building. |
-| UpdateZoneCommandFromResourceAssembler | Construye UpdateZoneCommand con buildingId, zoneId y versión esperada. |
-| ChangeZoneAdministrativeStatusCommandFromResourceAssembler | Construye ChangeZoneAdministrativeStatusCommand. |
-| BuildingQueriesFromRequestAssembler | Convierte parámetros de ruta y consulta en las cuatro consultas del dominio. |
-| BuildingResourceFromEntityAssembler | Convierte Building y las zonas visibles en BuildingResource. |
-| ZoneResourceFromEntityAssembler | Convierte Zone y el estado de su Building en ZoneResource. |
-| BuildingPageResourceFromPageAssembler | Construye BuildingPageResource. |
-| ZonePageResourceFromPageAssembler | Construye ZonePageResource. |
+##### BuildingsContextFacade
 
-**Contrato de errores**
-
-| Código HTTP | Situación |
-|---|---|
-| 400 | Identificadores vacíos, campos, estados o paginación inválidos. |
-| 401 | Identidad ausente o inválida. |
-| 403 | Falta permiso para registrar o modificar la ubicación. |
-| 404 | Edificación o zona no encontrada dentro del ámbito visible, incluida una zona que no pertenece a la edificación indicada. |
-| 409 | Código duplicado; creación o activación de una zona en una edificación inactiva. |
-| 412 | La versión de Building ya cambió. |
-| 428 | Falta If-Match al modificar un agregado existente. |
-| 503 | No puede completarse una validación de autorización obligatoria. |
-
-
-**Fachada de integración**
-
-<p align="justify">
-<code>BuildingsContextFacade</code> expone <code>ValidateAssignment(organizationId, buildingId, zoneId?)</code> a contextos autorizados. Utiliza <code>IBuildingQueryService</code> para comprobar organización, existencia, pertenencia de la zona y disponibilidad administrativa. Devuelve <code>BuildingAssignmentValidation</code> con organizationId, buildingId, zoneId, buildingVersion y availableForAssignment; no entrega entidades persistentes. Una ubicación inexistente o no visible responde como no encontrada y una ubicación inactiva no se considera disponible. Device traduce la respuesta a su contrato local <code>ValidatedAssignment</code>. Esta fachada completa el componente ya representado en el diagrama.
-</p>
+Proporciona operaciones de validación de ubicaciones y existencia de zonas a otros Bounded Contexts. Device Management utiliza esta fachada para comprobar las referencias de edificación y zona antes de asignar dispositivos.
 
 #### 4.2.4.3. Application Layer
 
-`BuildingCommandServiceImpl`
+##### BuildingCommandService
 
-<p align="justify">
-<strong>Descripción:</strong> Implementa IBuildingCommandService. Verifica permisos, carga el agregado, aplica sus reglas y persiste Building, sus zonas y el mensaje outbox en una transacción local.
-</p>
+Implementa IBuildingCommandService y coordina las modificaciones de edificaciones, pisos y zonas. Recupera los agregados mediante BuildingRepository, aplica sus reglas de dominio y confirma los cambios mediante UnitOfWork.
 
-| Método | Descripción |
+| Comando | Responsabilidad |
 |---|---|
-| Handle(RegisterBuildingCommand) | Comprueba permiso de creación en la organización y código disponible; registra la edificación activa con versión 1. |
-| Handle(UpdateBuildingDetailsCommand) | Verifica acceso y versión; actualiza nombre, descripción y dirección. |
-| Handle(ChangeBuildingAdministrativeStatusCommand) | Cambia el estado de Building sin eliminar zonas ni modificar sus estados propios. |
-| Handle(AddZoneToBuildingCommand) | Verifica acceso, versión y edificación activa; agrega una zona con código único dentro del agregado. |
-| Handle(UpdateZoneCommand) | Comprueba que la zona pertenece al Building y es editable por el solicitante; actualiza sus datos descriptivos. |
-| Handle(ChangeZoneAdministrativeStatusCommand) | Cambia el estado propio de la zona; exige Building activo para activarla. |
+| RegisterBuildingCommand | Registra una edificación y los pisos incluidos en su configuración inicial. |
+| UpdateBuildingDetailsCommand | Actualiza los datos descriptivos y la dirección. |
+| ChangeBuildingAdministrativeStatusCommand | Modifica el estado administrativo de la edificación. |
+| AddZoneToBuildingCommand | Incorpora una zona. |
+| UpdateZoneCommand | Actualiza la información de una zona. |
+| ChangeZoneAdministrativeStatusCommand | Modifica el estado administrativo de una zona. |
+| AddFloorCommand | Registra un piso. |
+| UpdateFloorCommand | Actualiza la etiqueta y el nivel del piso. |
+| RemoveFloorCommand | Elimina un piso cuando las reglas de dominio lo permiten. |
+
+El servicio coordina las actualizaciones de los planos y las comprobaciones relacionadas con la eliminación de pisos mediante los componentes de persistencia.
+
+##### BuildingQueryService
+
+Implementa IBuildingQueryService y recupera edificaciones y zonas dentro del ámbito organizacional. Utiliza BuildingRepository para ejecutar las consultas por identificador, las consultas paginadas y la recuperación de la edificación asociada a una zona.
 
 <p align="justify">
-Toda modificación de Zone incrementa la versión de Building. Una escritura compara expectedVersion con la versión almacenada y revierte la transacción completa ante conflicto. Las restricciones únicas de MySQL también protegen frente a registros simultáneos. Una edificación o zona inactiva puede conservar y corregir sus datos descriptivos.
-</p>
-
-`BuildingQueryServiceImpl`
-
-<p align="justify">
-<strong>Descripción:</strong> Implementa IBuildingQueryService sin modificar datos. Aplica los filtros y el alcance de IAM antes de paginar o calcular los totales.
-</p>
-
-| Método | Descripción |
-|---|---|
-| Handle(GetBuildingByIdQuery) | Obtiene una edificación dentro de la organización y el alcance del solicitante. |
-| Handle(GetBuildingsQuery) | Lista las edificaciones visibles por estado administrativo. |
-| Handle(GetZonesByBuildingIdQuery) | Lista las zonas visibles de la edificación indicada. |
-| Handle(GetZoneByIdQuery) | Obtiene una zona comprobando su edificación, organización y alcance autorizado. |
-
-**Puertos de aplicación e integración**
-
-| Puerto | Métodos principales | Responsabilidad |
-|---|---|---|
-| IBuildingAccessGateway | RequirePermission(action, organizationId, buildingId?, zoneId?); GetReadScope(organizationId): BuildingReadScope | Valida permisos de IAM para la organización y ubicación. La creación de una edificación exige permiso a nivel de organización. |
-| IBuildingOutboxRepository | Append(message); FindPending(batchSize); MarkPublished(eventId); RecordFailure(eventId, nextAttemptAt) | Conserva los mensajes de integración y su estado de publicación. |
-| IBuildingEventPublisher | Publish(message) | Entrega mensajes a los consumidores mediante el transporte configurado. |
-
-<p align="justify">
-<code>BuildingIntegrationEventMapper</code> construye el mensaje con la instantánea del agregado. <code>BuildingOutboxDispatcher</code> publica mensajes pendientes y reintenta los fallidos. Los consumidores deduplican por eventId y aplican únicamente versiones superiores a la conocida. Un fallo de publicación posterior al commit conserva el mensaje pendiente.
-</p>
-
-**Coordinación con Device Management**
-
-<p align="justify">
-Buildings conserva los identificadores de edificaciones y zonas, incluso cuando están inactivas. Esta entrega utiliza desactivación reversible; no incorpora retiro definitivo ni eliminación física. Devices consulta la fachada al registrar, reasignar o activar un equipo. Desactivar una ubicación bloquea futuras validaciones, pero no borra dispositivos ni altera mediciones o incidentes anteriores.
-</p>
-
-<p align="justify">
-La validación describe la disponibilidad en el momento de la consulta. Si una asignación y una desactivación se ejecutan simultáneamente en servicios separados, la consulta por sí sola no garantiza atomicidad entre contextos. La integración deberá revalidar o reconciliar esa asignación ante cambios concurrentes; no se interpreta una respuesta válida como una reserva permanente. Las instantáneas históricas conservadas por Monitoring e Incident Management no se reescriben al renombrar una ubicación.
+La separación entre comandos y consultas permite organizar las operaciones de modificación del dominio y las operaciones de recuperación de información. BuildingsContextFacade y FloorPlansController utilizan los servicios de consulta para verificar las referencias de ubicación y la pertenencia organizacional.
 </p>
 
 #### 4.2.4.4. Infrastructure Layer
 
-**Persistencia del agregado**
-
-`IBuildingRepository` / `RelationalBuildingRepository`
-
 <p align="justify">
-<strong>Descripción:</strong> IBuildingRepository define el contrato del dominio. RelationalBuildingRepository guarda el agregado y consulta sus zonas en MySQL. No se publica un repositorio de escritura independiente para Zone.
+La Infrastructure Layer implementa la persistencia de las edificaciones, pisos, zonas y planos mediante Entity Framework Core y MySQL.
 </p>
 
-| Método del puerto | Tipo de retorno | Descripción |
-|---|---|---|
-| FindByIdAndOrganizationId(buildingId, organizationId) | Building? | Recupera Building con sus zonas dentro de una organización; la aplicación verifica además el alcance de acceso. |
-| FindPage(organizationId, filters, readScope, page, size) | PagedResult\<Building\> | Consulta edificaciones visibles y aplica el filtro de estado. |
-| FindZonesPage(organizationId, buildingId, filters, readScope, page, size) | PagedResult\<Zone\> | Consulta zonas mediante su relación con Building y aplica el alcance antes de paginar. |
-| FindZoneById(organizationId, buildingId, zoneId) | Zone? | Busca una zona que pertenezca a la edificación y organización indicadas. |
-| ExistsByOrganizationIdAndBuildingCode(organizationId, buildingCode) | bool | Detecta códigos de edificación repetidos. |
-| Save(building, expectedVersion?) | Building | Inserta o actualiza Building y sus zonas de forma atómica, con control de versión. |
+| Componente | Responsabilidad |
+|---|---|
+| BuildingRepository | Implementa IBuildingRepository y recupera o almacena edificaciones y sus entidades asociadas. |
+| UnitOfWork | Confirma los cambios coordinados por los servicios de aplicación. |
+| AppDbContext | Configura el mapeo relacional, ejecuta consultas y gestiona la persistencia de los agregados y planos. |
 
 <p align="justify">
-La unicidad del código de zona se verifica dentro del agregado y mediante UNIQUE(building_id, zone_code). Las consultas de zonas siempre se restringen por la organización del Building; no se acepta zoneId como prueba suficiente de acceso.
+Las entidades Floor y Zone se relacionan físicamente con Building mediante BuildingId. FloorPlanLayout se almacena como un agregado independiente, con referencias lógicas a la edificación y al piso. Las versiones de Building y FloorPlanLayout se utilizan como mecanismos de control de concurrencia en la persistencia.
 </p>
-
-**Adaptadores**
-
-| Componente | Puerto implementado | Descripción |
-|---|---|---|
-| IamBuildingAccessAdapter | IBuildingAccessGateway | Adapta los permisos y el alcance de IAM. |
-| RelationalBuildingOutboxRepository | IBuildingOutboxRepository | Persiste mensajes en la misma transacción y base de datos del agregado. |
-| BuildingEventPublisherAdapter | IBuildingEventPublisher | Publica mensajes mediante el transporte de integración elegido. |
-| BuildingPersistenceMapper | No aplica | Convierte Building, Zone y sus value objects hacia y desde registros relacionales. |
-
 
 #### 4.2.4.5. Bounded Context Software Architecture Component Level Diagrams
+
+<p align="justify">
+El diagrama de componentes presenta Building Management dentro de ResQ Cloud RESTful API. La aplicación web desarrollada en Angular y TypeScript utiliza BuildingsController para gestionar edificaciones, pisos y zonas, y FloorPlansController para consultar y guardar planos. Device Management consulta BuildingsContextFacade para validar las asignaciones de ubicación.
+</p>
+
+<p align="justify">
+BuildingCommandService y BuildingQueryService coordinan las operaciones del dominio y la recuperación de datos. Building Domain contiene el agregado Building, las entidades Floor y Zone y sus objetos de valor. FloorPlanLayout representa la distribución gráfica de un piso. BuildingRepository, UnitOfWork y AppDbContext permiten almacenar los cambios en MySQL.
+</p>
 
 ![Diagrama de componentes de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-components.png)
 
@@ -5533,18 +5500,22 @@ La unicidad del código de zona se verifica dentro del agregado y mediante UNIQU
   <strong>Figura 72. Diagrama de componentes de Building Management.</strong>
 </p>
 
-<p align="justify">
-La aplicación web responsive consume los servicios REST de BuildingsController. Los servicios de aplicación coordinan reglas de Building y Zone y persistencia en MySQL. Device valida ubicaciones mediante BuildingsContextFacade. La vista muestra el flujo principal; los adaptadores de IAM y publicación outbox se detallan en las capas anteriores para mantener el diagrama simple.
-</p>
-
 #### 4.2.4.6. Bounded Context Software Architecture Code Level Diagrams
 
 ##### 4.2.4.6.1. Bounded Context Domain Layer Class Diagrams
 
+<p align="justify">
+El diagrama del modelo de dominio representa los agregados Building y FloorPlanLayout. Building contiene cero o más pisos y cero o más zonas, y utiliza los objetos de valor BuildingCode y BuildingAddress. Zone utiliza ZoneCode y puede referenciar un piso mediante FloorLabel. FloorPlanLayout conserva su propia identidad, versión y referencias a la edificación y al piso asociado.
+</p>
+
 ![Diagrama UML del agregado Building](assets/images/chapter-04-solution-software-design/building-management/buildings-domain-model.png)
 
 <p align="center">
-  <strong>Figura 73. Diagrama UML del agregado Building.</strong>
+  <strong>Figura 73. Diagrama UML del modelo de dominio de Building Management.</strong>
+</p>
+
+<p align="justify">
+El diagrama de contratos representa los nueve comandos de modificación, las cinco consultas y las interfaces IBuildingCommandService, IBuildingQueryService e IBuildingRepository. Los comandos devuelven el agregado Building, mientras que las consultas recuperan edificaciones, zonas o resultados paginados, según la operación solicitada.
 </p>
 
 ![Diagrama UML de contratos de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-domain-contracts.png)
@@ -5553,11 +5524,81 @@ La aplicación web responsive consume los servicios REST de BuildingsController.
   <strong>Figura 74. Diagrama UML de contratos de Building Management.</strong>
 </p>
 
+##### 4.2.4.6.2. Bounded Context Database Design Diagram
+
 <p align="justify">
-Building es la raíz y contiene cero o más zonas, cada una perteneciente a una única edificación. Los value objects encapsulan códigos y dirección; los contratos de comandos, consultas y repositorio operan sobre esa estructura. Renombrar una zona mantiene su identidad y referencias, en correspondencia con US22, AC2.
+El modelo relacional comprende cuatro tablas en MySQL: buildings, zones, floors y floor_plan_layouts.
 </p>
 
-##### 4.2.4.6.2. Bounded Context Database Design Diagram
+###### `buildings`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| building_code | VARCHAR(64) | NOT NULL |
+| name | VARCHAR(120) | NOT NULL |
+| description | VARCHAR(500) | NULL |
+| street_address | VARCHAR(200) | NOT NULL |
+| district | VARCHAR(100) | NOT NULL |
+| city | VARCHAR(100) | NOT NULL |
+| country_code | VARCHAR(2) | NOT NULL |
+| administrative_status | VARCHAR(16) | NOT NULL |
+| created_at | DATETIME(6) | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+| version | BIGINT | NOT NULL |
+
+La tabla posee un índice único compuesto por organization_id y building_code. OrganizationId es una referencia externa sin clave foránea. Version funciona como token de concurrencia de Entity Framework Core.
+
+###### `zones`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| building_id | CHAR(36) | FOREIGN KEY |
+| zone_code | VARCHAR(64) | NOT NULL |
+| name | VARCHAR(120) | NOT NULL |
+| description | VARCHAR(500) | NULL |
+| floor_label | VARCHAR(50) | NULL |
+| administrative_status | VARCHAR(16) | NOT NULL |
+| created_at | DATETIME(6) | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+
+La tabla posee un índice único sobre building_id y zone_code. BuildingId referencia buildings.id con eliminación en cascada. FloorLabel es opcional y establece una relación lógica con el piso correspondiente.
+
+###### `floors`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| building_id | CHAR(36) | FOREIGN KEY |
+| label | VARCHAR(50) | NOT NULL |
+| level | INT | NOT NULL |
+| created_at | DATETIME(6) | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+
+La tabla posee dos índices únicos: uno compuesto por building_id y label, y otro por building_id y level. BuildingId referencia buildings.id con eliminación en cascada.
+
+###### `floor_plan_layouts`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| building_id | CHAR(36) | NOT NULL |
+| floor_label | VARCHAR(50) | NOT NULL |
+| layout_json | LONGTEXT | NOT NULL |
+| updated_by_user_id | INT | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+| version | BIGINT | NOT NULL |
+
+<p align="justify">
+La tabla posee un índice único compuesto por organization_id, building_id y floor_label. La distribución gráfica se almacena como JSON en una columna LONGTEXT. Version funciona como token de concurrencia y tiene como valor inicial 1 en el SQL de inicialización. Las referencias a la edificación y al piso son lógicas, sin claves foráneas configuradas.
+</p>
+
+<p align="justify">
+Las relaciones físicas permiten que cada edificación contenga múltiples pisos y zonas. Las referencias lógicas mediante building_id y floor_label vinculan las zonas y los planos con la distribución de pisos, manteniendo la estructura de los agregados.
+</p>
 
 ![Diagrama relacional de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-database.png)
 
@@ -5565,9 +5606,6 @@ Building es la raíz y contiene cero o más zonas, cada una perteneciente a una 
   <strong>Figura 75. Diagrama relacional de Building Management.</strong>
 </p>
 
-<p align="justify">
-<code>zones.building_id</code> referencia a <code>buildings.id</code>. Los códigos son únicos por organización o edificación, respectivamente. <code>building_outbox</code> conserva los mensajes de integración en la misma transacción que el agregado; es una tabla técnica. <code>organization_id</code> es una referencia externa, sin FK hacia otro bounded context. La versión de Building también controla los cambios en sus zonas.
-</p>
 
 ### 4.2.5. Bounded Context: Device Management
 
