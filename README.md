@@ -6526,86 +6526,72 @@ Las columnas opcionales permiten representar incidentes sin detección o alerta 
 ### 4.2.9. Bounded Context: Connectivity Management
 
 <p align="justify">
-<strong>Implementación vigente del Sprint 3.</strong> Connectivity integra los heartbeats derivados de publicaciones ThingSpeak a través de IConnectivityContextFacade. ThingSpeakHeartbeatPolicy descarta entradas repetidas, antiguas o con fecha futura fuera de la tolerancia de reloj; utiliza el RSSI del campo 3 cuando es válido. ThingSpeakImportWorker registra la señal de vida del dispositivo asociado a la organización antes de procesar sus mediciones. La recepción de una entrada histórica no constituye prueba de conectividad actual. La conectividad se evalúa según la política de timeout configurada, no como garantía de comunicación instantánea.
+El Bounded Context Connectivity Management supervisa el estado de conectividad de los dispositivos IoT registrados en ResQ. Gestiona los registros de señales de vida (heartbeats), detecta la pérdida de comunicación de acuerdo con el tiempo de espera configurado y proporciona el estado efectivo de conexión a los demás contextos. La identificación de cada dispositivo corresponde a su Guid en Device Management y se encuentra delimitada por la organización propietaria.
 </p>
 
-<p align="justify">
-El Connectivity Management Bounded Context es responsable de gestionar y supervisar el estado de conexión de red de todos los sensores físicos de emergencia (sismos, fugas de gas, temperatura, etc.) en el sistema. Este contexto asegura que los dispositivos mantengan una comunicación constante mediante señales de vida (heartbeats), detectando caídas de red, gestionando reconexiones y permitiendo que el sistema central identifique pérdidas de conectividad según el intervalo de heartbeat y la política de timeout.
-</p>
+#### Responsabilidades Principales
+
+* Registrar heartbeats y conservar su historial.
+* Evaluar el vencimiento de la última señal de vida y actualizar los estados de conexión.
+* Consultar el estado efectivo de los dispositivos de una organización.
+* Integrar los heartbeats derivados de publicaciones recientes de ThingSpeak.
+* Comunicar pérdidas de conectividad a Alert & Response Management.
+
+#### Diccionario de clases
+
+| Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| SensorConnection | Domain | Aggregate Root de conectividad. | Id: Guid, OrganizationId: Guid, SensorId: Guid, Status: EConnectionStatus, LastHeartbeat: DateTimeOffset, SignalStrength: SignalStrength?, StatusChangedAt: DateTimeOffset | Open, RegisterHeartbeat, IsTimeoutExceeded, GetEffectiveStatus, MarkAsTimedOut, MarkAsOffline | Compone HeartbeatRecord y genera eventos. |
+| HeartbeatRecord | Domain | Entidad de historial de señales de vida. | Id: Guid, Timestamp: DateTimeOffset, SignalStrength: SignalStrength? | Constructor de registro | Pertenece a SensorConnection. |
+| SignalStrength | Domain | Value Object de intensidad de señal. | Dbm: int | Create(dbm) | Utilizado por SensorConnection y HeartbeatRecord. |
+| EConnectionStatus | Domain | Enumeración de conectividad. | Online, Offline, Timeout | — | Utilizada por SensorConnection. |
+| ConnectivitySettings | Domain | Configuración de evaluación de conectividad. | HeartbeatTimeoutSeconds, TimeoutScanIntervalSeconds, RaiseDisconnectionAlerts | — | Utilizada por los servicios y la política de importación. |
+| IConnectivityDomainEvent | Domain | Contrato de eventos de conectividad. | — | — | Implementado por los eventos del agregado. |
+| ConnectionLostEvent | Domain | Registra una transición a un estado desconectado. | SensorId, NewStatus, LastHeartbeat, OccurredAt | — | Generado por SensorConnection. |
+| HeartbeatReceivedEvent | Domain | Registra un heartbeat aceptado. | SensorId, estado anterior, fecha del heartbeat | — | Generado por SensorConnection. |
+| ISensorConnectionRepository | Domain | Contrato de persistencia. | — | FindBySensorIdAsync, FindOnlineWithLastHeartbeatBeforeAsync, FindDisconnectedAsync | Extiende IBaseRepository de SensorConnection. |
+| IConnectivityCommandService | Domain | Contrato de comandos. | — | Handle | Implementado por ConnectivityCommandService. |
+| IConnectivityQueryService | Domain | Contrato de consultas. | — | Handle | Implementado por ConnectivityQueryService. |
+| ConnectivityCommandService | Application | Coordina el registro de heartbeats y las transiciones de estado. | Repositorio, unidad de trabajo, configuración y fachadas externas | Handle | Utiliza el agregado y los contextos Device Management y Alert & Response. |
+| ConnectivityQueryService | Application | Recupera estados y conexiones vencidas. | Repositorio y configuración | Handle | Utiliza ISensorConnectionRepository. |
+| SensorTimeoutBackgroundService | Application | Ejecuta evaluaciones periódicas de timeout. | Configuración de intervalos | Evaluación periódica | Coordina el comando EvaluateSensorTimeoutsCommand. |
+| ConnectivityController | Interface | Expone operaciones REST autenticadas. | Servicios de comandos y consultas, configuración | Registrar heartbeat y consultar conectividad | Delega a los servicios de aplicación. |
+| IConnectivityContextFacade / ConnectivityContextFacade | Interface | Contrato y fachada de integración. | Servicios de comandos y consultas, configuración | GetSensorConnectionStatusAsync, MarkSensorOfflineAsync, RegisterDeviceHeartbeatAsync | Utilizada por Monitoring y otros contextos. |
+| SensorConnectionResource / RegisterHeartbeatResource | Interface | Recursos REST de consulta y registro. | SensorId, intensidad de señal y datos del estado según el recurso | — | Utilizados por el controlador y transformadores. |
+| SensorConnectionResourceFromEntityAssembler / RegisterHeartbeatCommandFromResourceAssembler | Interface | Transformadores entre recursos, comandos y entidades. | — | Conversión de recursos | Utilizados por ConnectivityController. |
+| SensorConnectionRepository | Infrastructure | Persistencia mediante EF Core. | AppDbContext | Búsquedas y persistencia | Implementa ISensorConnectionRepository. |
+| UnitOfWork / AppDbContext | Infrastructure compartida | Confirmación de cambios y mapeo relacional. | Contexto y configuración EF Core | Confirmar, leer y escribir | Persisten en MySQL. |
+| ThingSpeakImportWorker / ThingSpeakHeartbeatPolicy | Infrastructure de Monitoring | Importación y evaluación de publicaciones recientes. | Configuración de conectividad y datos de publicación | Evaluar frescura y registrar heartbeat | Utilizan IConnectivityContextFacade. |
 
 #### 4.2.9.1. Domain Layer
 
 <p align="justify">
-La <strong>Domain Layer</strong> del Connectivity Management Bounded Context encapsula la lógica de negocio relacionada con la supervisión de red. En esta capa, se definen los elementos principales del dominio, como agregados, entidades, objetos de valor, comandos, consultas y eventos, que representan los conceptos clave del sistema.
+SensorConnection representa el estado de red de un dispositivo. Sus identificadores Id, OrganizationId y SensorId son Guid; el identificador de dispositivo es una referencia lógica a Device Management. El agregado mantiene el último heartbeat, la intensidad de señal opcional, la fecha del último cambio de estado y las colecciones de registros y eventos de dominio. Los identificadores de organización y dispositivo no pueden ser Guid vacíos.
 </p>
 
-**Aggregates**
+##### Aggregate Root y entidades
 
-1. `SensorConnection`
-   * **Propósito:** Representa el estado de red y la sesión de conectividad actual de un sensor físico específico.
-   * **Atributos:**
-      * `id`: Identificador de la conexión (`Guid`).
-      * `organizationId`: Organización propietaria del sensor (`Guid`).
-      * `sensorId`: Identificador del sensor (`Guid`). Corresponde al id del dispositivo registrado en Device Management.
-      * `status`: Estado operativo actual de la conexión (`ONLINE`, `OFFLINE`, `TIMEOUT`), representado por la enumeración `EConnectionStatus`.
-      * `lastHeartbeat`: Fecha y hora del último latido recibido exitosamente.
-      * `signalStrength`: Intensidad de señal reportada en el último latido (opcional), representada por el objeto de valor `SignalStrength`.
-      * `statusChangedAt`: Fecha y hora del último cambio de estado.
-   * **Características:**
-      * Gestiona la lógica para determinar si el tiempo transcurrido desde el `lastHeartbeat` excede el límite permitido (`IsTimeoutExceeded`, `MarkAsTimedOut`), cambiando el estado a `TIMEOUT`.
-      * `RegisterHeartbeat` añade un `HeartbeatRecord`. Si el sensor estaba `OFFLINE` o `TIMEOUT`, lo devuelve a `ONLINE`; `MarkAsOffline` lo fuerza a `OFFLINE`.
-      * `GetEffectiveStatus` reporta como `TIMEOUT` a un sensor `ONLINE` cuyo latido ya venció, aunque el cambio aún no se haya persistido.
-      * La implementación actual no almacena `macAddress`: el sensor se identifica por el `Guid` del dispositivo, y Device Management no registra direcciones físicas.
+El método Open crea una conexión con el primer heartbeat y estado Online. RegisterHeartbeat ignora las señales con fecha igual o anterior al último registro, añade un HeartbeatRecord cuando la fecha es nueva y restablece el estado Online si la conexión estaba Offline o Timeout. HeartbeatRecord contiene Id de tipo Guid, Timestamp de tipo DateTimeOffset y SignalStrength opcional.
 
-**Entities**
+IsTimeoutExceeded compara el tiempo transcurrido con el límite configurado. GetEffectiveStatus devuelve Timeout para una conexión Online cuyo heartbeat ha vencido, incluso antes de que el servicio periódico persista el cambio. MarkAsTimedOut cambia el estado cuando se cumplen las condiciones de vencimiento y MarkAsOffline permite establecer explícitamente el estado Offline. Las transiciones a estados desconectados generan ConnectionLostEvent y los registros aceptados generan HeartbeatReceivedEvent.
 
-1. `HeartbeatRecord`
-   * **Propósito:** Representa un latido individual enviado por el sensor para notificar que sigue vivo.
-   * **Atributos:**
-      * `timestamp`: Fecha y hora exacta en la que se recibió la señal.
-      * `signalStrength`: Nivel de intensidad de la red, representado como un objeto de valor `SignalStrength`.
+##### Value Objects, enumeraciones y configuración
 
-**Value Objects**
+SignalStrength encapsula la intensidad de señal en dBm con valores entre -100 y 0. EConnectionStatus define Online, Offline y Timeout, expuestos por la API mediante los códigos ONLINE, OFFLINE y TIMEOUT.
 
-1. `SensorId`
-   * **Propósito:** Representa el identificador único de un sensor.
-   * **Validaciones:** El identificador es un `Guid` no vacío y debe corresponder a un dispositivo registrado en Device Management (validado mediante `IDevicesContextFacade`).
-2. `ConnectionStatus`
-   * **Propósito:** Enumera los estados posibles de conectividad (`ONLINE`, `OFFLINE`, `TIMEOUT`). Se implementa como la enumeración `EConnectionStatus`.
-3. `SignalStrength`
-   * **Propósito:** Representa la calidad de la conexión inalámbrica.
-   * **Validaciones:** Debe estar entre -100 dBm y 0 dBm; un valor fuera de rango produce `400 Bad Request`.
-4. `ConnectivitySettings`
-   * **Propósito:** Configuración leída de la sección `ConnectivitySettings` de `appsettings.json`. Incluye `HeartbeatTimeoutSeconds` (60 por defecto), `TimeoutScanIntervalSeconds` (15) y `RaiseDisconnectionAlerts` (`true`).
+ConnectivitySettings define el tiempo de espera de heartbeat (60 segundos como valor predeterminado de la clase), el intervalo de evaluación (15 segundos) y la habilitación de alertas de desconexión (true). La configuración appsettings.json establece un timeout de 120 segundos, un intervalo de 15 segundos y las alertas habilitadas.
 
-**Commands**
+##### Contratos de comandos y consultas
 
-1. `RegisterHeartbeatCommand`
-   * **Propósito:** Representa la solicitud para registrar un nuevo latido.
-   * **Atributos:** `organizationId`, `sensorId`, `timestamp`, `signalStrength`.
-2. `MarkSensorOfflineCommand`
-   * **Propósito:** Solicitud interna para forzar el estado de un sensor a `OFFLINE`, por ejemplo desde otro Bounded Context mediante `IConnectivityContextFacade`.
-   * **Atributos:** `organizationId`, `sensorId`.
-3. `EvaluateSensorTimeoutsCommand`
-   * **Propósito:** Solicitud interna que marca como `TIMEOUT` a todo sensor `ONLINE` cuyo último latido supera `HeartbeatTimeoutSeconds`.
-   * **Atributos:** `evaluatedAt`.
+| Contrato | Atributos principales | Propósito |
+| :--- | :--- | :--- |
+| RegisterHeartbeatCommand | OrganizationId: Guid, SensorId: Guid, Timestamp: DateTimeOffset, SignalStrength: int? | Registrar un heartbeat. |
+| MarkSensorOfflineCommand | OrganizationId: Guid, SensorId: Guid | Establecer el estado Offline. |
+| EvaluateSensorTimeoutsCommand | EvaluatedAt: DateTimeOffset | Evaluar conexiones vencidas. |
+| GetSensorConnectionStatusQuery | OrganizationId: Guid, SensorId: Guid | Consultar el estado de un dispositivo. |
+| GetAllOfflineSensorsQuery | OrganizationId: Guid | Recuperar dispositivos desconectados de una organización. |
 
-**Queries**
-
-1. `GetSensorConnectionStatusQuery`
-   * **Propósito:** Recupera el estado actual de red de un sensor específico.
-2. `GetAllOfflineSensorsQuery`
-   * **Propósito:** Recupera una lista de todos los sensores que actualmente han perdido conexión.
-
-**Events**
-
-1. `ConnectionLostEvent`
-   * **Propósito:** Evento crítico que se dispara cuando un sensor pasa a estado `OFFLINE` o `TIMEOUT`.
-   * **Atributos:** `sensorId`, `newStatus`, `lastHeartbeat`, `occurredAt`.
-2. `HeartbeatReceivedEvent`
-   * **Propósito:** Evento que se dispara cada vez que se registra un latido exitoso.
-
----
+IConnectivityCommandService e IConnectivityQueryService definen los métodos Handle correspondientes. ISensorConnectionRepository extiende el repositorio base compartido y permite consultar conexiones por organización y sensor, identificar conexiones vencidas y recuperar dispositivos desconectados.
 
 #### 4.2.9.2. Interface Layer
 
@@ -6650,7 +6636,7 @@ La <strong>Interface Layer</strong> del Connectivity Management Bounded Context 
 
 1. `IConnectivityContextFacade` / `ConnectivityContextFacade`
    * **Propósito:** Fachada expuesta a otros Bounded Contexts (por ejemplo, Monitoring).
-   * **Métodos:** `GetSensorConnectionStatusAsync(organizationId, sensorId)` y `MarkSensorOfflineAsync(organizationId, sensorId)`.
+   * **Métodos:** `GetSensorConnectionStatusAsync(organizationId, sensorId)`, `MarkSensorOfflineAsync(organizationId, sensorId)` y `RegisterDeviceHeartbeatAsync(organizationId, sensorId, publishedAt, signalStrengthDbm)`.
 
 ---
 #### 4.2.9.3. Application Layer
@@ -6664,7 +6650,7 @@ La <strong>Application Layer</strong> coordina las operaciones de negocio, manej
 1. `ConnectivityCommandService`
    * **Propósito:** Gestiona las operaciones relacionadas con el procesamiento de señales de vida y actualización de estados.
    * **Métodos principales:**
-      * `Handle(RegisterHeartbeatCommand command)`: Verifica que el sensor exista y actualiza su `lastHeartbeat`. En el primer latido crea la `SensorConnection`; si estaba `OFFLINE` o `TIMEOUT`, la devuelve a `ONLINE`.
+      * `Handle(RegisterHeartbeatCommand command)`: Verifica que el sensor exista y actualiza su `lastHeartbeat`. Confirma los cambios mediante UnitOfWork. En el primer latido crea la `SensorConnection`; si estaba `OFFLINE` o `TIMEOUT`, la devuelve a `ONLINE`.
       * `Handle(MarkSensorOfflineCommand command)`: Fuerza el estado `OFFLINE`.
       * `Handle(EvaluateSensorTimeoutsCommand command)`: Cambia a `TIMEOUT` los sensores cuyo latido superó el tiempo de espera.
    * **Dependencias:**
@@ -6680,7 +6666,7 @@ La <strong>Application Layer</strong> coordina las operaciones de negocio, manej
       * `Handle(GetSensorConnectionStatusQuery query)`: Recupera el estado de un sensor por su ID.
       * `Handle(GetAllOfflineSensorsQuery query)`: Recupera los sensores `OFFLINE` o `TIMEOUT`, incluidos los que ya vencieron aunque la evaluación periódica aún no los haya marcado.
 
-**Event Handlers**
+**Background Services**
 
 1. `SensorTimeoutBackgroundService`
    * **Propósito:** Servicio en segundo plano (`BackgroundService`) que evalúa periódicamente los tiempos de espera de los sensores que no han reportado actividad.
@@ -6721,111 +6707,55 @@ La <strong>Infrastructure Layer</strong> proporciona las implementaciones técni
 
 ---
 
+
 #### 4.2.9.5. Bounded Context Software Architecture Component Level Diagrams
 
 <p align="justify">
-En esta sección se presenta el diagrama de componentes del <strong>Connectivity Management Bounded Context</strong>, el cual detalla los principales módulos y sus interacciones dentro del contexto delimitado. Este diagrama sigue el enfoque del C4 Model para representar los componentes clave, como servicios de aplicación, controladores, repositorios y servicios externos, junto con sus relaciones.
+El diagrama presenta los componentes de Connectivity Management dentro de ResQ Cloud RESTful API. El ESP32 publica telemetría en ThingSpeak, desde donde ThingSpeakImportWorker recupera las entradas. ThingSpeakHeartbeatPolicy acepta únicamente publicaciones nuevas y recientes, con una tolerancia de reloj de 30 segundos; el RSSI del campo 3 se utiliza cuando es válido. El importador registra el heartbeat mediante ConnectivityContextFacade antes de procesar las mediciones. Una entrada histórica no demuestra conectividad actual.
 </p>
 
 <p align="justify">
-El propósito de este diagrama es proporcionar una visión clara y estructurada de cómo se organizan los componentes dentro del contexto, facilitando la comprensión de su arquitectura y permitiendo identificar puntos de integración y responsabilidades.
+ConnectivityController expone adicionalmente operaciones REST autenticadas. ConnectivityCommandService coordina el agregado, valida el dispositivo mediante Device Management, procesa los comandos de timeout y comunica las desconexiones a Alert & Response Management. ConnectivityQueryService proporciona el estado efectivo a los clientes y a otros contextos. SensorTimeoutBackgroundService ejecuta evaluaciones periódicas y la persistencia utiliza SensorConnectionRepository, UnitOfWork y AppDbContext sobre MySQL.
 </p>
 
-![Connectivity Management Diagram1](assets/images/chapter-04-solution-software-design/connectivity/Connectivity1.png)
+![Connectivity Management Component Level Diagram](assets/images/chapter-04-solution-software-design/connectivity/Connectivity1.svg)
 
 <p align="center">
-  <strong>Figura 91. Connectivity Management Diagram1.</strong>
+  <strong>Figura 91. Connectivity Management Component Level Diagram.</strong>
 </p>
-<p align="justify">
-El <strong>Connectivity Management Bounded Context</strong> está compuesto por los siguientes módulos principales:
-</p>
-
-1. **Application Layer:**
-   * Coordina las operaciones de negocio relacionadas con el monitoreo de conectividad y latidos (*heartbeats*).
-   * Incluye servicios de comandos y consultas que interactúan con la **Domain Layer** y la **Infrastructure Layer**.
-   * Maneja eventos críticos relacionados con la desconexión de sensores y evaluaciones de *timeout*.
-
-2. **Interface Layer:**
-   * Expone los puntos de entrada al sistema a través de controladores REST (ej. webhooks para los dispositivos IoT).
-   * Incluye recursos y transformadores que aseguran una representación adecuada de los datos de red y su conversión entre las capas de la aplicación.
-
-3. **Domain Layer:**
-   * Encapsula la lógica de negocio relacionada con la supervisión de red.
-   * Define los agregados, entidades y objetos de valor que representan los conceptos clave del dominio (como el estado de conexión y la intensidad de la señal).
-
-4. **Infrastructure Layer:**
-   * Proporciona las implementaciones técnicas necesarias para soportar las operaciones del sistema.
-   * Incluye repositorios para la persistencia del estado de los sensores y componentes (ACL) que conectan la lógica de negocio con otros servicios externos de alertas.
 
 #### 4.2.9.6. Bounded Context Software Architecture Code Level Diagrams
-
-<p align="justify">
-En este apartado se presentan los diagramas que ofrecen un mayor nivel de detalle sobre la implementación de los componentes del <strong>Connectivity Management Bounded Context</strong>. Estos diagramas están diseñados para ilustrar cómo se estructuran las clases, interfaces y relaciones dentro de las capas del contexto, proporcionando una visión técnica que facilita el desarrollo, mantenimiento y evolución del sistema.
-</p>
 
 ##### 4.2.9.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El diagrama de clases correspondiente a la <strong>Domain Layer</strong> del <strong>Connectivity Management Bounded Context</strong> incluye las clases principales, como agregados, entidades y objetos de valor, así como las interfaces y enumeraciones que definen el comportamiento del dominio. También se destacan las relaciones entre estos elementos, como asociaciones, composiciones y dependencias.
+El diagrama representa SensorConnection como Aggregate Root y su relación de composición de uno a cero o muchos con HeartbeatRecord. SignalStrength representa la intensidad opcional, EConnectionStatus define los estados de conectividad e ISensorConnectionRepository establece el contrato de persistencia. Los eventos del dominio registran la recepción de heartbeats y las pérdidas de conexión, mientras que ConnectivitySettings define los parámetros de evaluación.
 </p>
 
-![Connectivity Management Diagram2](assets/images/chapter-04-solution-software-design/connectivity/Connectivity2.png)
+![Connectivity Management Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/connectivity/Connectivity2.svg)
 
 <p align="center">
-  <strong>Figura 92. Connectivity Management Diagram2.</strong>
+  <strong>Figura 92. Connectivity Management Domain Layer Class Diagram.</strong>
 </p>
-
-**Elementos principales del diagrama:**
-
-1. **Aggregates:**
-   * `SensorConnection`: Agregado principal que encapsula la lógica de negocio relacionada con la sesión de red del dispositivo.
-     * **Atributos:** `sensorId`, `macAddress`, `status`, `lastHeartbeat`.
-     * **Métodos:** `registerHeartbeat()`, `markAsOffline()`, `isTimeoutExceeded()`.
-
-2. **Entities:**
-   * `HeartbeatRecord`: Entidad que representa cada señal de vida individual enviada por el sensor.
-     * **Atributos:** `timestamp`, `signalStrength`.
-
-3. **Value Objects:**
-   * `SensorId`: Representa el identificador único del hardware.
-   * `MacAddress`: Representa la dirección de red física del sensor.
-   * `ConnectionStatus`: Enumera los estados posibles de conectividad (`ONLINE`, `OFFLINE`, `TIMEOUT`).
-   * `SignalStrength`: Representa la intensidad de la red (en dBm).
-
-**Relaciones destacadas:**
-* El agregado `SensorConnection` gestiona las relaciones y el registro transaccional con la entidad `HeartbeatRecord` (relación 1 a muchos).
-* Los objetos de valor encapsulan datos inmutables y validaciones específicas de red, asegurando la consistencia en el dominio.
 
 ##### 4.2.9.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-El diseño de la base de datos para el <strong>Connectivity Management Bounded Context</strong> refleja la estructura del dominio, asegurando que las entidades y relaciones definidas en la <strong>Domain Layer</strong> se representen de manera eficiente en el modelo relacional.
+El esquema relacional utiliza las tablas sensor_connections y heartbeat_records en MySQL. El mapeo de EF Core utiliza identificadores Guid generados por el dominio, fechas con precisión de seis decimales y conversión de SignalStrength a un entero opcional. Los eventos de dominio no se persisten.
 </p>
 
-![Connectivity Management Diagram3](assets/images/chapter-04-solution-software-design/connectivity/Connectivity3.png)
+| Tabla | Columnas | Restricciones |
+| :--- | :--- | :--- |
+| sensor_connections | id, organization_id, sensor_id: CHAR(36); status: VARCHAR(16); last_heartbeat, status_changed_at: DATETIME(6); signal_strength: INT NULL | PK id; índice único (organization_id, sensor_id). |
+| heartbeat_records | id, sensor_connection_id: CHAR(36); timestamp: DATETIME(6); signal_strength: INT NULL | PK id; FK sensor_connection_id hacia sensor_connections.id con eliminación en cascada. |
+
+Los identificadores de organización y sensor constituyen referencias lógicas a otros contextos. La restricción única evita múltiples conexiones para el mismo dispositivo dentro de una organización. La relación entre ambas tablas permite conservar múltiples registros de heartbeat por conexión.
+
+![Connectivity Management Database Design Diagram](assets/images/chapter-04-solution-software-design/connectivity/Connectivity3.svg)
 
 <p align="center">
-  <strong>Figura 93. Connectivity Management Diagram3.</strong>
+  <strong>Figura 93. Connectivity Management Database Design Diagram.</strong>
 </p>
-
-**Este diseño incluye las siguientes tablas principales:**
-
-1. **SENSOR_CONNECTIONS:**
-   * Representa la sesión operativa y el estado actual de conexión en el sistema.
-   * **Atributos principales:**
-     * `id`: Identificador único de la conexión (PK).
-     * `sensor_id`: Identificador físico del dispositivo asociado (FK).
-     * `mac_address`: Dirección de red del dispositivo.
-     * `status`: Estado actual (`ONLINE`, `OFFLINE`, `TIMEOUT`).
-     * `last_heartbeat`: Fecha y hora del último latido recibido.
-
-2. **HEARTBEAT_LOGS:**
-   * Representa el historial de latidos enviados por los dispositivos.
-   * **Atributos principales:**
-     * `id`: Identificador único del registro (PK).
-     * `sensor_connection_id`: Identificador de la conexión asociada (FK).
-     * `timestamp`: Fecha y hora exacta en la que se recibió la señal.
-     * `signal_strength`: Intensidad de la señal de red reportada.
 
 ### 4.2.10. Bounded Context: Subscriptions
 
