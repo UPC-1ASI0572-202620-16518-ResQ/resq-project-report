@@ -1,0 +1,124 @@
+{
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "name": "pf-01-login-success.png",
+      "bytes": 355270,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "6a20a76812e3069e7ca1284477eb02f3135655d83a974da9d0b642943db66ba9"
+    },
+    {
+      "name": "pf-02-login-validation.png",
+      "bytes": 238360,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "02ab5588fb52142f25317d3b8901501685472281a03b5cf1cf6d85806d4e4db6"
+    },
+    {
+      "name": "pf-03-buildings-management.png",
+      "bytes": 203954,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "29f1b7fe56facdeb0dba0a7ab14502eae74ada56019e3009e8854f606046ab29"
+    },
+    {
+      "name": "pf-04-spaces-management.png",
+      "bytes": 145127,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "871f747e4a0cd793d36a123ee87b4cfabe6c8b4b2f33cfb0c78727d386b2b6f7"
+    },
+    {
+      "name": "pf-05-devices-management.png",
+      "bytes": 189498,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "48196eb74c628d7546494cfb074e01eacdca98a20c94f002bae6f763ef4782b5"
+    },
+    {
+      "name": "pf-06-dashboard.png",
+      "bytes": 355065,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "efc01028a9b6d7145b164de14f678bbe9932bff351e3aab3b1722a4812a02275"
+    },
+    {
+      "name": "pf-07-monitoring.png",
+      "bytes": 274104,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "58844b7dadbe88933f63ae57a3703ea8c836881033d7c4b1a2e3b13db2d15348"
+    },
+    {
+      "name": "pf-08-alerts.png",
+      "bytes": 268538,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "8df75b2ebcdcece4fe789f568b8d24f8c4507be04812142c6202987cce4af8d2"
+    },
+    {
+      "name": "pf-09-incidents-unsafe.png",
+      "bytes": 259317,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4788341ecb9c3d18440cac0801f767117f059ce6f5b93cdaedf99a2960b43e0b"
+    },
+    {
+      "name": "pf-09-incidents.png",
+      "bytes": 241823,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "953580b9ffacfa9530370a10a68b8faab0b4ebc230e6d363a9b64454d39a67aa"
+    },
+    {
+      "name": "pf-10-analytics-temperature.png",
+      "bytes": 239545,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "70d82ea5f65370646413458d42e6b559f197df2e46b4f243d85628e144b906be"
+    },
+    {
+      "name": "pf-10-analytics.png",
+      "bytes": 240169,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "a8565bed7a20025bb75f3803c2b15644d744b690836bfcf53dc92e8aac802654"
+    },
+    {
+      "name": "pf-11-data-persistence.png",
+      "bytes": 205720,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "ab015c6bd45175cc999dd56b59d5ad6c79ccd624e81ba15470d5ed4542673d22"
+    },
+    {
+      "name": "pf-12-api-validation.png",
+      "bytes": 79403,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2313d064f92872703111eecaec3d62d651504f8d005acdb5516f23b3ef327096"
+    },
+    {
+      "name": "pf-13-dashboard-responsive.png",
+      "bytes": 104570,
+      "width": 390,
+      "height": 844,
+      "sha256": "5bbcd47f72c87ce25559ace4ec650b024b107514387076d7521d7a7f177b607f"
+    },
+    {
+      "name": "pf-14-devices-responsive.png",
+      "bytes": 38366,
+      "width": 390,
+      "height": 844,
+      "sha256": "5c833bb5881e9266878fd2027f541fddb6dc918c0206901fc9f16b3d06f79354"
+    },
+    {
+      "name": "pf-15-incidents-responsive.png",
+      "bytes": 74838,
+      "width": 390,
+      "height": 844,
+      "sha256": "5efe0c99a292499426a6decb90ecdca2ce3d6219b94361d9b2cdb12f36c52c0a"
+    }
+  ]
+}

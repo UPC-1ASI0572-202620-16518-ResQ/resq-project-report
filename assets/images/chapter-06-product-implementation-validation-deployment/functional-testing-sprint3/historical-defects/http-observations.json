@@ -1,0 +1,4664 @@
+[
+  {
+    "at": "2026-12-01T16:21:10.424Z",
+    "method": "POST",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/authentication/sign-in",
+    "status": 401
+  },
+  {
+    "at": "2026-12-01T16:21:15.358Z",
+    "method": "POST",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/authentication/sign-in",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:17.026Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:21.020Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:23.914Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:23.915Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:24.119Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:24.517Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:25.015Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:25.721Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:26.916Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:27.317Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:21:27.418Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:27.515Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:27.714Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:27.816Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:27.915Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:21:28.120Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:28.143Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:28.320Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:28.815Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:21:28.915Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:28.915Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:28.916Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:28.925Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:29.137Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:29.205Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:21:29.784Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:30.337Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:30.520Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:31.517Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:32.014Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:32.221Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/zones/96c77522-6cd7-4a12-9c23-75ce5d88935b/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:32.221Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:47.924Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:47.926Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:48.019Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:48.318Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:48.840Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:48.930Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:48.931Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:48.936Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:21:48.936Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:21:49.124Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:49.216Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:49.535Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:50.001Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:21:50.137Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:17.738Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:17.816Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:17.817Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:18.319Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:18.669Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:18.840Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:18.840Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:22:18.841Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:18.916Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:22:18.918Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:18.919Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:19.046Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:19.525Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:19.629Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:35.132Z",
+    "method": "POST",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/authentication/sign-in",
+    "status": 401
+  },
+  {
+    "at": "2026-12-01T16:22:48.141Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:48.142Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:48.142Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:48.592Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:49.023Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:49.044Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:49.520Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:49.540Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:49.557Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:49.557Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:22:49.560Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:22:49.691Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:50.338Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:22:50.517Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:17.814Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:17.843Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:17.899Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:18.232Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:18.618Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:18.700Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:23:18.716Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:18.717Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:18.722Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:18.723Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:23:18.742Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:18.823Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:19.273Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:19.317Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:41.032Z",
+    "method": "POST",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/authentication/sign-in",
+    "status": 401
+  },
+  {
+    "at": "2026-12-01T16:23:47.818Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:47.861Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:47.920Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:48.262Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:48.621Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:48.641Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:48.754Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:23:48.756Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:48.796Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:48.876Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:49.010Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:49.044Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:23:49.616Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:23:49.932Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:06.580Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:06.637Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:06.643Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:06.657Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:07.015Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:07.054Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:07.360Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:07.407Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:07.716Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:07.855Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:07.857Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:07.878Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:07.879Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:07.886Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:08.014Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:08.100Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:08.442Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:08.515Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:08.515Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:08.539Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:08.541Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:08.615Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:08.658Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:08.808Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:08.975Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:09.269Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:09.317Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:10.618Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:13.278Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:13.316Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:13.363Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:13.373Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:13.720Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:14.117Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:14.237Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:14.260Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:14.262Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:14.314Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:14.335Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:14.337Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:14.517Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:14.530Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:14.871Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:15.722Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:17.427Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:17.918Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:17.998Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:19.257Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:19.314Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:19.339Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:19.408Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:19.702Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:19.743Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:20.123Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:20.306Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:20.477Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:20.655Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:20.656Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:20.725Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:20.725Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:20.726Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:20.816Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:20.910Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:21.118Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:21.320Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:21.334Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:21.355Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:21.414Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:21.415Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:21.435Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:21.557Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:21.783Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:25.417Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:25.442Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:25.513Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:25.540Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:25.862Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:26.218Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:26.391Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:26.391Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:26.392Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:26.415Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:26.430Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:26.430Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:26.534Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:26.617Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:27.105Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:27.917Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:28.372Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:28.416Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:29.047Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:31.897Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:31.949Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:31.962Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:31.968Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:32.257Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:32.337Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:32.699Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:32.821Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:33.048Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:33.620Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:33.815Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:33.816Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:33.831Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:33.834Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:33.936Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:33.997Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:34.276Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:34.745Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:34.794Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:38.255Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:38.286Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:38.339Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:38.341Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:38.590Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:38.690Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:38.701Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:39.052Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:39.115Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:39.176Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:39.177Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:39.178Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:39.197Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:39.198Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:39.305Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:39.404Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:39.591Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:39.648Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:39.811Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:40.135Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:40.200Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:40.324Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/zones/96c77522-6cd7-4a12-9c23-75ce5d88935b/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:40.436Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:40.437Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:40.441Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:40.441Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:24:40.442Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:40.499Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:40.575Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:41.333Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:41.784Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:24:41.834Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:25:59.256Z",
+    "method": "POST",
+    "url": "http://localhost:5058/api/v1/authentication/sign-in",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:25:59.406Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:00.069Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:00.076Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:00.077Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:00.077Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:00.077Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:00.077Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:00.077Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:00.077Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:00.077Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:17.388Z",
+    "method": "POST",
+    "url": "http://localhost:5058/api/v1/buildings",
+    "status": 201
+  },
+  {
+    "at": "2026-12-01T16:26:17.456Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:17.464Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:17.488Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:17.509Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:17.528Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:17.712Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff/floors/Floor%201/plan",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:26:17.712Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff/floors/Floor%202/plan",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:26:58.044Z",
+    "method": "POST",
+    "url": "http://localhost:5058/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff/zones",
+    "status": 201
+  },
+  {
+    "at": "2026-12-01T16:26:58.375Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:58.375Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:58.376Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:58.376Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:58.376Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:58.376Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:58.376Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:58.376Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:58.395Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:58.405Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:26:58.435Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.092Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.092Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.092Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.093Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.093Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.093Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.093Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.093Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.093Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.197Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:27:00.199Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:02.879Z",
+    "method": "POST",
+    "url": "http://localhost:5058/api/v1/devices",
+    "status": 201
+  },
+  {
+    "at": "2026-12-01T16:28:02.904Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:02.916Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:02.952Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:28:02.953Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:28:02.964Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.729Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.729Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.729Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.730Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.730Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.746Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.750Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.753Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.756Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.760Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.777Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.778Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices/f84508df-5b74-4c5c-9728-935dfadde624",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.784Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.789Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.948Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.949Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.949Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.949Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.949Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:37.981Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.268Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.268Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.268Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.269Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.269Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.269Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.270Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.283Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.286Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.295Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.295Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.296Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.334Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.338Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.352Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.354Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.384Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.389Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detection/rules",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.398Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:55.446Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.190Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.190Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.191Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.201Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.201Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.206Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.206Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.216Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.219Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.239Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.240Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.243Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.243Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.250Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.258Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.264Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.278Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.279Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.282Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.293Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.303Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:28:58.304Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.188Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.191Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.192Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.214Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.214Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.218Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.235Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.253Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.253Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.405Z",
+    "method": "PUT",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04/assign/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.429Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.430Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.430Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.447Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.447Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.452Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.467Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.480Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.481Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.782Z",
+    "method": "POST",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04/verify-safe",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.800Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.801Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.801Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.818Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.819Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.824Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.839Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.852Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:13.853Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.470Z",
+    "method": "POST",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04/actions",
+    "status": 201
+  },
+  {
+    "at": "2026-12-01T16:29:38.488Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.490Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.491Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.511Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.512Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.518Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.536Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.548Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.549Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.654Z",
+    "method": "POST",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04/verify-safe",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.670Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.671Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.671Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.685Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.686Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.692Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.707Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.720Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:29:38.720Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.255Z",
+    "method": "PUT",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04/resolve",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.267Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.283Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.285Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.285Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.304Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.305Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.310Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.323Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.335Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:04.336Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:13.192Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:13.193Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:13.194Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:13.213Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:13.214Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:13.219Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:13.236Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:13.249Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:13.250Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:28.178Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:28.180Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:28.180Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:28.197Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:28.198Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:28.202Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:28.216Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:28.227Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:28.228Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:43.253Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:43.254Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:43.254Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:43.275Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:43.278Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:43.282Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:43.302Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:43.320Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:43.321Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:58.193Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:58.195Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:58.195Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:58.217Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:58.217Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:58.222Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:58.237Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:58.251Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:30:58.251Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.432Z",
+    "method": "PUT",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.449Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.468Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.469Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.469Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.484Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.486Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.490Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.504Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.517Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.519Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.817Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.818Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.818Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.828Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.828Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.828Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.830Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.830Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.832Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.833Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.858Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.863Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.864Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.864Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.879Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.906Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.909Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.910Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.929Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.947Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.960Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:00.961Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.835Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.835Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.836Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.843Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.843Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.844Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.844Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.844Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.844Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.844Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.857Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.874Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.877Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.877Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.887Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.888Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.896Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.916Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.919Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.926Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.927Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:02.978Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff/floors/Floor%201/plan",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:31:02.979Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff/floors/Floor%202/plan",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:31:02.986Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.311Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.312Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.312Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.317Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.317Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.317Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.317Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.317Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.318Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.318Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.320Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.320Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.329Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.344Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.345Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.345Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.351Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.365Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.366Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.366Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.396Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:03.411Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff/floors/Floor%201/plan",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:31:03.412Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings/b3842067-02dd-438d-a540-d768341adfff/floors/Floor%202/plan",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:31:03.465Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:31:50.800Z",
+    "method": "GET",
+    "url": "http://127.0.0.1:5058/api/v1/devices/f84508df-5b74-4c5c-9728-935dfadde624",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:37.807Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:37.869Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:37.909Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:38.177Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:38.208Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:38.270Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:38.574Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:38.663Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:38.946Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.057Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.076Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:32:39.077Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.078Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.078Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:32:39.200Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.306Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.614Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.615Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:32:39.616Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.633Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:32:39.634Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.677Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.760Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:39.828Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:40.026Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:40.731Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:40.732Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:40.743Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.259Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.337Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/zones/96c77522-6cd7-4a12-9c23-75ce5d88935b/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.556Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.597Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.820Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.820Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.821Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.821Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.821Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.821Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.821Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.821Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.827Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.838Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.850Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.866Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.867Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.868Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.937Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.937Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.937Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:41.950Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.571Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.574Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.574Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.574Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.575Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.575Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.575Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.575Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.575Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.575Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.588Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.603Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.604Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.604Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.605Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.626Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.629Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.633Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.637Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.656Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.671Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:43.672Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:58.568Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:58.570Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:58.571Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:58.588Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:58.589Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:58.597Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:58.613Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:58.627Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:32:58.628Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:07.822Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:07.836Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:07.917Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:08.323Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:08.514Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:08.517Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:08.537Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:33:08.616Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:08.621Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:33:08.715Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:08.777Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:09.237Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:09.691Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:09.718Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:13.545Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:13.546Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:13.546Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:13.563Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:13.563Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:13.572Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:13.585Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:13.597Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:13.598Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:14.246Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:14.318Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:14.322Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:14.335Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:14.718Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:14.731Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:14.741Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:15.226Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:15.386Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:15.390Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:33:15.413Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:15.418Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:33:15.454Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:15.554Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:15.556Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:15.678Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:16.017Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:16.023Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:16.028Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:16.378Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:16.641Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/zones/96c77522-6cd7-4a12-9c23-75ce5d88935b/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:16.837Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:16.838Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:33:16.838Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:16.839Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:16.839Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:33:16.863Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:16.979Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:17.258Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:17.949Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:18.249Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:18.295Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:28.549Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:28.550Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:28.550Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:28.570Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:28.571Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:28.579Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:28.593Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:28.606Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:28.607Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:43.555Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:43.558Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:43.559Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:43.583Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:43.585Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:43.594Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:43.621Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:43.641Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:43.642Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:44.318Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:44.418Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:44.419Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:44.819Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:44.945Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:33:44.948Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:44.949Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:44.949Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:33:44.963Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:45.103Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:45.215Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:45.436Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:45.922Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:45.970Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:58.537Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents/89834a2b-c96f-4afd-a9a8-793d92786f04",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:58.539Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:58.539Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:58.557Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/risk-detections/aab36aeb-d23a-40d5-a18c-7ae6654e431e/evidence",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:58.560Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/zones/fbf3dd34-d3b0-4c01-a553-5f51b3ee3bff/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:58.565Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:58.581Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts/ee90f7db-5214-476f-96ce-650e7b65f71f/response-executions",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:58.596Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:33:58.597Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:03.846Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:03.849Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:03.900Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:03.923Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:04.165Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:04.288Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:04.309Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:04.664Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:04.701Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.036Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.105Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:34:05.141Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:34:05.178Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.179Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.180Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.320Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.417Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.765Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:34:05.767Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.769Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:34:05.781Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.782Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.832Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.833Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.879Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:05.940Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:06.167Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:06.199Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:06.465Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/zones/96c77522-6cd7-4a12-9c23-75ce5d88935b/profile",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:07.014Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:07.302Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:07.342Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.955Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/profiles/me",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.955Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.956Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.956Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.956Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.956Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.956Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.957Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.960Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.974Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.985Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.985Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.994Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:08.995Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:09.079Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/connectivity/sensors/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:09.079Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:09.083Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:09.084Z",
+    "method": "GET",
+    "url": "http://localhost:5058/api/v1/monitoring/devices/f84508df-5b74-4c5c-9728-935dfadde624/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:33.981Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:33.991Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/incidents",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:34.001Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/devices?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:34.345Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:34.719Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/buildings?page=0&size=100",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:34.795Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:34.798Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/alerts",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:34.798Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:34.817Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:34:34.829Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/current",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:34.831Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/connectivity/sensors/e7c78c87-888d-47c1-b24a-a8edcf670b81/status",
+    "status": 404
+  },
+  {
+    "at": "2026-12-01T16:34:34.912Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/status",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:35.379Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/e7c78c87-888d-47c1-b24a-a8edcf670b81/measurements/history",
+    "status": 200
+  },
+  {
+    "at": "2026-12-01T16:34:35.428Z",
+    "method": "GET",
+    "url": "https://resq-api-79xy.onrender.com/api/v1/monitoring/devices/b4dbe062-1236-4ff9-9ce4-eddd0e244f4d/measurements/history",
+    "status": 200
+  }
+]

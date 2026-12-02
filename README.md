@@ -51,7 +51,7 @@ INGENIERÍA DE SOFTWARE
 
 <br>
 
-<p align="center" class="cover-date" style="font-weight: bold;">Noviembre 2026</p>
+<p align="center" class="cover-date" style="font-weight: bold;">Diciembre 2026</p>
 
 <div style="page-break-after: always; break-after: page;"></div>
 
@@ -78,6 +78,11 @@ INGENIERÍA DE SOFTWARE
 | 1.16 | 28/11/2026 | Sánchez Guevara, Iván Fernando | Actualización de las secciones 3.1. User Stories, 3.2. Impact Mapping, 3.3. Product Backlog, 5.1.2. Web, Mobile and IoT Style Guidelines, 5.2.1. Organization Systems, 5.2.2. Labeling Systems, 5.2.3. SEO Tags and Meta Tags, 5.2.4. Searching Systems, 5.2.5. Navigation Systems, 6.1.1. Software Development Environment Configuration, 6.1.2. Source Code Management y 6.1.3. Source Code Style Guide & Conventions conforme a las mejoras finales del producto para TB2; actualización del Registro de Versiones del Informe. |
 | 1.17 | 29/11/2026 | Quispe Barzola, Fabricio Fabian | Documentación del Sprint 3, Sprint Planning, matriz LACX, Sprint Backlog, servicios REST y colaboración técnica. Reevaluación heurística de TB2, actualización de Student Outcome 5 y síntesis de la retrospectiva del equipo. Sincronización del índice y la numeración global de figuras. |
 
+| 1.18 | 30/11/2026 | Chacaliaza Minaya, Eduardo Fabian | Elaboración de la sección 6.4. Video About-the-Product; implementación del rediseño integral responsive de la Frontend Web Application (dashboard, indicadores de sensores, analítica, navegación, edificaciones, dispositivos y alertas) y actualización final del Landing Page con los videos About The Product y About The Team. |
+| 1.19 | 30/11/2026 | Quispe Barzola, Fabricio Fabian | Elaboración de la sección 6.2.3.6. Execution Evidence for Sprint Review, documentación de la conclusión del ciclo de vida de ingeniería de software, actualización de Conclusiones y recomendaciones, Bibliografía en formato APA 7 y Anexos para TB2; preparación del material y guiones de exposición final. |
+| 1.20 | 30/11/2026 | Aliaga Urbina, Wilder Gonzalo | Actualización técnica de las secciones 4.1.3.1 a 4.1.3.4 (diagramas C4), 4.2. Tactical-Level DDD, 5.6. IoT Device Design y 6.1.4. Software Deployment Configuration; elaboración de las secciones 6.2.3.5. Testing Suite Evidence for Sprint Review y 6.2.3.8. Software Deployment Evidence for Sprint Review, pruebas funcionales, integración IoT final y actualización del circuito en Cirkit Designer. |
+| 1.21 | 30/11/2026 | Nanfuñay Liza, Pedro Jesús | Elaboración de las secciones 6.2.3. Sprint 3, 6.2.3.1. Sprint Planning 3, 6.2.3.2. Aspect Leaders and Collaborators, 6.2.3.3. Sprint Backlog 3, 6.2.3.7. Services Documentation Evidence, 6.2.3.9. Team Collaboration Insights y 6.3.3. Evaluaciones según heurísticas; documentación del video About The Team, actualización del Student Outcome, carátula, índice, README del firmware y revisión general del informe. |
+| 1.22 | 01/12/2026 | Aliaga Urbina, Wilder Gonzalo | Grabación, edición y publicación del video About The Product en Microsoft Stream y YouTube; elaboración de la sección 6.4. Video About-the-Product e incorporación del video en el Landing Page. |
 
 # Project Report Collaboration Insights
 
@@ -241,6 +246,43 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
 
 <div style="page-break-before: always; break-before: page;"></div>
 
+## TB2 — Stage Review
+
+<p align="justify">
+Durante TB2, el equipo de cinco integrantes consolidó la versión final del Project Report enfocándose en la documentación del Sprint 3 (sección 6.2.3), el cierre de las validaciones, la corrección de errores identificados en entregas previas y la actualización de los artefactos técnicos y documentales afectados por las mejoras finales de ResQ. El trabajo se organizó en paralelo para integrar el rediseño responsive del Frontend, la verificación del prototipo IoT, la documentación de servicios, los videos finales y las secciones de cierre académico del informe.
+</p>
+
+### Organización de actividades de TB2
+
+<p align="justify">
+Para el cierre del proyecto en TB2, el seguimiento de actividades mantuvo la estructura de tareas definida en Jira, priorizando las mejoras finales, la validación y la corrección de observaciones pendientes. Eduardo Chacaliaza asumió el rediseño integral del Frontend, la actualización del Landing Page y la sección 6.4; Fabricio Quispe se encargó de Execution Evidence del Sprint 3, la conclusión del ciclo de vida, Conclusiones y recomendaciones, Bibliografía y Anexos; Iván Sánchez actualizó los requisitos, la arquitectura de información, la configuración de desarrollo, Development Evidence, Validation Interviews y Collaboration Insights; Wilder Aliaga actualizó los diagramas de arquitectura, DDD táctico, diseño IoT, Testing Suite Evidence y Software Deployment Evidence; y Pedro Nanfuñay documentó la gestión del Sprint 3, Services Documentation Evidence, Team Collaboration Insights, la evaluación heurística final, el Student Outcome y la revisión general del informe.
+</p>
+
+<p align="center">
+  <img src="assets/images/general/student-outcome/Jira.png"
+       alt="Organización y seguimiento de actividades del Project Report para TB2"
+       width="900">
+</p>
+
+<p align="center">
+  <strong>Figura 10. Organización y seguimiento de actividades del Project Report durante TB2.</strong>
+</p>
+
+### Evidencias de colaboración del Project Report durante TB2
+
+<p align="justify">
+Los analíticos acumulados del repositorio del Project Report en GitHub reflejan la continuidad de las contribuciones de los cinco integrantes del equipo vigente hasta el cierre de TB2, incorporando las actualizaciones documentales, correcciones y evidencias finales del Sprint 3. El detalle específico de los cambios integrados por cada integrante en esta etapa se encuentra registrado en las versiones 1.16 a 1.20 del Registro de Versiones del Informe.
+</p>
+
+<p align="center">
+  <img src="assets/images/general/collaboration/av2-project-report-contributions.png"
+       alt="Analíticas de contribuciones del Project Report en GitHub hasta TB2"
+       width="800">
+</p>
+
+<p align="center">
+  <strong>Figura 11. Analíticas de contribuciones de los integrantes en el Project Report hasta TB2.</strong>
+</p>
 # Contenido
 
 - [Registro de Versiones del Informe](#registro-de-versiones-del-informe)
@@ -420,13 +462,17 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
       - [6.2.3.1. Sprint Planning 3](#6231-sprint-planning-3)
       - [6.2.3.2. Aspect Leaders and Collaborators](#6232-aspect-leaders-and-collaborators)
       - [6.2.3.3. Sprint Backlog 3](#6233-sprint-backlog-3)
+      - [6.2.3.5. Testing Suite Evidence for Sprint Review.](#6235-testing-suite-evidence-for-sprint-review)
+      - [6.2.3.6. Execution Evidence for Sprint Review](#6236-execution-evidence-for-sprint-review)
       - [6.2.3.7. Services Documentation Evidence for Sprint Review](#6237-services-documentation-evidence-for-sprint-review)
+      - [6.2.3.8. Software Deployment Evidence for Sprint Review.](#6238-software-deployment-evidence-for-sprint-review)
       - [6.2.3.9. Team Collaboration Insights during Sprint](#6239-team-collaboration-insights-during-sprint)
   - [6.3. Validation Interviews](#63-validation-interviews)
     - [6.3.1. Diseño de Entrevistas](#631-diseño-de-entrevistas)
     - [6.3.2. Registro de Entrevistas](#632-registro-de-entrevistas)
     - [6.3.3. Evaluaciones según heurísticas](#633-evaluaciones-según-heurísticas)
       - [UX Heuristics & Principles Evaluation — TB2](#ux-heuristics--principles-evaluation--tb2)
+  - [6.4. Video About-the-Product](#64-video-about-the-product)
 - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
 - [Video About-the-Team](#video-about-the-team)
   - [Video About-the-Team — AV2](#video-about-the-team--av2)
@@ -4057,7 +4103,7 @@ La solución se organiza en <strong>cuatro capas</strong>, que todos los diagram
 #### 4.1.3.1. Software Architecture System Landscape Diagram
 
 <p align="justify">
-El System Landscape Diagram muestra el ecosistema de software en el que participa ResQ: la Landing Page, dirigida a visitantes; la plataforma ResQ, utilizada por los usuarios de la organización; y el servicio externo de notificaciones del que depende la entrega de alertas.
+El System Landscape Diagram muestra el ecosistema de software en el que participa ResQ: la Landing Page, dirigida a visitantes; la plataforma ResQ, utilizada por los usuarios de la organización; y ThingSpeak, plataforma externa de IoT que permite almacenar y consultar las mediciones ambientales publicadas por los dispositivos. Asimismo, se identifica el servicio externo de notificaciones como una integración proyectada dentro de la arquitectura de la solución.
 </p>
 
 ![ResQ Software Architecture System Landscape Diagram](assets/images/chapter-04-solution-software-design/resq-software-architecture-system-landscape-diagram.png)
@@ -4069,7 +4115,7 @@ El System Landscape Diagram muestra el ecosistema de software en el que particip
 #### 4.1.3.2. Software Architecture Context Level Diagrams
 
 <p align="justify">
-El diagrama de contexto ubica a ResQ como un único sistema y muestra con quién interactúa. Del lado de las personas, el <strong>Propietario / Administrador de Edificación</strong> supervisa edificaciones, zonas y dispositivos; el <strong>Responsable de Seguridad / Operaciones</strong> gestiona alertas, autoriza respuestas y da seguimiento a incidentes; y la <strong>Empresa Integradora</strong> integra ResQ con proyectos de automatización existentes. Del lado de los sistemas externos, ResQ solicita la entrega de SMS y correos al <strong>Proveedor Externo de Notificaciones</strong> e intercambia eventos y estados con los <strong>Sistemas Existentes de Automatización / BMS</strong>. Todas las relaciones apuntan en el sentido de quien inicia la interacción.
+El diagrama de contexto representa a ResQ como un único sistema de software y muestra sus interacciones con los usuarios y sistemas externos. El <strong>Propietario / Administrador de Edificación</strong> supervisa edificaciones, zonas y dispositivos; el <strong>Responsable de Seguridad / Operaciones</strong> gestiona alertas, autoriza respuestas y da seguimiento a incidentes; y la <strong>Empresa Integradora</strong> representa el actor interesado en integrar ResQ con proyectos de automatización existentes. ResQ consulta mediante HTTPS las mediciones ambientales publicadas en <strong>ThingSpeak</strong>. Las relaciones con el <strong>Servicio Externo de Notificaciones</strong> y los <strong>Sistemas Existentes de Automatización / BMS</strong> representan integraciones externas contempladas en la arquitectura objetivo. Las flechas indican quién inicia cada interacción.
 </p>
 
 ![ResQ System Context Diagram](assets/images/chapter-04-solution-software-design/c4/resq-system-context-diagram.png)
@@ -4081,7 +4127,7 @@ El diagrama de contexto ubica a ResQ como un único sistema y muestra con quién
 #### 4.1.3.3. Software Architecture Container Level Diagrams
 
 <p align="justify">
-El diagrama de contenedores descompone ResQ en sus unidades desplegables, agrupadas por capa y ordenadas de arriba hacia abajo: los usuarios acceden por la Capa de Presentación, que consume la Capa de Servicios Cloud. Esta distribuye reglas hacia la Capa Edge, que se comunica por MQTT con la Capa de Dispositivos. Para que el orden por capas sea legible, el diagrama muestra cada relación una sola vez, en el sentido de quien la inicia; los flujos de retorno (sincronización desde el Edge, telemetría hacia el broker) se detallan en la vista dinámica y en el diagrama de secuencia.
+El diagrama de contenedores organiza la arquitectura de ResQ en cuatro capas funcionales: Presentación, Servicios Cloud, Edge y Dispositivos. La aplicación web responsive consume los servicios REST de la API desarrollada en ASP.NET Core, que utiliza MySQL para persistir la información operacional y las mediciones históricas. El procesamiento Edge se ejecuta localmente en el firmware del ESP32, que adquiere mediciones, evalúa condiciones ambientales y activa los indicadores y alarmas del prototipo. El diseño de integración del Sprint 3 establece la publicación de telemetría desde el ESP32 mediante Wi-Fi y MQTT sobre TLS hacia el broker administrado por ThingSpeak (mqtt3.thingspeak.com, puerto 8883), utilizando el canal 3577021 y el topic channels/3577021/publish. ThingSpeak es un sistema externo que recibe y almacena las mediciones; el importador integrado en el backend conserva su consulta periódica mediante HTTPS. No se requiere un broker independiente ni una suscripción MQTT directa desde el backend. El transporte implementado en la rama principal del firmware utiliza ThingSpeak.writeFields; MQTT/TLS define el transporte de la arquitectura objetivo. Las capas Edge y Dispositivos comparten el mismo equipo físico; no constituyen dos unidades de software desplegables independientes. El firmware no se conecta directamente a MySQL: el acceso a la base de datos corresponde al backend mediante su proveedor de conexión MySQL.
 </p>
 
 ![ResQ Container Diagram por capas](assets/images/chapter-04-solution-software-design/c4/resq-container-diagram.png)
@@ -4090,35 +4136,32 @@ El diagrama de contenedores descompone ResQ en sus unidades desplegables, agrupa
   <strong>Figura 58. ResQ Container Diagram organizado por capas.</strong>
 </p>
 
-| Capa | Contenedor | Tecnología | Responsabilidad |
+| Capa | Contenedor o elemento | Tecnología | Responsabilidad |
 |---|---|---|---|
-| 1. Presentación | ResQ Landing Page | Angular 22 · GitHub Pages | Presentar el problema, la propuesta de valor y los segmentos; dirigir a los usuarios hacia la aplicación. |
-| 1. Presentación | ResQ Web Application | Angular 22 · TypeScript · Cloudflare Workers | Gestionar edificaciones, zonas, dispositivos, alertas e incidentes. |
-| 1. Presentación | ResQ Mobile Application | Aplicación móvil | Recibir alertas, consultar el estado y confirmar respuestas desde cualquier lugar. |
-| 2. Servicios Cloud | ResQ Cloud RESTful API | ASP.NET Core (.NET 10) · Render | Exponer los Bounded Contexts IAM, Building, Device, Monitoring, Risk Detection, Alert & Response, Incident y Connectivity. |
-| 2. Servicios Cloud | ResQ Cloud Database | MySQL | Persistir la información estructurada y operacional. |
-| 2. Servicios Cloud | ResQ Time-Series Database | InfluxDB | Conservar el histórico de mediciones. |
-| 3. Edge | ResQ Edge Service | Python · Flask | Recibir mediciones, evaluar reglas locales y ejecutar respuestas sin depender de Cloud. |
-| 3. Edge | ResQ Edge Database | SQLite · Peewee ORM | Buffer store-and-forward, reglas replicadas y estado local de las respuestas. |
-| 3. Edge | ResQ MQTT Broker | Eclipse Mosquitto | Canal de telemetría, heartbeats y comandos entre nodos y Edge. |
-| 4. Dispositivos | ResQ Embedded Application | C++ · ESP32 DevKit V1 | Leer el sensor MQ-2 y controlar la OLED, los LEDs y el buzzer. |
+| 1. Presentación | ResQ Landing Page | Angular · GitHub Pages | Presentar el problema, la propuesta de valor y los segmentos; dirigir a los usuarios hacia la aplicación. |
+| 1. Presentación | ResQ Web Application | Angular · TypeScript · Cloudflare Workers | Gestionar edificaciones, zonas, dispositivos, monitoreo, riesgos, alertas e incidentes desde una interfaz responsive. |
+| 2. Servicios Cloud | ResQ Cloud RESTful API | ASP.NET Core (.NET 10) · Render | Exponer los servicios REST de los contextos de negocio e importar las mediciones de ThingSpeak mediante un worker integrado que consulta su API HTTPS. |
+| 2. Servicios Cloud | ResQ Cloud Database | MySQL | Persistir la información estructurada, operacional y las mediciones históricas de la plataforma. |
+| 3. Edge | ResQ Edge Processing | Firmware C++ · ESP32 | Adquirir y evaluar mediciones localmente, controlar indicadores y alarmas, y publicar telemetría en ThingSpeak mediante MQTT/TLS según el diseño del Sprint 3. |
+| 4. Dispositivos | Sensores y actuadores del prototipo | MQ-2 · DHT22 · PIR · OLED · LEDs · buzzer · BOOT | Medir las condiciones ambientales, detectar movimiento, señalizar estados y permitir la interacción local con el firmware. |
+| Sistema externo | ThingSpeak (broker MQTT y canal de telemetría) | MQTT 3.1.1 · TLS/8883 · API REST HTTPS | Recibir y almacenar las mediciones del ESP32 en el canal 3577021 y exponerlas al importador del backend. |
 
-##### Container Dynamic Diagram: detección de un riesgo y notificación
+##### Container Dynamic Diagram: detección de un riesgo y revisión de alertas
 
 <p align="justify">
-La vista dinámica recorre, sobre los mismos contenedores, el escenario principal de ResQ: un nodo publica una medición de gas sobre el umbral (1), el broker la entrega al Edge Service (2), que la guarda y evalúa la regla local (3). Luego publica el comando de alarma (4) y el nodo activa LED rojo, buzzer y mensaje en la OLED (5). Después, el Edge sincroniza el riesgo con la Cloud RESTful API (6), que registra la alerta y la respuesta pendiente (7) y solicita SMS y correo (8). El proveedor notifica al Responsable de Seguridad (9), quien revisa la alerta en la Web Application y autoriza la respuesta (10–11).
+La vista dinámica representa el escenario de monitoreo y respuesta del diseño del Sprint 3. Los sensores proporcionan mediciones al ESP32 (1), cuyo firmware evalúa las condiciones de riesgo localmente (2) y activa los indicadores, el buzzer y la pantalla OLED cuando corresponde (3). El diseño de comunicación establece la publicación de telemetría mediante MQTT sobre TLS al broker administrado por ThingSpeak (4), que almacena las mediciones en el canal 3577021 (5). El importador del backend consulta periódicamente la API de ThingSpeak mediante HTTPS (6) y registra las mediciones en MySQL mediante EF Core; las alertas se generan según las reglas de riesgo aplicables (7). La aplicación web consulta las mediciones, alertas e incidentes mediante la API REST (8). El Responsable de Seguridad / Operaciones revisa las alertas y, si existe una respuesta pendiente de autorización, puede autorizarla desde la aplicación web (9); esta remite la decisión al backend para su registro (10). La autorización no implica por sí misma una actuación física remota del dispositivo. El escenario representa el flujo de integración definido para MQTT/TLS.
 </p>
 
 ![ResQ Container Dynamic Diagram](assets/images/chapter-04-solution-software-design/c4/resq-container-dynamic-diagram-alert.png)
 
 <p align="center">
-  <strong>Figura 59. ResQ Container Dynamic Diagram: detección de un riesgo y notificación de la alerta.</strong>
+  <strong>Figura 59. ResQ Container Dynamic Diagram: detección de un riesgo y revisión de alertas.</strong>
 </p>
 
 ##### Sequence Diagram: detección de gas, alerta y autorización de la respuesta
 
 <p align="justify">
-El diagrama de secuencia detalla el mismo escenario con los mensajes y endpoints que intervienen, agrupando los participantes por capa. Incluye un fragmento <code>alt</code> que muestra el comportamiento sin conexión con Cloud: la alarma local ya se activó y el Edge conserva la medición y el riesgo para reenviarlos en orden al reconectar (store-and-forward). Los endpoints de la Web Application hacia la API (<code>GET /api/v1/alerts/{alertId}/response-executions</code> y <code>PUT /api/v1/alerts/{alertId}/response-executions/{id}/authorization</code>) corresponden a los expuestos por <code>AlertsController</code> en el backend.
+El diagrama de secuencia detalla la adquisición de mediciones del MQ-2 y los demás sensores, la evaluación local de riesgos en el firmware del ESP32 y la activación de sus indicadores cuando corresponde. La arquitectura de integración del Sprint 3 contempla la publicación de telemetría mediante MQTT sobre TLS al broker de ThingSpeak, que almacena los datos en el canal 3577021. El importador del backend consulta las mediciones mediante HTTPS y las registra en MySQL mediante EF Core. El diseño de seguridad contempla la validación HMAC, el control de secuencia y la vigencia de las mediciones. Estos mecanismos corresponden a la arquitectura objetivo. Las alertas y respuestas pendientes dependen de las reglas de negocio aplicables; el Responsable de Seguridad puede consultar su detalle y autorizar una respuesta desde la aplicación web. Los endpoints de autorización y consulta de respuestas son <code>GET /api/v1/alerts/{alertId}/response-executions</code> y <code>PUT /api/v1/alerts/{alertId}/response-executions/{id}/authorization</code>. La autorización se registra en el backend y no presupone la ejecución remota de un actuador físico. Ante una pérdida de conectividad, el procesamiento y la alarma local permanecen independientes del servicio cloud; no se presupone almacenamiento persistente ni reenvío garantizado de mediciones pendientes.
 </p>
 
 ![ResQ Sequence Diagram](assets/images/chapter-04-solution-software-design/c4/resq-sequence-gas-alert.png)
@@ -4127,10 +4170,11 @@ El diagrama de secuencia detalla el mismo escenario con los mensajes y endpoints
   <strong>Figura 60. ResQ Sequence Diagram: detección de gas, alerta y autorización de la respuesta.</strong>
 </p>
 
+
 #### 4.1.3.4. Software Architecture Deployment Diagrams
 
 <p align="justify">
-El diagrama de despliegue ubica cada contenedor en su nodo de ejecución en el entorno de producción. La Landing Page se publica en <strong>GitHub Pages</strong> mediante GitHub Actions y la Web Application en <strong>Cloudflare Workers</strong>; ambas se ejecutan en el navegador del usuario. La Mobile Application se instala en smartphones Android o iOS. La Cloud RESTful API se ejecuta en un contenedor Docker (imagen <code>mcr.microsoft.com/dotnet/aspnet:10.0</code>) en <strong>Render</strong> y se conecta a un servidor <strong>MySQL 8</strong> y a <strong>InfluxDB Cloud</strong>. En cada edificación del cliente, un <strong>Gateway Edge</strong> (Raspberry Pi 4) aloja el Edge Service, su base SQLite y el broker MQTT, y se comunica por la red Wi-Fi local con los <strong>nodos IoT</strong> (ESP32 DevKit V1 con MQ-2, OLED SSD1306, LEDs y buzzer), de los que el diagrama muestra tres instancias.
+El diagrama de despliegue identifica los nodos físicos y las plataformas de alojamiento de ResQ. La Landing Page se publica en <strong>GitHub Pages</strong> mediante GitHub Actions y la Web Application responsive en <strong>Cloudflare Workers</strong>; ambas aplicaciones Angular se ejecutan en el navegador del usuario, accesible desde computadoras, tabletas y teléfonos. La aplicación web consume la Cloud RESTful API mediante HTTPS. La API ASP.NET Core (.NET 10) se aloja en <strong>Render</strong> mediante un contenedor Docker y accede al servidor <strong>MySQL</strong> mediante EF Core para persistir la información operacional y las mediciones.
 </p>
 
 ![ResQ Deployment Diagram](assets/images/chapter-04-solution-software-design/c4/resq-deployment-diagram.png)
@@ -4140,836 +4184,196 @@ El diagrama de despliegue ubica cada contenedor en su nodo de ejecución en el e
 </p>
 
 <p align="justify">
-La Landing Page, la Web Application y la Cloud RESTful API ya están desplegadas (sección 6.2.1.8). El Gateway Edge, el broker MQTT, InfluxDB y la Mobile Application forman parte de la arquitectura objetivo y se incorporarán en los siguientes sprints, como se indica en la sección 5.6.
+En la edificación del cliente, el nodo IoT ResQ utiliza un ESP32 DevKit V1 que ejecuta el firmware C++ y realiza el procesamiento Edge local. Los sensores MQ-2, DHT22 y PIR, la pantalla OLED, los LEDs y el buzzer se conectan al mismo dispositivo mediante sus interfaces ADC, GPIO e I²C, según corresponda. El diseño de integración del Sprint 3 establece la publicación de telemetría mediante Wi-Fi y MQTT sobre TLS al broker externo administrado por <strong>ThingSpeak</strong> (<code>mqtt3.thingspeak.com</code>, puerto 8883), en el canal 3577021. El importador del backend consulta las mediciones almacenadas mediante la API REST de ThingSpeak sobre HTTPS. No se requiere un broker independiente ni un gateway Edge separado para este flujo. La vista distingue los nodos de alojamiento de los productos web y backend del nodo físico IoT y del servicio externo ThingSpeak.
 </p>
-
-
-
 
 ## 4.2. Tactical-Level Domain-Driven Design
 
 <p align="justify">
-El Tactical-Level Domain-Driven Design se utilizó para definir con mayor detalle la estructura interna de los Bounded Contexts identificados durante el diseño estratégico.
+Para el diseño táctico de ResQ se definieron los agregados, entidades, objetos de valor, servicios y repositorios de los diez Bounded Contexts identificados en el diseño estratégico. Cada contexto cuenta con sus propias reglas de negocio y utiliza contratos de integración para comunicarse con los demás.
 </p>
 
 <p align="justify">
-Para cada Bounded Context se modelaron los principales elementos del dominio, sus reglas de negocio, las responsabilidades de las capas de aplicación, interfaz e infraestructura, así como las abstracciones necesarias para persistencia e integración.
-</p>
-
-<p align="justify">
-Este nivel de diseño permite representar de manera más precisa cómo se implementan las responsabilidades de cada contexto, manteniendo sus límites y evitando que conceptos pertenecientes a otros Bounded Contexts sean incorporados como parte de su propio modelo.
-</p>
-
-<p align="justify">
-La estructura de cada Bounded Context se documenta mediante sus capas de Domain, Interface, Application e Infrastructure, complementadas con diagramas de componentes, diagramas de clases del dominio y diagramas de diseño de base de datos.
+La solución organiza sus componentes en las capas Domain, Interface, Application e Infrastructure. El backend utiliza ASP.NET Core, Entity Framework Core y MySQL; el procesamiento local de los dispositivos se realiza en el ESP32 y la telemetría se publica en ThingSpeak. Los diagramas de componentes, de clases y de base de datos muestran la distribución de responsabilidades, las relaciones del dominio y las estructuras de persistencia.
 </p>
 
 ### 4.2.1. Bounded Context: Identity and Access Management (IAM)
 
 <p align="justify">
-El Bounded Context <strong>Identity and Access Management (IAM)</strong> es responsable de gestionar la identidad, la autenticación, la asignación de roles, los permisos y los mecanismos de autorización necesarios para proteger la información y las operaciones disponibles en ResQ.
+El Bounded Context <strong>Identity and Access Management (IAM)</strong> se encarga del registro y la autenticación de los usuarios de ResQ. Identifica al usuario, su rol y la organización a la que pertenece para controlar el acceso a los recursos protegidos de la plataforma.
 </p>
 
 <p align="justify">
-Este Bounded Context atiende las necesidades de control de acceso de la plataforma, asegurando que solo las identidades autenticadas puedan interactuar con recursos protegidos y que cada operación se ejecute de acuerdo con los permisos asociados a los roles asignados al usuario.
+El modelo de dominio está conformado por los agregados <code>User</code> y <code>Organization</code>. El primero conserva la información necesaria para el acceso a la plataforma, mientras que el segundo identifica la organización dentro de la cual opera el usuario. La información personal se gestiona mediante el contexto User (Profiles), con el que IAM se integra durante el registro.
 </p>
 
 <p align="justify">
-Sus responsabilidades se derivan principalmente de los requisitos relacionados con el acceso autenticado y la autorización basada en roles. En particular, ResQ exige que los usuarios se autentiquen antes de acceder a capacidades protegidas y que las operaciones se restrinjan según los roles y permisos asignados a cada identidad.
-</p>
-
-<p align="justify">
-El Bounded Context Identity and Access Management soporta principalmente <strong>US26 — Asignar roles y responsabilidades</strong>, <strong>US27 — Acceso autenticado</strong> y la restricción de autorización definida por <strong>TS06 — Proporcionar servicios mediante la API RESTful</strong>.
-</p>
-
-<p align="justify">
-El Bounded Context IAM no gestiona información del perfil personal, como nombres, números de teléfono, preferencias u otra información específica del usuario. Estas responsabilidades pertenecen al <strong>Bounded Context User</strong>. IAM solo mantiene la información necesaria para identificar, autenticar y autorizar a un usuario.
-</p>
-
-<p align="justify">
-Asimismo, IAM no gestiona edificios, zonas, dispositivos, mediciones, incidentes, alertas ni reglas de detección de riesgos. Solo proporciona los mecanismos de autenticación y autorización que otros Bounded Contexts pueden utilizar cuando sus operaciones requieren control de acceso.
-</p>
-
-<p align="justify">
-Las principales responsabilidades de este Bounded Context son:
-</p>
-
-- Autenticar una identidad utilizando credenciales válidas.
-- Rechazar los intentos de autenticación cuando las credenciales sean inválidas.
-- Mantener el estado de una identidad relacionado con la autenticación.
-- Asociar identidades con roles dentro de un ámbito organizacional.
-- Determinar los permisos otorgados por cada rol.
-- Evitar asignaciones de roles duplicadas dentro de la misma organización.
-- Verificar si una identidad autenticada está autorizada para realizar una operación protegida.
-- Rechazar las operaciones protegidas cuando la identidad autenticada no tenga el permiso requerido.
-- Mantener el modelo de dominio de IAM independiente de la información personal gestionada por el Bounded Context User.
-
-<p align="justify">
-Los principales conceptos identificados para el Bounded Context Identity and Access Management son <strong>Identity</strong>, <strong>Role</strong>, <strong>Role Assignment</strong>, <strong>Permission</strong>, <strong>Login Identifier</strong>, <strong>Credential Hash</strong> e <strong>Identity Status</strong>.
+El registro, la autenticación y la consulta de usuarios responden a las historias US26 y US27. La protección de los servicios RESTful corresponde a TS06.
 </p>
 
 #### Diccionario de clases
 
-<p align="justify">
-La siguiente tabla resume las principales clases e interfaces que conforman el Bounded Context Identity and Access Management.
-</p>
-
-| Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
-|---|---|---|---|---|---|
-| `Identity` | Domain | Representa la identidad de autenticación y autorización asociada con un usuario de ResQ. Es el Aggregate Root responsable de mantener el estado de autenticación y las asignaciones de roles. | `identityId: UUID`, `userId: UUID`, `loginIdentifier: LoginIdentifier`, `credentialHash: CredentialHash`, `status: IdentityStatus`, `roleAssignments: Set<RoleAssignment>` | `assignRole(roleId, organizationId)`, `hasRole(roleId, organizationId)`, `roleIdsFor(organizationId)`, `isActive()` | Posee `RoleAssignment`; compone `LoginIdentifier` y `CredentialHash`; utiliza `IdentityStatus`. |
-| `Role` | Domain | Representa un rol de autorización con nombre y los permisos otorgados por ese rol. | `roleId: UUID`, `name: String`, `permissions: Set<Permission>` | `grants(permissionCode)`, `getPermissions()` | Compone valores `Permission`. |
-| `RoleAssignment` | Domain | Representa la asignación de un rol a una identidad dentro de una organización específica. | `assignmentId: UUID`, `roleId: UUID`, `organizationId: UUID` | `matches(roleId, organizationId)` | Pertenece a `Identity`; referencia `Role` mediante `roleId`; utiliza `organizationId` como referencia externa al ámbito de autorización. |
-| `LoginIdentifier` | Domain | Value Object que representa el identificador utilizado por una identidad durante la autenticación. El formato exacto se mantiene independiente del perfil personal gestionado por el Bounded Context User. | `value: String` | `value()` | Compuesto por `Identity`. |
-| `CredentialHash` | Domain | Value Object que representa la forma protegida del secreto de autenticación. Las credenciales en texto plano nunca se almacenan en el modelo de dominio. | `value: String` | `value()` | Compuesto por `Identity`. |
-| `Permission` | Domain | Value Object que identifica una capacidad requerida para ejecutar una operación protegida. | `code: String` | `code()`, `equals()` | Compuesto por `Role`. |
-| `IdentityStatus` | Domain | Enumeración que representa si una identidad puede utilizarse actualmente para la autenticación. | `ACTIVE`, `DISABLED` | — | Utilizada por `Identity`. |
-| `IdentityRepository` | Domain | Abstracción de Repository utilizada para recuperar y persistir agregados Identity sin acoplar la Domain Layer a una tecnología de persistencia. | — | `findById(identityId)`, `findByLoginIdentifier(loginIdentifier)`, `save(identity)` | Persiste y recupera agregados `Identity`. |
-| `RoleRepository` | Domain | Abstracción de Repository utilizada para recuperar roles y sus permisos asociados. | — | `findById(roleId)`, `findAllByIds(roleIds)` | Recupera agregados `Role`. |
-| `AuthorizationService` | Domain | Domain Service responsable de evaluar si los roles asignados a una identidad otorgan un permiso requerido dentro de un ámbito organizacional. | — | `isAuthorized(identity, roles, permissionCode, organizationId)` | Evalúa los datos de `Identity` y `Role` utilizando `permissionCode` y `organizationId`. |
-| `AuthenticateCommand` | Application | Representa una solicitud para autenticar una identidad. | `loginIdentifier: String`, `credentialSecret: String` | — | Gestionado por `AuthenticateCommandHandler`. |
-| `AuthenticateCommandHandler` | Application | Coordina el caso de uso de autenticación utilizando el modelo de dominio y las abstracciones de infraestructura requeridas. | Dependencias de `IdentityRepository`, `CredentialVerifier`, `AuthenticationSessionProvider` | `handle(command)` | Utiliza `IdentityRepository`, `CredentialVerifier` y `AuthenticationSessionProvider`. |
-| `AssignRoleCommand` | Application | Representa una solicitud para asignar un rol válido a una identidad dentro de una organización. | `identityId: UUID`, `roleId: UUID`, `organizationId: UUID` | — | Gestionado por `AssignRoleCommandHandler`. |
-| `AssignRoleCommandHandler` | Application | Coordina la asignación de roles y valida las condiciones requeridas antes de modificar el agregado Identity. | Dependencias de `IdentityRepository`, `RoleRepository`, `OrganizationMembershipValidator` | `handle(command)` | Utiliza `IdentityRepository`, `RoleRepository` y `OrganizationMembershipValidator`. |
-| `CheckPermissionQuery` | Application | Representa una solicitud de autorización para una identidad, un permiso y una organización. | `identityId: UUID`, `permissionCode: String`, `organizationId: UUID` | — | Gestionada por `CheckPermissionQueryHandler`. |
-| `CheckPermissionQueryHandler` | Application | Recupera la identidad y sus roles y delega la decisión de autorización a la Domain Layer. | Dependencias de `IdentityRepository`, `RoleRepository`, `AuthorizationService` | `handle(query)` | Utiliza `IdentityRepository`, `RoleRepository` y `AuthorizationService`. |
-| `AuthenticationResult` | Application | Representa el resultado satisfactorio de un proceso de autenticación sin exponer información de las credenciales. | `identityId: UUID`, `sessionToken: String` | — | Devuelto por `AuthenticateCommandHandler`. |
-| `CredentialVerifier` | Application | Abstracción utilizada para comparar una credencial recibida durante la autenticación con la representación protegida de la credencial almacenada. | — | `matches(rawCredential, credentialHash)` | Utilizada por `AuthenticateCommandHandler`; implementada por `CredentialHashVerifier`. |
-| `AuthenticationSessionProvider` | Application | Abstracción responsable de generar la representación necesaria para mantener una sesión autenticada. | — | `createSession(identityId)` | Utilizada por `AuthenticateCommandHandler`; implementada por `AuthenticationSessionProviderAdapter`. |
-| `OrganizationMembershipValidator` | Application | Abstracción utilizada para validar que el usuario objetivo pertenece a la organización en la que se asigna un rol. | — | `belongsToOrganization(userId, organizationId)` | Utilizada por `AssignRoleCommandHandler`; implementada por `OrganizationMembershipAdapter`. |
-| `AuthenticationController` | Interface | Recibe solicitudes de autenticación y las delega al Command Handler correspondiente de la Application Layer. | Dependencia de `AuthenticateCommandHandler` | `authenticate(request)` | Delega a `AuthenticateCommandHandler`. |
-| `RoleAssignmentController` | Interface | Recibe solicitudes autorizadas de asignación de roles y delega la operación a la Application Layer. | Dependencia de `AssignRoleCommandHandler` | `assignRole(identityId, request)` | Delega a `AssignRoleCommandHandler`. |
-| `AuthorizationFilter` | Interface | Intercepta solicitudes protegidas y verifica que la identidad autenticada tenga el permiso requerido por la operación solicitada. | Dependencia de `CheckPermissionQueryHandler` | `authorize(requestContext)` | Delega las verificaciones de autorización a `CheckPermissionQueryHandler`. |
-| `IdentityRepositoryAdapter` | Infrastructure | Implementa `IdentityRepository` utilizando el mecanismo de persistencia seleccionado para ResQ Cloud RESTful API. | Dependencia de persistencia | `findById()`, `findByLoginIdentifier()`, `save()` | Implementa `IdentityRepository`. |
-| `RoleRepositoryAdapter` | Infrastructure | Implementa `RoleRepository` y reconstruye los roles junto con sus permisos a partir del almacenamiento persistente. | Dependencia de persistencia | `findById()`, `findAllByIds()` | Implementa `RoleRepository`. |
-| `CredentialHashVerifier` | Infrastructure | Implementa la verificación de credenciales utilizando el mecanismo de seguridad adoptado por la implementación del backend. | Dependencia de biblioteca de seguridad | `matches()` | Implementa `CredentialVerifier`. |
-| `AuthenticationSessionProviderAdapter` | Infrastructure | Implementa la creación de la representación de la sesión autenticada consumida por las aplicaciones cliente. | Dependencia de seguridad/sesión | `createSession()` | Implementa `AuthenticationSessionProvider`. |
-| `OrganizationMembershipAdapter` | Infrastructure | Proporciona el mecanismo necesario para verificar la pertenencia a una organización sin transferir a IAM la propiedad de la información del usuario o de la organización. | Dependencia de la fuente responsable de la información sobre pertenencia a una organización | `belongsToOrganization()` | Implementa `OrganizationMembershipValidator`. |
-
-<p align="justify">
-Las relaciones entre estas clases preservan los límites del Bounded Context. <code>Identity</code> mantiene únicamente el <code>userId</code> que referencia al usuario asociado con la identidad de autenticación. El perfil de User no se duplica dentro de IAM.
-</p>
-
-<p align="justify">
-Del mismo modo, <code>RoleAssignment</code> utiliza un <code>organizationId</code> para indicar el ámbito de autorización de la asignación, pero IAM no modela ni administra la organización en sí.
-</p>
-
----
+| Clase / Interfaz | Capa | Responsabilidad | Atributos u operaciones principales |
+|---|---|---|---|
+| `User` | Domain | Aggregate Root que representa una cuenta de acceso. | `Id`, `Username`, `PasswordHash`, `Role`, `OrganizationId`; `UpdateUsername()`, `UpdatePasswordHash()`. |
+| `Organization` | Domain | Aggregate Root que representa el ámbito organizacional. | `Id`, `Name`, `CreatedAt`; `Register()`. |
+| `Roles` | Domain | Enumeración de roles de usuario. | `Citizen`, `Volunteer`. |
+| `SignUpCommand` | Domain | Contiene los datos para registrar una cuenta y su perfil asociado. | `FirstName`, `LastName`, `Email`, `Username`, `Password`, `Role`. |
+| `SignInCommand` | Domain | Contiene las credenciales de autenticación. | `Username`, `Password`. |
+| `GetUserByIdQuery` | Domain | Solicita un usuario por identificador. | `Id`. |
+| `GetAllUsersQuery` | Domain | Solicita la colección de usuarios. | — |
+| `GetUserByUsernameQuery` | Domain | Solicita un usuario por nombre de usuario. | `Username`. |
+| `GetUserByRoleQuery` | Domain | Solicita usuarios asociados a un rol. | `Role`. |
+| `IUserCommandService` | Domain | Define los contratos de registro y autenticación. | `Handle(SignUpCommand)`, `Handle(SignInCommand)`. |
+| `IUserQueryService` | Domain | Define los contratos de consulta de usuarios. | `Handle()` para las cuatro consultas del dominio. |
+| `IUserRepository` | Domain | Define las operaciones de acceso a las cuentas. | `FindByUsernameAsync()`, `ExistsByUsername()`, `FindByRoleAsync()`. |
+| `IOrganizationRepository` | Domain | Define el registro y la recuperación de organizaciones. | `AddAsync()`, `FindByIdAsync()`. |
+| `UserCommandService` | Application | Coordina el registro y la autenticación de usuarios. | Procesamiento de comandos. |
+| `UserQueryService` | Application | Coordina las consultas de usuarios. | Procesamiento de consultas. |
+| `IamContextFacade` | Application | Expone operaciones de usuario a otros Bounded Contexts. | Delegación de operaciones a los servicios de aplicación. |
+| `AuthenticationController` | Interface | Expone las operaciones REST de registro y autenticación. | Registro e inicio de sesión. |
+| `UsersController` | Interface | Expone consultas de usuarios mediante la API REST. | Consulta por identificador y rol. |
+| `OrganizationRepository` | Infrastructure | Implementa la persistencia de organizaciones. | Registro y recuperación de organizaciones. |
 
 #### 4.2.1.1. Domain Layer
 
 <p align="justify">
-La <strong>Domain Layer</strong> contiene los conceptos, reglas y abstracciones de negocio que definen la gestión de identidad y acceso dentro de ResQ. Esta capa no depende de HTTP, motores de bases de datos, bibliotecas de seguridad ni frameworks de aplicación.
+La Domain Layer contiene los agregados, enumeraciones, comandos, consultas y contratos que definen el modelo de identidad y acceso de ResQ. Las reglas del dominio se mantienen independientes de HTTP, Entity Framework Core y los mecanismos de generación de tokens.
 </p>
 
-<p align="justify">
-El principal Aggregate Root es <code>Identity</code>.
-</p>
+##### User
 
-<p align="justify">
-Una <code>Identity</code> representa la identidad de seguridad asociada con un usuario de ResQ. Contiene la información mínima necesaria para autenticar al usuario y determinar los roles asignados a esa identidad.
-</p>
+**Categoría:** Aggregate Root.
 
-<p align="justify">
-El atributo <code>userId</code> actúa únicamente como referencia externa al usuario representado en el Bounded Context User. La información personal se excluye deliberadamente del modelo de dominio de IAM.
-</p>
+Representa la cuenta de acceso de un usuario y conserva su rol y pertenencia organizacional.
 
-<p align="justify">
-<code>Identity</code> posee su colección de objetos <code>RoleAssignment</code>. Una asignación de rol establece que la identidad tiene un rol específico dentro de una organización.
-</p>
-
-<p align="justify">
-El Aggregate Root <code>Identity</code> es responsable de proteger la consistencia de estas asignaciones. En particular, no debe asignarse el mismo rol más de una vez a la misma identidad dentro de la misma organización.
-</p>
-
-##### Identity
-
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root / Entity.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la identidad de seguridad utilizada para autenticar a un usuario de ResQ y mantener las asignaciones de roles asociadas con esa identidad.
-</p>
-
-**Atributos:**
-
-- `identityId: UUID` — Identificador único de la identidad.
-- `userId: UUID` — Referencia externa al usuario correspondiente.
-- `loginIdentifier: LoginIdentifier` — Identificador utilizado durante la autenticación.
-- `credentialHash: CredentialHash` — Representación protegida de la credencial de autenticación.
-- `status: IdentityStatus` — Estado actual de autenticación de la identidad.
-- `roleAssignments: Set<RoleAssignment>` — Roles asignados a la identidad en diferentes organizaciones.
+| Atributo | Tipo | Descripción |
+|---|---|---|
+| `Id` | int | Identificador de la cuenta, de solo lectura. |
+| `Username` | string | Nombre utilizado para identificar la cuenta. |
+| `PasswordHash` | string | Representación protegida de la contraseña. |
+| `Role` | Roles | Rol asociado a la cuenta, de solo lectura. |
+| `OrganizationId` | Guid | Identificador de la organización del usuario. |
 
 **Operaciones:**
 
-- `assignRole(roleId, organizationId)` — Añade una asignación de rol válida evitando duplicaciones.
-- `hasRole(roleId, organizationId)` — Indica si la identidad ya tiene el rol especificado dentro de la organización.
-- `roleIdsFor(organizationId)` — Obtiene los identificadores de los roles que se aplican a un ámbito organizacional.
-- `isActive()` — Indica si la identidad está habilitada para la autenticación.
+- `UpdateUsername(username: string): User` — Actualiza el nombre de usuario.
+- `UpdatePasswordHash(passwordHash: string): User` — Actualiza la representación protegida de la contraseña.
 
-##### Role
+##### Organization
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root / Entity.
-</p>
+**Categoría:** Aggregate Root.
 
-<p align="justify">
-<strong>Propósito:</strong> Representar un rol de autorización que contiene los permisos que habilitan operaciones protegidas específicas.
-</p>
+Representa una organización y establece el ámbito organizacional de las cuentas asociadas.
 
-**Atributos:**
-
-- `roleId: UUID`
-- `name: String`
-- `permissions: Set<Permission>`
-
-**Operaciones:**
-
-- `grants(permissionCode)` — Indica si el rol contiene el permiso solicitado.
-- `getPermissions()` — Devuelve los permisos asociados con el rol.
-
-<p align="justify">
-El alcance actual requiere la asignación y evaluación de roles válidos. La creación o modificación administrativa de roles no se incluye como caso de uso porque ninguna User Story actual requiere esa capacidad.
-</p>
-
-##### RoleAssignment
-
-<p align="justify">
-<strong>Categoría:</strong> Entity perteneciente a <code>Identity</code>.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la asociación entre una identidad, un rol y la organización en la que se aplica el rol.
-</p>
-
-**Atributos:**
-
-- `assignmentId: UUID`
-- `roleId: UUID`
-- `organizationId: UUID`
-
-**Operaciones:**
-
-- `matches(roleId, organizationId)` — Determina si la asignación corresponde a un rol y una organización específicos.
-
-<p align="justify">
-<code>organizationId</code> se trata como referencia externa. IAM no posee el ciclo de vida de la organización.
-</p>
-
-##### LoginIdentifier
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Encapsular el identificador presentado durante la autenticación.
-</p>
-
-**Atributo:**
-
-- `value: String`
-
-<p align="justify">
-El valor se mantiene independiente del perfil de User porque la identidad de autenticación y la información del perfil personal corresponden a responsabilidades diferentes.
-</p>
-
-##### CredentialHash
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la forma protegida de una credencial de autenticación.
-</p>
-
-**Atributo:**
-
-- `value: String`
-
-<p align="justify">
-Las credenciales en texto plano nunca deben persistirse como parte del estado del dominio.
-</p>
-
-##### Permission
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar una capacidad de autorización requerida para ejecutar una operación protegida.
-</p>
-
-**Atributo:**
-
-- `code: String`
-
-<p align="justify">
-Los permisos se asocian con los roles. Por lo tanto, la autorización se determina a partir de los permisos otorgados por los roles asignados a la identidad.
-</p>
-
-##### IdentityStatus
-
-<p align="justify">
-<strong>Categoría:</strong> Enumeración.
-</p>
-
-**Valores:**
-
-- `ACTIVE`
-- `DISABLED`
-
-<p align="justify">
-Solo una identidad activa puede completar satisfactoriamente el proceso de autenticación.
-</p>
-
-##### IdentityRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Definir las operaciones de persistencia requeridas por la Domain Layer y la Application Layer sin depender de una tecnología específica de base de datos.
-</p>
-
-**Operaciones:**
-
-- `findById(identityId)`
-- `findByLoginIdentifier(loginIdentifier)`
-- `save(identity)`
-
-##### RoleRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Recuperar los roles y permisos requeridos durante la asignación de roles y la autorización.
-</p>
-
-**Operaciones:**
-
-- `findById(roleId)`
-- `findAllByIds(roleIds)`
-
-##### AuthorizationService
-
-<p align="justify">
-<strong>Categoría:</strong> Domain Service.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Evaluar la autorización cuando la decisión requiere información de la identidad y de uno o más roles.
-</p>
+| Atributo | Tipo | Descripción |
+|---|---|---|
+| `Id` | Guid | Identificador generado por el dominio. |
+| `Name` | string | Nombre de la organización. |
+| `CreatedAt` | DateTime | Fecha de creación registrada en UTC. |
 
 **Operación:**
 
-- `isAuthorized(identity, roles, permissionCode, organizationId)`
+- `Register(name: string): Organization` — Registra una organización con un nombre válido.
 
-<p align="justify">
-El servicio considera únicamente los roles asignados a la identidad dentro de la organización asociada con la operación protegida.
-</p>
+##### Roles
+
+**Categoría:** Enumeración.
+
+Define los valores `Citizen` y `Volunteer` utilizados para clasificar las cuentas. Cada usuario tiene un rol asociado.
+
+##### Comandos y consultas
+
+| Clase | Datos | Propósito |
+|---|---|---|
+| `SignUpCommand` | FirstName, LastName, Email, Username, Password, Role | Solicitar el registro de un usuario. |
+| `SignInCommand` | Username, Password | Solicitar la autenticación. |
+| `GetUserByIdQuery` | Id | Recuperar una cuenta por identificador. |
+| `GetAllUsersQuery` | — | Recuperar la colección de usuarios. |
+| `GetUserByUsernameQuery` | Username | Recuperar una cuenta por nombre de usuario. |
+| `GetUserByRoleQuery` | Role | Recuperar usuarios de un rol determinado. |
+
+##### Contratos de dominio
+
+| Interfaz | Operaciones | Responsabilidad |
+|---|---|---|
+| `IUserCommandService` | `Handle(SignInCommand): Task<(User, string)>`; `Handle(SignUpCommand): Task<int>` | Procesar el inicio de sesión y el registro. |
+| `IUserQueryService` | `Handle(GetUserByIdQuery): Task<User?>`; `Handle(GetAllUsersQuery): Task<IEnumerable<User>>`; `Handle(GetUserByUsernameQuery): Task<User?>`; `Handle(GetUserByRoleQuery): Task<IEnumerable<User>>` | Recuperar usuarios según los criterios de consulta. |
+| `IUserRepository` | `FindByUsernameAsync(username)`, `ExistsByUsername(username)`, `FindByRoleAsync(role)` | Consultar las cuentas y verificar la existencia de nombres de usuario. |
+| `IOrganizationRepository` | `AddAsync(organization, cancellationToken)`, `FindByIdAsync(organizationId, cancellationToken)` | Registrar y recuperar organizaciones. |
 
 ##### Reglas de negocio
 
-<p align="justify">
-El dominio de Identity and Access Management aplica las siguientes reglas de negocio:
-</p>
-
-1. Una identidad debe existir antes de poder autenticarse.
-
-2. Solo una identidad con estado `ACTIVE` puede completar satisfactoriamente la autenticación.
-
-3. La autenticación tiene éxito únicamente cuando la credencial proporcionada por el usuario corresponde a la representación protegida de la credencial almacenada para la identidad.
-
-4. Las credenciales inválidas no deben establecer una sesión autenticada.
-
-5. Solo puede asignarse un rol cuando tanto la identidad como el rol son válidos.
-
-6. Antes de asignar un rol en una organización, el usuario asociado debe pertenecer a esa organización.
-
-7. No puede asignarse el mismo rol más de una vez a la misma identidad dentro de la misma organización.
-
-8. Una asignación de rol es válida únicamente para el ámbito organizacional asociado con la asignación.
-
-9. Una operación protegida se autoriza únicamente cuando al menos un rol asignado a la identidad en la organización correspondiente otorga el permiso requerido.
-
-10. Cuando no se dispone del permiso requerido, debe rechazarse la operación protegida.
-
-<p align="justify">
-Estas reglas permiten que el Bounded Context IAM implemente el acceso autenticado y basado en roles, manteniendo la información sobre perfiles de usuario, edificios, dispositivos, monitoreo, incidentes y gestión de riesgos fuera de los límites de su dominio.
-</p>
-
----
+- Cada cuenta posee un identificador, un nombre de usuario, una contraseña protegida, un rol y un identificador de organización.
+- El registro comprueba la disponibilidad del nombre de usuario.
+- La autenticación requiere credenciales válidas.
+- El nombre de una organización es obligatorio y admite hasta 120 caracteres en la persistencia.
+- La relación entre User y Organization se establece mediante OrganizationId.
+- Los datos personales del perfil se gestionan en Profiles.
 
 #### 4.2.1.2. Interface Layer
 
 <p align="justify">
-La <strong>Interface Layer</strong> expone las capacidades del Bounded Context Identity and Access Management a los clientes y a otras partes de la plataforma ResQ.
+La Interface Layer permite la interacción entre la aplicación web de ResQ y los servicios de IAM mediante la API REST. Los controladores reciben las solicitudes y delegan su procesamiento a los servicios de aplicación.
 </p>
 
-<p align="justify">
-Su responsabilidad es recibir solicitudes, validar su representación básica, convertirlas en Commands o Queries de la Application Layer y convertir las respuestas resultantes en la representación esperada por el cliente.
-</p>
+| Componente | Responsabilidad |
+|---|---|
+| `AuthenticationController` | Recibe las solicitudes de registro e inicio de sesión y coordina la creación del perfil asociado después del registro. |
+| `UsersController` | Atiende las consultas de usuarios por identificador y rol. |
 
 <p align="justify">
-Las reglas de negocio no se implementan en esta capa.
-</p>
-
-<p align="justify">
-Los principales componentes son <code>AuthenticationController</code>, <code>RoleAssignmentController</code> y <code>AuthorizationFilter</code>.
-</p>
-
-##### AuthenticationController
-
-<p align="justify">
-<code>AuthenticationController</code> recibe solicitudes de autenticación de las aplicaciones cliente de ResQ.
-</p>
-
-<p align="justify">
-Su principal responsabilidad es construir un <code>AuthenticateCommand</code> utilizando los datos de autenticación recibidos del cliente y delegar su ejecución a <code>AuthenticateCommandHandler</code>.
-</p>
-
-<p align="justify">
-El controlador no compara directamente las credenciales ni consulta la base de datos.
-</p>
-
-<p align="justify">
-Conceptualmente, la interacción RESTful representa la creación de una sesión autenticada.
-</p>
-
-Recurso de ejemplo:
-
-```text
-POST /api/v1/auth/sessions
-```
-
-<p align="justify">
-La solicitud contiene el identificador de inicio de sesión y la credencial de autenticación.
-</p>
-
-<p align="justify">
-Una respuesta satisfactoria representa la identidad autenticada y la información de sesión generada por la plataforma.
-</p>
-
-<p align="justify">
-Las credenciales inválidas se devuelven como un fallo de autenticación sin revelar si una credencial específica o un registro interno causó el fallo.
-</p>
-
-##### RoleAssignmentController
-
-<p align="justify">
-<code>RoleAssignmentController</code> recibe solicitudes para asociar un rol válido con una identidad dentro de una organización.
-</p>
-
-<p align="justify">
-Conceptualmente, la operación se representa como la creación de un recurso de asignación de rol.
-</p>
-
-Recurso de ejemplo:
-
-```text
-POST /api/v1/iam/identities/{identityId}/role-assignments
-```
-
-<p align="justify">
-La solicitud identifica:
-</p>
-
-- el rol que se debe asignar;
-- la organización en la que debe aplicarse el rol.
-
-<p align="justify">
-El controlador delega la operación a <code>AssignRoleCommandHandler</code>.
-</p>
-
-<p align="justify">
-El propio endpoint es una operación protegida y, por lo tanto, solo puede ejecutarse cuando quien realiza la solicitud está autenticado y tiene el permiso requerido para asignar roles.
-</p>
-
-##### AuthorizationFilter
-
-<p align="justify">
-<code>AuthorizationFilter</code> protege las operaciones de la API RESTful que requieren una identidad autenticada y autorizada.
-</p>
-
-<p align="justify">
-Antes de que una solicitud protegida llegue a su controlador correspondiente, el filtro identifica:
-</p>
-
-- la identidad autenticada;
-- la organización asociada con la solicitud;
-- el permiso requerido por la operación protegida.
-
-<p align="justify">
-Luego crea una <code>CheckPermissionQuery</code> y delega la decisión de autorización a <code>CheckPermissionQueryHandler</code>.
-</p>
-
-<p align="justify">
-Si el resultado indica que no se dispone del permiso requerido, la solicitud se rechaza antes de ejecutar la operación protegida.
-</p>
-
-<p align="justify">
-Este comportamiento atiende el requisito de que las solicitudes no autorizadas no deben ejecutar operaciones protegidas.
+La comunicación con la aplicación web utiliza HTTPS. Las solicitudes protegidas incorporan el token JWT, cuya validación se realiza mediante el middleware de autorización antes de acceder a las operaciones correspondientes.
 </p>
 
 #### 4.2.1.3. Application Layer
 
 <p align="justify">
-La Application Layer coordina los casos de uso soportados por IAM.
+La Application Layer coordina los casos de uso de IAM a través de UserCommandService y UserQueryService, utilizando los agregados y contratos del dominio.
 </p>
 
-<p align="justify">
-Esta capa orquesta objetos de dominio, repositorios y abstracciones externas, pero no contiene detalles de implementación de persistencia o criptografía específicos de la infraestructura.
-</p>
+##### UserCommandService
+
+Procesa los comandos de registro y autenticación. Durante el registro verifica la disponibilidad del nombre de usuario, protege la contraseña mediante BCrypt y persiste la cuenta. Durante el inicio de sesión recupera la cuenta, verifica las credenciales y genera el token JWT asociado a la autenticación.
+
+##### UserQueryService
+
+Procesa las consultas de usuarios por identificador, nombre de usuario y rol, así como la recuperación de la colección de usuarios. Utiliza el repositorio de usuarios para acceder a la información requerida.
+
+##### IamContextFacade
+
+Expone operaciones de usuario a los demás Bounded Contexts y delega su procesamiento a los servicios de aplicación.
 
 <p align="justify">
-Se consideran tres flujos principales de aplicación:
-</p>
-
-- Autenticación.
-- Asignación de roles.
-- Verificación de autorización.
-
-##### AuthenticateCommand
-
-<p align="justify">
-<code>AuthenticateCommand</code> representa un intento de autenticación.
-</p>
-
-**Atributos:**
-
-- `loginIdentifier: String`
-- `credentialSecret: String`
-
-<p align="justify">
-La credencial en texto plano existe únicamente durante la solicitud de autenticación y nunca se almacena como parte del estado del dominio.
-</p>
-
-##### AuthenticateCommandHandler
-
-<p align="justify">
-<code>AuthenticateCommandHandler</code> coordina el proceso de autenticación.
-</p>
-
-<p align="justify">
-El manejador realiza la siguiente secuencia:
-</p>
-
-1. Recibe un `AuthenticateCommand`.
-2. Construye o valida el `LoginIdentifier` correspondiente.
-3. Utiliza `IdentityRepository` para localizar la identidad asociada con el identificador de inicio de sesión.
-4. Verifica que la identidad exista.
-5. Verifica que la identidad esté activa.
-6. Delega la comparación de credenciales a `CredentialVerifier`.
-7. Rechaza la operación si la credencial es inválida.
-8. Solicita la creación de una sesión autenticada mediante `AuthenticationSessionProvider`.
-9. Devuelve un `AuthenticationResult`.
-
-<p align="justify">
-El manejador no conoce qué algoritmo de hash, formato de sesión o biblioteca de seguridad del backend se utiliza.
-</p>
-
-##### AuthenticationResult
-
-<p align="justify">
-<code>AuthenticationResult</code> representa el resultado de un proceso de autenticación satisfactorio.
-</p>
-
-**Atributos:**
-
-- `identityId: UUID`
-- `sessionToken: String`
-
-<p align="justify">
-<code>sessionToken</code> representa una credencial de sesión opaca desde el punto de vista de la Application Layer. Su implementación concreta depende del mecanismo de seguridad seleccionado para el backend.
-</p>
-
-##### AssignRoleCommand
-
-<p align="justify">
-<code>AssignRoleCommand</code> representa la asignación de un rol a una identidad en una organización específica.
-</p>
-
-**Atributos:**
-
-- `identityId: UUID`
-- `roleId: UUID`
-- `organizationId: UUID`
-
-##### AssignRoleCommandHandler
-
-<p align="justify">
-<code>AssignRoleCommandHandler</code> coordina el caso de uso de asignación de roles.
-</p>
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Recibir el `AssignRoleCommand`.
-2. Recuperar la `Identity` objetivo desde `IdentityRepository`.
-3. Recuperar el `Role` solicitado desde `RoleRepository`.
-4. Verificar mediante `OrganizationMembershipValidator` que el usuario referenciado por la identidad pertenezca a la organización especificada.
-5. Verificar mediante el Aggregate Root `Identity` que la misma asignación de rol no exista previamente.
-6. Invocar `Identity.assignRole(roleId, organizationId)`.
-7. Persistir el agregado modificado mediante `IdentityRepository`.
-
-<p align="justify">
-La autorización del usuario que solicita esta operación se realiza antes de ejecutar la operación protegida mediante el mecanismo de autorización de IAM.
-</p>
-
-##### CheckPermissionQuery
-
-<p align="justify">
-<code>CheckPermissionQuery</code> representa una solicitud para determinar si una identidad puede ejecutar una operación protegida.
-</p>
-
-**Atributos:**
-
-- `identityId: UUID`
-- `permissionCode: String`
-- `organizationId: UUID`
-
-##### CheckPermissionQueryHandler
-
-<p align="justify">
-<code>CheckPermissionQueryHandler</code> coordina la verificación de autorización.
-</p>
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Recuperar la `Identity`.
-2. Rechazar la autorización cuando la identidad no exista o esté inactiva.
-3. Obtener los identificadores de los roles asignados a la identidad dentro de la organización solicitada.
-4. Recuperar los agregados `Role` correspondientes.
-5. Delegar la evaluación a `AuthorizationService`.
-6. Devolver si se otorga el permiso requerido.
-
-<p align="justify">
-Este diseño centraliza la evaluación de autorización e impide que cada Bounded Context protegido vuelva a implementar las reglas de IAM de manera independiente.
-</p>
-
-##### CredentialVerifier
-
-<p align="justify">
-<code>CredentialVerifier</code> es una abstracción de la Application Layer que evita que los casos de uso de autenticación dependan directamente de un framework criptográfico o de seguridad.
-</p>
-
-**Operación:**
-
-- `matches(rawCredential, credentialHash)`
-
-##### AuthenticationSessionProvider
-
-<p align="justify">
-<code>AuthenticationSessionProvider</code> es responsable de abstraer la creación de sesiones.
-</p>
-
-**Operación:**
-
-- `createSession(identityId)`
-
-<p align="justify">
-La representación exacta de la sesión es un aspecto de implementación de la Infrastructure Layer.
-</p>
-
-##### OrganizationMembershipValidator
-
-<p align="justify">
-<code>OrganizationMembershipValidator</code> representa la dependencia requerida para verificar el criterio de aceptación según el cual solo puede asignarse un rol a un usuario que pertenezca a la organización correspondiente.
-</p>
-
-**Operación:**
-
-- `belongsToOrganization(userId, organizationId)`
-
-<p align="justify">
-Esta validación no convierte al Bounded Context IAM en responsable de gestionar organizaciones o perfiles de usuario. Solo consume la información mínima necesaria para proteger la invariante de asignación de roles.
+El registro se integra con <code>ProfilesContextFacade</code>, perteneciente al contexto Profiles, para crear el perfil asociado a la cuenta. Esta colaboración permite separar la información de acceso de los datos personales.
 </p>
 
 #### 4.2.1.4. Infrastructure Layer
 
 <p align="justify">
-La Infrastructure Layer contiene las implementaciones técnicas requeridas por el Bounded Context Identity and Access Management.
+La Infrastructure Layer implementa los mecanismos de persistencia, protección de credenciales y autenticación requeridos por IAM.
 </p>
+
+| Componente | Tecnología | Responsabilidad |
+|---|---|---|
+| IAM Persistence | Entity Framework Core / MySQL | Recupera y persiste las cuentas y organizaciones mediante repositorios. |
+| Credential Security | BCrypt | Genera hashes de contraseñas y verifica las credenciales recibidas durante la autenticación. |
+| Authentication Session | JWT | Genera y valida tokens de autenticación firmados. |
+| Authorization Middleware | ASP.NET Core Middleware | Valida los tokens JWT, recupera la identidad autenticada y establece el contexto del usuario y su organización. |
 
 <p align="justify">
-Implementa las abstracciones de repositorios y servicios definidas por la Domain Layer y la Application Layer y encapsula los detalles de persistencia, seguridad de credenciales, generación de sesiones autenticadas e integración.
+La base de datos de ResQ conserva las cuentas, los hashes de contraseña, los roles y las organizaciones. Los repositorios encapsulan el acceso a MySQL, mientras que los servicios de seguridad permiten mantener las operaciones criptográficas fuera del modelo de dominio.
 </p>
-
-<p align="justify">
-Los principales componentes de infraestructura son IdentityRepositoryAdapter, RoleRepositoryAdapter, CredentialHashVerifier, AuthenticationSessionProviderAdapter y OrganizationMembershipAdapter.
-</p>
-
-##### IdentityRepositoryAdapter
-
-<p align="justify">
-<code>IdentityRepositoryAdapter</code> implementa la interfaz <code>IdentityRepository</code>.
-</p>
-
-<p align="justify">
-Sus responsabilidades son:
-</p>
-
-- recuperar una `Identity` utilizando su identificador;
-- recuperar una `Identity` utilizando su identificador de inicio de sesión;
-- reconstruir el Aggregate `Identity` a partir de los datos persistidos;
-- persistir las modificaciones de `Identity` y sus Role Assignments.
-
-<p align="justify">
-Por lo tanto, la Domain Layer es independiente de la tecnología de base de datos seleccionada para el backend de ResQ.
-</p>
-
-##### RoleRepositoryAdapter
-
-<p align="justify">
-<code>RoleRepositoryAdapter</code> implementa <code>RoleRepository</code>.
-</p>
-
-<p align="justify">
-Recupera:
-</p>
-
-- la información de los roles;
-- los permisos asociados con un rol;
-- los múltiples roles requeridos durante la evaluación de autorización.
-
-<p align="justify">
-El adaptador reconstruye la representación de dominio de Role antes de devolverla a la Application Layer.
-</p>
-
-##### CredentialHashVerifier
-
-<p align="justify">
-<code>CredentialHashVerifier</code> implementa <code>CredentialVerifier</code>.
-</p>
-
-<p align="justify">
-Su responsabilidad es comparar la credencial recibida durante la autenticación con la representación protegida de la credencial asociada con la identidad.
-</p>
-
-<p align="justify">
-La comparación debe implementarse mediante el mecanismo de seguridad seleccionado para el backend.
-</p>
-
-<p align="justify">
-Las credenciales de autenticación en texto plano no se persisten.
-</p>
-
-##### AuthenticationSessionProviderAdapter
-
-<p align="justify">
-<code>AuthenticationSessionProviderAdapter</code> implementa <code>AuthenticationSessionProvider</code>.
-</p>
-
-<p align="justify">
-Su responsabilidad es generar la representación de sesión que permitirá que las solicitudes posteriores identifiquen una identidad autenticada.
-</p>
-
-<p align="justify">
-La tecnología concreta de token o sesión permanece encapsulada en la Infrastructure Layer y no se expone como dependencia de la Domain Layer.
-</p>
-
-##### OrganizationMembershipAdapter
-
-<p align="justify">
-<code>OrganizationMembershipAdapter</code> implementa <code>OrganizationMembershipValidator</code>.
-</p>
-
-<p align="justify">
-Obtiene la información mínima necesaria para determinar si el usuario asociado con una identidad pertenece a la organización en la que se solicita una asignación de rol.
-</p>
-
-<p align="justify">
-IAM no persiste ni modifica el perfil completo del usuario ni el modelo de la organización.
-</p>
-
-<p align="justify">
-El mecanismo final de comunicación utilizado por este adaptador debe mantener la consistencia con el Context Mapping definido para ResQ.
-</p>
-
-##### Consideraciones de persistencia
-
-<p align="justify">
-El modelo de persistencia de IAM debe mantener la integridad referencial entre los objetos que pertenecen a IAM, evitando la propiedad directa de objetos pertenecientes a otros Bounded Contexts.
-</p>
-
-<p align="justify">
-Por esa razón:
-</p>
-
-- `user_id` se almacena como identificador externo y no se utiliza para reproducir el agregado User dentro de IAM.
-- `organization_id` se almacena como identificador externo del ámbito de autorización.
-- las relaciones entre identidades, roles, permisos y asignaciones de roles se gestionan internamente en IAM.
-- las credenciales se almacenan únicamente en su representación protegida.
-- las asignaciones de roles duplicadas para la misma identidad, rol y organización deben evitarse mediante una invariante de dominio y una restricción de unicidad en la persistencia.
 
 #### 4.2.1.5. Bounded Context Software Architecture Component Level Diagrams
 
 <p align="justify">
-El Component Level Diagram del Bounded Context Identity and Access Management presenta los componentes internos que colaboran dentro del contenedor ResQ Cloud RESTful API para proporcionar capacidades de autenticación y autorización.
+El diagrama de componentes presenta la organización interna de IAM dentro de ResQ Cloud RESTful API. La aplicación web utiliza Authentication API para registrar y autenticar usuarios, mientras que Users API permite consultar las cuentas. Ambas interfaces delegan sus operaciones a IAM Application, que utiliza los agregados y contratos de IAM Domain.
 </p>
 
 <p align="justify">
-El diagrama debe representar los siguientes componentes principales:
+IAM Context Facade facilita la comunicación con otros Bounded Contexts y Profiles Context Facade permite crear el perfil asociado al registro. Los componentes de infraestructura proporcionan persistencia mediante Entity Framework Core y MySQL, protección de credenciales con BCrypt y autenticación mediante JWT. Authorization Middleware valida los tokens de las solicitudes protegidas y establece el contexto organizacional del usuario.
 </p>
-
-- Authentication Interface Component, responsable de recibir solicitudes de autenticación.
-- Role Assignment Interface Component, responsable de recibir solicitudes de asignación de roles.
-- Authorization Interface Component, responsable de proteger las operaciones que requieren autorización.
-- IAM Application Component, que contiene los casos de uso de autenticación, asignación de roles y autorización.
-- IAM Domain Component, que contiene Identity, Role, Permission, Role Assignment y las reglas de negocio de autorización.
-- IAM Persistence Component, que implementa repositorios para identidades, roles, permisos y asignaciones de roles.
-- Credential Security Component, responsable de verificar las credenciales.
-- Authentication Session Component, responsable de generar la representación de la sesión autenticada.
-- Organization Membership Integration Component, responsable de obtener la información externa mínima necesaria para validar la pertenencia a una organización.
-
-<p align="justify">
-El flujo principal de interacción representado en el diagrama es:
-</p>
-
-```text
-Client Application
-        |
-        v
-IAM Interface Components
-        |
-        v
-IAM Application Component
-        |
-        v
-IAM Domain Component
-        |
-        +----------------------+
-        |                      |
-        v                      v
-Persistence Component   Infrastructure Security/
-                        Integration Components
-        |
-        v
-IAM Persistence Storage
-```
-
-<p align="justify">
-Las solicitudes de autenticación ingresan mediante Authentication Interface Component y son coordinadas por la Application Layer. La verificación de credenciales se delega a la Infrastructure Layer, mientras que el Aggregate Identity sigue siendo responsable de su estado de autenticación.
-</p>
-
-<p align="justify">
-Las operaciones protegidas pasan por Authorization Interface Component. La Application Layer recupera la identidad y los roles involucrados, mientras que la Domain Layer evalúa si se otorga el permiso correspondiente.
-</p>
-
-<p align="justify">
-Las solicitudes de asignación de roles también se procesan mediante la Application Layer y deben satisfacer tanto las reglas de autorización como la restricción de pertenencia a una organización antes de modificar el Aggregate Identity.
-</p>
-
-**DIAGRAMA — IAM Component Level Diagram**
 
 ![Identity and Access Management Component Level Diagram](assets/images/chapter-04-solution-software-design/iam/iam-component-level-diagram.png)
 
@@ -4980,102 +4384,18 @@ Las solicitudes de asignación de roles también se procesan mediante la Applica
 #### 4.2.1.6. Bounded Context Software Architecture Code Level Diagrams
 
 <p align="justify">
-Los Code Level Diagrams proporcionan una representación detallada de la estructura orientada a la implementación del Bounded Context Identity and Access Management.
-</p>
-
-<p align="justify">
-Para IAM, este nivel se representa mediante dos diagramas complementarios:
-</p>
-
-- Domain Layer Class Diagram, que representa las clases, interfaces, enumeraciones, métodos, atributos, relaciones, direcciones y multiplicidades que conforman el modelo de dominio.
-- Database Design Diagram, que representa las estructuras de persistencia requeridas para almacenar identidades, roles, permisos y asignaciones de roles.
-
-<p align="justify">
-Los dos diagramas representan perspectivas diferentes del mismo Bounded Context. El diagrama de clases describe el modelo de dominio orientado a objetos, mientras que el diagrama de base de datos describe cómo se almacena el estado persistente requerido por ese modelo.
+Los diagramas de código describen la estructura del modelo de dominio de IAM y su representación en la base de datos relacional.
 </p>
 
 ##### 4.2.1.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El Domain Layer Class Diagram representa la estructura orientada a la implementación del modelo de dominio de IAM.
+El diagrama de clases representa los agregados User y Organization y la enumeración Roles. Cada usuario referencia una organización mediante OrganizationId, mientras que una organización puede estar asociada a cero o más usuarios. User conserva los datos de acceso y Organization gestiona su identificador, nombre y fecha de creación.
 </p>
 
 <p align="justify">
-El diagrama debe incluir los siguientes elementos:
+IUserCommandService define las operaciones asociadas a SignUpCommand y SignInCommand. IUserQueryService establece las cuatro consultas del contexto. IUserRepository e IOrganizationRepository definen las operaciones de persistencia correspondientes a las cuentas y organizaciones, respectivamente.
 </p>
-
-**Aggregate Roots y Entities**
-
-- `Identity`
-- `Role`
-- `RoleAssignment`
-
-**Value Objects**
-
-- `LoginIdentifier`
-- `CredentialHash`
-- `Permission`
-
-**Enumeración**
-
-- `IdentityStatus`
-
-**Repository Interfaces**
-
-- `IdentityRepository`
-- `RoleRepository`
-
-**Domain Service**
-
-- `AuthorizationService`
-
-<p align="justify">
-Las principales relaciones que deben representarse son:
-</p>
-
-- `Identity` se asocia con exactamente un `LoginIdentifier`.
-- `Identity` se asocia con exactamente un `CredentialHash`.
-- `Identity` tiene exactamente un `IdentityStatus`.
-- `Identity` contiene cero o más entidades `RoleAssignment`.
-- Cada `RoleAssignment` referencia un `Role` mediante `roleId`.
-- Cada `RoleAssignment` se aplica a una organización mediante `organizationId`.
-- `Role` contiene cero o más Value Objects `Permission`.
-- `IdentityRepository` gestiona la persistencia de `Identity`.
-- `RoleRepository` recupera agregados `Role`.
-- `AuthorizationService` evalúa los datos de `Identity` y `Role` utilizando `permissionCode` y `organizationId`; no depende directamente de `Permission`.
-
-<p align="justify">
-El diagrama de clases debe mostrar la visibilidad de los atributos y operaciones utilizando las convenciones UML:
-</p>
-
-- `+` para público.
-- `-` para privado.
-- `#` para protegido.
-
-<p align="justify">
-También debe indicar la dirección y multiplicidad de las relaciones cuando corresponda.
-</p>
-
-<p align="justify">
-Una referencia conceptual de multiplicidad para el diagrama final es:
-</p>
-
-```text
-Identity "1" *-- "0..*" RoleAssignment
-Identity "1" *-- "1" LoginIdentifier
-Identity "1" *-- "1" CredentialHash
-Identity "1" --> "1" IdentityStatus
-
-Role "1" *-- "0..*" Permission
-
-RoleAssignment ..> Role : references by roleId
-```
-
-<p align="justify">
-organizationId y userId se representan como identificadores externos en lugar de relaciones entre objetos con agregados pertenecientes a otros Bounded Contexts.
-</p>
-
-**DIAGRAMA — IAM Domain Layer Class Diagram**
 
 ![Identity and Access Management Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/iam/iam-domain-layer-class-diagram.png)
 
@@ -5086,140 +4406,30 @@ organizationId y userId se representan como identificadores externos en lugar de
 ##### 4.2.1.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-El Database Design de Identity and Access Management persiste únicamente la información que pertenece a IAM.
+El diseño relacional de IAM está conformado por las tablas <code>organizations</code> y <code>users</code>.
 </p>
 
-<p align="justify">
-El modelo lógico de persistencia propuesto contiene las siguientes tablas:
-</p>
-
-###### `iam_identities`
-
-<p align="justify">
-Almacena la identidad de autenticación asociada con un usuario de ResQ.
-</p>
+###### `organizations`
 
 | Columna | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| `identity_id` | UUID | PRIMARY KEY | Identificador único de la identidad de IAM. |
-| `user_id` | UUID | NOT NULL, UNIQUE | Referencia externa al usuario correspondiente. |
-| `login_identifier` | VARCHAR | NOT NULL, UNIQUE | Identificador utilizado durante la autenticación. |
-| `credential_hash` | VARCHAR | NOT NULL | Representación protegida de la credencial de autenticación. |
-| `status` | VARCHAR | NOT NULL | Estado actual de la identidad. |
+| `id` | CHAR(36) | PRIMARY KEY | Identificador generado por el dominio. |
+| `name` | VARCHAR(120) | NOT NULL | Nombre de la organización. |
+| `created_at` | DATETIME(6) | NOT NULL | Fecha de creación en UTC. |
 
-<p align="justify">
-La tabla no almacena nombres, números de teléfono, preferencias ni otra información del perfil de User.
-</p>
-
-###### `iam_roles`
-
-<p align="justify">
-Almacena los roles disponibles para la autorización de IAM.
-</p>
+###### `users`
 
 | Columna | Tipo | Restricción | Descripción |
 |---|---|---|---|
-| `role_id` | UUID | PRIMARY KEY | Identificador único del rol. |
-| `name` | VARCHAR | NOT NULL, UNIQUE | Nombre del rol. |
+| `id` | INT | PRIMARY KEY, AUTO_INCREMENT | Identificador de la cuenta. |
+| `username` | TEXT | NOT NULL | Nombre de usuario. |
+| `password_hash` | TEXT | NOT NULL | Hash de contraseña generado con BCrypt. |
+| `role` | TEXT | NOT NULL | Rol almacenado como Citizen o Volunteer. |
+| `organization_id` | CHAR(36) | NOT NULL | Identificador del ámbito organizacional. |
 
 <p align="justify">
-El diseño actual requiere que los roles existan y puedan asignarse, pero no define una User Story para la creación o administración de roles.
+La relación entre las tablas es de uno a muchos y se establece lógicamente mediante organization_id. La configuración de persistencia de IAM no define explícitamente una restricción de clave foránea para esta relación. La unicidad del nombre de usuario se valida en el servicio de aplicación.
 </p>
-
-###### `iam_permissions`
-
-<p align="justify">
-Almacena los permisos de autorización utilizados para proteger las operaciones de ResQ.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `code` | VARCHAR(150) | PRIMARY KEY | Código estable de permiso utilizado por las reglas de autorización y que constituye la identidad del valor Permission persistido. |
-
-###### `iam_role_permissions`
-
-<p align="justify">
-Representa la relación de muchos a muchos entre roles y permisos.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `role_id` | UUID | PRIMARY KEY, FOREIGN KEY | Referencia `iam_roles.role_id`. |
-| `permission_code` | VARCHAR(150) | PRIMARY KEY, FOREIGN KEY | Referencia `iam_permissions.code`. |
-
-<p align="justify">
-La clave primaria compuesta <code>(role_id, permission_code)</code> impide que el mismo permiso se asocie con el mismo rol más de una vez. Las claves foráneas conectan <code>role_id</code> con <code>iam_roles.role_id</code> y <code>permission_code</code> con <code>iam_permissions.code</code>.
-</p>
-
-###### `iam_role_assignments`
-
-<p align="justify">
-Almacena las asignaciones de roles realizadas a identidades dentro de una organización.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `assignment_id` | UUID | PRIMARY KEY | Identificador único de la asignación. |
-| `identity_id` | UUID | NOT NULL, FOREIGN KEY | Referencia `iam_identities.identity_id`. |
-| `role_id` | UUID | NOT NULL, FOREIGN KEY | Referencia `iam_roles.role_id`. |
-| `organization_id` | UUID | NOT NULL | Identificador externo de la organización en la que se aplica el rol. |
-
-<p align="justify">
-Debe definirse una restricción de unicidad sobre:
-</p>
-
-`(identity_id, role_id, organization_id)`
-
-<p align="justify">
-Esta restricción complementa la invariante de dominio que impide asignaciones de roles duplicadas para la misma identidad dentro de la misma organización.
-</p>
-
-<p align="justify">
-Las relaciones internas de la base de datos son:
-</p>
-
-```text
-iam_identities
-      |
-      | 1
-      |
-      | 0..*
-      v
-iam_role_assignments
-      |
-      | *               *
-      +-------> iam_roles --------+
-                    |              |
-                    | *            | *
-                    |              |
-                    v              |
-             iam_role_permissions |
-             (role_id,             |
-              permission_code)     |
-                    |              |
-                    | *            |
-                    v              |
-             iam_permissions <-----+
-             (code PK)
-```
-
-<p align="justify">
-user_id y organization_id se tratan intencionalmente como referencias externas en lugar de claves foráneas a tablas pertenecientes a otros Bounded Contexts. Esto evita acoplar el modelo de persistencia de IAM directamente con la representación interna de la base de datos de otros contextos de dominio.
-</p>
-
-<p align="justify">
-El Database Design Diagram final debe identificar:
-</p>
-
-- las tablas;
-- las columnas;
-- las claves primarias;
-- las claves foráneas;
-- las restricciones de unicidad;
-- las cardinalidades;
-- las relaciones entre las tablas de IAM.
-
-**DIAGRAMA — IAM Database Design Diagram**
 
 ![Identity and Access Management Database Design Diagram](assets/images/chapter-04-solution-software-design/iam/iam-database-design-diagram.png)
 
@@ -5227,1271 +4437,239 @@ El Database Design Diagram final debe identificar:
   <strong>Figura 64. Identity and Access Management Database Design Diagram.</strong>
 </p>
 
+
 ### 4.2.2. Bounded Context: Risk Detection
 
 <p align="justify">
-El Bounded Context <strong>Risk Detection</strong> es responsable de evaluar la información monitoreada mediante las reglas de detección configuradas para identificar situaciones de riesgo, determinar su tipo y severidad, preservar la evidencia que originó cada detección y mantener el contexto de ubicación necesario para comprender dónde ocurrió la condición detectada.
+El Bounded Context <strong>Risk Detection</strong> identifica condiciones de riesgo a partir de las mediciones ambientales y las reglas configuradas. Registra la severidad, la evidencia y la ubicación de cada detección. Las reglas y detecciones se gestionan por organización.
 </p>
 
 <p align="justify">
-Este Bounded Context representa el conocimiento de dominio involucrado en transformar mediciones monitoreadas válidas en detecciones de riesgo significativas. No posee los sensores físicos que producen las mediciones, los dispositivos asociados con esos sensores, los edificios y zonas en los que se instalan los dispositivos ni las alertas y respuestas ejecutadas después de detectar un riesgo.
+Este contexto se relaciona con US06, US07, US08 y US09, correspondientes a la identificación y consulta de riesgos; US24, relacionada con la configuración de condiciones de detección; y US28 y TS03, orientadas al procesamiento local de funciones críticas.
 </p>
 
 <p align="justify">
-El Bounded Context Risk Detection soporta principalmente <strong>US06 — Conocer el tipo de riesgo detectado</strong>, <strong>US07 — Conocer el nivel de riesgo</strong>, <strong>US08 — Conocer la ubicación del riesgo</strong>, <strong>US09 — Consultar el contexto de detección</strong>, <strong>US24 — Configurar una condición de detección</strong>, <strong>US28 — Mantener funciones críticas sin Internet</strong> y <strong>TS03 — Procesar reglas de detección localmente</strong>.
+La detección de riesgos se desarrolla en dos entornos complementarios. ResQ Cloud RESTful API administra las reglas, evalúa las mediciones recibidas desde Monitoring y conserva el historial de detecciones. El firmware del ESP32 evalúa las condiciones ambientales mediante parámetros locales y activa la señalización visual y sonora sin depender de la conexión a Internet. La telemetría del dispositivo se publica hacia ThingSpeak cuando existe conectividad.
 </p>
 
 <p align="justify">
-Risk Detection consume mediciones válidas producidas por el flujo de monitoreo y las evalúa utilizando reglas de detección activas. Cuando se satisface una condición, el Bounded Context crea o actualiza una detección de riesgo y genera la información necesaria para que el resto de la plataforma ResQ continúe el flujo de gestión de emergencias.
-</p>
-
-<p align="justify">
-Un requisito arquitectónico central de este Bounded Context es que la detección crítica debe permanecer disponible incluso cuando se interrumpe la conectividad a Internet con los servicios Cloud. Por esa razón, las reglas de detección activas requeridas para la operación crítica también deben estar disponibles en el entorno Edge, donde las mediciones pueden evaluarse localmente.
-</p>
-
-<p align="justify">
-Por lo tanto, el Bounded Context participa en dos entornos principales de ejecución:
-</p>
-
-- **ResQ Cloud RESTful API**, donde los usuarios autorizados configuran reglas de detección y consultan detecciones de riesgo persistidas y sus evidencias.
-- **ResQ Edge Service**, donde las reglas de detección activas están disponibles localmente y las mediciones entrantes pueden evaluarse sin depender permanentemente de la conectividad con Cloud.
-
-<p align="justify">
-Risk Detection no genera notificaciones para los usuarios, no ejecuta comandos de actuadores, no gestiona el ciclo de vida de los incidentes ni posee las colas de recuperación de conectividad. Estas responsabilidades pertenecen a otros Bounded Contexts, como Alert & Response Management, Incident y Connectivity.
-</p>
-
-<p align="justify">
-Asimismo, Risk Detection no reproduce los modelos completos de Measurement, Device, Building o Zone. Solo mantiene las referencias externas y la evidencia necesarias para justificar una decisión de detección de riesgo.
-</p>
-
-<p align="justify">
-Los principales conceptos identificados para el Bounded Context Risk Detection son <strong>Detection Rule</strong>, <strong>Detection Condition</strong>, <strong>Risk Detection</strong>, <strong>Detection Evidence</strong>, <strong>Risk Location</strong>, <strong>Risk Type</strong>, <strong>Severity Level</strong> y <strong>Severity Change</strong>.
+Risk Detection utiliza la información de ubicación proporcionada por Device Management y comunica los riesgos detectados a Alert &amp; Response Management e Incident Management. Estos contextos gestionan las alertas y los incidentes correspondientes, mientras que Risk Detection conserva las reglas y la evidencia que sustentan la evaluación.
 </p>
 
 #### Diccionario de clases
 
-<p align="justify">
-La siguiente tabla resume las principales clases e interfaces identificadas para el Bounded Context Risk Detection.
-</p>
-
-| Clase / Interfaz | Capa | Entorno de ejecución | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
-|---|---|---|---|---|---|---|
-| `DetectionRule` | Domain | Cloud / Edge | Aggregate Root que representa una regla activa o inactiva utilizada para determinar si un valor monitoreado representa una condición de riesgo. | `ruleId: UUID`, `riskType: RiskType`, `severityLevel: SeverityLevel`, `condition: DetectionCondition`, `status: DetectionRuleStatus` | `updateCondition(condition)`, `activate()`, `deactivate()`, `isActive()`, `supports(variableType)` | Compone un `DetectionCondition`, un `RiskType`, un `SeverityLevel` y un `DetectionRuleStatus`. |
-| `DetectionCondition` | Domain | Cloud / Edge | Value Object que define la comparación que debe realizarse sobre una variable monitoreada. | `variableType: String`, `operator: ComparisonOperator`, `threshold: Decimal` | `isValid()`, `matches(variableType, value)` | Pertenece a `DetectionRule`; utiliza `ComparisonOperator`. |
-| `RiskDetection` | Domain | Cloud / Edge | Aggregate Root que representa un riesgo detectado junto con su severidad actual, ubicación, evidencia y trazabilidad de los cambios de severidad. | `riskDetectionId: UUID`, `ruleId: UUID`, `riskType: RiskType`, `currentSeverity: SeverityLevel`, `location: RiskLocation`, `detectedAt: Instant`, `evidence: List<DetectionEvidence>`, `severityChanges: List<SeverityChange>` | `addEvidence(evidence)`, `updateSeverity(newSeverity, changedAt)`, `hasSeverity(severity)` | Compone `RiskLocation`, `DetectionEvidence`, `SeverityChange`, `RiskType` y `SeverityLevel`; referencia una `DetectionRule` mediante `ruleId`. |
-| `DetectionEvidence` | Domain | Cloud / Edge | Value Object que contiene la información monitoreada utilizada como evidencia para una decisión de detección de riesgo. | `measurementId: UUID`, `deviceId: UUID`, `variableType: String`, `value: Decimal`, `measuredAt: Instant` | `matchesVariable(variableType)` | Pertenece a `RiskDetection`; referencia Measurement y Device mediante identificadores externos. |
-| `RiskLocation` | Domain | Cloud / Edge | Value Object que representa el contexto de ubicación conocido de una detección sin reproducir el modelo de dominio de Building. | `buildingId: UUID?`, `zoneId: UUID?`, `resolutionStatus: LocationResolutionStatus` | `isResolved()` | Pertenece a `RiskDetection`; utiliza identificadores externos de Building/Zone. |
-| `SeverityChange` | Domain | Cloud | Entity perteneciente a `RiskDetection` que preserva una transición entre niveles de severidad. | `severityChangeId: UUID`, `previousSeverity: SeverityLevel`, `newSeverity: SeverityLevel`, `changedAt: Instant` | — | Pertenece a `RiskDetection`; utiliza valores `SeverityLevel`. |
-| `RiskType` | Domain | Cloud / Edge | Value Object que representa el tipo de riesgo identificado por una regla de detección. | `code: String` | `code()`, `equals(other)` | Utilizado por `DetectionRule` y `RiskDetection`. |
-| `SeverityLevel` | Domain | Cloud / Edge | Value Object que representa la severidad asignada a un riesgo sin imponer un catálogo fijo de severidad que no está definido por los requisitos actuales. | `code: String` | `code()`, `equals(other)` | Utilizado por `DetectionRule`, `RiskDetection` y `SeverityChange`. |
-| `DetectionRuleStatus` | Domain | Cloud / Edge | Enumeración que representa si una regla de detección puede participar en la evaluación. | `ACTIVE`, `INACTIVE` | — | Utilizada por `DetectionRule`. |
-| `ComparisonOperator` | Domain | Cloud / Edge | Enumeración que representa la operación de comparación realizada por una condición de detección. | `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `EQUAL` | — | Utilizada por `DetectionCondition`. |
-| `LocationResolutionStatus` | Domain | Cloud / Edge | Enumeración que indica si la ubicación de un riesgo detectado pudo resolverse a partir del contexto disponible del dispositivo. | `RESOLVED`, `UNRESOLVED` | — | Utilizada por `RiskLocation`. |
-| `DetectionRuleRepository` | Domain | Cloud / Edge | Abstracción de Repository para recuperar y persistir reglas de detección. | — | `findById(ruleId)`, `findActiveByVariableType(variableType)`, `save(rule)` | Persiste y recupera agregados `DetectionRule`. |
-| `RiskDetectionRepository` | Domain | Cloud | Abstracción de Repository para detecciones de riesgo persistidas. | — | `findById(riskDetectionId)`, `save(riskDetection)` | Persiste y recupera agregados `RiskDetection`. |
-| `RiskEvaluationService` | Domain | Edge | Domain Service responsable de determinar si una regla de detección activa se satisface mediante evidencia válida de detección. | — | `matches(rule, evidence)` | Evalúa `DetectionRule` utilizando `DetectionEvidence`. |
-| `RiskDetectedEvent` | Domain | Edge | Domain Event producido cuando se satisface una regla de detección y una detección de riesgo debe continuar por el flujo distribuido de ResQ. | `riskDetectionId: UUID`, `ruleId: UUID`, `riskType: String`, `severity: String`, `buildingId: UUID?`, `zoneId: UUID?`, `occurredAt: Instant` | — | Generado a partir de `RiskDetection` y publicado mediante una abstracción de aplicación. |
-| `ConfigureDetectionRuleCommand` | Application | Cloud | Representa la solicitud para configurar una regla de detección. | `riskTypeCode: String`, `severityCode: String`, `variableType: String`, `operator: String`, `threshold: Decimal` | — | Gestionado por `ConfigureDetectionRuleCommandHandler`. |
-| `ConfigureDetectionRuleCommandHandler` | Application | Cloud | Coordina la creación o configuración de reglas de detección. | Dependencias de `DetectionRuleRepository` y `DetectionRuleDistributor` | `handle(command)` | Crea/actualiza `DetectionRule` y solicita su distribución hacia Edge. |
-| `ChangeDetectionRuleStatusCommand` | Application | Cloud | Representa una solicitud para activar o desactivar una regla de detección existente. | `ruleId: UUID`, `active: boolean` | — | Gestionado por `ChangeDetectionRuleStatusCommandHandler`. |
-| `ChangeDetectionRuleStatusCommandHandler` | Application | Cloud | Coordina la activación/desactivación de reglas preservando su validez. | Dependencias de `DetectionRuleRepository` y `DetectionRuleDistributor` | `handle(command)` | Modifica `DetectionRule` y distribuye el estado resultante. |
-| `MeasurementReceivedEventHandler` | Application | Edge | Gestiona una medición monitoreada válida entregada a Risk Detection y coordina su evaluación local. | Dependencias de `DetectionRuleRepository`, `RiskLocationResolver`, `RiskEvaluationService`, `RiskDetectionEventPublisher` | `handle(event)` | Evalúa la evidencia de medición utilizando agregados locales activos `DetectionRule`. |
-| `UpdateLocalDetectionRuleEventHandler` | Application | Edge | Aplica una actualización de regla de detección recibida desde Cloud a la réplica de la regla en Edge. | Dependencia de `DetectionRuleRepository` | `handle(event)` | Persiste la representación de `DetectionRule` en Edge. |
-| `RiskDetectionReceivedEventHandler` | Application | Cloud | Procesa la información sincronizada de detección de riesgos recibida desde el flujo Edge y persiste el estado de detección correspondiente. | Dependencia de `RiskDetectionRepository` | `handle(event)` | Reconstruye o actualiza `RiskDetection`. |
-| `GetRiskDetectionQuery` | Application | Cloud | Representa una solicitud de la información actual de una detección de riesgo persistida. | `riskDetectionId: UUID` | — | Gestionada por `GetRiskDetectionQueryHandler`. |
-| `GetRiskDetectionQueryHandler` | Application | Cloud | Recupera una detección de riesgo persistida para los clientes de la aplicación. | Dependencia de `RiskDetectionRepository` | `handle(query)` | Lee `RiskDetection`. |
-| `GetRiskDetectionEvidenceQuery` | Application | Cloud | Representa una solicitud de la evidencia asociada con una detección. | `riskDetectionId: UUID` | — | Gestionada por `GetRiskDetectionEvidenceQueryHandler`. |
-| `GetRiskDetectionEvidenceQueryHandler` | Application | Cloud | Recupera la evidencia y la trazabilidad de severidad asociadas con una detección. | Dependencia de `RiskDetectionRepository` | `handle(query)` | Lee `RiskDetection`, `DetectionEvidence` y `SeverityChange`. |
-| `DetectionRuleDistributor` | Application | Cloud | Abstracción utilizada para distribuir el estado de las reglas requerido por el entorno de ejecución Edge. | — | `distribute(rule)` | Implementada por `DetectionRuleDistributionAdapter`. |
-| `RiskLocationResolver` | Application | Edge | Abstracción utilizada para resolver identificadores de Building y Zone a partir del dispositivo asociado con una medición. | — | `resolve(deviceId)` | Implementada por `RiskLocationIntegrationAdapter`. |
-| `RiskDetectionEventPublisher` | Application | Edge | Abstracción utilizada para publicar un evento de detección de riesgo generado localmente sin acoplar la Application Layer a un intermediario de mensajes ni a un mecanismo de conectividad. | — | `publish(event)` | Implementada por `RiskDetectionEventPublisherAdapter`. |
-| `DetectionRuleController` | Interface | Cloud | Recibe solicitudes REST autorizadas para configurar y activar/desactivar reglas de detección. | Dependencias de los Command Handlers de reglas de detección | `configure(request)`, `changeStatus(ruleId, request)` | Delega a los Command Handlers de la Application Layer. |
-| `RiskDetectionController` | Interface | Cloud | Expone la información persistida de detección de riesgos y su evidencia a los clientes autorizados. | Dependencias de los Query Handlers de detección de riesgos | `getById(id)`, `getEvidence(id)` | Delega a los Query Handlers de la Application Layer. |
-| `RiskDetectionEventConsumer` | Interface | Cloud | Recibe eventos sincronizados de detección de riesgos producidos por el flujo distribuido de Edge. | Dependencia de `RiskDetectionReceivedEventHandler` | `consume(event)` | Delega los eventos entrantes de detección a la Application Layer. |
-| `MeasurementConsumer` | Interface | Edge | Recibe mediciones válidas del flujo local de monitoreo y las remite para la evaluación de reglas. | Dependencia de `MeasurementReceivedEventHandler` | `consume(measurement)` | Delega los eventos entrantes de medición a la Application Layer de Edge. |
-| `DetectionRuleReplicaConsumer` | Interface | Edge | Recibe actualizaciones de reglas distribuidas desde Cloud. | Dependencia de `UpdateLocalDetectionRuleEventHandler` | `consume(ruleUpdate)` | Delega las actualizaciones de reglas a la Application Layer de Edge. |
-| `DetectionRuleRepositoryAdapter` | Infrastructure | Cloud | Implementa `DetectionRuleRepository` utilizando la tecnología de persistencia Cloud seleccionada por el equipo. | Dependencia de persistencia | `findById()`, `findActiveByVariableType()`, `save()` | Implementa `DetectionRuleRepository`. |
-| `RiskDetectionRepositoryAdapter` | Infrastructure | Cloud | Implementa `RiskDetectionRepository` para detecciones de riesgo, evidencias y cambios de severidad. | Dependencia de persistencia | `findById()`, `save()` | Implementa `RiskDetectionRepository`. |
-| `DetectionRuleDistributionAdapter` | Infrastructure | Cloud | Implementa la distribución de reglas de detección hacia el entorno de ejecución Edge. | Dependencia de mensajería/integración | `distribute(rule)` | Implementa `DetectionRuleDistributor`. |
-| `EdgeDetectionRuleRepositoryAdapter` | Infrastructure | Edge | Implementa la persistencia local de reglas de detección utilizando la pila de persistencia Edge. | Dependencia de Peewee / SQLite | `findById()`, `findActiveByVariableType()`, `save()` | Implementación Edge de `DetectionRuleRepository`. |
-| `RiskLocationIntegrationAdapter` | Infrastructure | Edge | Obtiene las referencias de Building y Zone asociadas con el dispositivo sin convertir a Risk Detection en propietario de esos dominios. | Dependencia de integración | `resolve(deviceId)` | Implementa `RiskLocationResolver`. |
-| `RiskDetectionEventPublisherAdapter` | Infrastructure | Edge | Publica eventos de riesgo detectados localmente hacia las etapas posteriores del flujo distribuido. | Dependencia de mensajería/conectividad | `publish(event)` | Implementa `RiskDetectionEventPublisher`. |
-
-<p align="justify">
-El diseño separa deliberadamente la propiedad de los conceptos de detección de riesgos de la información perteneciente a otros Bounded Contexts.
-</p>
-
-<p align="justify">
-<code>DetectionEvidence</code> contiene <code>measurementId</code> y <code>deviceId</code> como referencias externas y como instantáneas de evidencia, pero Risk Detection no gestiona los agregados completos Measurement o Device.
-</p>
-
-<p align="justify">
-<code>RiskLocation</code> mantiene <code>buildingId</code> y <code>zoneId</code> únicamente como referencias externas de ubicación. El ciclo de vida de los edificios y zonas permanece fuera de Risk Detection.
-</p>
-
-<p align="justify">
-Del mismo modo, <code>RiskDetectedEvent</code> comunica que se ha detectado un riesgo, pero Risk Detection no construye alertas, no envía notificaciones, no ejecuta actuadores ni gestiona el ciclo de vida de un incidente. En la implementación Cloud, el evento se entrega a Alert & Response Management mediante su fachada ACL <code>IAlertsContextFacade</code>, y es ese Bounded Context el que genera la alerta asociada al <code>riskDetectionId</code>.
-</p>
-
-#### Implementación en ResQ Cloud RESTful API
-
-<p align="justify">
-La parte Cloud de Risk Detection está implementada en el backend <strong>ResQ.API</strong> (.NET 10, ASP.NET Core, Entity Framework Core y MySQL), en la carpeta <code>Risk-Detection/</code>, con las capas Domain, Application, Infrastructure e Interfaces. Los identificadores son <code>Guid</code> y cada agregado pertenece a una organización (<code>OrganizationId</code>). Los componentes Edge (Python, Flask, Peewee y SQLite) se mantienen como diseño proyectado.
-</p>
-
-| Concepto del diseño | Implementación en ResQ.API |
-|---|---|
-| `DetectionRule`, `RiskDetection` | Agregados `DetectionRule` y `RiskDetection` (`Domain/Model/Aggregates`). |
-| `DetectionEvidence`, `SeverityChange` | Entidades del agregado `RiskDetection`; la evidencia es inmutable y solo tiene `Id` para la persistencia. |
-| `DetectionCondition`, `RiskLocation` | Value Objects persistidos como columnas embebidas (*owned types*). |
-| `DetectionRuleStatus`, `ComparisonOperator`, `LocationResolutionStatus` | Enumeraciones `EDetectionRuleStatus`, `EComparisonOperator` y `ELocationResolutionStatus`, expuestas como `ACTIVE`, `GREATER_THAN`, `RESOLVED`, etc. |
-| `RiskType`, `SeverityLevel` | Códigos normalizados por `RiskCodes`: `riskTypeCode` en UPPER_SNAKE_CASE y `severityCode` en `Info`, `Warning` o `Critical`. |
-| `RiskEvaluationService` | Domain Service `RiskEvaluationService` (`Matches`, `SelectSatisfiedRules`). |
-| `RiskDetectedEvent` | `RiskDetectedEvent` y `RiskSeverityEscalatedEvent`. |
-| Command/Query Handlers | `DetectionRuleCommandService`, `DetectionRuleQueryService`, `RiskDetectionCommandService` y `RiskDetectionQueryService`. |
-| `MeasurementReceivedEventHandler` | `RiskDetectionCommandService.Handle(EvaluateMeasurementCommand)`, invocado por REST o por la fachada `IRiskDetectionContextFacade`. |
-| `RiskLocationResolver` | `IRiskLocationResolver`, implementado por `DeviceRiskLocationResolver` con `IDevicesContextFacade`. |
-| `RiskDetectionEventPublisher` | `IRiskDetectionEventPublisher`, implementado por `AlertManagementRiskDetectionEventPublisher` con `IAlertsContextFacade`. |
-| `DetectionRuleController`, `RiskDetectionController` | `DetectionRulesController` y `RiskDetectionsController`. |
-| Repository Adapters | `DetectionRuleRepository` y `RiskDetectionRepository` sobre EF Core; mapeo en `ModelBuilderExtensions.ApplyRiskDetectionConfiguration`. |
-| `DetectionRuleDistributor`, `RiskDetectionEventConsumer` y componentes Edge | Proyectados; aún no implementados. |
-
----
+| Clase / Interfaz | Capa | Responsabilidad | Atributos u operaciones principales |
+|---|---|---|---|
+| `DetectionRule` | Domain | Aggregate Root que administra una regla de detección. | Id, OrganizationId, ZoneId, RiskTypeCode, SeverityCode, Condition, Status, ConfiguredAt; Configure(), UpdateCondition(), Activate(), Deactivate(), IsActive(), Supports(). |
+| `RiskDetection` | Domain | Aggregate Root que conserva una detección, su ubicación, evidencia y severidad. | Id, OrganizationId, RuleId, RiskTypeCode, CurrentSeverityCode, Location, DetectedAt, LastEvidenceAt, Evidence, SeverityChanges, DomainEvents; Detect(), AddEvidence(), UpdateSeverity(), HasSeverity(). |
+| `DetectionEvidence` | Domain | Entity que registra la medición utilizada como evidencia. | Id, MeasurementId, DeviceId, VariableType, Value, MeasuredAt; Create(), MatchesVariable(). |
+| `SeverityChange` | Domain | Entity que conserva una transición de severidad. | Id, PreviousSeverityCode, NewSeverityCode, ChangedAt. |
+| `DetectionCondition` | Domain | Value Object que define una comparación sobre una variable. | VariableType, Operator, Threshold; Create(), IsValid(), Supports(), Matches(). |
+| `RiskLocation` | Domain | Value Object que representa la ubicación de una detección. | BuildingId, ZoneId, ResolutionStatus; Resolved(), Unresolved(), IsResolved(). |
+| `RiskCodes` | Domain | Utilidad para normalizar códigos y ordenar severidades. | Severities; NormalizeRiskTypeCode(), NormalizeSeverityCode(), NormalizeVariableType(), SeverityRank(). |
+| `EDetectionRuleStatus` | Domain | Estado operativo de una regla. | Active, Inactive. |
+| `EComparisonOperator` | Domain | Operadores de comparación. | GreaterThan, GreaterThanOrEqual, LessThan, LessThanOrEqual, Equal. |
+| `ELocationResolutionStatus` | Domain | Estado de resolución de la ubicación. | Resolved, Unresolved. |
+| `RiskEvaluationService` | Domain | Evalúa condiciones y selecciona reglas satisfechas. | Matches(), SelectSatisfiedRules(). |
+| `IRiskDetectionDomainEvent` | Domain | Contrato de los eventos de detección. | RiskDetectionId, OccurredAt. |
+| `RiskDetectedEvent` | Domain | Representa una nueva detección de riesgo. | RiskDetectionId, RuleId, RiskType, Severity, BuildingId, ZoneId, OccurredAt. |
+| `RiskSeverityEscalatedEvent` | Domain | Representa un incremento de severidad. | RiskDetectionId, RuleId, RiskType, PreviousSeverity, NewSeverity, BuildingId, ZoneId, OccurredAt. |
+| `IDetectionRuleRepository` | Domain | Contrato de recuperación de reglas. | FindByIdAsync(), FindActiveByVariableTypeAsync(), FindByZoneAsync(), FindAllAsync(). |
+| `IRiskDetectionRepository` | Domain | Contrato de recuperación y correlación de detecciones. | FindByIdAsync(), FindAllAsync(), FindOpenAsync(). |
+| `DetectionRuleCommandService`, `DetectionRuleQueryService` | Application | Coordinan la configuración y consulta de reglas. | Operaciones de comando y consulta. |
+| `RiskDetectionCommandService`, `RiskDetectionQueryService` | Application | Coordinan la evaluación de mediciones y consulta de detecciones. | Handle(EvaluateMeasurementCommand) y consultas de detección. |
+| `IRiskLocationResolver`, `DeviceRiskLocationResolver` | Application | Resuelven la ubicación mediante Device Management. | Consulta de información del dispositivo. |
+| `IRiskDetectionEventPublisher`, `AlertManagementRiskDetectionEventPublisher` | Application | Comunican los eventos de riesgo a los contextos de alertas e incidentes. | Publicación de eventos de detección. |
+| `DetectionRulesController`, `RiskDetectionsController` | Interface | Exponen las operaciones REST del contexto. | Configuración, consulta y evaluación. |
+| `RiskDetectionContextFacade` | Interface | Integra la evaluación de mediciones con Monitoring. | EvaluateMeasurementAsync(), GetDetectionSourceAsync(). |
+| `DetectionRuleRepository`, `RiskDetectionRepository` | Infrastructure | Implementan la persistencia del contexto con EF Core. | Recuperación y almacenamiento de agregados. |
+| `ResQMonitorDevice` | Application (Edge) | Coordina adquisición, evaluación local, señalización y telemetría. | Procesamiento del firmware ESP32. |
+| `ResQConfig.h` | Domain (Edge) | Define los parámetros locales de operación. | Umbrales e intervalos de muestreo. |
 
 #### 4.2.2.1. Domain Layer
 
 <p align="justify">
-La <strong>Domain Layer</strong> representa las reglas y conceptos requeridos para transformar información cuantitativa monitoreada en una detección de riesgo significativa.
-</p>
-
-<p align="justify">
-La Domain Layer permanece independiente de HTTP, Flask, frameworks Cloud, SQLite, tecnologías de mensajería y servicios externos.
-</p>
-
-<p align="justify">
-Los principales Aggregate Roots son <code>DetectionRule</code> y <code>RiskDetection</code>.
+La Domain Layer de Cloud contiene los agregados, entidades, objetos de valor, enumeraciones, contratos y servicios que definen las reglas de detección y la trazabilidad de los riesgos. En Edge, la lógica de evaluación se ejecuta en C++ mediante los parámetros configurados en ResQConfig.h.
 </p>
 
 ##### DetectionRule
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root.
-</p>
+**Categoría:** Aggregate Root.
 
-<p align="justify">
-<strong>Propósito:</strong> Representar una regla configurable que determina si una variable monitoreada satisface una condición asociada con un tipo y una severidad específicos de riesgo.
-</p>
+Representa una condición de detección configurada para una organización y, cuando corresponde, una zona específica.
 
-**Atributos:**
-
-- `ruleId: UUID` — Identificador único de la regla de detección.
-- `riskType: RiskType` — Tipo de riesgo representado por la regla.
-- `severityLevel: SeverityLevel` — Severidad producida cuando se satisface la regla.
-- `condition: DetectionCondition` — Condición cuantitativa evaluada sobre la información monitoreada.
-- `status: DetectionRuleStatus` — Indica si la regla participa en la evaluación.
-
-**Operaciones:**
-
-- `updateCondition(condition)` — Reemplaza la condición de detección actual por una condición válida.
-- `activate()` — Activa la regla únicamente cuando su configuración es válida.
-- `deactivate()` — Impide que la regla participe en evaluaciones futuras.
-- `isActive()` — Indica si la regla puede evaluarse actualmente.
-- `supports(variableType)` — Indica si la regla se aplica a la variable monitoreada especificada.
-
-<p align="justify">
-Una regla que contiene una condición inválida no debe activarse.
-</p>
-
-##### DetectionCondition
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la comparación realizada sobre un valor monitoreado.
-</p>
-
-**Atributos:**
-
-- `variableType: String`
-- `operator: ComparisonOperator`
-- `threshold: Decimal`
+| Atributo | Tipo | Descripción |
+|---|---|---|
+| Id | Guid | Identificador de la regla. |
+| OrganizationId | Guid | Organización propietaria. |
+| ZoneId | Guid? | Zona a la que se aplica la regla, cuando corresponde. |
+| RiskTypeCode | string | Código normalizado del tipo de riesgo. |
+| SeverityCode | string | Severidad asociada a la regla. |
+| Condition | DetectionCondition | Condición de comparación. |
+| Status | EDetectionRuleStatus | Estado operativo. |
+| ConfiguredAt | DateTimeOffset | Momento de configuración. |
 
 **Operaciones:**
 
-- `isValid()` — Valida que la condición contenga la información requerida para la evaluación.
-- `matches(variableType, value)` — Determina si el valor monitoreado proporcionado satisface la condición.
-
-<p align="justify">
-La condición no contiene información sobre un modelo de sensor físico. Opera utilizando la variable y el valor monitoreados para que el dominio de detección permanezca independiente de hardware específico.
-</p>
+- `Configure(organizationId, riskTypeCode, severityCode, condition, zoneId)`: configura una regla.
+- `UpdateCondition(condition)`: actualiza la condición.
+- `Activate()` y `Deactivate()`: modifican su estado.
+- `IsActive()`: verifica su disponibilidad para evaluación.
+- `Supports(variableType)`: comprueba la variable monitoreada.
 
 ##### RiskDetection
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root.
-</p>
+**Categoría:** Aggregate Root.
 
-<p align="justify">
-<strong>Propósito:</strong> Representar un riesgo detectado y preservar la información contextual requerida para explicar la detección.
-</p>
+Representa una detección y conserva las mediciones que sustentan su evaluación, el contexto de ubicación y el historial de incrementos de severidad.
 
-**Atributos:**
-
-- `riskDetectionId: UUID`
-- `ruleId: UUID`
-- `riskType: RiskType`
-- `currentSeverity: SeverityLevel`
-- `location: RiskLocation`
-- `detectedAt: Instant`
-- `evidence: List<DetectionEvidence>`
-- `severityChanges: List<SeverityChange>`
-
-**Operaciones:**
-
-- `addEvidence(evidence)` — Añade evidencia monitoreada asociada con la misma detección.
-- `updateSeverity(newSeverity, changedAt)` — Actualiza la severidad actual y preserva el valor anterior como parte del historial de cambios de severidad.
-- `hasSeverity(severity)` — Indica si la detección tiene actualmente la severidad especificada.
-
-<p align="justify">
-Una Risk Detection no se convierte en un Incident. El ciclo de vida y el seguimiento operativo de Incident pertenecen al Bounded Context Incident.
-</p>
-
-##### DetectionEvidence
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Preservar la información monitoreada relevante utilizada para justificar el resultado del proceso de detección.
-</p>
-
-**Atributos:**
-
-- `measurementId: UUID`
-- `deviceId: UUID`
-- `variableType: String`
-- `value: Decimal`
-- `measuredAt: Instant`
-
-**Operación:**
-
-- `matchesVariable(variableType)`
-
-<p align="justify">
-El objeto mantiene los identificadores de medición y dispositivo como referencias externas. Risk Detection no modifica la Measurement o el Device de origen.
-</p>
-
-##### RiskLocation
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la ubicación asociada con una detección de riesgo.
-</p>
-
-**Atributos:**
-
-- `buildingId: UUID?`
-- `zoneId: UUID?`
-- `resolutionStatus: LocationResolutionStatus`
-
-**Operación:**
-
-- `isResolved()`
-
-<p align="justify">
-Cuando el contexto disponible del dispositivo permite determinar la ubicación, el estado es <code>RESOLVED</code>.
-</p>
-
-<p align="justify">
-Cuando no puede determinarse una ubicación válida, Risk Detection debe representar ese hecho explícitamente mediante <code>UNRESOLVED</code> en lugar de inventar una ubicación.
-</p>
-
-##### SeverityChange
-
-<p align="justify">
-<strong>Categoría:</strong> Entity perteneciente a <code>RiskDetection</code>.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Preservar la trazabilidad cuando cambia la severidad asociada con una detección existente.
-</p>
-
-**Atributos:**
-
-- `severityChangeId: UUID`
-- `previousSeverity: SeverityLevel`
-- `newSeverity: SeverityLevel`
-- `changedAt: Instant`
-
-<p align="justify">
-Esta entidad atiende directamente el requisito de que una actualización de severidad debe preservar la trazabilidad del estado anterior.
-</p>
-
-##### RiskType
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Identificar el tipo de riesgo representado por una regla y una detección.
-</p>
-
-**Atributo:**
-
-- `code: String`
-
-<p align="justify">
-No se impone intencionalmente una enumeración cerrada de riesgos de incendio, gas, sismos u otros, porque los requisitos actuales no definen un catálogo fijo exhaustivo.
-</p>
-
-##### SeverityLevel
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar la severidad asociada con un riesgo.
-</p>
-
-**Atributo:**
-
-- `code: String`
-
-<p align="justify">
-El dominio no impone una enumeración fija <code>LOW/MEDIUM/HIGH</code> porque los requisitos actuales establecen la existencia de un nivel de riesgo, pero no definen una escala obligatoria de severidad.
-</p>
-
-<p align="justify">
-En la implementación Cloud, <code>SeverityLevel</code> se restringe al catálogo que acepta Alert & Response Management: <code>Info</code>, <code>Warning</code> y <code>Critical</code>, de menor a mayor. Así toda detección puede continuar como alerta.
-</p>
-
-##### DetectionRuleStatus
-
-<p align="justify">
-<strong>Categoría:</strong> Enumeración.
-</p>
-
-**Valores:**
-
-- `ACTIVE`
-- `INACTIVE`
-
-<p align="justify">
-Solo las reglas activas participan en la evaluación de mediciones.
-</p>
-
-##### ComparisonOperator
-
-<p align="justify">
-<strong>Categoría:</strong> Enumeración.
-</p>
-
-**Valores:**
-
-- `GREATER_THAN`
-- `GREATER_THAN_OR_EQUAL`
-- `LESS_THAN`
-- `LESS_THAN_OR_EQUAL`
-- `EQUAL`
-
-<p align="justify">
-Estos operadores permiten comparar un valor cuantitativo monitoreado con un umbral configurado sin acoplar el dominio a un sensor particular.
-</p>
-
-##### LocationResolutionStatus
-
-<p align="justify">
-<strong>Categoría:</strong> Enumeración.
-</p>
-
-**Valores:**
-
-- `RESOLVED`
-- `UNRESOLVED`
-
-##### DetectionRuleRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Proporcionar operaciones de persistencia para <code>DetectionRule</code>, manteniendo la Domain Layer independiente de las tecnologías de persistencia Cloud o Edge.
-</p>
+| Atributo | Tipo | Descripción |
+|---|---|---|
+| Id | Guid | Identificador de la detección. |
+| OrganizationId | Guid | Ámbito organizacional. |
+| RuleId | Guid | Referencia lógica a la regla. |
+| RiskTypeCode | string | Tipo de riesgo. |
+| CurrentSeverityCode | string | Severidad actual. |
+| Location | RiskLocation | Ubicación resuelta o no resuelta. |
+| DetectedAt | DateTimeOffset | Momento de detección. |
+| LastEvidenceAt | DateTimeOffset | Momento de la última evidencia. |
+| Evidence | IReadOnlyCollection<DetectionEvidence> | Evidencias asociadas. |
+| SeverityChanges | IReadOnlyCollection<SeverityChange> | Historial de transiciones. |
+| DomainEvents | IReadOnlyCollection<IRiskDetectionDomainEvent> | Eventos de dominio registrados por el agregado. |
 
 **Operaciones:**
 
-- `findById(ruleId)`
-- `findActiveByVariableType(variableType)`
-- `save(rule)`
+- `Detect(rule, location, evidence)`: crea una detección a partir de una regla satisfecha.
+- `AddEvidence(evidence)`: incorpora evidencia sin duplicar una medición.
+- `UpdateSeverity(ruleId, newSeverityCode, changedAt)`: actualiza la severidad cuando corresponde y registra la transición.
+- `HasSeverity(severityCode)`: comprueba la severidad actual.
 
-<p align="justify">
-La misma abstracción puede tener diferentes implementaciones de Infrastructure para la persistencia Cloud y la persistencia SQLite de Edge.
-</p>
+##### DetectionEvidence y SeverityChange
 
-##### RiskDetectionRepository
+Ambas entidades forman parte del agregado RiskDetection y poseen un identificador propio.
 
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
+| Entidad | Atributos | Operaciones |
+|---|---|---|
+| DetectionEvidence | Id: Guid, MeasurementId: Guid, DeviceId: Guid, VariableType: string, Value: decimal, MeasuredAt: DateTimeOffset | Create(), MatchesVariable(). |
+| SeverityChange | Id: Guid, PreviousSeverityCode: string, NewSeverityCode: string, ChangedAt: DateTimeOffset | Conservación de la transición de severidad. |
 
-<p align="justify">
-<strong>Propósito:</strong> Persistir y recuperar agregados <code>RiskDetection</code> en el entorno de persistencia Cloud.
-</p>
+MeasurementId y DeviceId son referencias a la medición y al dispositivo de origen.
 
-**Operaciones:**
+##### Value Objects
 
-- `findById(riskDetectionId)`
-- `save(riskDetection)`
-- `findOpen(riskTypeCode, location, since)`: recupera la detección más reciente del mismo tipo y ubicación cuya última evidencia está dentro de la ventana de correlación.
+| Objeto de valor | Atributos | Operaciones |
+|---|---|---|
+| DetectionCondition | VariableType: string, Operator: EComparisonOperator, Threshold: decimal | Create(), IsValid(), Supports(), Matches(). |
+| RiskLocation | BuildingId: Guid?, ZoneId: Guid?, ResolutionStatus: ELocationResolutionStatus | Resolved(), Unresolved(), IsResolved(). |
 
-##### RiskEvaluationService
+DetectionCondition encapsula la comparación de un valor ambiental con el umbral de una regla. RiskLocation conserva las referencias disponibles a la edificación y la zona asociadas a una detección.
 
-<p align="justify">
-<strong>Categoría:</strong> Domain Service.
-</p>
+##### Enumeraciones y normalización
 
-<p align="justify">
-<strong>Propósito:</strong> Evaluar si un elemento válido de evidencia monitoreada satisface una regla de detección activa.
-</p>
+| Elemento | Valores o responsabilidad |
+|---|---|
+| EDetectionRuleStatus | Active, Inactive. |
+| EComparisonOperator | GreaterThan, GreaterThanOrEqual, LessThan, LessThanOrEqual, Equal. |
+| ELocationResolutionStatus | Resolved, Unresolved. |
+| RiskCodes | Normaliza los códigos de riesgo, severidad y variable; ordena las severidades Info, Warning y Critical. |
 
-**Operación:**
+##### Servicios y contratos de dominio
 
-- `matches(rule, evidence)`
+RiskEvaluationService evalúa la evidencia con `Matches(rule, evidence)` y selecciona las reglas satisfechas mediante `SelectSatisfiedRules(rules, evidence)`.
 
-<p align="justify">
-El servicio coordina la comparación de dominio cuando la evaluación requiere tanto una <code>DetectionRule</code> como <code>DetectionEvidence</code>.
-</p>
+| Contrato | Operaciones |
+|---|---|
+| IDetectionRuleRepository | FindByIdAsync(organizationId, ruleId), FindActiveByVariableTypeAsync(organizationId, variableType, zoneId), FindByZoneAsync(organizationId, zoneId), FindAllAsync(organizationId, status, variableType). |
+| IRiskDetectionRepository | FindByIdAsync(organizationId, riskDetectionId), FindAllAsync(organizationId, buildingId, zoneId, riskTypeCode), FindOpenAsync(organizationId, riskTypeCode, location, since). |
 
-<p align="justify">
-Cuando varias reglas activas del mismo tipo de riesgo se satisfacen con la misma medición, se aplica la regla más severa. Por ejemplo, con <code>GAS_LEAK</code> <code>Warning</code> &gt; 300 y <code>GAS_LEAK</code> <code>Critical</code> &gt;= 600, una medición de 700 aplica la regla <code>Critical</code>.
-</p>
+##### Eventos de dominio
 
-##### RiskDetectedEvent
+`RiskDetectedEvent` representa una nueva detección y `RiskSeverityEscalatedEvent` representa un incremento de severidad. Ambos implementan IRiskDetectionDomainEvent y conservan el identificador de la detección y el momento del evento, junto con los datos de riesgo y ubicación correspondientes.
 
-<p align="justify">
-<strong>Categoría:</strong> Domain Event.
-</p>
+##### Evaluación local en Edge
 
-<p align="justify">
-<strong>Propósito:</strong> Representar el hecho de que se detectó localmente una condición de riesgo configurada y que debe continuar por el flujo distribuido de ResQ.
-</p>
-
-**Atributos:**
-
-- `riskDetectionId: UUID`
-- `ruleId: UUID`
-- `riskType: String`
-- `severity: String`
-- `buildingId: UUID?`
-- `zoneId: UUID?`
-- `occurredAt: Instant`
-
-<p align="justify">
-El evento comunica el resultado de detección, pero no define la alerta, notificación, comando de actuador o incidente que otros Bounded Contexts pueden crear posteriormente.
-</p>
-
-<p align="justify">
-En Cloud, además de <code>RiskDetectedEvent</code> (detección nueva), el agregado emite <code>RiskSeverityEscalatedEvent</code> cuando sube la severidad de una detección existente. Ambos eventos se entregan a Alert & Response Management. Añadir evidencia o bajar la severidad no genera una nueva alerta.
-</p>
+La lógica de evaluación del firmware utiliza las mediciones ambientales, los umbrales, la histéresis y los parámetros locales definidos en ResQConfig.h. La evaluación permite determinar las condiciones de alerta y continuar con la señalización del dispositivo aun cuando la red no esté disponible.
 
 ##### Reglas de negocio
 
-<p align="justify">
-El dominio de Risk Detection aplica las siguientes reglas de negocio:
-</p>
-
-1. Una regla de detección debe contener una condición de detección válida antes de poder activarse.
-
-2. Una regla de detección inactiva no debe participar en la evaluación de mediciones.
-
-3. Una regla de detección solo puede evaluar información monitoreada correspondiente al tipo de variable definido en su condición.
-
-4. Solo la información monitoreada válida entregada a Risk Detection puede participar en la evaluación.
-
-5. Cuando un valor monitoreado no satisface la condición configurada, Risk Detection no debe crear una detección positiva de riesgo a partir de esa regla.
-
-6. Cuando se satisface una regla de detección activa, la detección resultante utiliza el `RiskType` y el `SeverityLevel` definidos por esa regla.
-
-7. Toda detección positiva de riesgo debe preservar la evidencia monitoreada relevante que originó la decisión.
-
-8. La evidencia debe conservar el identificador de medición, el identificador de dispositivo, la variable monitoreada, el valor y el momento original de la medición.
-
-9. Cuando múltiples mediciones relevantes participan en la evolución de la misma detección, la evidencia correspondiente debe permanecer asociada con esa detección.
-
-10. Risk Detection debe intentar resolver el Building y la Zone asociados con el dispositivo de origen.
-
-11. Cuando la ubicación no puede resolverse utilizando información válida, la detección debe marcarse con una ubicación no resuelta en lugar de asignarle una ubicación no verificada.
-
-12. Cuando cambia la severidad de una detección existente, la severidad anterior, la nueva severidad y el momento del cambio deben permanecer trazables.
-
-13. Las reglas de detección críticas requeridas para la operación local deben permanecer disponibles en el entorno Edge para que la evaluación de mediciones no dependa permanentemente de la conectividad con Cloud.
-
-14. Una evaluación local satisfactoria de riesgo genera la información de dominio requerida para continuar el flujo distribuido de procesamiento de emergencias.
-
-15. Risk Detection no construye Alerts, Notifications, Actuator Commands ni Incidents. Publica sus eventos de detección, y Alert & Response Management genera la alerta asociada al `riskDetectionId` a través de su fachada ACL `IAlertsContextFacade`.
-
-16. El almacenamiento temporal y la sincronización posterior de eventos remotos durante una interrupción de Internet no pertenecen a Risk Detection; esas responsabilidades pertenecen al flujo de Connectivity.
-
----
+- Las reglas y detecciones se delimitan por OrganizationId.
+- Solo las reglas activas y compatibles con la variable monitoreada participan en la evaluación.
+- La condición compara la medición con el umbral mediante el operador configurado.
+- Cada detección conserva al menos una evidencia y una ubicación, que puede estar resuelta o no resuelta.
+- Una medición duplicada no se incorpora nuevamente al agregado.
+- Los incrementos de severidad se registran en el historial y generan el evento correspondiente.
 
 #### 4.2.2.2. Interface Layer
 
 <p align="justify">
-La <strong>Interface Layer</strong> expone las capacidades de Risk Detection a clientes externos y recibe información de otras partes de la arquitectura distribuida de ResQ.
+En Cloud, la Interface Layer expone las operaciones REST de configuración y consulta de riesgos y proporciona una fachada de integración para Monitoring.
 </p>
 
-<p align="justify">
-Como Risk Detection participa en la ejecución tanto en Cloud como en Edge, la Interface Layer contiene diferentes puntos de entrada según el entorno de ejecución.
-</p>
+| Componente | Responsabilidad |
+|---|---|
+| DetectionRulesController | Permite crear y consultar reglas y actualizar su estado operativo. |
+| RiskDetectionsController | Expone las detecciones, su evidencia y las operaciones de evaluación de mediciones. |
+| RiskDetectionContextFacade | Recibe solicitudes de evaluación mediante EvaluateMeasurementAsync y proporciona información sobre la fuente de una detección mediante GetDetectionSourceAsync. |
 
 <p align="justify">
-La Interface Layer de Cloud expone operaciones autorizadas de configuración y consulta.
-</p>
-
-<p align="justify">
-La Interface Layer de Edge recibe mediciones monitoreadas y réplicas de reglas de detección activas requeridas para la evaluación local.
-</p>
-
-<p align="justify">
-Las reglas de negocio no se implementan en la Interface Layer.
-</p>
-
-##### DetectionRuleController
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>DetectionRuleController</code> recibe solicitudes REST autorizadas relacionadas con la configuración de reglas de detección.
-</p>
-
-<p align="justify">
-Sus responsabilidades incluyen:
-</p>
-
-- recibir la información requerida para configurar una regla de detección;
-- validar la representación básica de la solicitud;
-- crear un `ConfigureDetectionRuleCommand`;
-- crear un `ChangeDetectionRuleStatusCommand`;
-- delegar las operaciones a los manejadores correspondientes de la Application Layer.
-
-Endpoints implementados en ResQ.API (`DetectionRulesController`):
-
-```text
-POST  /api/v1/risk-detection/rules
-GET   /api/v1/risk-detection/rules?status=&variableType=
-GET   /api/v1/risk-detection/rules/{ruleId}
-PATCH /api/v1/risk-detection/rules/{ruleId}/status
-```
-
-<p align="justify">
-<code>POST</code> recibe <code>{ riskTypeCode, severityCode, variableType, operator, threshold }</code> y crea la regla en estado <code>ACTIVE</code>. <code>PATCH</code> recibe <code>{ active }</code>. Los dos <code>GET</code> se agregaron para que el frontend pueda listar y consultar las reglas configuradas.
-</p>
-
-<p align="justify">
-El controlador no determina directamente si una condición es válida ni persiste reglas directamente.
-</p>
-
-##### RiskDetectionController
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>RiskDetectionController</code> proporciona acceso autorizado a las detecciones de riesgo persistidas y sus evidencias.
-</p>
-
-Endpoints implementados en ResQ.API (`RiskDetectionsController`):
-
-```text
-GET  /api/v1/risk-detections?buildingId=&zoneId=&riskTypeCode=
-GET  /api/v1/risk-detections/{riskDetectionId}
-GET  /api/v1/risk-detections/{riskDetectionId}/evidence
-POST /api/v1/risk-detections/evaluations
-```
-
-<p align="justify">
-El detalle y la evidencia devuelven la detección con <code>location</code> (<code>RESOLVED</code>/<code>UNRESOLVED</code>), <code>evidence[]</code> y <code>severityChanges[]</code>. El listado se agregó para el frontend.
-</p>
-
-<p align="justify">
-<code>POST /api/v1/risk-detections/evaluations</code> recibe <code>{ deviceId, variableType, value, measuredAt, measurementId? }</code>. Este endpoint permite evaluar mediciones directamente. El Bounded Context Monitoring ejecuta la evaluación mediante la fachada ACL <code>IRiskDetectionContextFacade.EvaluateMeasurementAsync(...)</code>. La respuesta indica las detecciones creadas o actualizadas y los identificadores de las alertas generadas.
-</p>
-
-<p align="justify">
-El controlador delega la ejecución de consultas a <code>GetRiskDetectionQueryHandler</code> y <code>GetRiskDetectionEvidenceQueryHandler</code>.
-</p>
-
-<p align="justify">
-No accede directamente a la base de datos.
-</p>
-
-##### RiskDetectionEventConsumer
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>RiskDetectionEventConsumer</code> recibe información sincronizada de detección de riesgos producida por el flujo distribuido de Edge.
-</p>
-
-<p align="justify">
-<em>Componente proyectado:</em> aún no está implementado en ResQ.API, porque el entorno Edge todavía no existe.
-</p>
-
-<p align="justify">
-Su responsabilidad es convertir una representación entrante de integración en la representación de aplicación esperada por <code>RiskDetectionReceivedEventHandler</code>.
-</p>
-
-<p align="justify">
-El consumidor no implementa lógica de reintentos de sincronización porque la preservación temporal de eventos y el comportamiento de reconexión corresponden a la responsabilidad de Connectivity.
-</p>
-
-##### MeasurementConsumer
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>MeasurementConsumer</code> recibe información monitoreada válida del flujo local de procesamiento de mediciones.
-</p>
-
-<p align="justify">
-Transforma la representación entrante en la información esperada por <code>MeasurementReceivedEventHandler</code>.
-</p>
-
-<p align="justify">
-El consumidor no evalúa reglas de detección directamente.
-</p>
-
-##### DetectionRuleReplicaConsumer
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>DetectionRuleReplicaConsumer</code> recibe actualizaciones de reglas de detección distribuidas desde Cloud.
-</p>
-
-<p align="justify">
-Delega la actualización a <code>UpdateLocalDetectionRuleEventHandler</code>, permitiendo que el entorno de ejecución Edge mantenga la información local de reglas requerida para la detección autónoma.
-</p>
-
-<p align="justify">
-La Interface Layer permanece independiente de la implementación interna de persistencia utilizada para esas reglas.
+En Edge, Measurement Acquisition agrupa los componentes GasDetector, TemperatureSensor y MotionDetector, responsables de adquirir las mediciones del MQ-2, DHT22 y PIR. Local Interaction agrupa PushButton y DemoController, que reciben las acciones de los botones físicos y las entradas de los escenarios de demostración.
 </p>
 
 #### 4.2.2.3. Application Layer
 
+##### Procesamiento Cloud
+
+| Componente | Responsabilidad |
+|---|---|
+| DetectionRuleCommandService | Coordina la configuración y los cambios de estado de las reglas. |
+| DetectionRuleQueryService | Recupera las reglas correspondientes a los criterios de consulta. |
+| RiskDetectionCommandService | Evalúa mediciones mediante EvaluateMeasurementCommand, correlaciona detecciones y registra la evidencia y los cambios de severidad. |
+| RiskDetectionQueryService | Recupera detecciones y su contexto de evaluación. |
+| DeviceRiskLocationResolver | Implementa IRiskLocationResolver y consulta IDevicesContextFacade para obtener la ubicación del dispositivo. |
+| AlertManagementRiskDetectionEventPublisher | Implementa IRiskDetectionEventPublisher y coordina la generación de alertas y la creación de incidentes aplicables mediante las fachadas de los contextos correspondientes. |
+
 <p align="justify">
-La Application Layer coordina los casos de uso de Risk Detection en los entornos de ejecución Cloud y Edge.
+Monitoring solicita la evaluación de una medición mediante RiskDetectionContextFacade. El servicio de aplicación recupera las reglas activas pertinentes, resuelve la ubicación del dispositivo y utiliza RiskEvaluationService para determinar las condiciones satisfechas. El resultado se incorpora a una detección nueva o correlacionada, conservando la evidencia y registrando los incrementos de severidad cuando corresponde. Los eventos permiten continuar el flujo de alertas e incidentes según las reglas aplicables.
 </p>
 
 <p align="justify">
-Utiliza objetos de la Domain Layer y abstracciones de repositorios, manteniéndose independiente de motores de bases de datos, intermediarios de mensajes, frameworks Cloud y detalles de implementación de persistencia Edge.
+La consulta de la fuente de detección permite a Monitoring identificar el dispositivo, la variable y el momento de la última evidencia. Esta información permite actualizar el riesgo activo de una zona cuando una medición pertinente deja de satisfacer la condición.
 </p>
 
-<p align="justify">
-Las principales capacidades de aplicación son:
-</p>
-
-- configuración de reglas de detección;
-- activación y desactivación de reglas de detección;
-- distribución de reglas de detección hacia Edge;
-- evaluación local de mediciones;
-- resolución de ubicación;
-- publicación de riesgos detectados localmente;
-- persistencia en Cloud de detecciones sincronizadas;
-- consulta de detecciones y sus evidencias.
+##### Procesamiento Edge
 
 <p align="justify">
-En ResQ.API, los Command y Query Handlers se implementan como servicios de aplicación: <code>DetectionRuleCommandService</code>, <code>DetectionRuleQueryService</code>, <code>RiskDetectionCommandService</code> y <code>RiskDetectionQueryService</code>. Cada uno expone un método <code>Handle(...)</code> por comando o consulta y se registra en <code>RiskDetectionContextDependencyInjection</code>.
-</p>
-
-##### ConfigureDetectionRuleCommand
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Representa una solicitud para configurar una regla de detección.
-</p>
-
-**Atributos:**
-
-- `riskTypeCode: String`
-- `severityCode: String`
-- `variableType: String`
-- `operator: String`
-- `threshold: Decimal`
-
-##### ConfigureDetectionRuleCommandHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Coordina la configuración de reglas de detección.
-</p>
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Recibir un `ConfigureDetectionRuleCommand`.
-2. Construir el `RiskType` correspondiente.
-3. Construir el `SeverityLevel` correspondiente.
-4. Construir una `DetectionCondition`.
-5. Validar la condición de detección.
-6. Crear o actualizar la `DetectionRule`.
-7. Persistir el agregado mediante `DetectionRuleRepository`.
-8. Solicitar la distribución de la regla mediante `DetectionRuleDistributor`. Este paso es proyectado: la distribución hacia Edge aún no está implementada.
-
-<p align="justify">
-Las condiciones inválidas no deben producir una regla de detección activa.
-</p>
-
-##### ChangeDetectionRuleStatusCommand
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Representa una solicitud para activar o desactivar una regla de detección.
-</p>
-
-**Atributos:**
-
-- `ruleId: UUID`
-- `active: boolean`
-
-##### ChangeDetectionRuleStatusCommandHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Coordina los cambios en el estado operativo de una regla de detección.
-</p>
-
-<p align="justify">
-El manejador:
-</p>
-
-1. Recupera la `DetectionRule`.
-2. Cuando se solicita la activación, delega al agregado la aplicación de las condiciones de validez.
-3. Activa o desactiva la regla.
-4. Persiste el estado resultante de la regla.
-5. Solicita la distribución del nuevo estado hacia el entorno de ejecución Edge.
-
-<p align="justify">
-El manejador no duplica la invariante de validez de la regla fuera de la Domain Layer.
-</p>
-
-##### MeasurementReceivedEventHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-Coordina la evaluación local de una medición monitoreada entrante.
-</p>
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Recibir la representación de la medición válida desde `MeasurementConsumer`.
-2. Construir la `DetectionEvidence` correspondiente.
-3. Recuperar las reglas de detección activas compatibles con la variable de medición utilizando `DetectionRuleRepository`.
-4. Solicitar la ubicación asociada con el `deviceId` de origen mediante `RiskLocationResolver`.
-5. Evaluar cada regla aplicable mediante `RiskEvaluationService`.
-6. Ignorar las reglas cuyas condiciones no se satisfagan.
-7. Cuando se satisface una regla, crear o actualizar la información de dominio `RiskDetection` correspondiente.
-8. Asociar la evidencia de medición con la detección.
-9. Preservar los cambios de severidad cuando la severidad actual difiera de la nueva severidad.
-10. Crear un `RiskDetectedEvent`.
-11. Publicar el evento mediante `RiskDetectionEventPublisher`.
-
-<p align="justify">
-Este flujo está diseñado para ejecutarse localmente y, por lo tanto, no requiere una solicitud a Cloud para realizar la evaluación crítica de reglas.
-</p>
-
-##### EvaluateMeasurementCommand
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud (implementado en ResQ.API).
-</p>
-
-<p align="justify">
-Representa una medición válida que debe evaluarse en Cloud. La gestiona <code>RiskDetectionCommandService</code>, que aplica en Cloud el mismo flujo de <code>MeasurementReceivedEventHandler</code>.
-</p>
-
-**Atributos:**
-
-- `organizationId: Guid`
-- `measurementId: Guid`
-- `deviceId: Guid`
-- `variableType: String`
-- `value: Decimal`
-- `measuredAt: DateTimeOffset`
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Construir la `DetectionEvidence`, validando los identificadores, la variable y que `measuredAt` no esté en el futuro.
-2. Recuperar las reglas `ACTIVE` de esa variable y, por cada tipo de riesgo, seleccionar la regla satisfecha más severa.
-3. Resolver la ubicación del dispositivo mediante `IRiskLocationResolver` (`IDevicesContextFacade`). Si el dispositivo no existe, la ubicación queda `UNRESOLVED`.
-4. Buscar una detección del mismo tipo y ubicación cuya última evidencia esté dentro de `RiskDetectionSettings:CorrelationWindowMinutes` (30 minutos por defecto). Si existe, añadirle la evidencia y registrar un `SeverityChange` si la severidad cambia; si no existe, crear una nueva `RiskDetection`.
-5. Persistir los cambios mediante `IUnitOfWork`.
-6. Si `RiskDetectionSettings:RaiseAlerts` está activo, publicar los eventos mediante `IRiskDetectionEventPublisher` y devolver los identificadores de las alertas generadas.
-
-##### UpdateLocalDetectionRuleEventHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-Coordina la aplicación local de una actualización de regla de detección distribuida desde Cloud.
-</p>
-
-<p align="justify">
-Su flujo de ejecución es:
-</p>
-
-1. Recibir la representación distribuida de la regla de detección.
-2. Reconstruir la `DetectionRule` correspondiente.
-3. Persistir el estado actual de la regla mediante la implementación Edge de `DetectionRuleRepository`.
-
-<p align="justify">
-Esto permite que el entorno de ejecución Edge continúe evaluando reglas críticas incluso durante una pérdida temporal de conectividad con Cloud.
-</p>
-
-##### RiskDetectionReceivedEventHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Coordina la persistencia de un evento de detección de riesgo recibido desde el flujo Edge.
-</p>
-
-<p align="justify">
-Sus responsabilidades son:
-</p>
-
-- Recibir la información sincronizada de detección.
-- Reconstruir o actualizar la `RiskDetection` correspondiente.
-- Preservar la evidencia de detección incluida en el flujo de eventos.
-- Preservar la información de cambios de severidad cuando corresponda.
-- Persistir el agregado resultante mediante `RiskDetectionRepository`.
-
-<p align="justify">
-El manejador no implementa colas de eventos sin conexión ni políticas de retransmisión.
-</p>
-
-##### GetRiskDetectionQuery
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-**Atributo:**
-
-- `riskDetectionId: UUID`
-
-<p align="justify">
-Representa una solicitud para obtener la información actual persistida asociada con una detección de riesgo.
-</p>
-
-##### GetRiskDetectionQueryHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Recupera la <code>RiskDetection</code> correspondiente mediante <code>RiskDetectionRepository</code> y proporciona su representación actual de dominio a la Interface Layer.
-</p>
-
-##### GetRiskDetectionEvidenceQuery
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-**Atributo:**
-
-- `riskDetectionId: UUID`
-
-<p align="justify">
-Representa una solicitud para obtener la evidencia y la trazabilidad asociadas con una detección.
-</p>
-
-##### GetRiskDetectionEvidenceQueryHandler
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Recupera la <code>RiskDetection</code> correspondiente y expone:
-</p>
-
-- evidencia de medición;
-- referencias al dispositivo de origen;
-- tipo de riesgo actual;
-- severidad actual;
-- ubicación resuelta o no resuelta;
-- cambios de severidad.
-
-##### DetectionRuleDistributor
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-Abstracción de aplicación responsable de solicitar la distribución de la información de reglas requerida por Edge.
-</p>
-
-**Operación:**
-
-- `distribute(rule)`
-
-<p align="justify">
-La Application Layer no depende del mecanismo de transporte utilizado para la distribución.
-</p>
-
-##### RiskLocationResolver
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-Abstracción de aplicación utilizada para resolver la ubicación asociada con el dispositivo de origen.
-</p>
-
-<p align="justify">
-En Cloud se implementa como <code>IRiskLocationResolver</code> / <code>DeviceRiskLocationResolver</code>, que consulta Device Management mediante <code>IDevicesContextFacade</code> para obtener <code>buildingId</code> y <code>zoneId</code>.
-</p>
-
-**Operación:**
-
-- `resolve(deviceId)`
-
-<p align="justify">
-Devuelve una <code>RiskLocation</code> sin transferir la propiedad de Device, Building o Zone al Bounded Context Risk Detection.
-</p>
-
-##### RiskDetectionEventPublisher
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-Abstracción de aplicación responsable de publicar un <code>RiskDetectedEvent</code>.
-</p>
-
-**Operación:**
-
-- `publish(event)`
-
-<p align="justify">
-La interfaz aísla la Application Layer de las tecnologías de mensajería y conectividad.
-</p>
-
-<p align="justify">
-En Cloud se implementa como <code>IRiskDetectionEventPublisher</code> / <code>AlertManagementRiskDetectionEventPublisher</code>. Este publicador entrega <code>RiskDetectedEvent</code> y <code>RiskSeverityEscalatedEvent</code> a Alert & Response Management mediante <code>IAlertsContextFacade.GenerateAlertAsync(...)</code>, con el <code>riskDetectionId</code>, el tipo, la severidad, el edificio, la zona y la fecha de detección. Si Alert & Response rechaza la alerta, la detección ya persistida se mantiene.
+ResQMonitorDevice coordina la adquisición de mediciones, la evaluación local, la señalización y la publicación de telemetría. También recibe las acciones locales de los botones y los escenarios de demostración. Los resultados de la evaluación se utilizan para actualizar los indicadores visuales y sonoros y la información presentada en la pantalla OLED.
 </p>
 
 #### 4.2.2.4. Infrastructure Layer
 
+##### Infraestructura Cloud
+
 <p align="justify">
-La Infrastructure Layer contiene las implementaciones técnicas requeridas para la persistencia, la propagación distribuida de reglas, la integración de ubicación y la publicación de eventos de detección de riesgos.
+DetectionRuleRepository y RiskDetectionRepository implementan los contratos de persistencia mediante Entity Framework Core sobre MySQL. La configuración relacional integra DetectionCondition en el registro de la regla y RiskLocation en el registro de la detección. Las entidades DetectionEvidence y SeverityChange se almacenan en tablas dependientes del agregado RiskDetection.
 </p>
 
-<p align="justify">
-Cloud y Edge utilizan diferentes implementaciones de infraestructura, manteniendo los mismos conceptos de dominio.
-</p>
+##### Infraestructura Edge
 
-##### DetectionRuleRepositoryAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>DetectionRuleRepositoryAdapter</code> implementa <code>DetectionRuleRepository</code> utilizando la tecnología de persistencia seleccionada para ResQ Cloud RESTful API.
-</p>
+| Componente | Responsabilidad |
+|---|---|
+| StatusLed / AlarmBuzzer | Controlan los indicadores visuales y sonoros según las condiciones locales de riesgo. |
+| OledStatusDisplay | Presenta mediciones, alertas e información de conectividad. |
+| WiFiConnection | Gestiona la disponibilidad de la red inalámbrica y la reconexión. |
+| ThingSpeakPublisher | Publica las mediciones ambientales y los indicadores de alarma hacia ThingSpeak mediante la conectividad disponible. |
 
 <p align="justify">
-En ResQ.API corresponde a <code>DetectionRuleRepository</code> (<code>Infrastructure/Persistence/EFC/Repositories</code>), que extiende <code>BaseRepository</code> sobre Entity Framework Core y MySQL y persiste en la tabla <code>detection_rules</code>. La condición se guarda en las columnas <code>variable_type</code>, <code>operator</code> y <code>threshold</code>.
-</p>
-
-<p align="justify">
-Sus responsabilidades son:
-</p>
-
-- recuperar reglas de detección por identificador;
-- recuperar reglas activas según su variable monitoreada;
-- reconstruir agregados `DetectionRule`;
-- persistir la configuración y el estado de las reglas de detección.
-
-<p align="justify">
-El framework de persistencia Cloud debe mantener la consistencia con la tecnología de Web Services seleccionada por el equipo. En ResQ.API es Entity Framework Core 10 con MySQL; el mapeo está en <code>ModelBuilderExtensions.ApplyRiskDetectionConfiguration</code> y usa la convención de nombres snake_case.
-</p>
-
-##### RiskDetectionRepositoryAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>RiskDetectionRepositoryAdapter</code> implementa <code>RiskDetectionRepository</code>.
-</p>
-
-<p align="justify">
-Sus responsabilidades incluyen la persistencia y reconstrucción de:
-</p>
-
-- `RiskDetection`;
-- `DetectionEvidence`;
-- `SeverityChange`;
-- severidad actual;
-- referencias de ubicación resueltas o no resueltas.
-
-<p align="justify">
-En ResQ.API corresponde a <code>RiskDetectionRepository</code>, que persiste en las tablas <code>risk_detections</code>, <code>detection_evidences</code> y <code>severity_changes</code>. La ubicación se guarda embebida en <code>risk_detections</code>, en las columnas <code>building_id</code>, <code>zone_id</code> y <code>location_resolution_status</code>. Si estas tablas no existen, se crean automáticamente al iniciar la API.
-</p>
-
-##### DetectionRuleDistributionAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>DetectionRuleDistributionAdapter</code> implementa <code>DetectionRuleDistributor</code>.
-</p>
-
-<p align="justify">
-<em>Componente proyectado:</em> aún no está implementado en ResQ.API.
-</p>
-
-<p align="justify">
-Comunica los cambios de reglas de detección hacia el entorno de ejecución Edge utilizando el mecanismo de integración seleccionado por la arquitectura general de ResQ.
-</p>
-
-<p align="justify">
-Su responsabilidad se limita a entregar la representación de las reglas requerida por Edge.
-</p>
-
-<p align="justify">
-El transporte exacto debe permanecer alineado con el Context Mapping final y la arquitectura de Container.
-</p>
-
-##### EdgeDetectionRuleRepositoryAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>EdgeDetectionRuleRepositoryAdapter</code> implementa <code>DetectionRuleRepository</code> utilizando la pila de persistencia Edge requerida para el proyecto.
-</p>
-
-<p align="justify">
-Para la implementación de Edge Services, el enunciado del proyecto establece:
-</p>
-
-- Python como lenguaje de programación;
-- Flask para Edge Services;
-- Peewee ORM;
-- SQLite.
-
-<p align="justify">
-Por lo tanto, el adaptador proporciona la persistencia local de las reglas de detección requeridas para la operación autónoma.
-</p>
-
-<p align="justify">
-Sus responsabilidades incluyen:
-</p>
-
-- almacenar el último estado distribuido de las reglas;
-- recuperar reglas locales activas por variable monitoreada;
-- preservar la disponibilidad de las reglas durante una pérdida temporal de conectividad con Cloud.
-
-##### RiskLocationIntegrationAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>RiskLocationIntegrationAdapter</code> implementa <code>RiskLocationResolver</code>.
-</p>
-
-<p align="justify">
-Obtiene el contexto mínimo de ubicación del dispositivo requerido para identificar:
-</p>
-
-- `buildingId`;
-- `zoneId`;
-- si pudo resolverse la ubicación.
-
-<p align="justify">
-El adaptador no reproduce ni modifica los agregados Building, Zone o Device.
-</p>
-
-<p align="justify">
-Su mecanismo final de integración debe mantener la consistencia con el Context Mapping definido por el equipo.
-</p>
-
-##### RiskDetectionEventPublisherAdapter
-
-<p align="justify">
-<strong>Entorno de ejecución:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>RiskDetectionEventPublisherAdapter</code> implementa <code>RiskDetectionEventPublisher</code>.
-</p>
-
-<p align="justify">
-Publica objetos <code>RiskDetectedEvent</code> generados localmente hacia el flujo distribuido de ResQ.
-</p>
-
-<p align="justify">
-El adaptador no posee:
-</p>
-
-- las políticas de reintentos de eventos;
-- las colas de eventos pendientes durante una interrupción de red;
-- el ciclo de vida de sincronización.
-
-<p align="justify">
-Estas responsabilidades pertenecen al mecanismo de conectividad utilizado por ResQ.
-</p>
-
-##### Consideraciones de persistencia
-
-<p align="justify">
-Risk Detection requiere diferentes responsabilidades de persistencia en Cloud y Edge.
-</p>
-
-<p align="justify">
-La persistencia Cloud almacena la configuración autoritativa de reglas de detección y el historial de detección de riesgos requerido por las aplicaciones destinadas a los usuarios.
-</p>
-
-<p align="justify">
-Persiste:
-</p>
-
-- reglas de detección;
-- estado actual de detección;
-- evidencia asociada con las detecciones;
-- trazabilidad de cambios de severidad.
-
-<p align="justify">
-La persistencia Edge almacena la representación local de las reglas requerida para evaluar condiciones críticas sin conectividad permanente con Cloud.
-</p>
-
-<p align="justify">
-No necesita duplicar el historial completo de detección de riesgos de Cloud.
-</p>
-
-<p align="justify">
-Esta separación permite que el Bounded Context soporte la evaluación crítica local sin asignar responsabilidades de sincronización de conectividad a Risk Detection.
+El procesamiento local y la señalización del ESP32 son independientes de la disponibilidad de la red. ThingSpeak recibe y almacena la telemetría publicada, que posteriormente puede ser consultada por el backend mediante su integración de monitoreo.
 </p>
 
 #### 4.2.2.5. Bounded Context Software Architecture Component Level Diagrams
 
-<p align="justify">
-El Bounded Context Risk Detection participa en más de un Container desplegable. Por esa razón, su arquitectura de Component Level se representa mediante C4 Component Diagrams separados para los entornos Cloud y Edge.
-</p>
-
-<p align="justify">
-Los diagramas deben preservar los mismos límites de dominio, representando las responsabilidades desplegadas en cada Container.
-</p>
-
 ##### Risk Detection — ResQ Cloud RESTful API Component Diagram
 
 <p align="justify">
-El Cloud Component Diagram representa los componentes dentro de ResQ Cloud RESTful API que participan en Risk Detection.
+El diagrama de componentes Cloud presenta las interfaces REST de detecciones y reglas, junto con Risk Detection Context Facade, que recibe solicitudes de Monitoring. Risk Detection Application coordina la evaluación y utiliza Risk Detection Domain para aplicar las reglas de negocio. Device Risk Location Resolver consulta Device Management y Risk Detection Event Publisher comunica los resultados a Alert Management e Incident Management. Cloud Risk Detection Persistence conserva las reglas, detecciones, evidencias e historial de severidad mediante Entity Framework Core y MySQL.
 </p>
-
-<p align="justify">
-Los principales componentes son:
-</p>
-
-- Detection Rule API, responsable de recibir operaciones autorizadas de configuración de reglas de detección.
-- Risk Detection Query API, responsable de exponer la información persistida de detección y su evidencia.
-- Risk Detection Event Consumer, responsable de recibir eventos sincronizados de detección producidos por Edge.
-- Risk Detection Application, responsable de coordinar los casos de uso de Cloud.
-- Risk Detection Domain, que contiene el modelo de dominio utilizado por las capacidades de Cloud.
-- Cloud Risk Detection Persistence, que implementa la persistencia de reglas y detecciones.
-- Detection Rule Distribution, responsable de propagar los cambios de reglas hacia Edge.
-
-<p align="justify">
-Conceptualmente, el flujo principal de Cloud es:
-</p>
-
-```text
-Web / Mobile Application
-          |
-          v
-Detection Rule API / Risk Detection Query API
-          |
-          v
-Risk Detection Application
-          |
-          v
-Risk Detection Domain
-          |
-          +------------------------+
-          |                        |
-          v                        v
-Cloud Persistence       Detection Rule Distribution
-          |                        |
-          v                        v
-ResQ Cloud Database          Edge Runtime
-```
-
-<p align="justify">
-Los eventos de detección de riesgos sincronizados desde Edge ingresan mediante Risk Detection Event Consumer, son procesados por la Application Layer y se persisten utilizando la Domain Layer y la Infrastructure Layer.
-</p>
-
-<p align="justify">
-El diagrama C4 final debe mostrar la tecnología Cloud concreta una vez que el equipo seleccione oficialmente la pila de Web Services.
-</p>
-
-**DIAGRAMA — Risk Detection Cloud Component Level Diagram**
 
 ![Risk Detection Cloud Component Level Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-cloud-component-level-diagram.png)
 
@@ -6499,76 +4677,11 @@ El diagrama C4 final debe mostrar la tecnología Cloud concreta una vez que el e
   <strong>Figura 65. Risk Detection Cloud Component Level Diagram.</strong>
 </p>
 
-##### Risk Detection — ResQ Edge Service Component Diagram
+##### Risk Detection — ResQ ESP32 Firmware Component Diagram
 
 <p align="justify">
-El Edge Component Diagram representa los componentes responsables de la evaluación local de riesgos dentro de ResQ Edge Service.
+El diagrama Edge representa el procesamiento dentro del firmware del ESP32. Measurement Acquisition y Local Interaction proporcionan las mediciones y entradas locales a ResQMonitorDevice. Este componente utiliza Risk Evaluation Logic y Local Risk Configuration para evaluar las condiciones ambientales y actualizar la señalización y la pantalla. Wi-Fi Connectivity y Telemetry Publisher permiten comunicar las mediciones e indicadores de alarma a ThingSpeak.
 </p>
-
-<p align="justify">
-Los principales componentes son:
-</p>
-
-- Measurement Consumer, responsable de recibir mediciones válidas disponibles localmente.
-- Detection Rule Replica Consumer, responsable de recibir los estados actuales de las reglas de detección desde Cloud.
-- Edge Risk Detection Application, responsable de coordinar la evaluación local.
-- Risk Evaluation Domain, que contiene la lógica de dominio de reglas de detección y evaluación de riesgos.
-- Local Detection Rule Persistence, responsable de almacenar réplicas locales de reglas utilizando Peewee y SQLite.
-- Risk Location Integration, responsable de obtener las referencias de ubicación asociadas con un dispositivo de origen.
-- Risk Detection Event Publisher, responsable de publicar el resultado de una detección local satisfactoria.
-
-<p align="justify">
-El flujo principal de ejecución local es:
-</p>
-
-```text
-Local Measurement Flow
-          |
-          v
-Measurement Consumer
-          |
-          v
-Edge Risk Detection Application
-          |
-          v
-Risk Evaluation Domain
-      /            \
-     v              v
-Local Rule      Risk Location
-Persistence     Integration
-     |
-     v
-Risk Detection Event
-     |
-     v
-Risk Detection Event Publisher
-     |
-     v
-Distributed ResQ Flow
-```
-
-<p align="justify">
-El flujo de actualización de reglas en Edge es:
-</p>
-
-```text
-Cloud Rule Distribution
-          |
-          v
-Detection Rule Replica Consumer
-          |
-          v
-Edge Risk Detection Application
-          |
-          v
-Local Detection Rule Persistence
-```
-
-<p align="justify">
-La implementación Edge debe utilizar la tecnología establecida por el enunciado del proyecto para Edge Services: Python, Flask, Peewee ORM y SQLite.
-</p>
-
-**DIAGRAMA Risk Detection Edge Component Level Diagram**
 
 ![Risk Detection Edge Component Level Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-edge-component-level-diagram.png)
 
@@ -6579,146 +4692,20 @@ La implementación Edge debe utilizar la tecnología establecida por el enunciad
 #### 4.2.2.6. Bounded Context Software Architecture Code Level Diagrams
 
 <p align="justify">
-Los Code Level Diagrams proporcionan una representación más detallada de la estructura orientada a la implementación del Bounded Context Risk Detection.
-</p>
-
-<p align="justify">
-Para Risk Detection, el Code Level se representa mediante:
-</p>
-
-- Domain Layer Class Diagram, que describe el modelo de dominio orientado a objetos, incluidos Aggregate Roots, Entities, Value Objects, enumeraciones, Domain Services, interfaces de Repository, atributos, métodos, visibilidad, relaciones y multiplicidades.
-- Database Design Diagram, que describe las estructuras de persistencia relacional requeridas por las partes Cloud y Edge del Bounded Context.
-
-<p align="justify">
-Los diagramas deben mantener la consistencia con el diseño de cuatro capas descrito anteriormente.
+Los diagramas de código describen el modelo de dominio de Risk Detection en Cloud y su representación en MySQL.
 </p>
 
 ##### 4.2.2.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El Domain Layer Class Diagram representa la estructura orientada a la implementación del modelo de dominio de Risk Detection.
+El diagrama de clases representa los agregados DetectionRule y RiskDetection. Cada regla contiene una DetectionCondition y utiliza EDetectionRuleStatus. RiskDetection referencia la regla mediante RuleId, contiene una RiskLocation y conserva una o más entidades DetectionEvidence, cero o más SeverityChange y los eventos de dominio correspondientes.
 </p>
 
 <p align="justify">
-El diagrama debe incluir los siguientes elementos.
+RiskEvaluationService evalúa las reglas y las evidencias, mientras que RiskCodes normaliza los códigos y establece el orden de severidad. Los repositorios IDetectionRuleRepository e IRiskDetectionRepository definen las operaciones de recuperación de los agregados dentro de su ámbito organizacional. Los eventos RiskDetectedEvent y RiskSeverityEscalatedEvent implementan IRiskDetectionDomainEvent.
 </p>
 
-**Aggregate Roots**
-
-- `DetectionRule`
-- `RiskDetection`
-
-**Entity**
-
-- `SeverityChange`
-
-**Value Objects**
-
-- `DetectionCondition`
-- `DetectionEvidence`
-- `RiskLocation`
-- `RiskType`
-- `SeverityLevel`
-
-**Enumeraciones**
-
-- `DetectionRuleStatus`
-- `ComparisonOperator`
-- `LocationResolutionStatus`
-
-**Repository Interfaces**
-
-- `DetectionRuleRepository`
-- `RiskDetectionRepository`
-
-**Domain Service**
-
-- `RiskEvaluationService`
-
-**Domain Event**
-
-- `RiskDetectedEvent`
-
-<p align="justify">
-Las principales relaciones que deben representarse son:
-</p>
-
-- `DetectionRule` compone exactamente un `DetectionCondition`.
-- `DetectionRule` compone exactamente un `RiskType`.
-- `DetectionRule` compone exactamente un `SeverityLevel`.
-- `DetectionRule` utiliza exactamente un `DetectionRuleStatus`.
-- `DetectionCondition` utiliza exactamente un `ComparisonOperator`.
-- `RiskDetection` compone exactamente un `RiskType`.
-- `RiskDetection` compone exactamente un `SeverityLevel` actual.
-- `RiskDetection` compone exactamente un `RiskLocation`.
-- `RiskDetection` posee uno o más valores `DetectionEvidence`.
-- `RiskDetection` posee cero o más entidades `SeverityChange`.
-- `RiskLocation` utiliza exactamente un `LocationResolutionStatus`.
-- `SeverityChange` referencia un `SeverityLevel` anterior y uno nuevo.
-- `RiskDetection` referencia su `DetectionRule` de origen mediante `ruleId`.
-- `DetectionRuleRepository` persiste y recupera `DetectionRule`.
-- `RiskDetectionRepository` persiste y recupera `RiskDetection`.
-- `RiskEvaluationService` evalúa `DetectionRule` y `DetectionEvidence`.
-- `RiskDetectedEvent` se produce a partir de una evaluación satisfactoria de Risk Detection.
-
-<p align="justify">
-El diagrama debe mostrar las convenciones de visibilidad UML:
-</p>
-
-- `+` para miembros públicos;
-- `-` para miembros privados;
-- `#` para miembros protegidos cuando corresponda.
-
-<p align="justify">
-Una referencia conceptual de multiplicidad es:
-</p>
-
-```text
-DetectionRule "1" *-- "1" DetectionCondition
-DetectionRule "1" *-- "1" RiskType
-DetectionRule "1" *-- "1" SeverityLevel
-DetectionRule "1" --> "1" DetectionRuleStatus
-
-DetectionCondition "1" --> "1" ComparisonOperator
-
-RiskDetection "1" *-- "1" RiskType
-RiskDetection "1" *-- "1" SeverityLevel
-RiskDetection "1" *-- "1" RiskLocation
-RiskDetection "1" *-- "1..*" DetectionEvidence
-RiskDetection "1" *-- "0..*" SeverityChange
-
-RiskLocation "1" --> "1" LocationResolutionStatus
-
-SeverityChange --> SeverityLevel : previous/new
-
-RiskDetection ..> DetectionRule : references by ruleId
-
-DetectionRuleRepository ..> DetectionRule : persists
-RiskDetectionRepository ..> RiskDetection : persists
-
-RiskEvaluationService ..> DetectionRule : evaluates
-RiskEvaluationService ..> DetectionEvidence : evaluates
-```
-
-<p align="justify">
-Los siguientes conceptos no deben aparecer como clases de dominio propias dentro de Risk Detection:
-</p>
-
-- Measurement
-- Device
-- Building
-- Zone
-- Alert
-- Incident
-- Actuator
-
-<p align="justify">
-Sus identificadores pueden aparecer como referencias externas cuando el proceso de detección los requiera.
-</p>
-
-**DIAGRAMA — Risk Detection Domain Layer Class Diagram**
-
- ![Risk Detection Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-domain-layer-class-diagram.png)
+![Risk Detection Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-domain-layer-class-diagram.png)
 
 <p align="center">
   <strong>Figura 67. Risk Detection Domain Layer Class Diagram.</strong>
@@ -6727,190 +4714,72 @@ Sus identificadores pueden aparecer como referencias externas cuando el proceso 
 ##### 4.2.2.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-El Database Design de Risk Detection representa la persistencia requerida por el Bounded Context en los entornos de ejecución Cloud y Edge.
+El diseño relacional de Risk Detection comprende cuatro tablas en MySQL. La condición y la ubicación se almacenan como columnas embebidas en sus respectivos agregados.
 </p>
 
-<p align="justify">
-La persistencia Cloud almacena las definiciones autoritativas de reglas de detección y el historial de detección persistido.
-</p>
+###### `detection_rules`
 
-<p align="justify">
-La persistencia Edge almacena las réplicas locales de reglas de detección requeridas para la evaluación autónoma.
-</p>
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NULL |
+| risk_type_code | VARCHAR(50) | NOT NULL |
+| severity_code | VARCHAR(20) | NOT NULL |
+| variable_type | VARCHAR(50) | NOT NULL |
+| operator | VARCHAR(30) | NOT NULL |
+| threshold | DECIMAL(18,4) | NOT NULL |
+| status | VARCHAR(16) | NOT NULL |
+| configured_at | DATETIME(6) | NOT NULL |
 
-<p align="justify">
-El modelo de persistencia evita deliberadamente crear dependencias de claves foráneas hacia tablas pertenecientes a otros Bounded Contexts.
-</p>
-
-###### Persistencia Cloud
-
-###### `risk_detection_rules`
-
-<p align="justify">
-Almacena la configuración autoritativa de reglas de detección.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `rule_id` | UUID | PRIMARY KEY | Identificador único de la regla de detección. |
-| `risk_type_code` | VARCHAR(100) | NOT NULL | Tipo de riesgo producido cuando se satisface la condición. |
-| `severity_code` | VARCHAR(50) | NOT NULL | Severidad asociada con la regla. |
-| `variable_type` | VARCHAR(100) | NOT NULL | Variable monitoreada evaluada por la regla. |
-| `comparison_operator` | VARCHAR(40) | NOT NULL | Operador de comparación aplicado al valor monitoreado. |
-| `threshold` | DECIMAL(12,4) | NOT NULL | Umbral cuantitativo utilizado por la condición. |
-| `status` | VARCHAR(20) | NOT NULL | Estado actual de la regla (ACTIVE o INACTIVE). |
-
-<p align="justify">
-DetectionCondition, RiskType y SeverityLevel son Value Objects y, por lo tanto, sus valores persistentes se integran en el registro de la regla de detección en lugar de modelarse como tablas de agregados independientes.
-</p>
+La tabla posee un índice compuesto por organization_id y zone_id. Los estados almacenados son Active e Inactive, y las severidades son Info, Warning y Critical.
 
 ###### `risk_detections`
 
-<p align="justify">
-Almacena las detecciones de riesgo persistidas recibidas desde el flujo distribuido de Edge.
-</p>
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| rule_id | CHAR(36) | NOT NULL |
+| risk_type_code | VARCHAR(50) | NOT NULL |
+| current_severity_code | VARCHAR(20) | NOT NULL |
+| building_id | CHAR(36) | NULL |
+| zone_id | CHAR(36) | NULL |
+| location_resolution_status | VARCHAR(16) | NOT NULL |
+| detected_at | DATETIME(6) | NOT NULL |
+| last_evidence_at | DATETIME(6) | NOT NULL |
 
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `risk_detection_id` | UUID | PRIMARY KEY | Identificador único del riesgo detectado. |
-| `rule_id` | UUID | NOT NULL, FOREIGN KEY | Referencia `risk_detection_rules.rule_id`. |
-| `risk_type_code` | VARCHAR(100) | NOT NULL | Tipo de riesgo identificado en el momento de la detección. |
-| `current_severity_code` | VARCHAR(50) | NOT NULL | Severidad actual de la detección. |
-| `building_id` | UUID | NULL | Referencia externa a Building cuando puede resolverse la ubicación. |
-| `zone_id` | UUID | NULL | Referencia externa a Zone cuando puede resolverse la ubicación. |
-| `location_status` | VARCHAR(20) | NOT NULL | Indica si se resolvió la ubicación de la detección. |
-| `detected_at` | TIMESTAMP | NOT NULL | Momento original de detección. |
+La tabla posee un índice compuesto por organization_id y risk_type_code. RuleId establece una referencia lógica a detection_rules, sin una clave foránea explícita. Los estados de resolución de ubicación son Resolved y Unresolved. Los eventos de dominio no se almacenan en esta tabla.
 
-<p align="justify">
-building_id y zone_id se mantienen intencionalmente sin claves foráneas hacia tablas pertenecientes a otros Bounded Contexts.
-</p>
+###### `detection_evidences`
 
-###### `risk_detection_evidence`
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| risk_detection_id | CHAR(36) | FOREIGN KEY, NOT NULL |
+| measurement_id | CHAR(36) | NOT NULL |
+| device_id | CHAR(36) | NOT NULL |
+| variable_type | VARCHAR(50) | NOT NULL |
+| value | DECIMAL(18,4) | NOT NULL |
+| measured_at | DATETIME(6) | NOT NULL |
 
-<p align="justify">
-Almacena la evidencia monitoreada asociada con cada detección de riesgo persistida.
-</p>
+Cada evidencia posee su propia clave primaria. La relación con risk_detections utiliza risk_detection_id y eliminación en cascada. MeasurementId y DeviceId son referencias externas.
 
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `risk_detection_id` | UUID | PRIMARY KEY, FOREIGN KEY | Referencia `risk_detections.risk_detection_id`. |
-| `measurement_id` | UUID | PRIMARY KEY | Identificador externo de la medición monitoreada. |
-| `device_id` | UUID | NOT NULL | Identificador externo del dispositivo de origen. |
-| `variable_type` | VARCHAR(100) | NOT NULL | Variable monitoreada representada por la evidencia. |
-| `measured_value` | DECIMAL(12,4) | NOT NULL | Valor utilizado durante la evaluación. |
-| `measured_at` | TIMESTAMP | NOT NULL | Momento original de medición. |
+###### `severity_changes`
 
-<p align="justify">
-La clave primaria compuesta:
-</p>
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| risk_detection_id | CHAR(36) | FOREIGN KEY, NOT NULL |
+| previous_severity_code | VARCHAR(20) | NOT NULL |
+| new_severity_code | VARCHAR(20) | NOT NULL |
+| changed_at | DATETIME(6) | NOT NULL |
 
-`(risk_detection_id, measurement_id)`
-
-<p align="justify">
-impide que la misma evidencia monitoreada se asocie más de una vez con la misma detección de riesgo.
-</p>
+La tabla conserva las transiciones de severidad y se relaciona con risk_detections mediante risk_detection_id, con eliminación en cascada.
 
 <p align="justify">
-measurement_id y device_id son referencias externas y, por lo tanto, no crean relaciones directas de propiedad en la base de datos con la persistencia de Monitoring o Device.
+Una regla puede estar referenciada por varias detecciones; cada detección conserva una o más evidencias y puede registrar múltiples cambios de severidad. Esta estructura permite consultar el contexto y la evolución de los riesgos registrados.
 </p>
-
-###### `risk_severity_changes`
-
-<p align="justify">
-Almacena las transiciones de severidad asociadas con las detecciones de riesgo persistidas.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `severity_change_id` | UUID | PRIMARY KEY | Identificador único de la entidad de cambio de severidad. |
-| `risk_detection_id` | UUID | NOT NULL, FOREIGN KEY | Referencia `risk_detections.risk_detection_id`. |
-| `previous_severity_code` | VARCHAR(50) | NOT NULL | Severidad anterior al cambio. |
-| `new_severity_code` | VARCHAR(50) | NOT NULL | Severidad posterior al cambio. |
-| `changed_at` | TIMESTAMP | NOT NULL | Momento en el que ocurrió el cambio de severidad. |
-
-<p align="justify">
-Esta tabla preserva la trazabilidad requerida cuando cambia la severidad de un riesgo.
-</p>
-
-###### Persistencia Edge
-
-###### `edge_detection_rules`
-
-<p align="justify">
-Almacena la representación de reglas de detección requerida para la evaluación local en la base de datos SQLite de Edge.
-</p>
-
-| Columna | Tipo | Restricción | Descripción |
-|---|---|---|---|
-| `rule_id` | UUID | PRIMARY KEY | Identificador de la regla de detección de Cloud representada localmente. |
-| `risk_type_code` | VARCHAR(100) | NOT NULL | Tipo de riesgo producido por la regla. |
-| `severity_code` | VARCHAR(50) | NOT NULL | Severidad asociada con la regla. |
-| `variable_type` | VARCHAR(100) | NOT NULL | Variable monitoreada evaluada localmente. |
-| `comparison_operator` | VARCHAR(40) | NOT NULL | Operador de comparación utilizado por la condición local. |
-| `threshold` | DECIMAL(12,4) | NOT NULL | Umbral cuantitativo utilizado para la evaluación. |
-| `status` | VARCHAR(20) | NOT NULL | Estado actual de la regla local. |
-
-<p align="justify">
-Esta tabla no es una fuente independiente de propiedad de las reglas. Es la representación local de Edge requerida para que las reglas críticas puedan seguir evaluándose sin conectividad permanente con Cloud.
-</p>
-
-<p align="justify">
-La implementación de persistencia Edge debe utilizar SQLite con Peewee ORM, de acuerdo con la tecnología de Edge Services requerida por el enunciado del proyecto.
-</p>
-
-<p align="justify">
-Conceptualmente, las relaciones internas de Cloud son:
-</p>
-
-```text
-risk_detection_rules
-        |
-        | 1
-        |
-        | 0..*
-        v
-risk_detections
-        |
-        +------------------------+
-        |                        |
-        | 1                      | 1
-        |                        |
-        | 1..*                   | 0..*
-        v                        v
-risk_detection_evidence    risk_severity_changes
-```
-
-<p align="justify">
-El Database Design Diagram final debe distinguir claramente:
-</p>
-
-- Persistencia Cloud
-  - `risk_detection_rules`
-  - `risk_detections`
-  - `risk_detection_evidence`
-  - `risk_severity_changes`
-
-- Edge SQLite
-  - `edge_detection_rules`
-
-<p align="justify">
-El diagrama debe identificar:
-</p>
-
-- todas las tablas;
-- todas las columnas;
-- las claves primarias;
-- las claves foráneas;
-- las claves compuestas;
-- las referencias externas que admiten valores nulos;
-- las cardinalidades;
-- los límites de persistencia de Cloud y Edge.
-
-<p align="justify">
-No debe introducirse ninguna tabla de base de datos para Alert, Incident, Device, Measurement, Building, Zone, Actuator o eventos pendientes de Connectivity dentro de los límites de persistencia de Risk Detection.
-</p>
-
-**DIAGRAMA — Risk Detection Database Design Diagram**
 
 ![Risk Detection Database Design Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-database-design-diagram.png)
 
@@ -6918,385 +4787,289 @@ No debe introducirse ninguna tabla de base de datos para Alert, Incident, Device
   <strong>Figura 68. Risk Detection Database Design Diagram.</strong>
 </p>
 
+
 ### 4.2.3. Bounded Context: Alert & Response Management
 
 <p align="justify">
-El Bounded Context <strong>Alert & Response Management</strong> registra las alertas tempranas que ResQ genera cuando se detecta un riesgo, conserva los intentos de notificación asociados y gestiona las acciones de respuesta solicitadas sobre los actuadores, incluida la autorización humana de las acciones de alto impacto.
+El Bounded Context <strong>Alert &amp; Response Management</strong> gestiona las alertas generadas ante condiciones de riesgo, los intentos de notificación, las políticas de respuesta y las solicitudes de ejecución asociadas. Su modelo permite conservar el contexto histórico de cada alerta, consultar su estado operacional y registrar las decisiones de autorización humana cuando una acción lo requiere.
 </p>
 
 <p align="justify">
-Una alerta avisa de un riesgo antes de que se convierta en emergencia. La emergencia en curso se gestiona como incidente en <strong>Incident Management</strong>: una alerta no escala a incidente. En la aplicación web, una alerta corresponde a un umbral de advertencia superado; cuando la medición alcanza el umbral crítico, la alerta activa se cierra y Incident Management registra el incidente de forma independiente.
-</p>
-
-
-<p align="justify">
-Alert & Response Management no determina si existe un riesgo: recibe la detección ya clasificada desde <strong>Risk Detection</strong>. Tampoco administra dispositivos, edificaciones, zonas, usuarios ni incidentes. Valida edificaciones y zonas mediante <strong>Building Management</strong>, valida actuadores mediante <strong>Device Management</strong> y obtiene la organización y el usuario autenticado desde <strong>IAM</strong>. Del resto de contextos solo conserva identificadores como <code>riskDetectionId</code>, <code>buildingId</code>, <code>zoneId</code>, <code>targetDeviceId</code>, <code>recipientUserId</code> y <code>decidedByUserId</code>.
+Risk Detection proporciona las detecciones que originan las alertas. Monitoring aporta las mediciones necesarias para determinar si una condición de riesgo continúa presente, mientras que Connectivity Management proporciona el estado de conectividad de los dispositivos. Building Management y Device Management permiten validar la ubicación y las capacidades de los dispositivos asociados a las acciones de respuesta.
 </p>
 
 <p align="justify">
-Sus responsabilidades son:
+Las alertas advierten sobre condiciones de riesgo e Incident Management gestiona la atención de los incidentes. Las políticas de respuesta definen las acciones según la organización, la zona, el tipo de riesgo y la severidad. La solicitud de una acción, su autorización y su ejecución física corresponden a etapas distintas.
 </p>
-
-- Generar una alerta a partir de una detección de riesgo, conservando su tipo, severidad, ubicación y momento de detección.
-- Registrar un intento de notificación por cada destinatario de la alerta.
-- Registrar las acciones de respuesta solicitadas con la alerta y el actuador sobre el que se ejecutan.
-- Distinguir las acciones automáticas de las que requieren autorización humana.
-- Registrar una única decisión de aprobación o rechazo por acción, tomada por un usuario autenticado.
-- Consultar las alertas de una organización y las ejecuciones de respuesta de cada alerta.
 
 #### Diccionario de clases
 
-| Clase / Interfaz | Capa | Propósito |
-|---|---|---|
-| `Alert` | Domain | Aggregate Root. Alerta generada a partir de una detección de riesgo, con sus intentos de notificación. |
-| `ResponseExecution` | Domain | Aggregate Root. Acción de respuesta solicitada para una alerta y su autorización. |
-| `NotificationDelivery` | Domain | Entity de `Alert`. Intento de notificar la alerta a un destinatario por un canal. |
-| `AlertContext` | Domain | Value Object. Instantánea del riesgo: detección, tipo, severidad, ubicación y fecha. |
-| `NotificationRecipient` | Domain | Value Object. Destinatario, canal y destino de una notificación. |
-| `ResponseActionSnapshot` | Domain | Value Object. Acción solicitada, actuador objetivo y modo de autorización. |
-| `ResponseAuthorization` | Domain | Value Object. Decisión humana registrada sobre una ejecución. |
-| `ExecutionResult` | Domain | Value Object. Resultado de una acción ejecutada; hoy solo lo maneja la aplicación web. |
-| `RiskCodes`, `EnumCode` | Domain | Normalización de códigos de riesgo, severidades y enumeraciones. |
-| `EAuthorizationMode`, `EAuthorizationDecision`, `EResponseExecutionStatus`, `ENotificationDeliveryStatus` | Domain | Enumeraciones del contexto. |
-| `GenerateAlertCommand`, `DecideResponseAuthorizationCommand` | Domain | Comandos del contexto. |
-| `GetAlertsQuery`, `GetAlertByIdQuery`, `GetResponseExecutionsByAlertIdQuery` | Domain | Consultas del contexto. |
-| `IAlertRepository`, `IResponseExecutionRepository` | Domain | Contratos de persistencia de los agregados. |
-| `IAlertCommandService`, `IAlertQueryService`, `IResponseExecutionCommandService`, `IResponseExecutionQueryService` | Domain | Contratos de los servicios de aplicación. |
-| `AlertCommandService`, `AlertQueryService`, `ResponseExecutionCommandService`, `ResponseExecutionQueryService` | Application | Implementan los casos de uso. |
-| `AlertsController` | Interface | Expone las alertas y sus ejecuciones mediante REST. |
-| `IAlertsContextFacade`, `AlertsContextFacade` | Interface | Fachada para que Risk Detection genere alertas. |
-| `AlertRepository`, `ResponseExecutionRepository` | Infrastructure | Implementan la persistencia con Entity Framework Core y MySQL. |
-
----
+| Clase / Interfaz | Capa | Responsabilidad | Atributos u operaciones principales |
+|---|---|---|---|
+| `Alert` | Domain | Aggregate Root que conserva una alerta y sus intentos de notificación. | Id, OrganizationId, Context, GeneratedAt, Deliveries; Generate(). |
+| `ResponseExecution` | Domain | Aggregate Root que registra una solicitud de respuesta y su autorización. | Id, OrganizationId, AlertId, RiskDetectionId, Action, Status, RequestedAt, Authorization; Request(), DecideAuthorization(). |
+| `ResponsePolicy` | Domain | Aggregate Root que define las políticas de respuesta. | Id, OrganizationId, ZoneId, RiskTypeCode, SeverityCode, ActionsJson, Active, UpdatedByUserId, UpdatedAt; Create(), Update(). |
+| `NotificationDelivery` | Domain | Entity que registra un intento de notificación. | Id, RecipientUserId, Channel, Destination, Status, RequestedAt, CompletedAt, FailureReason. |
+| `AlertContext` | Domain | Value Object que conserva el contexto del riesgo. | RiskDetectionId, RiskTypeCode, SeverityCode, BuildingId, ZoneId, DetectedAt; Create(). |
+| `NotificationRecipient` | Domain | Value Object que identifica un destinatario. | RecipientUserId, Channel, Destination. |
+| `ResponseActionSnapshot` | Domain | Value Object que describe la acción solicitada. | ActionId, ActionCode, TargetDeviceId, TargetCapabilityCode, AuthorizationMode, Critical. |
+| `ResponseAuthorization` | Domain | Value Object que conserva una decisión de autorización. | AuthorizationId, Decision, DecidedByUserId, DecidedAt. |
+| `EAuthorizationMode`, `EAuthorizationDecision`, `EResponseExecutionStatus`, `ENotificationDeliveryStatus` | Domain | Enumeraciones que representan modos, decisiones y estados. | Valores definidos por cada enumeración. |
+| `GenerateAlertCommand`, `DecideResponseAuthorizationCommand` | Domain | Comandos de generación y autorización. | Datos de la alerta y de la decisión. |
+| `GetAlertsQuery`, `GetAlertByIdQuery`, `GetResponseExecutionsByAlertIdQuery` | Domain | Consultas de alertas y ejecuciones. | Criterios de búsqueda e identificadores. |
+| `IAlertRepository`, `IResponseExecutionRepository` | Domain | Contratos de recuperación y persistencia. | Consultas delimitadas por organización. |
+| `IAlertCommandService`, `IAlertQueryService` | Domain | Contratos de generación y consulta de alertas. | Handle(). |
+| `IResponseExecutionCommandService`, `IResponseExecutionQueryService` | Domain | Contratos de autorización y consulta de ejecuciones. | Handle(). |
+| `AlertCommandService`, `AlertQueryService` | Application | Coordinan los casos de uso de alertas. | Generación y consulta. |
+| `ResponseExecutionCommandService`, `ResponseExecutionQueryService` | Application | Coordinan la autorización y consulta de respuestas. | Registro de decisiones y recuperación de ejecuciones. |
+| `AlertOperationalStatusService` | Application | Determina el estado operacional de las alertas. | Evaluación de evidencias, mediciones y conectividad. |
+| `AlertsController` | Interface | Expone los servicios REST de alertas y ejecuciones. | Generación, consulta y autorización. |
+| `ResponsePoliciesController` | Interface | Expone la configuración y consulta de políticas. | Recuperación, creación y actualización de políticas. |
+| `IAlertsContextFacade`, `AlertsContextFacade` | Interface | Integran el contexto con Risk Detection. | Generación de alertas y recuperación de políticas aplicables. |
+| `AlertRepository`, `ResponseExecutionRepository` | Infrastructure | Implementan la persistencia de alertas y ejecuciones. | Acceso a datos mediante Entity Framework Core. |
+| `AppDbContext` | Infrastructure | Gestiona el acceso relacional y la persistencia de políticas. | Operaciones de persistencia en MySQL. |
 
 #### 4.2.3.1. Domain Layer
 
-**Aggregates**
-
-`Alert`
-
 <p align="justify">
-<strong>Descripción:</strong> Raíz del agregado que representa una alerta temprana de una organización. Conserva el contexto del riesgo que la originó y un intento de notificación por destinatario. Su generación no implica que la notificación haya sido entregada.
+La Domain Layer contiene los agregados Alert, ResponseExecution y ResponsePolicy, junto con las entidades, objetos de valor, enumeraciones y contratos que representan las reglas de negocio del contexto.
 </p>
 
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador de la alerta. |
-| organizationId | Guid | Private | Organización a la que pertenece la alerta. |
-| context | AlertContext | Private | Instantánea del riesgo que originó la alerta. |
-| generatedAt | DateTimeOffset | Private | Fecha y hora UTC de generación. |
-| deliveries | List\<NotificationDelivery\> | Private | Intentos de notificación de la alerta. |
-| status | ACTIVE \| CLEARED | Private | Estado de la alerta. Lo maneja la aplicación web; el backend aún no lo persiste. |
-| clearedAt | DateTimeOffset? | Private | Momento en que la alerta se cerró. Solo aplicación web. |
-| clearReason | RETURNED_TO_NORMAL \| CRITICAL_THRESHOLD_REACHED | Private | Motivo de cierre: la medición volvió a la normalidad o alcanzó el umbral crítico. Solo aplicación web. |
+##### Alert
 
-| Método | Tipo de retorno | Descripción |
+**Categoría:** Aggregate Root.
+
+Representa el registro histórico de una alerta y conserva la información de riesgo que motivó su generación.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| Generate(organizationId, context, recipients) | Alert | Crea la alerta con fecha UTC actual y un `NotificationDelivery` en estado PENDING por destinatario. Rechaza una organización vacía y destinatarios repetidos para el mismo canal y destino. |
+| Id | Guid | Identificador de la alerta. |
+| OrganizationId | Guid | Organización a la que pertenece. |
+| Context | AlertContext | Contexto del riesgo. |
+| GeneratedAt | DateTimeOffset | Momento de generación. |
+| Deliveries | IReadOnlyCollection<NotificationDelivery> | Intentos de notificación asociados. |
 
-`ResponseExecution`
+**Operación:** `Generate(organizationId, context, recipients): Alert` crea la alerta y un intento de notificación por cada destinatario, evitando destinatarios duplicados.
 
-<p align="justify">
-<strong>Descripción:</strong> Raíz del agregado que representa una acción de respuesta solicitada para una alerta, por ejemplo cerrar una válvula de gas. Es un agregado independiente de Alert porque su autorización cambia después de generada la alerta.
-</p>
+El estado operacional se determina en la Application Layer sin modificar los datos históricos del agregado.
 
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador de la ejecución. |
-| organizationId | Guid | Private | Organización de la ejecución. |
-| alertId | Guid | Private | Alerta que originó la acción. |
-| riskDetectionId | string | Private | Detección de riesgo de origen, hasta 64 caracteres. |
-| action | ResponseActionSnapshot | Private | Acción solicitada y actuador objetivo. |
-| status | EResponseExecutionStatus | Private | Estado actual de la ejecución. |
-| requestedAt | DateTimeOffset | Private | Fecha y hora UTC de la solicitud. |
-| authorization | ResponseAuthorization? | Private | Decisión humana, cuando la acción la requiere y ya fue registrada. |
-| executionRequestedAt | DateTimeOffset? | Private | Momento en que se pidió la acción al actuador. Solo aplicación web. |
-| result | ExecutionResult? | Private | Resultado de la acción. Solo aplicación web. |
+##### ResponseExecution
 
-| Método | Tipo de retorno | Descripción |
+**Categoría:** Aggregate Root.
+
+Representa una solicitud de respuesta vinculada a una alerta. Su ciclo de autorización se gestiona de forma independiente del registro histórico de la alerta.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| Request(organizationId, alertId, riskDetectionId, action) | ResponseExecution | Crea la ejecución. Una acción AUTOMATIC queda en EXECUTION_REQUESTED y una HUMAN_REQUIRED en PENDING_AUTHORIZATION. |
-| DecideAuthorization(decision, decidedByUserId) | void | Registra la decisión. Solo aplica a acciones HUMAN_REQUIRED en PENDING_AUTHORIZATION y una sola vez. APPROVED pasa a AUTHORIZED y REJECTED a REJECTED. |
+| Id | Guid | Identificador de la ejecución. |
+| OrganizationId | Guid | Ámbito organizacional. |
+| AlertId | Guid | Referencia a la alerta. |
+| RiskDetectionId | string | Identificador de la detección de origen. |
+| Action | ResponseActionSnapshot | Acción solicitada y dispositivo objetivo. |
+| Status | EResponseExecutionStatus | Estado de la solicitud. |
+| RequestedAt | DateTimeOffset | Momento de la solicitud. |
+| Authorization | ResponseAuthorization? | Decisión humana, cuando corresponde. |
 
-**Entities**
+**Operaciones:**
 
-`NotificationDelivery`
+- `Request(organizationId, alertId, riskDetectionId, action): ResponseExecution` registra la solicitud. Las acciones Automatic se inicializan en ExecutionRequested y las HumanRequired en PendingAuthorization.
+- `DecideAuthorization(decision, decidedByUserId): void` registra una única decisión sobre una acción pendiente de autorización. La aprobación establece Authorized y el rechazo establece Rejected.
 
-<p align="justify">
-<strong>Descripción:</strong> Intento de notificar una alerta a un destinatario por un canal. Pertenece a una única Alert y se crea en estado PENDING. El proveedor externo de notificaciones aún no está integrado, por lo que el backend no cambia el estado de un intento después de crearlo.
-</p>
+##### ResponsePolicy
 
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador del intento. |
-| recipientUserId | string | Private | Usuario destinatario, hasta 64 caracteres. |
-| channel | string | Private | Canal, en mayúsculas y hasta 30 caracteres; por ejemplo, PUSH. |
-| destination | string | Private | Destino requerido por el canal, hasta 200 caracteres. |
-| status | ENotificationDeliveryStatus | Private | Estado del intento. |
-| requestedAt | DateTimeOffset | Private | Momento de la solicitud. |
-| completedAt | DateTimeOffset? | Private | Momento en que terminó el intento. |
-| failureReason | string? | Private | Causa del fallo, hasta 500 caracteres. |
+**Categoría:** Aggregate Root.
 
-**Value Objects**
+Define las acciones de respuesta asociadas a una combinación de organización, zona, tipo de riesgo y severidad.
 
-| Value Object (`record`) | Atributos | Validación y significado |
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| AlertContext | riskDetectionId: string, riskTypeCode: string, severityCode: string, buildingId: Guid?, zoneId: Guid?, detectedAt: DateTimeOffset | `riskDetectionId` obligatorio, hasta 64 caracteres. `riskTypeCode` se normaliza a mayúsculas con letras, dígitos y guion bajo, hasta 50 caracteres; por ejemplo, GAS_LEAK. `severityCode` admite Info, Warning o Critical. Una zona exige su edificación. `detectedAt` es obligatorio y no puede superar en más de 5 minutos la hora actual. |
-| NotificationRecipient | recipientUserId: string, channel: string, destination: string | Datos de entrada para crear un `NotificationDelivery`. |
-| ResponseActionSnapshot | actionId: Guid, actionCode: string, targetDeviceId: Guid, targetCapabilityCode: string, authorizationMode: EAuthorizationMode, critical: bool | `actionId` se genera al crearla. `actionCode` se guarda en mayúsculas, hasta 80 caracteres. `targetDeviceId` no puede ser vacío. `targetCapabilityCode` tiene hasta 80 caracteres. |
-| ResponseAuthorization | authorizationId: Guid, decision: EAuthorizationDecision, decidedByUserId: string, decidedAt: DateTimeOffset | `decidedByUserId` es obligatorio; `decidedAt` es la hora UTC del registro. |
-| ExecutionResult | successful: bool, resultCode: string, message: string?, completedAt: DateTimeOffset | Resultado mostrado por la aplicación web; por ejemplo, ACTUATOR_CONFIRMED. El backend aún no lo registra. |
+| Id | Guid | Identificador de la política. |
+| OrganizationId | Guid | Organización propietaria. |
+| ZoneId | Guid? | Zona de aplicación, cuando corresponde. |
+| RiskTypeCode | string | Tipo de riesgo. |
+| SeverityCode | string | Severidad asociada. |
+| ActionsJson | string | Acciones de respuesta representadas en JSON. |
+| Active | bool | Estado de activación de la política. |
+| UpdatedByUserId | int | Usuario responsable de la actualización. |
+| UpdatedAt | DateTimeOffset | Momento de la actualización. |
 
-<p align="justify">
-<code>RiskCodes</code> normaliza el tipo de riesgo y la severidad. <code>EnumCode</code> convierte las enumeraciones al formato de los contratos JSON, por ejemplo <code>HumanRequired</code> a <code>HUMAN_REQUIRED</code>, y rechaza valores no definidos. Los identificadores de otros contextos se guardan como referencias: <code>riskDetectionId</code>, <code>recipientUserId</code> y <code>decidedByUserId</code> son texto porque provienen de Risk Detection e IAM con formatos propios.
-</p>
+**Operaciones:**
 
-**Enumerations**
+- `Create(organizationId, zoneId, riskTypeCode, severityCode, actionsJson, active, userId): ResponsePolicy` crea una política.
+- `Update(riskTypeCode, severityCode, actionsJson, active, userId): void` actualiza su configuración y registra la información de actualización.
 
-| Enumeración | Valores | Significado |
+##### NotificationDelivery
+
+**Categoría:** Entity perteneciente a Alert.
+
+Registra un intento de notificación asociado a un destinatario y canal. Se inicializa en estado Pending.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| EAuthorizationMode | AUTOMATIC, HUMAN_REQUIRED | La acción se ejecuta sin intervención o requiere una decisión humana. |
-| EAuthorizationDecision | APPROVED, REJECTED | Decisión registrada sobre una acción HUMAN_REQUIRED. |
-| EResponseExecutionStatus | PENDING, PENDING_AUTHORIZATION, AUTHORIZED, EXECUTION_REQUESTED, SUCCEEDED, FAILED, REJECTED | Estado de una ejecución. El backend usa EXECUTION_REQUESTED, PENDING_AUTHORIZATION, AUTHORIZED y REJECTED; SUCCEEDED y FAILED los muestra la aplicación web con el resultado; PENDING no se usa. |
-| ENotificationDeliveryStatus | PENDING, DELIVERED, FAILED | Estado de un intento de notificación. |
+| Id | Guid | Identificador del intento. |
+| RecipientUserId | string | Usuario destinatario. |
+| Channel | string | Canal de notificación. |
+| Destination | string | Destino de la notificación. |
+| Status | ENotificationDeliveryStatus | Estado del intento. |
+| RequestedAt | DateTimeOffset | Momento de solicitud. |
+| CompletedAt | DateTimeOffset? | Momento de finalización, cuando corresponde. |
+| FailureReason | string? | Motivo del fallo, cuando corresponde. |
 
-<p align="justify">
-El flujo de una acción automática es <code>EXECUTION_REQUESTED</code> → <code>SUCCEEDED</code> o <code>FAILED</code>. El de una acción que requiere autorización es <code>PENDING_AUTHORIZATION</code> → <code>AUTHORIZED</code> o <code>REJECTED</code>; una acción rechazada no se ejecuta.
-</p>
+##### Value Objects
 
-**Commands**
+| Objeto de valor | Atributos | Responsabilidad |
+|---|---|---|
+| AlertContext | RiskDetectionId: string, RiskTypeCode: string, SeverityCode: string, BuildingId: Guid?, ZoneId: Guid?, DetectedAt: DateTimeOffset | Conserva la información del riesgo mediante Create(). |
+| NotificationRecipient | RecipientUserId: string, Channel: string, Destination: string | Proporciona los datos necesarios para generar un intento de notificación. |
+| ResponseActionSnapshot | ActionId: Guid, ActionCode: string, TargetDeviceId: Guid, TargetCapabilityCode: string, AuthorizationMode: EAuthorizationMode, Critical: bool | Conserva la descripción de la acción solicitada. |
+| ResponseAuthorization | AuthorizationId: Guid, Decision: EAuthorizationDecision, DecidedByUserId: string, DecidedAt: DateTimeOffset | Registra la decisión, el responsable y el momento de autorización. |
 
-<p align="justify">
-<code>organizationId</code> procede del contexto autorizado y <code>decidedByUserId</code> del usuario autenticado; el cliente no los envía.
-</p>
+Los identificadores de detección, edificación, zona, dispositivo y usuario permiten relacionar la información con los contextos responsables sin incorporar sus agregados al dominio de Alert & Response Management.
 
-| Command (`record`) | Datos |
+##### Enumeraciones
+
+| Enumeración | Valores |
 |---|---|
-| GenerateAlertCommand | organizationId, riskDetectionId, riskTypeCode, severityCode, buildingId?, zoneId?, detectedAt, recipients, responseActions |
-| DecideResponseAuthorizationCommand | organizationId, alertId, responseExecutionId, decision, decidedByUserId |
+| EAuthorizationMode | Automatic, HumanRequired. |
+| EAuthorizationDecision | Approved, Rejected. |
+| EResponseExecutionStatus | Pending, PendingAuthorization, Authorized, ExecutionRequested, Succeeded, Failed, Rejected. |
+| ENotificationDeliveryStatus | Pending, Delivered, Failed. |
 
-**Queries**
+Las enumeraciones representan los estados y modos del dominio. Una solicitud en ExecutionRequested o Authorized expresa una etapa del flujo de respuesta, no la confirmación de una actuación física.
 
-| Query (`record`) | Datos | Resultado |
-|---|---|---|
-| GetAlertsQuery | organizationId, buildingId?, zoneId?, riskTypeCode?, from?, to? | IEnumerable\<Alert\> |
-| GetAlertByIdQuery | organizationId, alertId | Alert? |
-| GetResponseExecutionsByAlertIdQuery | organizationId, alertId | IEnumerable\<ResponseExecution\> |
+##### Comandos y consultas
 
-**Services**
+| Clase | Datos principales |
+|---|---|
+| GenerateAlertCommand | organizationId, riskDetectionId, riskTypeCode, severityCode, buildingId?, zoneId?, detectedAt, recipients, responseActions. |
+| DecideResponseAuthorizationCommand | organizationId, alertId, responseExecutionId, decision, decidedByUserId. |
+| GetAlertsQuery | organizationId, buildingId?, zoneId?, riskTypeCode?, from?, to?. |
+| GetAlertByIdQuery | organizationId, alertId. |
+| GetResponseExecutionsByAlertIdQuery | organizationId, alertId. |
 
-| Interfaz | Método | Tipo de retorno |
-|---|---|---|
-| IAlertCommandService | Handle(GenerateAlertCommand) | Alert? |
-| IAlertQueryService | Handle(GetAlertByIdQuery) | Alert? |
-| IAlertQueryService | Handle(GetAlertsQuery) | IEnumerable\<Alert\> |
-| IResponseExecutionCommandService | Handle(DecideResponseAuthorizationCommand) | ResponseExecution? |
-| IResponseExecutionQueryService | Handle(GetResponseExecutionsByAlertIdQuery) | IEnumerable\<ResponseExecution\> |
+##### Contratos de dominio
 
-**Repositories**
+| Interfaz | Operaciones principales |
+|---|---|
+| IAlertRepository | FindByIdAndOrganizationIdAsync(alertId, organizationId), FindAllAsync(organizationId, buildingId, zoneId, riskTypeCode, from, to). |
+| IResponseExecutionRepository | FindByIdAndAlertIdAsync(responseExecutionId, alertId, organizationId), FindAllByAlertIdAsync(alertId, organizationId). |
+| IAlertCommandService | Handle(GenerateAlertCommand). |
+| IAlertQueryService | Handle(GetAlertsQuery), Handle(GetAlertByIdQuery). |
+| IResponseExecutionCommandService | Handle(DecideResponseAuthorizationCommand). |
+| IResponseExecutionQueryService | Handle(GetResponseExecutionsByAlertIdQuery). |
 
-| Interfaz | Método | Tipo de retorno |
-|---|---|---|
-| IAlertRepository | FindByIdAndOrganizationIdAsync(alertId, organizationId) | Alert? |
-| IAlertRepository | FindAllAsync(organizationId, buildingId?, zoneId?, riskTypeCode?, from?, to?) | IEnumerable\<Alert\> |
-| IResponseExecutionRepository | FindByIdAndAlertIdAsync(responseExecutionId, alertId, organizationId) | ResponseExecution? |
-| IResponseExecutionRepository | FindAllByAlertIdAsync(alertId, organizationId) | IEnumerable\<ResponseExecution\> |
+##### Reglas de negocio
 
-<p align="justify">
-Ambos repositorios extienden <code>IBaseRepository</code>, que aporta <code>AddAsync</code>. Todas las consultas se restringen a la organización del solicitante.
-</p>
-
-**Reglas de negocio**
-
-1. Una alerta conserva la detección, el tipo de riesgo, la severidad, el momento de detección y, cuando existe, la edificación y la zona. Una zona no puede indicarse sin su edificación.
-2. Si la alerta indica edificación o zona, ambas deben existir y estar activas en la organización.
-3. Cada destinatario genera un único intento de notificación en estado PENDING; no se repite el mismo usuario, canal y destino.
-4. Cada acción de respuesta debe apuntar a un dispositivo activo de la organización que tenga la capacidad de actuación indicada.
-5. Una acción AUTOMATIC se registra como EXECUTION_REQUESTED sin intervención humana.
-6. Una acción HUMAN_REQUIRED queda en PENDING_AUTHORIZATION hasta que un usuario autenticado la apruebe o rechace.
-7. Una ejecución admite una sola decisión; no puede decidirse una acción AUTOMATIC ni una ya decidida.
-8. La aplicación web exige además que el usuario tenga permiso para autorizar respuestas críticas y que el incidente de la misma detección esté en curso y asignado a él.
-
----
+- Las alertas, ejecuciones y políticas se gestionan dentro de su ámbito organizacional.
+- La alerta conserva el contexto original del riesgo; una zona informada requiere su edificación correspondiente.
+- Los destinatarios duplicados se rechazan durante la generación de la alerta.
+- Las acciones de respuesta identifican un dispositivo objetivo y su capacidad de actuación.
+- Una acción automática se registra en ExecutionRequested; una acción que requiere intervención humana se registra en PendingAuthorization.
+- La autorización se registra una sola vez y únicamente para una acción pendiente que requiere una decisión humana.
+- Las políticas conservan sus acciones en formato JSON, su estado de activación y los datos de actualización.
 
 #### 4.2.3.2. Interface Layer
 
-**REST Controllers**
-
-`AlertsController`
-
 <p align="justify">
-<strong>Descripción:</strong> Expone la generación y consulta de alertas y la autorización de sus ejecuciones. Todas las rutas requieren autenticación; la organización se toma del contexto de la solicitud. Las ejecuciones se exponen anidadas en su alerta.
+La Interface Layer permite consultar y generar alertas, gestionar las autorizaciones y configurar políticas de respuesta mediante la API REST. Asimismo, proporciona una fachada de integración para recibir solicitudes procedentes de Risk Detection.
 </p>
 
-| Método | Ruta | Descripción | Respuesta exitosa |
-|---|---|---|---|
-| GetAlerts() | GET /api/v1/alerts | Lista las alertas de la más reciente a la más antigua; admite buildingId, zoneId, riskTypeCode, from y to sobre generatedAt. | 200, List\<AlertResource\> |
-| GetAlertById() | GET /api/v1/alerts/{alertId} | Consulta una alerta con su contexto y notificaciones. | 200, AlertResource |
-| GenerateAlert() | POST /api/v1/alerts | Genera una alerta, sus notificaciones y, si se envían responseActions, una ejecución por acción. | 201, AlertResource y Location |
-| GetResponseExecutionsByAlertId() | GET /api/v1/alerts/{alertId}/response-executions | Lista las ejecuciones de la alerta en el orden en que se solicitaron. | 200, List\<ResponseExecutionResource\> |
-| DecideResponseAuthorization() | PUT /api/v1/alerts/{alertId}/response-executions/{responseExecutionId}/authorization | Aprueba o rechaza una ejecución HUMAN_REQUIRED pendiente. | 200, ResponseExecutionResource |
+##### AlertsController
 
-<p align="justify">
-Mientras Risk Detection no genere alertas automáticamente en el backend, <code>POST /api/v1/alerts</code> es el punto de entrada para crearlas.
-</p>
-
-**Resources**
-
-| Resource (`record`) | Contenido |
-|---|---|
-| GenerateAlertResource | riskDetectionId, riskTypeCode, severityCode, buildingId?, zoneId?, detectedAt, recipients?, responseActions? |
-| NotificationRecipientResource | recipientUserId, channel, destination |
-| RequestResponseActionResource | actionCode, targetDeviceId, targetCapabilityCode, authorizationMode, critical |
-| DecideResponseAuthorizationResource | decision |
-| AlertResource | alertId, organizationId, context, generatedAt, deliveries |
-| AlertContextResource | riskDetectionId, riskTypeCode, severityCode, buildingId?, zoneId?, detectedAt |
-| NotificationDeliveryResource | deliveryId, recipientUserId, channel, destination, status, requestedAt, completedAt?, failureReason? |
-| ResponseExecutionResource | responseExecutionId, organizationId, alertId, riskDetectionId, action, status, requestedAt, authorization? |
-| ResponseActionSnapshotResource | actionId, actionCode, targetDeviceId, targetCapabilityCode, authorizationMode, critical |
-| ResponseAuthorizationResource | authorizationId, decision, decidedByUserId, decidedAt |
-
-<p align="justify">
-Los estados y modos viajan como códigos en mayúsculas, por ejemplo <code>PENDING_AUTHORIZATION</code>. Ejemplo de cuerpo para generar una alerta con una acción que requiere autorización:
-</p>
-
-```json
-{
-  "riskDetectionId": "RISK-0001",
-  "riskTypeCode": "GAS_LEAK",
-  "severityCode": "Warning",
-  "buildingId": "{buildingId}",
-  "zoneId": "{zoneId}",
-  "detectedAt": "2026-10-03T15:00:00Z",
-  "recipients": [
-    { "recipientUserId": "1", "channel": "PUSH", "destination": "registered-mobile-device" }
-  ],
-  "responseActions": [
-    {
-      "actionCode": "CLOSE_GAS_VALVE",
-      "targetDeviceId": "{deviceId}",
-      "targetCapabilityCode": "gas-valve",
-      "authorizationMode": "HUMAN_REQUIRED",
-      "critical": true
-    }
-  ]
-}
-```
-
-**Assemblers**
-
-| Assembler | Responsabilidad |
-|---|---|
-| GenerateAlertCommandFromResourceAssembler | Construye GenerateAlertCommand con el recurso y la organización autorizada; convierte destinatarios y acciones. |
-| DecideResponseAuthorizationCommandFromResourceAssembler | Construye DecideResponseAuthorizationCommand con la decisión, las rutas y el usuario autenticado. |
-| AlertResourceFromEntityAssembler | Convierte Alert y sus notificaciones en AlertResource. |
-| ResponseExecutionResourceFromEntityAssembler | Convierte ResponseExecution en ResponseExecutionResource. |
-
-**Contrato de errores**
-
-<p align="justify">
-<code>AlertRequestContext</code> lee la organización y el usuario de la solicitud y traduce las excepciones del dominio a respuestas con el cuerpo <code>{ "message": "..." }</code>.
-</p>
-
-| Código HTTP | Situación |
-|---|---|
-| 400 | Datos inválidos: severidad, tipo de riesgo, modo o decisión no admitidos; zona sin edificación; fechas inválidas o `from` posterior a `to`; destinatarios repetidos. |
-| 401 | Usuario no autenticado u organización ausente. |
-| 404 | Alerta o ejecución no encontrada dentro de la organización. |
-| 409 | Edificación, zona o dispositivo inexistente o inactivo; dispositivo sin la capacidad de actuación; ejecución que no requiere autorización o ya decidida. |
-
-**Fachada de integración**
-
-<p align="justify">
-<code>AlertsContextFacade</code> implementa <code>IAlertsContextFacade.GenerateAlertAsync(organizationId, riskDetectionId, riskTypeCode, severityCode, buildingId?, zoneId?, detectedAt, recipients)</code> y devuelve el identificador de la alerta creada. Está preparada para que Risk Detection genere alertas sin pasar por REST; no recibe acciones de respuesta.
-</p>
-
-**Consumo desde la aplicación web**
-
-<p align="justify">
-La aplicación web accede a este contexto mediante <code>AlertResponseGateway</code>. Hoy opera con <code>MockAlertGateway</code>; <code>HttpAlertGateway</code> está preparado para reemplazarlo cuando se integre con el backend. El Centro de Alertas muestra el total de alertas, las activas, las cerradas y los fallos de notificación, con filtros por texto, edificación, tipo de riesgo, estado y periodo. El detalle de una alerta muestra su contexto, la evidencia de Risk Detection, las notificaciones y las respuestas automáticas. Las acciones HUMAN_REQUIRED se aprueban o rechazan desde el detalle del incidente.
-</p>
-
-| Operación del gateway web | Endpoint del backend | Estado |
+| Método HTTP | Ruta | Responsabilidad |
 |---|---|---|
-| getAlerts(filters) | GET /api/v1/alerts | Coincide. |
-| getAlertById(alertId) | GET /api/v1/alerts/{alertId} | Coincide; el backend no devuelve status, clearedAt ni clearReason. |
-| getResponseExecutions({ riskDetectionId }) | GET /api/v1/alerts/{alertId}/response-executions | Difiere: la web filtra por detección; el backend, por alerta. |
-| decideResponseAuthorization(responseExecutionId, decision) | PUT /api/v1/alerts/{alertId}/response-executions/{responseExecutionId}/authorization | Difiere: el backend requiere alertId en la ruta. |
-| getResponseExecutionById(responseExecutionId) | No existe | Solo aplicación web. |
+| GET | /api/v1/alerts | Consulta alertas por organización y criterios de ubicación, riesgo y periodo. |
+| GET | /api/v1/alerts/{alertId} | Recupera el contexto, los intentos de notificación y la información operacional de una alerta. |
+| POST | /api/v1/alerts | Genera una alerta y registra los intentos de notificación y acciones solicitadas. |
+| GET | /api/v1/alerts/{alertId}/response-executions | Consulta las ejecuciones asociadas a la alerta. |
+| PUT | /api/v1/alerts/{alertId}/response-executions/{responseExecutionId}/authorization | Registra la aprobación o el rechazo de una solicitud pendiente de autorización. |
 
----
+Las operaciones utilizan la organización y el usuario autenticado establecidos en el contexto de la solicitud.
+
+##### ResponsePoliciesController
+
+Permite consultar, crear y actualizar las políticas de respuesta desde la aplicación web. Las políticas identifican el ámbito organizacional, la zona cuando corresponde, el riesgo, la severidad y las acciones configuradas. El componente utiliza AppDbContext para recuperar y almacenar las políticas.
+
+##### AlertsContextFacade
+
+Recibe las solicitudes de generación de alertas procedentes de Risk Detection y proporciona acceso a las políticas de respuesta aplicables. Delega la generación al servicio de comandos correspondiente.
+
+##### Recursos REST
+
+| Recurso | Contenido principal |
+|---|---|
+| GenerateAlertResource | Contexto de detección, destinatarios y acciones solicitadas. |
+| NotificationRecipientResource | Usuario destinatario, canal y destino. |
+| RequestResponseActionResource | Acción, dispositivo, capacidad, modo de autorización y criticidad. |
+| DecideResponseAuthorizationResource | Decisión de aprobación o rechazo. |
+| AlertResource | Identificación, organización, contexto, fecha, notificaciones e información operacional. |
+| AlertContextResource | Detección, tipo de riesgo, severidad, ubicación y fecha de detección. |
+| NotificationDeliveryResource | Identificación, destinatario, canal, destino, estado y fechas del intento. |
+| ResponseExecutionResource | Identificación, organización, alerta, detección, acción, estado, fecha y autorización. |
+| ResponseActionSnapshotResource | Identificación de la acción, código, dispositivo, capacidad, modo y criticidad. |
+| ResponseAuthorizationResource | Identificación, decisión, usuario responsable y fecha. |
+
+Los assemblers transforman los recursos de entrada en comandos y los agregados en recursos de salida. Los estados y modos se representan en los contratos JSON mediante códigos como PENDING_AUTHORIZATION y HUMAN_REQUIRED.
 
 #### 4.2.3.3. Application Layer
 
-`AlertCommandService`
-
 <p align="justify">
-<strong>Descripción:</strong> Implementa IAlertCommandService. Valida la ubicación y los actuadores mediante las fachadas de otros contextos y guarda la alerta y sus ejecuciones en una sola unidad de trabajo.
+La Application Layer coordina los casos de uso de generación y consulta de alertas, autorización de respuestas y determinación del estado operacional. Los servicios utilizan los agregados del dominio, los repositorios y las fachadas de los contextos relacionados.
 </p>
 
-| Método | Descripción |
+| Componente | Responsabilidad |
 |---|---|
-| Handle(GenerateAlertCommand) | Crea `AlertContext`. Si hay edificación, la valida con `IBuildingsContextFacade.ValidateAssignmentAsync`. Valida cada acción con `IDevicesContextFacade.GetDeviceCatalogEntry`: el dispositivo debe existir, estar activo y tener una capacidad de actuación con el código indicado. Genera la Alert, crea una ResponseExecution por acción y confirma con `IUnitOfWork`. |
+| AlertCommandService | Valida la ubicación y los dispositivos objetivo, genera la alerta, registra los intentos de notificación y las solicitudes de respuesta y coordina la persistencia. |
+| AlertQueryService | Recupera las alertas y sus notificaciones según la organización y los criterios de consulta. |
+| ResponseExecutionCommandService | Recupera la ejecución correspondiente, aplica las reglas de autorización y registra la decisión. |
+| ResponseExecutionQueryService | Consulta las ejecuciones asociadas a una alerta. |
+| AlertOperationalStatusService | Determina el estado operacional utilizando evidencia de riesgo, mediciones y conectividad. |
 
-`ResponseExecutionCommandService`
+##### Estado operacional de las alertas
 
-| Método | Descripción |
-|---|---|
-| Handle(DecideResponseAuthorizationCommand) | Recupera la ejecución por id, alerta y organización; si no existe lanza no encontrado. Aplica `DecideAuthorization` y confirma la unidad de trabajo. |
+<p align="justify">
+AlertOperationalStatusService determina si una alerta se encuentra ACTIVE o CLEARED sin modificar el agregado histórico Alert. Para las alertas de riesgo consulta la fuente de detección y las mediciones posteriores de la variable correspondiente. Para las alertas de desconexión consulta el estado de conectividad del dispositivo. Cuando la fuente de detección no puede resolverse, utiliza la ventana de correlación aplicable. El estado resultante se incorpora a la información de consulta de la alerta.
+</p>
 
-`AlertQueryService`
+##### Integración con otros Bounded Contexts
 
-| Método | Descripción |
-|---|---|
-| Handle(GetAlertByIdQuery) | Obtiene la alerta con sus notificaciones dentro de la organización. |
-| Handle(GetAlertsQuery) | Normaliza el tipo de riesgo y lista las alertas filtradas, de la más reciente a la más antigua. |
-
-`ResponseExecutionQueryService`
-
-| Método | Descripción |
-|---|---|
-| Handle(GetResponseExecutionsByAlertIdQuery) | Lista las ejecuciones de la alerta ordenadas por fecha de solicitud. |
-
-**Dependencias de otros contextos**
-
-| Fachada | Método | Uso |
+| Contexto | Componente | Responsabilidad |
 |---|---|---|
-| IBuildingsContextFacade (Building Management) | ValidateAssignmentAsync(organizationId, buildingId, zoneId?) | Comprueba que la edificación y la zona existen y están activas. |
-| IDevicesContextFacade (Device Management) | GetDeviceCatalogEntry(organizationId, deviceId) | Obtiene el estado y las capacidades del actuador objetivo. |
-
-<p align="justify">
-<code>AlertContextDependencyInjection</code> registra los repositorios, los servicios de comandos y consultas y la fachada del contexto.
-</p>
-
----
+| Risk Detection | Risk Detection | Proporciona las detecciones y su evidencia, y solicita la generación de alertas. |
+| Monitoring | MonitoringQueryService | Proporciona el historial de mediciones del dispositivo. |
+| Connectivity Management | ConnectivityContextFacade | Proporciona el estado de conectividad del dispositivo. |
+| Building Management | BuildingsContextFacade | Valida las referencias a edificaciones y zonas. |
+| Device Management | DevicesContextFacade | Proporciona información del catálogo y las capacidades de los dispositivos objetivo. |
 
 #### 4.2.3.4. Infrastructure Layer
 
-**Persistencia de los agregados**
+<p align="justify">
+La Infrastructure Layer implementa el acceso a MySQL mediante Entity Framework Core. AlertRepository y ResponseExecutionRepository implementan los contratos de persistencia de los agregados, mientras que AppDbContext permite recuperar y almacenar las políticas de respuesta.
+</p>
 
-| Componente | Puerto implementado | Descripción |
-|---|---|---|
-| AlertRepository | IAlertRepository | Consulta alertas con sus notificaciones en MySQL mediante Entity Framework Core, filtradas por organización y criterios opcionales. |
-| ResponseExecutionRepository | IResponseExecutionRepository | Consulta ejecuciones por alerta y organización, ordenadas por `requestedAt`. |
+| Componente | Responsabilidad |
+|---|---|
+| AlertRepository | Persiste y recupera alertas con sus intentos de notificación. |
+| ResponseExecutionRepository | Persiste y recupera ejecuciones por alerta y organización. |
+| Response Policy Persistence | Almacena y consulta las políticas mediante AppDbContext. |
 
 <p align="justify">
-<code>ApplyAlertManagementConfiguration</code> configura el modelo. <code>AlertContext</code>, <code>ResponseActionSnapshot</code> y <code>ResponseAuthorization</code> se guardan como Owned Types en la tabla de su agregado. Las enumeraciones se guardan como texto con el nombre de su valor en C#, por ejemplo <code>PendingAuthorization</code>. La convención snake_case del <code>AppDbContext</code> nombra tablas y columnas.
+AlertContext, ResponseActionSnapshot y ResponseAuthorization se representan mediante columnas embebidas en las tablas de sus agregados. NotificationDelivery se almacena como una entidad dependiente de Alert. Las acciones configuradas en ResponsePolicy se conservan en ActionsJson. Las enumeraciones se almacenan como texto.
 </p>
 
 <p align="justify">
-El proveedor externo de notificaciones y la ejecución física de acciones sobre los actuadores no están implementados en esta versión.
+La base de datos registra los intentos de notificación, las solicitudes de respuesta y las decisiones de autorización. La confirmación de entrega o actuación física corresponde al mecanismo encargado de ejecutarla.
 </p>
-
----
 
 #### 4.2.3.5. Bounded Context Software Architecture Component Level Diagrams
 
-
 <p align="justify">
-El diagrama muestra los componentes de Alert & Response Management dentro de la ResQ Cloud RESTful API. La aplicación web y la móvil consumen <code>AlertsController</code>. Los servicios de aplicación coordinan el dominio, la persistencia en MySQL y las validaciones con Building Management y Device Management. Risk Detection puede generar alertas mediante <code>AlertsContextFacade</code>.
+El diagrama de componentes representa Alert &amp; Response Management dentro de ResQ Cloud RESTful API. La aplicación web responsive utiliza AlertsController para consultar alertas y registrar autorizaciones, y ResponsePoliciesController para configurar políticas. AlertsContextFacade recibe las solicitudes de generación desde Risk Detection y recupera las políticas aplicables.
 </p>
 
+<p align="justify">
+Los servicios de comandos y consultas coordinan las operaciones del dominio y sus repositorios. AlertOperationalStatusService obtiene información de Risk Detection, Monitoring y Connectivity Management para resolver el estado operacional. AlertCommandService utiliza las fachadas de Building Management y Device Management para validar las ubicaciones y dispositivos asociados. Los componentes de persistencia almacenan las alertas, notificaciones, ejecuciones y políticas en MySQL.
+</p>
 
 ![Alert & Response Management Cloud Component Level Diagram](assets/images/chapter-04-solution-software-design/alert-response-management/alert-response-management-cloud-component-level-diagram.png)
 
@@ -7304,14 +5077,20 @@ El diagrama muestra los componentes de Alert & Response Management dentro de la 
   <strong>Figura 69. Alert & Response Management Cloud Component Level Diagram.</strong>
 </p>
 
-
-
 #### 4.2.3.6. Bounded Context Software Architecture Code Level Diagrams
+
+<p align="justify">
+Los diagramas de código representan el modelo de dominio y su estructura de persistencia relacional.
+</p>
 
 ##### 4.2.3.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El diagrama muestra los dos agregados del contexto. <code>Alert</code> compone un <code>AlertContext</code> y cero o más <code>NotificationDelivery</code>. <code>ResponseExecution</code> referencia su alerta por <code>alertId</code>, compone un <code>ResponseActionSnapshot</code> y puede tener una <code>ResponseAuthorization</code>. Los atributos marcados como solo aplicación web aparecen con la nota correspondiente.
+El diagrama de clases presenta los agregados Alert, ResponseExecution y ResponsePolicy. Alert contiene un AlertContext y cero o más entidades NotificationDelivery, inicializadas a partir de NotificationRecipient. ResponseExecution referencia una alerta mediante AlertId, contiene un ResponseActionSnapshot y puede registrar una ResponseAuthorization.
+</p>
+
+<p align="justify">
+ResponsePolicy define las acciones de respuesta mediante su configuración organizacional y de riesgo. Las enumeraciones establecen los estados de notificación y ejecución, los modos de autorización y las decisiones admitidas. IAlertRepository e IResponseExecutionRepository definen los contratos de recuperación de los agregados correspondientes.
 </p>
 
 ![Alert & Response Management Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/alert-response-management/alert-response-management-domain-layer-class-diagram.png)
@@ -7320,14 +5099,88 @@ El diagrama muestra los dos agregados del contexto. <code>Alert</code> compone u
   <strong>Figura 70. Alert & Response Management Domain Layer Class Diagram.</strong>
 </p>
 
-
-
 ##### 4.2.3.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-La persistencia usa tres tablas en la base de datos MySQL de la ResQ Cloud RESTful API. Los Value Objects se guardan como columnas de la tabla de su aggregate.
+El diseño relacional comprende cuatro tablas en MySQL, correspondientes a los agregados y las entidades dependientes del contexto.
 </p>
 
+###### `alerts`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| generated_at | DATETIME(6) | NOT NULL |
+| risk_detection_id | VARCHAR(64) | NOT NULL |
+| risk_type_code | VARCHAR(50) | NOT NULL |
+| severity_code | VARCHAR(20) | NOT NULL |
+| building_id | CHAR(36) | NULL |
+| zone_id | CHAR(36) | NULL |
+| detected_at | DATETIME(6) | NOT NULL |
+
+La tabla contiene el contexto de la alerta. Los identificadores de organización, detección, edificación y zona son referencias lógicas a otros contextos.
+
+###### `notification_deliveries`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| alert_id | CHAR(36) | FOREIGN KEY |
+| recipient_user_id | VARCHAR(64) | NOT NULL |
+| channel | VARCHAR(30) | NOT NULL |
+| destination | VARCHAR(200) | NOT NULL |
+| status | VARCHAR(20) | NOT NULL |
+| requested_at | DATETIME(6) | NOT NULL |
+| completed_at | DATETIME(6) | NULL |
+| failure_reason | VARCHAR(500) | NULL |
+
+La tabla posee un índice sobre alert_id y una clave foránea hacia alerts.id con eliminación en cascada.
+
+###### `response_executions`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| alert_id | CHAR(36) | NOT NULL |
+| risk_detection_id | VARCHAR(64) | NOT NULL |
+| status | VARCHAR(30) | NOT NULL |
+| requested_at | DATETIME(6) | NOT NULL |
+| action_id | CHAR(36) | NOT NULL |
+| action_code | VARCHAR(80) | NOT NULL |
+| target_device_id | CHAR(36) | NOT NULL |
+| target_capability_code | VARCHAR(80) | NOT NULL |
+| authorization_mode | VARCHAR(20) | NOT NULL |
+| critical | TINYINT(1) | NOT NULL |
+| authorization_id | CHAR(36) | NULL |
+| authorization_decision | VARCHAR(16) | NULL |
+| decided_by_user_id | VARCHAR(64) | NULL |
+| decided_at | DATETIME(6) | NULL |
+
+La tabla contiene los datos embebidos de la acción y de la autorización. Posee un índice compuesto por organization_id y alert_id. La referencia a la alerta mediante alert_id es lógica.
+
+###### `response_policies`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NULL |
+| risk_type_code | VARCHAR(50) | NOT NULL |
+| severity_code | VARCHAR(20) | NOT NULL |
+| actions_json | LONGTEXT | NOT NULL |
+| active | TINYINT(1) | NOT NULL |
+| updated_by_user_id | INT | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+
+<p align="justify">
+La tabla posee un índice único compuesto por organization_id, zone_id, risk_type_code y severity_code. MySQL permite múltiples valores NULL en índices únicos, por lo que esta restricción no garantiza por sí sola la unicidad de las políticas cuya zona es nula. Las acciones se almacenan en formato JSON y los identificadores externos se conservan como referencias lógicas.
+</p>
+
+<p align="justify">
+Una alerta puede tener cero o más intentos de notificación y cero o más ejecuciones asociadas. Las políticas de respuesta se almacenan de forma independiente para permitir la consulta y actualización de su configuración.
+</p>
 
 ![Alert & Response Management Database Design Diagram](assets/images/chapter-04-solution-software-design/alert-response-management/alert-response-management-database-design-diagram.png)
 
@@ -7338,686 +5191,730 @@ La persistencia usa tres tablas en la base de datos MySQL de la ResQ Cloud RESTf
 
 ### 4.2.4. Bounded Context: Building Management
 
+<p align="justify">
+El Bounded Context <strong>Building Management</strong> administra las edificaciones, pisos, zonas y planos de cada organización. La distribución de estos espacios permite ubicar los dispositivos IoT e identificar el lugar donde se detecta un riesgo.
+</p>
+
+<p align="justify">
+El registro de edificaciones, la gestión de sus estados administrativos y la organización de pisos y zonas corresponden a US21 y US22. Los planos de cada piso se almacenan en formato JSON.
+</p>
+
+#### Diccionario de clases
+
+| Clase / Interfaz | Capa | Responsabilidad |
+|---|---|---|
+| `Building` | Domain | Aggregate Root que administra una edificación, sus pisos y zonas. |
+| `FloorPlanLayout` | Domain | Aggregate Root independiente que conserva el plano de un piso. |
+| `Floor` | Domain | Entity que identifica un piso por etiqueta y nivel. |
+| `Zone` | Domain | Entity que representa un espacio físico de la edificación. |
+| `BuildingCode`, `ZoneCode`, `BuildingAddress` | Domain | Value Objects que encapsulan los códigos y la dirección. |
+| `LocationAdministrativeStatus` | Domain | Enumeración de estados administrativos. |
+| `FloorDefinition` | Domain | Datos de etiqueta y nivel para el registro de pisos. |
+| `PagedResult<T>` | Domain | Resultado paginado de consultas. |
+| `RegisterBuildingCommand`, `UpdateBuildingDetailsCommand`, `ChangeBuildingAdministrativeStatusCommand` | Domain | Comandos de gestión de edificaciones. |
+| `AddZoneToBuildingCommand`, `UpdateZoneCommand`, `ChangeZoneAdministrativeStatusCommand` | Domain | Comandos de gestión de zonas. |
+| `AddFloorCommand`, `UpdateFloorCommand`, `RemoveFloorCommand` | Domain | Comandos de gestión de pisos. |
+| `GetBuildingByIdQuery`, `GetBuildingsQuery`, `GetZonesByBuildingIdQuery`, `GetZoneByIdQuery`, `GetBuildingByZoneIdQuery` | Domain | Consultas de edificaciones y zonas. |
+| `IBuildingCommandService`, `IBuildingQueryService` | Domain | Contratos de servicios de comandos y consultas. |
+| `IBuildingRepository` | Domain | Contrato de persistencia y recuperación de edificaciones y zonas. |
+| `BuildingCommandService` | Application | Coordina las operaciones de registro y actualización. |
+| `BuildingQueryService` | Application | Recupera edificaciones y zonas dentro de la organización. |
+| `BuildingsController` | Interface | Expone operaciones REST de edificaciones, pisos y zonas. |
+| `FloorPlansController` | Interface | Permite consultar y guardar planos de pisos. |
+| `BuildingsContextFacade` | Interface | Valida ubicaciones para otros Bounded Contexts. |
+| `BuildingRepository` | Infrastructure | Implementa la persistencia y las consultas mediante Entity Framework Core. |
+| `UnitOfWork`, `AppDbContext` | Infrastructure | Coordinan la persistencia de cambios y el acceso a MySQL. |
+
 #### 4.2.4.1. Domain Layer
 
-**Aggregates**
-
-`Building`
-
 <p align="justify">
-Raíz del aggregate que representa una edificación de una organización. Mantiene su identificación, dirección, estado administrativo y zonas. Todas las modificaciones de una zona se realizan a través de Building.
+La Domain Layer contiene los agregados, entidades, objetos de valor y contratos que definen la estructura de las edificaciones y las reglas de administración de sus espacios.
 </p>
 
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador interno e inmutable de la edificación. |
-| organizationId | Guid | Private | Organización a la que pertenece la edificación. |
-| buildingCode | BuildingCode | Private | Código único dentro de la organización. |
-| name | string | Private | Nombre de la edificación, entre 1 y 120 caracteres. |
-| description | string? | Private | Descripción opcional de hasta 500 caracteres. |
-| address | BuildingAddress | Private | Dirección física de la edificación. |
-| administrativeStatus | LocationAdministrativeStatus | Private | Estado administrativo ACTIVE o INACTIVE. |
-| zones | List\<Zone\> | Private | Zonas de la edificación; puede estar vacía al registrarse. |
-| createdAt | DateTimeOffset | Private | Fecha y hora UTC de registro. |
-| updatedAt | DateTimeOffset | Private | Fecha y hora UTC de la última modificación del agregado. |
-| version | long | Private | Versión del agregado, incluidos los cambios en sus zonas. |
+##### Building
 
-| Método | Tipo de retorno | Descripción |
+**Categoría:** Aggregate Root.
+
+Representa una edificación perteneciente a una organización. Administra las colecciones de pisos y zonas y controla los cambios de su estado administrativo.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| Register(...) | Building | Registra una edificación activa, inicialmente sin zonas. |
-| UpdateDetails(name, description, address) | void | Actualiza los datos descriptivos y la dirección. |
-| ChangeAdministrativeStatus(status) | void | Activa o desactiva administrativamente la edificación. |
-| AddZone(zoneCode, name, description, floorLabel) | Zone | Agrega una zona activa a una edificación activa y verifica que su código no se repita. |
-| UpdateZone(zoneId, name, description, floorLabel) | void | Modifica los datos de una zona perteneciente a la edificación. |
-| ChangeZoneAdministrativeStatus(zoneId, status) | void | Cambia el estado de una zona; su activación exige una edificación activa. |
-| IsAvailableForAssignment(zoneId?) | bool | Comprueba si la edificación y, cuando se indica, la zona están disponibles para asignar dispositivos. |
+| Id | Guid | Identificador de la edificación. |
+| OrganizationId | Guid | Organización propietaria. |
+| BuildingCode | BuildingCode | Código de identificación dentro de la organización. |
+| Name | string | Nombre de la edificación. |
+| Description | string? | Descripción opcional. |
+| Address | BuildingAddress | Dirección física. |
+| AdministrativeStatus | LocationAdministrativeStatus | Estado administrativo. |
+| Zones | IReadOnlyCollection<Zone> | Colección de zonas. |
+| Floors | IReadOnlyCollection<Floor> | Colección de pisos. |
+| CreatedAt | DateTimeOffset | Fecha de registro. |
+| UpdatedAt | DateTimeOffset | Fecha de actualización. |
+| Version | long | Versión del agregado. |
 
-**Entities**
+Las colecciones se conservan internamente mediante las listas privadas `_zones` y `_floors`.
 
-`Zone`
-
-<p align="justify">
-<strong>Descripción:</strong> Área física de una edificación, como una cocina, un almacén o una sala técnica. Tiene identidad propia y pertenece a un único Building. No contiene dispositivos, mediciones ni reglas de detección.
-</p>
-
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador interno e inmutable de la zona. |
-| zoneCode | ZoneCode | Private | Código único dentro de la edificación. |
-| name | string | Private | Nombre de la zona, entre 1 y 120 caracteres. |
-| description | string? | Private | Descripción opcional de hasta 500 caracteres. |
-| floorLabel | string? | Private | Referencia opcional del nivel, hasta 50 caracteres; por ejemplo, Piso 2 o Sótano 1. |
-| administrativeStatus | LocationAdministrativeStatus | Private | Estado administrativo propio de la zona. |
-| createdAt | DateTimeOffset | Private | Fecha y hora UTC de creación. |
-| updatedAt | DateTimeOffset | Private | Fecha y hora UTC de su última modificación. |
-
-<p align="justify">
-El nivel es un dato descriptivo; esta propuesta no incorpora un agregado Floor ni una jerarquía de zonas. Zone no tiene repositorio independiente ni cambia de edificación. Si el área física se reemplaza, se registra otra zona y se desactiva la anterior para conservar sus referencias.
-</p>
-
-**Value Objects**
-
-| Value Object (`record`) | Atributos | Validación y significado |
+| Operación | Retorno | Responsabilidad |
 |---|---|---|
-| BuildingCode | value: string | Entre 1 y 64 caracteres; letras ASCII, números, guion y guion bajo. Se eliminan espacios exteriores y se convierte a mayúsculas. |
-| ZoneCode | value: string | Aplica la misma normalización que BuildingCode; su unicidad se limita a la edificación. |
-| BuildingAddress | streetAddress: string, district: string, city: string, countryCode: string | Dirección de hasta 200 caracteres; distrito y ciudad de hasta 100; código de país de dos letras mayúsculas, por ejemplo PE. Todos los campos son obligatorios. |
+| Register(...) | Building | Registra una edificación. |
+| UpdateDetails(...) | void | Actualiza sus datos descriptivos y dirección. |
+| ChangeAdministrativeStatus(status) | void | Modifica el estado administrativo. |
+| AddZone(...) | Zone | Incorpora una zona a la edificación. |
+| UpdateZone(...) | void | Actualiza los datos de una zona. |
+| ChangeZoneAdministrativeStatus(...) | void | Modifica el estado administrativo de una zona. |
+| AddFloor(label, level) | Floor | Incorpora un piso con etiqueta y nivel únicos. |
+| UpdateFloor(floorId, label, level) | void | Actualiza un piso y las referencias de sus zonas cuando cambia la etiqueta. |
+| RemoveFloor(floorId) | void | Elimina un piso que no contiene zonas. |
+| IsAvailableForAssignment(zoneId?) | bool | Verifica la disponibilidad administrativa de la ubicación. |
+| RegisterChange() | void | Registra internamente los cambios del agregado. |
 
-<p align="justify">
-Los identificadores rechazan <code>Guid.Empty</code>. Los códigos, la organización y la pertenencia de una zona son inmutables. Las propiedades públicas de records en C# utilizan PascalCase; los campos de los contratos JSON se presentan en camelCase.
-</p>
+##### FloorPlanLayout
 
-**Enumerations**
+**Categoría:** Aggregate Root.
 
-| Enumeración | Valores | Significado |
+Representa el plano de un piso de una edificación. Su información se conserva de manera independiente del agregado Building y se vincula a la ubicación mediante BuildingId y FloorLabel.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| LocationAdministrativeStatus | ACTIVE, INACTIVE | Ubicación habilitada o deshabilitada administrativamente para nuevas asignaciones. |
+| Id | Guid | Identificador del plano. |
+| OrganizationId | Guid | Organización propietaria. |
+| BuildingId | Guid | Edificación asociada. |
+| FloorLabel | string | Etiqueta del piso. |
+| LayoutJson | string | Distribución del plano representada en JSON. |
+| UpdatedByUserId | int | Usuario responsable de la actualización. |
+| UpdatedAt | DateTimeOffset | Fecha de actualización. |
+| Version | long | Versión del plano. |
 
-<p align="justify">
-Desactivar una edificación impide nuevas asignaciones tanto a ella como a sus zonas, pero conserva el estado propio de cada zona. Al reactivarla, solo quedan disponibles las zonas que conservan ACTIVE. No se eliminan asociaciones existentes ni se confirma ninguna acción sobre equipos físicos. Estos estados y las reglas de normalización son decisiones de diseño propuestas para desarrollar US21 y US22; no se presentan como requisitos explícitos de sus criterios de aceptación.
-</p>
+**Operaciones:**
 
-**Commands**
+- `Create(...): FloorPlanLayout` crea el plano y valida los datos requeridos.
+- `Update(floorLabel, layoutJson, userId): void` actualiza la distribución y registra los datos de actualización y la versión.
 
-<p align="justify">
-<code>organizationId</code> procede del contexto autorizado. <code>expectedVersion</code> corresponde siempre a la versión de Building, incluso al modificar una zona.
-</p>
+##### Floor
 
-| Command (`record`) | Datos |
+**Categoría:** Entity perteneciente a Building.
+
+Representa un piso dentro de una edificación y permite organizar sus espacios por etiqueta y nivel.
+
+| Atributo | Tipo |
 |---|---|
-| RegisterBuildingCommand | organizationId, buildingCode, name, description?, address |
-| UpdateBuildingDetailsCommand | organizationId, buildingId, name, description?, address, expectedVersion |
-| ChangeBuildingAdministrativeStatusCommand | organizationId, buildingId, administrativeStatus, expectedVersion |
-| AddZoneToBuildingCommand | organizationId, buildingId, zoneCode, name, description?, floorLabel?, expectedVersion |
-| UpdateZoneCommand | organizationId, buildingId, zoneId, name, description?, floorLabel?, expectedVersion |
-| ChangeZoneAdministrativeStatusCommand | organizationId, buildingId, zoneId, administrativeStatus, expectedVersion |
+| Id | Guid |
+| BuildingId | Guid |
+| Label | string |
+| Level | int |
+| CreatedAt | DateTimeOffset |
+| UpdatedAt | DateTimeOffset |
 
-**Queries**
+La operación `Update(label, level)` modifica los datos del piso. La validación interna comprueba que la etiqueta tenga como máximo 50 caracteres y que el nivel se encuentre entre -20 y 200.
 
-| Query (`record`) | Datos | Resultado |
+##### Zone
+
+**Categoría:** Entity perteneciente a Building.
+
+Representa un espacio físico, como una cocina, un almacén o una sala técnica. Puede asociarse a un piso mediante FloorLabel.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| GetBuildingByIdQuery | organizationId, buildingId | Building? |
-| GetBuildingsQuery | organizationId, administrativeStatus?, page, size | PagedResult\<Building\> |
-| GetZonesByBuildingIdQuery | organizationId, buildingId, administrativeStatus?, page, size | PagedResult\<Zone\> |
-| GetZoneByIdQuery | organizationId, buildingId, zoneId | Zone? |
+| Id | Guid | Identificador de la zona. |
+| BuildingId | Guid | Edificación a la que pertenece. |
+| ZoneCode | ZoneCode | Código de la zona. |
+| Name | string | Nombre de la zona. |
+| Description | string? | Descripción opcional. |
+| FloorLabel | string? | Etiqueta del piso asociado. |
+| AdministrativeStatus | LocationAdministrativeStatus | Estado administrativo propio. |
+| CreatedAt | DateTimeOffset | Fecha de registro. |
+| UpdatedAt | DateTimeOffset | Fecha de actualización. |
 
-**Services**
+Las operaciones internas UpdateDetails, ChangeAdministrativeStatus y UpdateFloorLabel permiten modificar la información de la zona a través del agregado Building.
 
-| Interfaz | Método | Tipo de retorno |
+##### Value Objects y enumeraciones
+
+| Elemento | Atributos o valores | Responsabilidad |
 |---|---|---|
-| IBuildingCommandService | Handle(RegisterBuildingCommand) | Building |
-| IBuildingCommandService | Handle(UpdateBuildingDetailsCommand) | Building |
-| IBuildingCommandService | Handle(ChangeBuildingAdministrativeStatusCommand) | Building |
-| IBuildingCommandService | Handle(AddZoneToBuildingCommand) | Building |
-| IBuildingCommandService | Handle(UpdateZoneCommand) | Building |
-| IBuildingCommandService | Handle(ChangeZoneAdministrativeStatusCommand) | Building |
-| IBuildingQueryService | Handle(GetBuildingByIdQuery) | Building? |
-| IBuildingQueryService | Handle(GetBuildingsQuery) | PagedResult\<Building\> |
-| IBuildingQueryService | Handle(GetZonesByBuildingIdQuery) | PagedResult\<Zone\> |
-| IBuildingQueryService | Handle(GetZoneByIdQuery) | Zone? |
+| BuildingCode | Value: string | Encapsula el código de la edificación y su normalización mediante Create(). |
+| ZoneCode | Value: string | Encapsula el código de la zona y su normalización mediante Create(). |
+| BuildingAddress | StreetAddress, District, City, CountryCode | Representa la dirección física de la edificación. |
+| LocationAdministrativeStatus | Active, Inactive | Determina el estado administrativo de edificaciones y zonas. |
 
-<p align="justify">
-<code>IBuildingRepository</code> declara el contrato de persistencia del agregado. <code>BuildingReadScope</code> representa las edificaciones y zonas visibles para el solicitante; <code>BuildingFilters</code> y <code>ZoneFilters</code> contienen los filtros de consulta. Estos contratos no dependen del framework web ni de clases internas de IAM. <code>PagedResult&lt;T&gt;</code> contiene Items, Page, Size, TotalElements y TotalPages.
-</p>
+##### Comandos
 
-**Domain Events**
-
-| Evento | Se produce cuando |
+| Comando | Datos |
 |---|---|
-| BuildingRegistered | Se registra una edificación. |
-| BuildingDetailsUpdated | Cambian sus datos descriptivos o dirección. |
-| BuildingAdministrativeStatusChanged | Cambia el estado administrativo de la edificación. |
-| ZoneAddedToBuilding | Se agrega una zona. |
-| ZoneDetailsUpdated | Cambian los datos descriptivos de una zona. |
-| ZoneAdministrativeStatusChanged | Cambia el estado administrativo de una zona. |
+| RegisterBuildingCommand | OrganizationId, BuildingCode, Name, Description?, Address, Floors? |
+| UpdateBuildingDetailsCommand | OrganizationId, BuildingId, Name?, Description?, StreetAddress?, District?, City?, CountryCode? |
+| ChangeBuildingAdministrativeStatusCommand | OrganizationId, BuildingId, AdministrativeStatus |
+| AddZoneToBuildingCommand | OrganizationId, BuildingId, ZoneCode, Name, Description?, FloorLabel? |
+| UpdateZoneCommand | OrganizationId, BuildingId, ZoneId, Name?, Description?, FloorLabel? |
+| ChangeZoneAdministrativeStatusCommand | OrganizationId, BuildingId, ZoneId, AdministrativeStatus |
+| AddFloorCommand | OrganizationId, BuildingId, Label, Level |
+| UpdateFloorCommand | OrganizationId, BuildingId, FloorId, Label, Level |
+| RemoveFloorCommand | OrganizationId, BuildingId, FloorId |
 
-<p align="justify">
-Cada cambio efectivo incrementa una vez la versión de Building y genera un evento. Repetir valores existentes no produce un cambio adicional. El mensaje de integración contiene eventId, eventType, schemaVersion, organizationId, buildingId, aggregateVersion, occurredAt y una instantánea de la edificación con sus zonas. Los cambios de zona incluyen además affectedZoneId. La aplicación conserva el mensaje mediante una outbox para informar a los consumidores sin compartir tablas.
-</p>
+RegisterBuildingCommand admite una colección opcional de FloorDefinition, cuyos atributos son Label y Level. IBuildingCommandService define una operación Handle para cada uno de los nueve comandos, con retorno Task&lt;Building&gt;.
+
+##### Consultas
+
+| Consulta | Datos | Resultado |
+|---|---|---|
+| GetBuildingByIdQuery | OrganizationId, BuildingId | Task&lt;Building?&gt; |
+| GetBuildingsQuery | OrganizationId, AdministrativeStatus?, Page, Size | Task&lt;PagedResult&lt;Building&gt;&gt; |
+| GetZonesByBuildingIdQuery | OrganizationId, BuildingId, AdministrativeStatus?, Page, Size | Task&lt;PagedResult&lt;Zone&gt;&gt; |
+| GetZoneByIdQuery | OrganizationId, BuildingId, ZoneId | Task&lt;Zone?&gt; |
+| GetBuildingByZoneIdQuery | OrganizationId, ZoneId | Task&lt;Building?&gt; |
+
+IBuildingQueryService define una operación Handle para cada consulta. PagedResult&lt;T&gt; contiene Items, Page, Size, TotalElements y TotalPages.
+
+##### Contrato de persistencia
+
+IBuildingRepository extiende IBaseRepository&lt;Building&gt; y define las operaciones de consulta específicas del contexto.
+
+| Operación | Responsabilidad |
+|---|---|
+| FindByIdAndOrganizationIdAsync | Recupera una edificación dentro de la organización. |
+| ExistsByOrganizationIdAndBuildingCodeAsync | Verifica la existencia de un código de edificación. |
+| FindPageAsync | Recupera una página de edificaciones. |
+| FindZonesPageAsync | Recupera una página de zonas. |
+| FindZoneByIdAsync | Recupera una zona por su identificador. |
+| FindByZoneIdAndOrganizationIdAsync | Recupera la edificación asociada a una zona dentro de la organización. |
+
+##### Reglas de negocio
+
+- Cada edificación pertenece a una organización y posee un código único dentro de ella.
+- Los códigos de zona son únicos dentro de su edificación.
+- Las etiquetas y los niveles de los pisos son únicos dentro de la edificación.
+- El cambio de etiqueta de un piso actualiza las referencias de las zonas asociadas.
+- Los pisos que contienen zonas no pueden eliminarse.
+- La asignación de dispositivos requiere ubicaciones administrativamente activas.
+- Los planos conservan su distribución en JSON y cuentan con una versión independiente de Building.
 
 #### 4.2.4.2. Interface Layer
 
-**REST Controllers**
-
-`BuildingsController`
-
 <p align="justify">
-<strong>Descripción:</strong> Expone el registro y consulta de edificaciones y zonas. Construye comandos y consultas, aplica el contrato HTTP y transforma los resultados en recursos. Las rutas anidadas expresan que cada zona pertenece a una edificación.
+La Interface Layer expone los servicios REST utilizados por la aplicación web de ResQ y proporciona una fachada para validar ubicaciones desde otros contextos.
 </p>
 
-| Método | Ruta | Descripción | Respuesta exitosa |
-|---|---|---|---|
-| RegisterBuilding() | POST /api/v1/buildings | Registra una edificación. | 201, BuildingResource, Location y ETag |
-| GetBuildings() | GET /api/v1/buildings | Lista edificaciones; admite administrativeStatus, page y size. | 200, BuildingPageResource |
-| GetBuildingById() | GET /api/v1/buildings/{buildingId} | Consulta una edificación y sus zonas visibles. | 200, BuildingResource y ETag |
-| UpdateBuildingDetails() | PUT /api/v1/buildings/{buildingId}/details | Actualiza nombre, descripción y dirección. | 200, BuildingResource y ETag |
-| ChangeBuildingAdministrativeStatus() | PUT /api/v1/buildings/{buildingId}/administrative-status | Activa o desactiva la edificación. | 200, BuildingResource y ETag |
-| AddZoneToBuilding() | POST /api/v1/buildings/{buildingId}/zones | Agrega una zona a la edificación. | 201, BuildingResource, Location de la zona y ETag |
-| GetZonesByBuildingId() | GET /api/v1/buildings/{buildingId}/zones | Lista zonas; admite administrativeStatus, page y size. | 200, ZonePageResource |
-| GetZoneById() | GET /api/v1/buildings/{buildingId}/zones/{zoneId} | Consulta una zona de la edificación indicada. | 200, ZoneResource |
-| UpdateZone() | PUT /api/v1/buildings/{buildingId}/zones/{zoneId}/details | Actualiza los datos de una zona. | 200, BuildingResource y ETag |
-| ChangeZoneAdministrativeStatus() | PUT /api/v1/buildings/{buildingId}/zones/{zoneId}/administrative-status | Activa o desactiva una zona. | 200, BuildingResource y ETag |
+##### BuildingsController
 
-<p align="justify">
-Los PUT y el POST de creación de una zona requieren <code>If-Match</code> con el ETag de Building, obtenido en GET /buildings/{buildingId}. Los comandos devuelven el agregado actualizado y su nuevo ETag; una zona no tiene versión independiente. La paginación comienza en cero, con tamaño predeterminado 20 y máximo 100, y utiliza un orden estable por createdAt e id. No se exponen operaciones DELETE.
-</p>
+Recibe las operaciones de registro, consulta y actualización de edificaciones, pisos y zonas. Delega las modificaciones a BuildingCommandService y las consultas a BuildingQueryService.
 
-**Resources**
+| Operación HTTP | Ruta | Responsabilidad |
+|---|---|---|
+| POST | /api/v1/buildings | Registra una edificación. |
+| GET | /api/v1/buildings | Consulta edificaciones. |
+| GET | /api/v1/buildings/{buildingId} | Recupera una edificación. |
+| PUT | /api/v1/buildings/{buildingId}/details | Actualiza sus datos descriptivos. |
+| PUT | /api/v1/buildings/{buildingId}/administrative-status | Modifica su estado administrativo. |
+| POST | /api/v1/buildings/{buildingId}/zones | Incorpora una zona. |
+| GET | /api/v1/buildings/{buildingId}/zones | Consulta las zonas de la edificación. |
+| GET | /api/v1/buildings/{buildingId}/zones/{zoneId} | Recupera una zona. |
+| PUT | /api/v1/buildings/{buildingId}/zones/{zoneId}/details | Actualiza los datos de una zona. |
+| PUT | /api/v1/buildings/{buildingId}/zones/{zoneId}/administrative-status | Modifica el estado de una zona. |
 
-| Resource (`record`) | Contenido |
-|---|---|
-| RegisterBuildingResource | buildingCode, name, description?, address |
-| UpdateBuildingDetailsResource | name, description?, address |
-| ChangeBuildingAdministrativeStatusResource | administrativeStatus |
-| AddZoneToBuildingResource | zoneCode, name, description?, floorLabel? |
-| UpdateZoneResource | name, description?, floorLabel? |
-| ChangeZoneAdministrativeStatusResource | administrativeStatus |
-| BuildingAddressResource | streetAddress, district, city, countryCode |
-| BuildingResource | id, organizationId, buildingCode, name, description?, address, administrativeStatus, zones, createdAt, updatedAt, version |
-| ZoneResource | id, buildingId, zoneCode, name, description?, floorLabel?, administrativeStatus, availableForAssignment, createdAt, updatedAt |
-| BuildingPageResource | items: List\<BuildingResource\>, page, size, totalElements, totalPages |
-| ZonePageResource | items: List\<ZoneResource\>, page, size, totalElements, totalPages |
-| ErrorResource | code, message, fieldErrors?, traceId |
+El controlador también expone las operaciones de incorporación, actualización y eliminación de pisos, coordinadas mediante AddFloorCommand, UpdateFloorCommand y RemoveFloorCommand. La gestión de las ubicaciones se restringe a la organización correspondiente.
 
-<p align="justify">
-<code>availableForAssignment</code> se calcula con el estado de Building y Zone; no se almacena como columna. Los filtros de estado de zonas se refieren a su estado propio. Los recursos de entrada no aceptan organizationId, IDs generados, fechas ni versión como campos editables. Todas las salidas, incluidas las zonas anidadas y los totales, respetan el alcance autorizado.
-</p>
+##### FloorPlansController
 
-**Assemblers**
+Permite recuperar y guardar los planos mediante operaciones GET y PUT. Verifica la pertenencia de la edificación mediante BuildingQueryService y utiliza FloorPlanLayout para crear o actualizar la distribución almacenada. Los planos se consultan y persisten mediante AppDbContext.
 
-| Assembler | Responsabilidad |
-|---|---|
-| RegisterBuildingCommandFromResourceAssembler | Construye RegisterBuildingCommand con el recurso y la organización autorizada. |
-| UpdateBuildingDetailsCommandFromResourceAssembler | Construye UpdateBuildingDetailsCommand con el recurso, buildingId y versión esperada. |
-| ChangeBuildingAdministrativeStatusCommandFromResourceAssembler | Construye ChangeBuildingAdministrativeStatusCommand. |
-| AddZoneToBuildingCommandFromResourceAssembler | Construye AddZoneToBuildingCommand usando la versión de Building. |
-| UpdateZoneCommandFromResourceAssembler | Construye UpdateZoneCommand con buildingId, zoneId y versión esperada. |
-| ChangeZoneAdministrativeStatusCommandFromResourceAssembler | Construye ChangeZoneAdministrativeStatusCommand. |
-| BuildingQueriesFromRequestAssembler | Convierte parámetros de ruta y consulta en las cuatro consultas del dominio. |
-| BuildingResourceFromEntityAssembler | Convierte Building y las zonas visibles en BuildingResource. |
-| ZoneResourceFromEntityAssembler | Convierte Zone y el estado de su Building en ZoneResource. |
-| BuildingPageResourceFromPageAssembler | Construye BuildingPageResource. |
-| ZonePageResourceFromPageAssembler | Construye ZonePageResource. |
+##### BuildingsContextFacade
 
-**Contrato de errores**
-
-| Código HTTP | Situación |
-|---|---|
-| 400 | Identificadores vacíos, campos, estados o paginación inválidos. |
-| 401 | Identidad ausente o inválida. |
-| 403 | Falta permiso para registrar o modificar la ubicación. |
-| 404 | Edificación o zona no encontrada dentro del ámbito visible, incluida una zona que no pertenece a la edificación indicada. |
-| 409 | Código duplicado; creación o activación de una zona en una edificación inactiva. |
-| 412 | La versión de Building ya cambió. |
-| 428 | Falta If-Match al modificar un agregado existente. |
-| 503 | No puede completarse una validación de autorización obligatoria. |
-
-
-**Fachada de integración**
-
-<p align="justify">
-<code>BuildingsContextFacade</code> expone <code>ValidateAssignment(organizationId, buildingId, zoneId?)</code> a contextos autorizados. Utiliza <code>IBuildingQueryService</code> para comprobar organización, existencia, pertenencia de la zona y disponibilidad administrativa. Devuelve <code>BuildingAssignmentValidation</code> con organizationId, buildingId, zoneId, buildingVersion y availableForAssignment; no entrega entidades persistentes. Una ubicación inexistente o no visible responde como no encontrada y una ubicación inactiva no se considera disponible. Device traduce la respuesta a su contrato local <code>ValidatedAssignment</code>. Esta fachada completa el componente ya representado en el diagrama.
-</p>
+Proporciona operaciones de validación de ubicaciones y existencia de zonas a otros Bounded Contexts. Device Management utiliza esta fachada para comprobar las referencias de edificación y zona antes de asignar dispositivos.
 
 #### 4.2.4.3. Application Layer
 
-`BuildingCommandServiceImpl`
+##### BuildingCommandService
 
-<p align="justify">
-<strong>Descripción:</strong> Implementa IBuildingCommandService. Verifica permisos, carga el agregado, aplica sus reglas y persiste Building, sus zonas y el mensaje outbox en una transacción local.
-</p>
+Implementa IBuildingCommandService y coordina las modificaciones de edificaciones, pisos y zonas. Recupera los agregados mediante BuildingRepository, aplica sus reglas de dominio y confirma los cambios mediante UnitOfWork.
 
-| Método | Descripción |
+| Comando | Responsabilidad |
 |---|---|
-| Handle(RegisterBuildingCommand) | Comprueba permiso de creación en la organización y código disponible; registra la edificación activa con versión 1. |
-| Handle(UpdateBuildingDetailsCommand) | Verifica acceso y versión; actualiza nombre, descripción y dirección. |
-| Handle(ChangeBuildingAdministrativeStatusCommand) | Cambia el estado de Building sin eliminar zonas ni modificar sus estados propios. |
-| Handle(AddZoneToBuildingCommand) | Verifica acceso, versión y edificación activa; agrega una zona con código único dentro del agregado. |
-| Handle(UpdateZoneCommand) | Comprueba que la zona pertenece al Building y es editable por el solicitante; actualiza sus datos descriptivos. |
-| Handle(ChangeZoneAdministrativeStatusCommand) | Cambia el estado propio de la zona; exige Building activo para activarla. |
+| RegisterBuildingCommand | Registra una edificación y los pisos incluidos en su configuración inicial. |
+| UpdateBuildingDetailsCommand | Actualiza los datos descriptivos y la dirección. |
+| ChangeBuildingAdministrativeStatusCommand | Modifica el estado administrativo de la edificación. |
+| AddZoneToBuildingCommand | Incorpora una zona. |
+| UpdateZoneCommand | Actualiza la información de una zona. |
+| ChangeZoneAdministrativeStatusCommand | Modifica el estado administrativo de una zona. |
+| AddFloorCommand | Registra un piso. |
+| UpdateFloorCommand | Actualiza la etiqueta y el nivel del piso. |
+| RemoveFloorCommand | Elimina un piso cuando las reglas de dominio lo permiten. |
+
+El servicio coordina las actualizaciones de los planos y las comprobaciones relacionadas con la eliminación de pisos mediante los componentes de persistencia.
+
+##### BuildingQueryService
+
+Implementa IBuildingQueryService y recupera edificaciones y zonas dentro del ámbito organizacional. Utiliza BuildingRepository para ejecutar las consultas por identificador, las consultas paginadas y la recuperación de la edificación asociada a una zona.
 
 <p align="justify">
-Toda modificación de Zone incrementa la versión de Building. Una escritura compara expectedVersion con la versión almacenada y revierte la transacción completa ante conflicto. Las restricciones únicas de MySQL también protegen frente a registros simultáneos. Una edificación o zona inactiva puede conservar y corregir sus datos descriptivos.
-</p>
-
-`BuildingQueryServiceImpl`
-
-<p align="justify">
-<strong>Descripción:</strong> Implementa IBuildingQueryService sin modificar datos. Aplica los filtros y el alcance de IAM antes de paginar o calcular los totales.
-</p>
-
-| Método | Descripción |
-|---|---|
-| Handle(GetBuildingByIdQuery) | Obtiene una edificación dentro de la organización y el alcance del solicitante. |
-| Handle(GetBuildingsQuery) | Lista las edificaciones visibles por estado administrativo. |
-| Handle(GetZonesByBuildingIdQuery) | Lista las zonas visibles de la edificación indicada. |
-| Handle(GetZoneByIdQuery) | Obtiene una zona comprobando su edificación, organización y alcance autorizado. |
-
-**Puertos de aplicación e integración**
-
-| Puerto | Métodos principales | Responsabilidad |
-|---|---|---|
-| IBuildingAccessGateway | RequirePermission(action, organizationId, buildingId?, zoneId?); GetReadScope(organizationId): BuildingReadScope | Valida permisos de IAM para la organización y ubicación. La creación de una edificación exige permiso a nivel de organización. |
-| IBuildingOutboxRepository | Append(message); FindPending(batchSize); MarkPublished(eventId); RecordFailure(eventId, nextAttemptAt) | Conserva los mensajes de integración y su estado de publicación. |
-| IBuildingEventPublisher | Publish(message) | Entrega mensajes a los consumidores mediante el transporte configurado. |
-
-<p align="justify">
-<code>BuildingIntegrationEventMapper</code> construye el mensaje con la instantánea del agregado. <code>BuildingOutboxDispatcher</code> publica mensajes pendientes y reintenta los fallidos. Los consumidores deduplican por eventId y aplican únicamente versiones superiores a la conocida. Un fallo de publicación posterior al commit conserva el mensaje pendiente.
-</p>
-
-**Coordinación con Device Management**
-
-<p align="justify">
-Buildings conserva los identificadores de edificaciones y zonas, incluso cuando están inactivas. Esta entrega utiliza desactivación reversible; no incorpora retiro definitivo ni eliminación física. Devices consulta la fachada al registrar, reasignar o activar un equipo. Desactivar una ubicación bloquea futuras validaciones, pero no borra dispositivos ni altera mediciones o incidentes anteriores.
-</p>
-
-<p align="justify">
-La validación describe la disponibilidad en el momento de la consulta. Si una asignación y una desactivación se ejecutan simultáneamente en servicios separados, la consulta por sí sola no garantiza atomicidad entre contextos. La integración deberá revalidar o reconciliar esa asignación ante cambios concurrentes; no se interpreta una respuesta válida como una reserva permanente. Las instantáneas históricas conservadas por Monitoring e Incident Management no se reescriben al renombrar una ubicación.
+BuildingsContextFacade y FloorPlansController utilizan los servicios de consulta para verificar las referencias de ubicación y la pertenencia a la organización.
 </p>
 
 #### 4.2.4.4. Infrastructure Layer
 
-**Persistencia del agregado**
-
-`IBuildingRepository` / `RelationalBuildingRepository`
-
 <p align="justify">
-<strong>Descripción:</strong> IBuildingRepository define el contrato del dominio. RelationalBuildingRepository guarda el agregado y consulta sus zonas en MySQL. No se publica un repositorio de escritura independiente para Zone.
+La Infrastructure Layer implementa la persistencia de las edificaciones, pisos, zonas y planos mediante Entity Framework Core y MySQL.
 </p>
 
-| Método del puerto | Tipo de retorno | Descripción |
-|---|---|---|
-| FindByIdAndOrganizationId(buildingId, organizationId) | Building? | Recupera Building con sus zonas dentro de una organización; la aplicación verifica además el alcance de acceso. |
-| FindPage(organizationId, filters, readScope, page, size) | PagedResult\<Building\> | Consulta edificaciones visibles y aplica el filtro de estado. |
-| FindZonesPage(organizationId, buildingId, filters, readScope, page, size) | PagedResult\<Zone\> | Consulta zonas mediante su relación con Building y aplica el alcance antes de paginar. |
-| FindZoneById(organizationId, buildingId, zoneId) | Zone? | Busca una zona que pertenezca a la edificación y organización indicadas. |
-| ExistsByOrganizationIdAndBuildingCode(organizationId, buildingCode) | bool | Detecta códigos de edificación repetidos. |
-| Save(building, expectedVersion?) | Building | Inserta o actualiza Building y sus zonas de forma atómica, con control de versión. |
+| Componente | Responsabilidad |
+|---|---|
+| BuildingRepository | Implementa IBuildingRepository y recupera o almacena edificaciones y sus entidades asociadas. |
+| UnitOfWork | Confirma los cambios coordinados por los servicios de aplicación. |
+| AppDbContext | Configura el mapeo relacional, ejecuta consultas y gestiona la persistencia de los agregados y planos. |
 
 <p align="justify">
-La unicidad del código de zona se verifica dentro del agregado y mediante UNIQUE(building_id, zone_code). Las consultas de zonas siempre se restringen por la organización del Building; no se acepta zoneId como prueba suficiente de acceso.
+Las entidades Floor y Zone se relacionan físicamente con Building mediante BuildingId. FloorPlanLayout se almacena como un agregado independiente, con referencias lógicas a la edificación y al piso. Las versiones de Building y FloorPlanLayout se utilizan como mecanismos de control de concurrencia en la persistencia.
 </p>
-
-**Adaptadores**
-
-| Componente | Puerto implementado | Descripción |
-|---|---|---|
-| IamBuildingAccessAdapter | IBuildingAccessGateway | Adapta los permisos y el alcance de IAM. |
-| RelationalBuildingOutboxRepository | IBuildingOutboxRepository | Persiste mensajes en la misma transacción y base de datos del agregado. |
-| BuildingEventPublisherAdapter | IBuildingEventPublisher | Publica mensajes mediante el transporte de integración elegido. |
-| BuildingPersistenceMapper | No aplica | Convierte Building, Zone y sus value objects hacia y desde registros relacionales. |
-
 
 #### 4.2.4.5. Bounded Context Software Architecture Component Level Diagrams
 
-![Diagrama de componentes de Building Management](assets/images/chapter-04-solution-software-design/buildings-components.png)
-
-<p align="center">
-  <strong>Figura 72. Diagrama de componentes de Building Management.</strong>
+<p align="justify">
+El diagrama de componentes presenta Building Management dentro de ResQ Cloud RESTful API. La aplicación web desarrollada en Angular y TypeScript utiliza BuildingsController para gestionar edificaciones, pisos y zonas, y FloorPlansController para consultar y guardar planos. Device Management consulta BuildingsContextFacade para validar las asignaciones de ubicación.
 </p>
 
 <p align="justify">
-Web y Mobile son contenedores separados y consumen BuildingsController. Los servicios de aplicación coordinan reglas de Building y Zone y persistencia en MySQL. Device valida ubicaciones mediante BuildingsContextFacade. La vista muestra el flujo principal; los adaptadores de IAM y publicación outbox se detallan en las capas anteriores para mantener el diagrama simple.
+BuildingCommandService y BuildingQueryService coordinan las operaciones del dominio y la recuperación de datos. Building Domain contiene el agregado Building, las entidades Floor y Zone y sus objetos de valor. FloorPlanLayout representa la distribución gráfica de un piso. BuildingRepository, UnitOfWork y AppDbContext permiten almacenar los cambios en MySQL.
+</p>
+
+![Diagrama de componentes de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-components.png)
+
+<p align="center">
+  <strong>Figura 72. Diagrama de componentes de Building Management.</strong>
 </p>
 
 #### 4.2.4.6. Bounded Context Software Architecture Code Level Diagrams
 
 ##### 4.2.4.6.1. Bounded Context Domain Layer Class Diagrams
 
-![Diagrama UML del agregado Building](assets/images/chapter-04-solution-software-design/buildings-domain-model.png)
-
-<p align="center">
-  <strong>Figura 73. Diagrama UML del agregado Building.</strong>
+<p align="justify">
+El diagrama del modelo de dominio representa los agregados Building y FloorPlanLayout. Building contiene cero o más pisos y cero o más zonas, y utiliza los objetos de valor BuildingCode y BuildingAddress. Zone utiliza ZoneCode y puede referenciar un piso mediante FloorLabel. FloorPlanLayout conserva su propia identidad, versión y referencias a la edificación y al piso asociado.
 </p>
 
-![Diagrama UML de contratos de Building Management](assets/images/chapter-04-solution-software-design/buildings-domain-contracts.png)
+![Diagrama UML del agregado Building](assets/images/chapter-04-solution-software-design/building-management/buildings-domain-model.png)
+
+<p align="center">
+  <strong>Figura 73. Diagrama UML del modelo de dominio de Building Management.</strong>
+</p>
+
+<p align="justify">
+El diagrama de contratos representa los nueve comandos de modificación, las cinco consultas y las interfaces IBuildingCommandService, IBuildingQueryService e IBuildingRepository. Los comandos devuelven el agregado Building, mientras que las consultas recuperan edificaciones, zonas o resultados paginados, según la operación solicitada.
+</p>
+
+![Diagrama UML de contratos de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-domain-contracts.png)
 
 <p align="center">
   <strong>Figura 74. Diagrama UML de contratos de Building Management.</strong>
 </p>
 
-<p align="justify">
-Building es la raíz y contiene cero o más zonas, cada una perteneciente a una única edificación. Los value objects encapsulan códigos y dirección; los contratos de comandos, consultas y repositorio operan sobre esa estructura. Renombrar una zona mantiene su identidad y referencias, en correspondencia con US22, AC2.
-</p>
-
 ##### 4.2.4.6.2. Bounded Context Database Design Diagram
 
-![Diagrama relacional de Building Management](assets/images/chapter-04-solution-software-design/buildings-database.png)
+<p align="justify">
+El modelo relacional comprende cuatro tablas en MySQL: buildings, zones, floors y floor_plan_layouts.
+</p>
+
+###### `buildings`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| building_code | VARCHAR(64) | NOT NULL |
+| name | VARCHAR(120) | NOT NULL |
+| description | VARCHAR(500) | NULL |
+| street_address | VARCHAR(200) | NOT NULL |
+| district | VARCHAR(100) | NOT NULL |
+| city | VARCHAR(100) | NOT NULL |
+| country_code | VARCHAR(2) | NOT NULL |
+| administrative_status | VARCHAR(16) | NOT NULL |
+| created_at | DATETIME(6) | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+| version | BIGINT | NOT NULL |
+
+La tabla posee un índice único compuesto por organization_id y building_code. OrganizationId es una referencia externa sin clave foránea. Version funciona como token de concurrencia de Entity Framework Core.
+
+###### `zones`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| building_id | CHAR(36) | FOREIGN KEY |
+| zone_code | VARCHAR(64) | NOT NULL |
+| name | VARCHAR(120) | NOT NULL |
+| description | VARCHAR(500) | NULL |
+| floor_label | VARCHAR(50) | NULL |
+| administrative_status | VARCHAR(16) | NOT NULL |
+| created_at | DATETIME(6) | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+
+La tabla posee un índice único sobre building_id y zone_code. BuildingId referencia buildings.id con eliminación en cascada. FloorLabel es opcional y establece una relación lógica con el piso correspondiente.
+
+###### `floors`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| building_id | CHAR(36) | FOREIGN KEY |
+| label | VARCHAR(50) | NOT NULL |
+| level | INT | NOT NULL |
+| created_at | DATETIME(6) | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+
+La tabla posee dos índices únicos: uno compuesto por building_id y label, y otro por building_id y level. BuildingId referencia buildings.id con eliminación en cascada.
+
+###### `floor_plan_layouts`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| building_id | CHAR(36) | NOT NULL |
+| floor_label | VARCHAR(50) | NOT NULL |
+| layout_json | LONGTEXT | NOT NULL |
+| updated_by_user_id | INT | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+| version | BIGINT | NOT NULL |
+
+<p align="justify">
+La tabla posee un índice único compuesto por organization_id, building_id y floor_label. La distribución gráfica se almacena como JSON en una columna LONGTEXT. Version funciona como token de concurrencia y tiene como valor inicial 1 en el SQL de inicialización. Las referencias a la edificación y al piso son lógicas, sin claves foráneas configuradas.
+</p>
+
+<p align="justify">
+Las relaciones físicas permiten que cada edificación contenga múltiples pisos y zonas. Las referencias lógicas mediante building_id y floor_label vinculan las zonas y los planos con la distribución de pisos, manteniendo la estructura de los agregados.
+</p>
+
+![Diagrama relacional de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-database.png)
 
 <p align="center">
   <strong>Figura 75. Diagrama relacional de Building Management.</strong>
 </p>
 
-<p align="justify">
-<code>zones.building_id</code> referencia a <code>buildings.id</code>. Los códigos son únicos por organización o edificación, respectivamente. <code>building_outbox</code> conserva los mensajes de integración en la misma transacción que el agregado; es una tabla técnica. <code>organization_id</code> es una referencia externa, sin FK hacia otro bounded context. La versión de Building también controla los cambios en sus zonas.
-</p>
 
 ### 4.2.5. Bounded Context: Device Management
 
+<p align="justify">
+El Bounded Context <strong>Device Management</strong> administra el catálogo de dispositivos IoT de ResQ. Cada registro contiene la identificación del equipo, sus características técnicas, sus capacidades de medición o actuación, su ubicación y su estado administrativo. Un mismo dispositivo puede contar con varias capacidades.
+</p>
+
+<p align="justify">
+El contexto utiliza Building Management para validar las ubicaciones de los equipos y proporciona información del catálogo a los demás Bounded Contexts mediante DevicesContextFacade. El estado administrativo del dispositivo se distingue de su conectividad y de las mediciones obtenidas durante su funcionamiento.
+</p>
+
+#### Diccionario de clases
+
+| Clase / Interfaz | Capa | Responsabilidad |
+|---|---|---|
+| `Device` | Domain | Aggregate Root que administra el dispositivo, su asignación y sus capacidades. |
+| `DeviceCapability` | Domain | Entity que representa una capacidad individual de medición o actuación. |
+| `DeviceCode`, `DeviceSpecifications`, `DeviceAssignment`, `ExternalDeviceReference`, `CapabilityDefinition` | Domain | Value Objects que encapsulan la identificación, características, ubicación, referencia externa y definición de capacidades. |
+| `EDeviceAdministrativeStatus`, `ECapabilityKind` | Domain | Enumeraciones del estado administrativo y tipo de capacidad. |
+| `RegisterDeviceCommand`, `UpdateDeviceDetailsCommand`, `ReplaceDeviceCapabilitiesCommand`, `AssignDeviceToLocationCommand`, `ChangeDeviceAdministrativeStatusCommand` | Domain | Comandos de gestión de dispositivos. |
+| `GetDeviceByIdQuery`, `GetDevicesQuery`, `GetDeviceByExternalReferenceQuery` | Domain | Consultas del catálogo. |
+| `PagedResult<T>` | Domain | Resultado paginado de una consulta. |
+| `IDeviceDomainEvent` | Domain | Contrato de los eventos de dominio. |
+| `DeviceRegistered`, `DeviceDetailsUpdated`, `DeviceCapabilitiesReplaced`, `DeviceAssignedToLocation`, `DeviceAdministrativeStatusChanged` | Domain | Contratos que describen cambios en el dispositivo. |
+| `IDeviceCommandService`, `IDeviceQueryService` | Domain | Contratos de servicios de comandos y consultas. |
+| `IDeviceRepository` | Domain | Contrato de persistencia y recuperación de dispositivos. |
+| `DeviceCommandService` | Application | Coordina el registro y las modificaciones de dispositivos. |
+| `DeviceQueryService` | Application | Recupera dispositivos y sus capacidades dentro de la organización. |
+| `DevicesManagementController` | Interface | Expone los servicios REST autenticados del catálogo. |
+| `DevicesContextFacade` | Interface | Proporciona información del catálogo a otros contextos. |
+| `DeviceRepository` | Infrastructure | Implementa la persistencia y las consultas mediante EF Core. |
+| `UnitOfWork`, `AppDbContext` | Infrastructure | Coordinan la persistencia de cambios y el acceso a MySQL. |
+
 #### 4.2.5.1. Domain Layer
 
-**Aggregates**
-
-`Device`
-
 <p align="justify">
-Raíz del aggregate que representa un equipo IoT registrado en una organización. Controla sus características, capacidades y asignación física. Un mismo equipo puede medir varias variables y ejecutar acciones; por ello se utiliza una colección de capacidades en lugar de exigir que sea exclusivamente sensor o actuador.
+La Domain Layer define las reglas de administración de los dispositivos y sus capacidades. El agregado Device controla su ciclo de vida administrativo y protege la consistencia de sus características y asignación física.
 </p>
 
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador interno e inmutable del dispositivo. |
-| organizationId | Guid | Private | Identificador de la organización propietaria del registro; no representa al usuario que lo creó. |
-| deviceCode | DeviceCode | Private | Código estable y único dentro de la organización. |
-| name | string | Private | Nombre visible del equipo; obligatorio, de 1 a 120 caracteres. |
-| description | string? | Private | Descripción administrativa opcional, hasta 500 caracteres. |
-| specifications | DeviceSpecifications | Private | Fabricante, modelo y número de serie, cuando se conocen. |
-| assignment | DeviceAssignment | Private | Edificación obligatoria y zona opcional donde está instalado. |
-| externalReference | ExternalDeviceReference? | Private | Correspondencia opcional con un equipo de un sistema externo. |
-| administrativeStatus | DeviceAdministrativeStatus | Private | Estado administrativo del registro. |
-| capabilities | List\<DeviceCapability\> | Private | Capacidades de medición y actuación que pertenecen al agregado. |
-| createdAt | DateTimeOffset | Private | Fecha y hora UTC del registro. |
-| updatedAt | DateTimeOffset | Private | Fecha y hora UTC de la última modificación. |
-| version | long | Private | Versión para controlar modificaciones concurrentes y ordenar eventos. |
+##### Device
 
-| Método | Tipo de retorno | Descripción |
+**Categoría:** Aggregate Root.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| Register(...) | Device | Crea el agregado en estado `INACTIVE` con al menos una capacidad válida. |
-| UpdateDetails(name, description, specifications) | void | Modifica datos descriptivos sin alterar la identidad del equipo. |
-| ReplaceCapabilities(capabilityDefinitions) | void | Sustituye las capacidades de un dispositivo inactivo; conserva el ID de las capacidades cuyo código no cambia. |
-| AssignTo(assignment) | void | Cambia la edificación o zona de un dispositivo inactivo, previa validación externa de la ubicación. |
-| ChangeAdministrativeStatus(status) | void | Aplica una transición válida del ciclo de vida administrativo. |
+| Id | Guid | Identificador interno del dispositivo. |
+| OrganizationId | Guid | Organización propietaria. |
+| DeviceCode | DeviceCode | Código del equipo dentro de la organización. |
+| Name | string | Nombre del dispositivo. |
+| Description | string? | Descripción administrativa opcional. |
+| Specifications | DeviceSpecifications | Información técnica del equipo. |
+| Assignment | DeviceAssignment | Edificación y zona asignadas. |
+| ExternalReference | ExternalDeviceReference? | Identificación opcional en un sistema externo. |
+| AdministrativeStatus | EDeviceAdministrativeStatus | Estado administrativo. |
+| Capabilities | IReadOnlyCollection<DeviceCapability> | Capacidades del dispositivo. |
+| CreatedAt | DateTimeOffset | Fecha de registro. |
+| UpdatedAt | DateTimeOffset | Fecha de última modificación. |
+| Version | long | Versión del agregado. |
 
-**Entities**
+La colección de capacidades se administra internamente mediante la lista privada `_capabilities`.
 
-`DeviceCapability`
-
-<p align="justify">
-<strong>Descripción:</strong> Capacidad individual de un dispositivo. Tiene identidad propia dentro del agregado y solo se modifica a través de <code>Device</code>; no tiene repositorio ni controlador independiente.
-</p>
-
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador de la capacidad. |
-| code | string | Private | Código estable, de 1 a 80 caracteres, único dentro del dispositivo; por ejemplo, `ambient_temperature` o `close_valve`. |
-| kind | CapabilityKind | Private | `MEASUREMENT` o `ACTUATION`. |
-| unit | string? | Private | Unidad de una medición, hasta 30 caracteres; no aplica a capacidades de actuación. |
-
-<p align="justify">
-Las capacidades describen lo que el equipo puede hacer. No contienen valores medidos, reglas, parámetros de ejecución, resultados de acciones ni datos de conexión. Los ejemplos de códigos son ilustrativos; no constituyen un catálogo de hardware ya seleccionado.
-</p>
-
-**Value Objects**
-
-| Value Object (`record`) | Atributos | Validación y significado |
+| Operación | Retorno | Responsabilidad |
 |---|---|---|
-| DeviceCode | value: string | Entre 1 y 64 caracteres; espacios exteriores eliminados y conversión a mayúsculas. Se propone admitir letras ASCII, números, guion y guion bajo. |
-| DeviceSpecifications | manufacturer: string?, model: string?, serialNumber: string? | Metadatos opcionales de hasta 100 caracteres cada uno. El número de serie no sustituye al identificador interno ni se presume único entre fabricantes. |
-| DeviceAssignment | buildingId: Guid, zoneId: Guid? | Siempre exige una edificación. Si existe zona, esta debe pertenecer a esa edificación y a la misma organización. La comprobación de existencia se coordina desde Application Layer. |
-| ExternalDeviceReference | sourceSystem: string, externalDeviceId: string | Ambos valores son obligatorios si se proporciona la referencia, de hasta 80 y 120 caracteres. Identifican al equipo en una instancia de integración dentro de la organización. |
-| CapabilityDefinition | code: string, kind: CapabilityKind, unit: string? | Entrada inmutable para crear o reemplazar capacidades; aplica las mismas reglas que `DeviceCapability`, sin aceptar su ID desde el cliente. |
+| Register(...) | Device | Registra un dispositivo inactivo con al menos una capacidad válida. |
+| UpdateDetails(...) | void | Actualiza los datos descriptivos y las especificaciones. |
+| ReplaceCapabilities(capabilities: IEnumerable<CapabilityDefinition>) | void | Sustituye las capacidades de un dispositivo inactivo y conserva los identificadores de aquellas cuyos códigos permanecen iguales. |
+| AssignTo(assignment: DeviceAssignment) | void | Modifica la ubicación de un dispositivo inactivo. |
+| ChangeAdministrativeStatus(newStatus: EDeviceAdministrativeStatus) | void | Aplica una transición administrativa válida. |
+| EnsureInactive() | void | Verifica internamente que el dispositivo esté inactivo. |
+| EnsureNotRetired() | void | Verifica internamente que el dispositivo no esté retirado. |
+| RegisterChange() | void | Registra internamente los cambios del agregado. |
 
-<p align="justify">
-<code>sourceSystem</code> identifica una <strong>instancia</strong> de integración, por ejemplo <code>bms-campus-norte</code>, y no solo el nombre del fabricante. Se normaliza a minúsculas y admite letras ASCII, números, guion y guion bajo; <code>externalDeviceId</code> conserva mayúsculas y minúsculas y se compara exactamente tras quitar espacios exteriores. La referencia externa y <code>deviceCode</code> son inmutables en esta propuesta; sustituir físicamente el equipo requiere registrar otro <code>Device</code> y retirar el anterior.
-</p>
+##### DeviceCapability
 
-**Enumerations**
+**Categoría:** Entity perteneciente a Device.
 
-| Enumeración | Valores | Significado |
+Representa una capacidad de medición o actuación del equipo, con identidad propia dentro del agregado.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| DeviceAdministrativeStatus | INACTIVE, ACTIVE, RETIRED | Registrado y deshabilitado administrativamente; habilitado administrativamente; retirado de manera definitiva. |
-| CapabilityKind | MEASUREMENT, ACTUATION | Capacidad para producir una medición o para recibir una acción. |
+| Id | Guid | Identificador de la capacidad. |
+| Code | string | Código de la capacidad dentro del dispositivo. |
+| Kind | ECapabilityKind | Tipo de capacidad. |
+| Unit | string? | Unidad de medición, cuando corresponde. |
 
-<p align="justify">
-El ciclo administrativo propuesto admite INACTIVE → ACTIVE, ACTIVE → INACTIVE e INACTIVE → RETIRED. RETIRED es terminal; retirar un equipo activo exige desactivarlo primero. Estos estados no equivalen a conectado/desconectado ni al resultado de una prueba de integración. Las modificaciones de ubicación o capacidades solo se permiten en INACTIVE; un equipo retirado permanece consultable y no editable.
-</p>
+El constructor `DeviceCapability(id, definition)` inicializa la entidad a partir de CapabilityDefinition. La operación interna `Update(definition)` permite modificar sus características a través del agregado Device. Las capacidades describen las funciones del equipo y no almacenan mediciones ni resultados de actuaciones.
 
-**Commands**
+##### Value Objects
 
-<p align="justify">
-Los comandos representan intenciones de modificación. <code>organizationId</code> se obtiene del contexto autorizado del solicitante. <code>expectedVersion</code> se obtiene de <code>If-Match</code> para impedir que una edición sobrescriba cambios más recientes.
-</p>
+| Objeto de valor | Atributos | Responsabilidad |
+|---|---|---|
+| DeviceCode | Value: string | Encapsula el código del dispositivo y su normalización mediante Create(). |
+| DeviceSpecifications | Manufacturer: string?, Model: string?, SerialNumber: string? | Conserva los datos técnicos del equipo. |
+| DeviceAssignment | BuildingId: Guid, ZoneId: Guid? | Identifica la edificación obligatoria y la zona opcional. |
+| ExternalDeviceReference | SourceSystem: string, ExternalDeviceId: string | Identifica el dispositivo dentro de un sistema externo. |
+| CapabilityDefinition | Code: string, Kind: ECapabilityKind, Unit: string? | Define los datos necesarios para registrar o sustituir una capacidad. |
 
-| Command (`record`) | Datos |
+DeviceAssignment conserva referencias lógicas a Building Management. Las capacidades de actuación no pueden definir una unidad de medición.
+
+##### Enumeraciones
+
+| Enumeración | Valores | Responsabilidad |
+|---|---|---|
+| EDeviceAdministrativeStatus | Inactive, Active, Retired | Representa el ciclo de vida administrativo del dispositivo. |
+| ECapabilityKind | Measurement, Actuation | Distingue las capacidades de medición y actuación. |
+
+El estado inicial es Inactive. Las transiciones permitidas son Inactive a Active, Active a Inactive e Inactive a Retired. Un dispositivo retirado no puede modificarse. La asignación y las capacidades únicamente pueden cambiar mientras el dispositivo se encuentra inactivo.
+
+##### Comandos
+
+| Comando | Datos |
 |---|---|
-| RegisterDeviceCommand | organizationId, deviceCode, name, description?, specifications, assignment, externalReference?, capabilities: List\<CapabilityDefinition\> |
-| UpdateDeviceDetailsCommand | organizationId, deviceId, name, description?, specifications, expectedVersion |
-| ReplaceDeviceCapabilitiesCommand | organizationId, deviceId, capabilities: List\<CapabilityDefinition\>, expectedVersion |
-| AssignDeviceToLocationCommand | organizationId, deviceId, buildingId, zoneId?, expectedVersion |
-| ChangeDeviceAdministrativeStatusCommand | organizationId, deviceId, administrativeStatus, expectedVersion |
+| RegisterDeviceCommand | OrganizationId: Guid, DeviceCode: string, Name: string, Description: string?, Specifications: DeviceSpecifications, Assignment: DeviceAssignment, ExternalReference: ExternalDeviceReference?, Capabilities: IReadOnlyCollection<CapabilityDefinition> |
+| UpdateDeviceDetailsCommand | OrganizationId: Guid, DeviceId: Guid, Name: string?, Description: string?, Manufacturer: string?, Model: string?, SerialNumber: string? |
+| ReplaceDeviceCapabilitiesCommand | OrganizationId: Guid, DeviceId: Guid, Capabilities: IReadOnlyCollection<CapabilityDefinition> |
+| AssignDeviceToLocationCommand | OrganizationId: Guid, DeviceId: Guid, BuildingId: Guid, ZoneId: Guid? |
+| ChangeDeviceAdministrativeStatusCommand | OrganizationId: Guid, DeviceId: Guid, AdministrativeStatus: EDeviceAdministrativeStatus |
 
-**Queries**
+IDeviceCommandService define una operación Handle para cada uno de los cinco comandos, con retorno Task&lt;Device?&gt;.
 
-| Query (`record`) | Datos | Resultado |
+##### Consultas
+
+| Consulta | Datos | Resultado |
 |---|---|---|
-| GetDeviceByIdQuery | organizationId, deviceId | Device? |
-| GetDevicesQuery | organizationId, buildingId?, zoneId?, administrativeStatus?, page, size | PagedResult\<Device\> |
-| GetDeviceByExternalReferenceQuery | organizationId, sourceSystem, externalDeviceId | Device? |
+| GetDeviceByIdQuery | OrganizationId, DeviceId | Task&lt;Device?&gt; |
+| GetDevicesQuery | OrganizationId, BuildingId?, ZoneId?, AdministrativeStatus?, Page, Size | Task&lt;PagedResult&lt;Device&gt;&gt; |
+| GetDeviceByExternalReferenceQuery | OrganizationId, SourceSystem, ExternalDeviceId | Task&lt;Device?&gt; |
 
-**Services**
+IDeviceQueryService define una operación Handle para cada consulta. GetDevicesQuery utiliza Page = 0 y Size = 20 como valores predeterminados. PagedResult&lt;T&gt; contiene Items, Page, Size, TotalElements y TotalPages.
 
-| Interfaz | Métodos | Tipo de retorno |
-|---|---|---|
-| IDeviceCommandService | Handle(RegisterDeviceCommand) | Device |
-| IDeviceCommandService | Handle(UpdateDeviceDetailsCommand) | Device |
-| IDeviceCommandService | Handle(ReplaceDeviceCapabilitiesCommand) | Device |
-| IDeviceCommandService | Handle(AssignDeviceToLocationCommand) | Device |
-| IDeviceCommandService | Handle(ChangeDeviceAdministrativeStatusCommand) | Device |
-| IDeviceQueryService | Handle(GetDeviceByIdQuery) | Device? |
-| IDeviceQueryService | Handle(GetDevicesQuery) | PagedResult\<Device\> |
-| IDeviceQueryService | Handle(GetDeviceByExternalReferenceQuery) | Device? |
+##### Contrato de persistencia
 
-<p align="justify">
-<code>IDeviceRepository</code> es el puerto de persistencia del agregado, declarado en el dominio. Su implementación se describe en Infrastructure Layer. Los servicios anteriores son contratos; <code>DeviceCommandServiceImpl</code> y <code>DeviceQueryServiceImpl</code> son sus implementaciones de aplicación. La separación de comandos y consultas no exige bases de datos diferentes.
-</p>
+IDeviceRepository extiende IBaseRepository&lt;Device&gt; y define operaciones específicas de consulta y validación dentro de la organización.
 
-<p align="justify">
-Los contratos auxiliares <code>DeviceReadScope</code> y <code>DeviceFilters</code> contienen identificadores de ubicaciones autorizadas y filtros de consulta, respectivamente; no dependen de clases de IAM, del framework web ni de la infraestructura. <code>PagedResult&lt;T&gt;</code> contiene <code>Items</code>, <code>Page</code>, <code>Size</code>, <code>TotalElements</code> y <code>TotalPages</code>. Las propiedades públicas de records en C# siguen PascalCase; los nombres camelCase de las tablas de entrada y salida corresponden a su representación JSON. Los identificadores obligatorios rechazan <code>Guid.Empty</code>.
-</p>
-
-**Domain Events**
-
-| Evento | Se produce cuando |
+| Operación | Resultado |
 |---|---|
-| DeviceRegistered | Se registra un dispositivo. |
-| DeviceDetailsUpdated | Cambian sus datos descriptivos. |
-| DeviceCapabilitiesReplaced | Cambia su conjunto de capacidades. |
-| DeviceAssignedToLocation | Cambia su asignación física. |
-| DeviceAdministrativeStatusChanged | Se aplica una transición administrativa. |
+| FindByIdAndOrganizationIdAsync(...) | Task&lt;Device?&gt; |
+| ExistsByOrganizationIdAndDeviceCodeAsync(...) | Task&lt;bool&gt; |
+| FindByExternalReferenceAsync(...) | Task&lt;Device?&gt; |
+| ExistsByExternalReferenceAsync(...) | Task&lt;bool&gt; |
+| FindPageAsync(...) | Task&lt;PagedResult&lt;Device&gt;&gt; |
 
-<p align="justify">
-Los eventos se producen únicamente ante cambios efectivos. La aplicación los convierte en mensajes de integración con <code>eventId</code>, <code>eventType</code>, <code>schemaVersion</code>, <code>organizationId</code>, <code>deviceId</code>, <code>aggregateVersion</code>, <code>occurredAt</code> y una instantánea del catálogo del dispositivo. El evento de asignación incluye también la asignación anterior. La instantánea contiene metadatos, capacidades, estado y asignación; no contiene mediciones ni credenciales. Permite que Monitoring y Alert & Response Management actualicen su referencia del equipo sin acceder a las tablas de Devices.
-</p>
+El contrato base proporciona AddAsync, FindByIdAsync, Update, Remove y ListAsync. Las consultas específicas del contexto utilizan identificadores Guid y consideran el ámbito organizacional.
+
+##### Eventos de dominio
+
+| Contrato | Atributos |
+|---|---|
+| DeviceRegistered | DeviceId, OccurredAt |
+| DeviceDetailsUpdated | DeviceId, OccurredAt |
+| DeviceCapabilitiesReplaced | DeviceId, OccurredAt |
+| DeviceAssignedToLocation | DeviceId, PreviousAssignment, NewAssignment, OccurredAt |
+| DeviceAdministrativeStatusChanged | DeviceId, PreviousStatus, NewStatus, OccurredAt |
+
+Los cinco eventos implementan IDeviceDomainEvent, que define OccurredAt de tipo DateTimeOffset. Los servicios de aplicación coordinan el registro y la actualización del catálogo mediante la persistencia del agregado. Los contratos de eventos forman parte del modelo de dominio, pero estas operaciones no los publican.
+
+##### Reglas de negocio
+
+- Cada dispositivo pertenece a una organización y posee un código único dentro de ella.
+- El registro requiere al menos una capacidad válida.
+- Los códigos de capacidades son únicos dentro de cada dispositivo.
+- La sustitución de capacidades conserva los identificadores correspondientes a los códigos que permanecen iguales.
+- Las capacidades de actuación no admiten una unidad de medición.
+- La asignación requiere una edificación y admite una zona opcional.
+- Las ubicaciones se validan mediante Building Management.
+- La reasignación y la sustitución de capacidades requieren el estado Inactive.
+- El estado Retired es terminal y no admite modificaciones.
+- El estado administrativo no representa el estado de conectividad del dispositivo.
 
 #### 4.2.5.2. Interface Layer
 
-**REST Controllers**
-
-`DevicesController`
-
 <p align="justify">
-<strong>Descripción:</strong> Recibe solicitudes autenticadas, valida su forma, construye comandos o consultas y transforma los resultados en recursos REST. Las reglas del agregado permanecen en Domain Layer y la coordinación de permisos, ubicación y persistencia se ejecuta en Application Layer.
+La Interface Layer recibe las solicitudes autenticadas de la aplicación web y permite que otros Bounded Contexts consulten el catálogo mediante una fachada de integración.
 </p>
 
-| Método | Ruta | Descripción | Respuesta exitosa |
-|---|---|---|---|
-| RegisterDevice() | POST /api/v1/devices | Registra el equipo con sus capacidades y ubicación inicial. | 201, DeviceResource, Location y ETag |
-| GetDevices() | GET /api/v1/devices | Lista los dispositivos visibles para el solicitante; admite buildingId, zoneId, administrativeStatus, page y size. | 200, DevicePageResource |
-| GetDeviceById() | GET /api/v1/devices/{deviceId} | Consulta un dispositivo de la organización autorizada. | 200, DeviceResource y ETag |
-| GetDeviceByExternalReference() | GET /api/v1/devices/by-external-reference?sourceSystem=...&externalDeviceId=... | Resuelve un identificador de una integración. | 200, DeviceResource y ETag |
-| UpdateDeviceDetails() | PUT /api/v1/devices/{deviceId}/details | Sustituye sus datos descriptivos. | 200, DeviceResource y ETag |
-| ReplaceDeviceCapabilities() | PUT /api/v1/devices/{deviceId}/capabilities | Sustituye el conjunto de capacidades de un equipo inactivo. | 200, DeviceResource y ETag |
-| AssignDeviceToLocation() | PUT /api/v1/devices/{deviceId}/assignment | Asigna o reasigna un equipo inactivo a una edificación y, opcionalmente, una zona. | 200, DeviceResource y ETag |
-| ChangeDeviceAdministrativeStatus() | PUT /api/v1/devices/{deviceId}/administrative-status | Habilita, deshabilita o retira administrativamente el equipo. | 200, DeviceResource y ETag |
+##### DevicesManagementController
 
-<p align="justify">
-Las modificaciones con <code>PUT</code> requieren <code>If-Match</code> con el ETag obtenido al consultar el recurso, derivado de <code>version</code>. Se propone paginación desde cero, tamaño predeterminado 20, máximo 100 y orden estable por <code>createdAt</code> e <code>id</code>. Las consultas sin filtros tampoco devuelven dispositivos fuera del ámbito autorizado. Los dispositivos retirados siguen siendo consultables; el filtro administrativo permite excluirlos. No se expone eliminación física.
-</p>
+Expone los servicios REST de registro, consulta, actualización, asignación y gestión administrativa de los dispositivos. Delega las modificaciones a DeviceCommandService y las consultas a DeviceQueryService.
 
-**Resources**
+| Operación HTTP | Ruta | Responsabilidad |
+|---|---|---|
+| POST | /api/v1/devices | Registra un dispositivo con sus capacidades y ubicación. |
+| GET | /api/v1/devices | Consulta dispositivos mediante filtros y paginación. |
+| GET | /api/v1/devices/{deviceId} | Recupera un dispositivo dentro de la organización. |
+| GET | /api/v1/devices/by-external-reference | Consulta un dispositivo mediante su referencia externa. |
+| PUT | /api/v1/devices/{deviceId}/details | Actualiza los datos descriptivos. |
+| PUT | /api/v1/devices/{deviceId}/capabilities | Sustituye las capacidades del dispositivo. |
+| PUT | /api/v1/devices/{deviceId}/assignment | Actualiza su ubicación. |
+| PUT | /api/v1/devices/{deviceId}/administrative-status | Modifica su estado administrativo. |
 
-| Resource (`record`) | Contenido |
-|---|---|
-| RegisterDeviceResource | deviceCode, name, description?, specifications, assignment, externalReference?, capabilities |
-| UpdateDeviceDetailsResource | name, description?, specifications |
-| ReplaceDeviceCapabilitiesResource | capabilities: List\<CapabilityDefinitionResource\> |
-| AssignDeviceToLocationResource | buildingId, zoneId? |
-| ChangeDeviceAdministrativeStatusResource | administrativeStatus |
-| DeviceSpecificationsResource | manufacturer?, model?, serialNumber? |
-| DeviceAssignmentResource | buildingId, zoneId? |
-| ExternalDeviceReferenceResource | sourceSystem, externalDeviceId |
-| CapabilityDefinitionResource | code, kind, unit? |
-| DeviceCapabilityResource | id, code, kind, unit? |
-| DeviceResource | id, organizationId, deviceCode, name, description?, specifications, assignment, externalReference?, administrativeStatus, capabilities, createdAt, updatedAt, version |
-| DevicePageResource | items: List\<DeviceResource\>, page, size, totalElements, totalPages |
-| ErrorResource | code, message, fieldErrors?, traceId |
+La aplicación web se comunica con el controlador mediante HTTPS y JSON, utilizando JWT para las solicitudes autenticadas.
 
-<p align="justify">
-Los recursos de entrada no aceptan <code>organizationId</code>, IDs internos de capacidades, fechas ni versión como campos editables. La organización activa se obtiene de un contexto de acceso validado; en usuarios con varias organizaciones, IAM verifica la selección. No se exponen credenciales de equipos o integraciones.
-</p>
+##### DevicesContextFacade
 
-**Assemblers**
-
-| Assembler | Responsabilidad |
-|---|---|
-| RegisterDeviceCommandFromResourceAssembler | Construye RegisterDeviceCommand con el recurso y la organización autorizada. |
-| UpdateDeviceDetailsCommandFromResourceAssembler | Construye UpdateDeviceDetailsCommand con el recurso, deviceId, organización y versión esperada. |
-| ReplaceDeviceCapabilitiesCommandFromResourceAssembler | Construye ReplaceDeviceCapabilitiesCommand. |
-| AssignDeviceToLocationCommandFromResourceAssembler | Construye AssignDeviceToLocationCommand. |
-| ChangeDeviceAdministrativeStatusCommandFromResourceAssembler | Construye ChangeDeviceAdministrativeStatusCommand. |
-| DeviceQueriesFromRequestAssembler | Convierte parámetros de ruta y consulta en las tres consultas del dominio. |
-| DeviceResourceFromEntityAssembler | Convierte Device y sus objetos anidados en DeviceResource. |
-| DevicePageResourceFromPageAssembler | Convierte una página de agregados en DevicePageResource. |
-
-**Contrato de errores**
-
-| Código HTTP | Situación |
-|---|---|
-| 400 | Campos, tipos, enumeraciones, capacidades o parámetros de paginación inválidos; falta una parte de la referencia externa. |
-| 401 | Identidad ausente o inválida. |
-| 403 | Solicitante autenticado sin permiso para la operación o la ubicación seleccionada. |
-| 404 | Dispositivo no encontrado dentro del ámbito visible, o ubicación inexistente dentro del ámbito autorizado. |
-| 409 | Código o referencia externa duplicados; transición prohibida; edición de un equipo retirado o cambio de ubicación/capacidades de un equipo activo; zona incompatible con la edificación. |
-| 412 | If-Match no coincide con la versión vigente. |
-| 428 | Falta If-Match en una modificación que lo requiere. |
-| 503 | No puede completarse una validación obligatoria contra IAM o Buildings; no se registra el cambio. |
-
-<p align="justify">
-Las lecturas de IDs ajenos al ámbito visible responden 404 sin revelar metadatos de otras organizaciones. Los errores de infraestructura no se convierten en permisos concedidos ni en ubicaciones válidas.
-</p>
-
-**Fachada de integración**
-
-<p align="justify">
-<code>DevicesContextFacade</code> expone <code>GetDeviceCatalogEntry(organizationId, deviceId)</code> para consultas entre contextos autorizados. Devuelve <code>DeviceCatalogEntry</code> con identidad, ubicación, capacidades, estado y versión, sin entidades persistentes ni tablas compartidas. Utiliza <code>IDeviceQueryService</code>; las identidades de servicio también tienen permisos limitados. Esta fachada permite consultar el catálogo inicial o recuperar información, mientras los eventos comunican cambios posteriores.
-</p>
+Proporciona información del catálogo a los demás contextos, incluyendo las capacidades, ubicación y estado administrativo de los dispositivos. Mediante GetDeviceCatalogEntry(organizationId, deviceId), recupera la información correspondiente a través de DeviceQueryService. Los consumidores utilizan estos datos para contextualizar mediciones, resolver ubicaciones o validar capacidades de actuación.
 
 #### 4.2.5.3. Application Layer
 
-`DeviceCommandServiceImpl`
+##### DeviceCommandService
 
-<p align="justify">
-<strong>Descripción:</strong> Implementa IDeviceCommandService y coordina los casos de uso. Comprueba autorización y alcance, consulta Buildings cuando corresponde, carga el agregado, invoca sus métodos y guarda el resultado junto con los mensajes pendientes de integración en una misma transacción local.
-</p>
+Implementa IDeviceCommandService y coordina los casos de uso que modifican el catálogo. Utiliza Building Management para validar las ubicaciones, DeviceRepository para recuperar y almacenar los agregados y UnitOfWork para confirmar los cambios.
 
-| Método | Descripción |
+| Comando | Responsabilidad |
 |---|---|
-| Handle(RegisterDeviceCommand) | Valida permiso sobre la edificación y zona, comprueba duplicados, verifica la ubicación, crea Device inactivo y persiste DeviceRegistered. |
-| Handle(UpdateDeviceDetailsCommand) | Carga el dispositivo dentro del ámbito autorizado, verifica la versión y modifica sus datos descriptivos. |
-| Handle(ReplaceDeviceCapabilitiesCommand) | Comprueba versión y estado inactivo; valida la colección completa, conserva IDs para códigos existentes y reemplaza las capacidades mediante el agregado. |
-| Handle(AssignDeviceToLocationCommand) | Exige permisos tanto sobre la ubicación actual como sobre la de destino; valida la nueva relación organización–edificación–zona y cambia la asignación del equipo inactivo. |
-| Handle(ChangeDeviceAdministrativeStatusCommand) | Comprueba versión y transición. Al activar, revalida la ubicación; al desactivar o retirar, conserva identidad y referencias históricas. |
+| RegisterDeviceCommand | Verifica la disponibilidad del código y la referencia externa, valida la ubicación y registra el dispositivo con sus capacidades. |
+| UpdateDeviceDetailsCommand | Recupera el dispositivo de la organización y actualiza sus características descriptivas. |
+| ReplaceDeviceCapabilitiesCommand | Aplica las reglas de sustitución de capacidades de un dispositivo inactivo. |
+| AssignDeviceToLocationCommand | Valida la ubicación mediante BuildingsContextFacade y actualiza la asignación. |
+| ChangeDeviceAdministrativeStatusCommand | Aplica las transiciones administrativas permitidas y valida la ubicación cuando corresponde. |
 
-<p align="justify">
-La comprobación previa de duplicados mejora el mensaje al usuario, pero las restricciones únicas de la base de datos resuelven también los registros simultáneos. Una escritura usa comparación de versión; si otro proceso modificó el agregado, se revierte toda la transacción y se responde 412. La versión inicial es 1 y aumenta una vez por cambio efectivo. El estado guardado y la instantánea del evento corresponden a la misma versión.
-</p>
+La verificación de unicidad de la referencia externa se realiza en DeviceCommandService. Las modificaciones respetan las reglas del agregado y se conservan mediante los componentes de persistencia.
 
-`DeviceQueryServiceImpl`
+##### DeviceQueryService
 
-<p align="justify">
-<strong>Descripción:</strong> Implementa IDeviceQueryService sin modificar el agregado.
-</p>
+Implementa IDeviceQueryService y recupera la información del catálogo sin modificar los agregados.
 
-| Método | Descripción |
+| Consulta | Responsabilidad |
 |---|---|
-| Handle(GetDeviceByIdQuery) | Recupera un equipo filtrando por organización y alcance de acceso del solicitante. |
-| Handle(GetDevicesQuery) | Aplica los filtros solicitados y el alcance autorizado antes de paginar y contar los resultados. |
-| Handle(GetDeviceByExternalReferenceQuery) | Resuelve una referencia externa únicamente dentro de la organización y ubicaciones visibles. |
+| GetDeviceByIdQuery | Recupera un dispositivo por identificador y organización. |
+| GetDevicesQuery | Recupera una página de dispositivos mediante filtros de edificación, zona y estado administrativo. |
+| GetDeviceByExternalReferenceQuery | Recupera un dispositivo mediante el sistema de origen y el identificador externo dentro de la organización. |
 
-**Puertos de aplicación e integración**
+##### Integración con Building Management
 
-| Puerto | Métodos principales | Responsabilidad |
-|---|---|---|
-| IBuildingContextGateway | ValidateAssignment(organizationId, buildingId, zoneId?): ValidatedAssignment | Consulta el contrato de Buildings y comprueba existencia, pertenencia y disponibilidad administrativa para la asignación. |
-| IDeviceAccessGateway | RequirePermission(action, organizationId, buildingId, zoneId?); GetReadScope(organizationId): DeviceReadScope | Obtiene de IAM el permiso de operación y las restricciones de visibilidad del solicitante. |
-| IOutboxRepository | Append(message); FindPending(batchSize); MarkPublished(eventId); RecordFailure(eventId, nextAttemptAt) | Almacena y gestiona mensajes de integración pendientes. |
-| IIntegrationEventPublisher | Publish(message) | Entrega un mensaje al transporte de integración elegido. |
+BuildingsContextFacade valida la disponibilidad administrativa de las edificaciones y zonas utilizadas en las asignaciones. Device Management conserva las referencias mediante BuildingId y ZoneId, mientras que Building Management administra las ubicaciones.
 
 #### 4.2.5.4. Infrastructure Layer
 
-**Persistencia del agregado**
-
-`IDeviceRepository` / `RelationalDeviceRepository`
-
 <p align="justify">
-<strong>Descripción:</strong> IDeviceRepository define el contrato del dominio y RelationalDeviceRepository lo implementa mediante el mecanismo de persistencia relacional elegido. La infraestructura mapea los value objects a columnas, carga las capacidades y aplica transacciones, restricciones de unicidad y control de versión.
+La Infrastructure Layer implementa la persistencia del catálogo mediante Entity Framework Core y MySQL.
 </p>
 
-| Método del puerto | Tipo de retorno | Descripción |
-|---|---|---|
-| FindByIdAndOrganizationId(deviceId, organizationId) | Device? | Carga un agregado dentro de una organización; la aplicación verifica además el alcance sobre su ubicación. |
-| FindByExternalReference(organizationId, sourceSystem, externalDeviceId) | Device? | Busca por referencia externa y organización. |
-| FindPage(organizationId, filters, readScope, page, size) | PagedResult\<Device\> | Filtra por organización, ubicación, estado y alcance de acceso antes de paginar. |
-| ExistsByOrganizationIdAndDeviceCode(organizationId, deviceCode) | bool | Detecta un código administrativo ya registrado. |
-| ExistsByExternalReference(organizationId, sourceSystem, externalDeviceId) | bool | Detecta una referencia externa ya registrada. |
-| Save(device, expectedVersion?) | Device | Inserta un nuevo agregado o actualiza uno existente comparando su versión; guarda sus capacidades en la misma transacción. |
+| Componente | Responsabilidad |
+|---|---|
+| DeviceRepository | Implementa IDeviceRepository, recupera dispositivos y capacidades, ejecuta consultas por organización y comprueba la existencia de códigos y referencias externas. |
+| UnitOfWork | Confirma los cambios coordinados por los servicios de aplicación. |
+| AppDbContext | Mapea Device, DeviceCapability y los objetos de valor embebidos a la estructura relacional. |
 
-<p align="justify">
-El repositorio no publica un método de eliminación física del agregado. Las capacidades no tienen repositorio público: se insertan, conservan o eliminan como parte de la actualización de Device. La eliminación de una capacidad del catálogo actual no borra los datos históricos que otros contextos ya registraron con su identidad y significado.
-</p>
-
-**Adaptadores**
-
-| Componente | Puerto implementado | Descripción |
-|---|---|---|
-| BuildingContextAdapter | IBuildingContextGateway | Consume la fachada o API de Buildings y traduce su respuesta a ValidatedAssignment. |
-| IamDeviceAccessAdapter | IDeviceAccessGateway | Adapta el contexto de identidad y las decisiones de autorización de IAM. |
-| RelationalOutboxRepository | IOutboxRepository | Persiste mensajes pendientes en la misma base de datos y transacción del agregado. |
-| IntegrationEventPublisherAdapter | IIntegrationEventPublisher | Publica mensajes mediante el transporte configurado. El diseño no presupone un producto de mensajería. |
-| DevicePersistenceMapper | No aplica | Convierte Device, DeviceCapability y sus value objects hacia y desde los registros relacionales. |
-
+Las especificaciones, asignación y referencia externa se almacenan como columnas del registro del dispositivo. Las capacidades se almacenan como entidades dependientes de Device. La versión del agregado permite identificar sus modificaciones.
 
 #### 4.2.5.5. Bounded Context Software Architecture Component Level Diagrams
 
-![Diagrama de componentes de Devices](assets/images/chapter-04-solution-software-design/DevicesComponents.png)
+<p align="justify">
+El diagrama de componentes presenta Device Management dentro de ResQ Cloud RESTful API. La aplicación web, desarrollada en Angular y TypeScript, utiliza DevicesManagementController para administrar los dispositivos. DevicesContextFacade proporciona información del catálogo a otros Bounded Contexts.
+</p>
+
+<p align="justify">
+DeviceCommandService coordina los cambios y valida las ubicaciones mediante BuildingsContextFacade, mientras que DeviceQueryService recupera dispositivos por identificador, referencia externa y filtros paginados. Device Domain concentra las reglas administrativas y de capacidades. DeviceRepository, UnitOfWork y AppDbContext coordinan la persistencia de los datos en MySQL.
+</p>
+
+![Diagrama de componentes de Devices](assets/images/chapter-04-solution-software-design/device-management/DevicesComponents.png)
 
 <p align="center">
-  <strong>Figura 76. Diagrama de componentes de Devices.</strong>
+  <strong>Figura 76. Diagrama de componentes de Device Management.</strong>
 </p>
 
 #### 4.2.5.6. Bounded Context Software Architecture Code Level Diagrams
 
 ##### 4.2.5.6.1. Bounded Context Domain Layer Class Diagrams
 
-![Diagrama UML del agregado Device](assets/images/chapter-04-solution-software-design/devices-domain-model.png)
+<p align="justify">
+El diagrama del modelo de dominio representa el agregado Device y su composición con una o más entidades DeviceCapability. Cada dispositivo contiene un DeviceCode, un DeviceSpecifications y un DeviceAssignment, y puede tener un ExternalDeviceReference. CapabilityDefinition proporciona los datos necesarios para registrar y sustituir capacidades. Las enumeraciones ECapabilityKind y EDeviceAdministrativeStatus definen los tipos de capacidad y estados administrativos.
+</p>
+
+![Diagrama UML del agregado Device](assets/images/chapter-04-solution-software-design/device-management/devices-domain-model.png)
 
 <p align="center">
   <strong>Figura 77. Diagrama UML del agregado Device.</strong>
 </p>
 
+<p align="justify">
+El diagrama de contratos representa los cinco comandos y las tres consultas del contexto, las interfaces de servicios y persistencia, y los contratos de eventos de dominio. IDeviceRepository extiende las operaciones del repositorio base y proporciona consultas específicas del catálogo. Las consultas paginadas devuelven PagedResult y los eventos implementan IDeviceDomainEvent.
+</p>
 
-![Diagrama UML de contratos de Devices](assets/images/chapter-04-solution-software-design/devices-domain-contracts.png)
+![Diagrama UML de contratos de Devices](assets/images/chapter-04-solution-software-design/device-management/devices-domain-contracts.png)
 
 <p align="center">
-  <strong>Figura 78. Diagrama UML de contratos de Devices.</strong>
+  <strong>Figura 78. Diagrama UML de contratos de Device Management.</strong>
 </p>
 
 ##### 4.2.5.6.2. Bounded Context Database Design Diagram
 
-![Diagrama relacional de Devices](assets/images/chapter-04-solution-software-design/devices-database.png)
+<p align="justify">
+El modelo relacional de Device Management comprende dos tablas en MySQL: devices y device_capabilities.
+</p>
+
+###### `devices`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| device_code | VARCHAR(64) | NOT NULL |
+| name | VARCHAR(120) | NOT NULL |
+| description | VARCHAR(500) | NULL |
+| manufacturer | VARCHAR(100) | NULL |
+| model | VARCHAR(100) | NULL |
+| serial_number | VARCHAR(100) | NULL |
+| building_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NULL |
+| external_source_system | VARCHAR(80) | NULL |
+| external_device_id | VARCHAR(120) | NULL |
+| administrative_status | VARCHAR(20) | NOT NULL |
+| created_at | DATETIME(6) | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+| version | BIGINT | NOT NULL |
+
+<p align="justify">
+La tabla posee un índice único compuesto por organization_id y device_code. Los identificadores de organización, edificación y zona son referencias lógicas sin claves foráneas configuradas. La unicidad de la referencia externa se verifica en DeviceCommandService.
+</p>
+
+###### `device_capabilities`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| device_id | CHAR(36) | FOREIGN KEY, NOT NULL |
+| code | VARCHAR(80) | NOT NULL |
+| kind | VARCHAR(20) | NOT NULL |
+| unit | VARCHAR(30) | NULL |
+
+<p align="justify">
+La tabla se relaciona con devices mediante device_id, con eliminación en cascada. El agregado Device garantiza que cada dispositivo tenga al menos una capacidad y que sus códigos no se repitan. Los valores de kind corresponden a Measurement y Actuation; las capacidades de actuación no admiten unidades de medición.
+</p>
+
+![Diagrama relacional de Devices](assets/images/chapter-04-solution-software-design/device-management/devices-database.png)
 
 <p align="center">
-  <strong>Figura 79. Diagrama relacional de Devices.</strong>
+  <strong>Figura 79. Diagrama relacional de Device Management.</strong>
 </p>
 
 <div style="page-break-before: always; break-before: page;"></div>
@@ -8025,874 +5922,149 @@ El repositorio no publica un método de eliminación física del agregado. Las c
 ### 4.2.6. Bounded Context: Monitoring
 
 <p align="justify">
-El Bounded Context <strong>Monitoring</strong> es responsable de gestionar las mediciones obtenidas desde los dispositivos IoT y mantener una representación actualizada del estado observado de las edificaciones, zonas y dispositivos monitoreados por ResQ.
+El Bounded Context <strong>Monitoring</strong> registra las mediciones de los dispositivos IoT y permite consultar el estado operacional de las edificaciones, zonas y equipos. El ESP32 adquiere los datos de los sensores y publica la telemetría en ThingSpeak. El backend importa las mediciones a MySQL para su consulta en la aplicación web, tanto en tiempo reciente como en el historial.
 </p>
 
 <p align="justify">
-Su principal propósito es proporcionar visibilidad operacional sobre la infraestructura sin asumir responsabilidades que corresponden a otros Bounded Contexts. Monitoring registra y consulta las condiciones observadas, mientras que <strong>Risk Detection</strong> interpreta estas mediciones para determinar si representan una situación de riesgo.
+Monitoring colabora con Device Management para obtener la ubicación y capacidades de los dispositivos, con Building Management para validar las zonas, con Connectivity Management para conocer la disponibilidad y registrar heartbeats, y con Risk Detection para solicitar la evaluación de las mediciones y consultar riesgos activos. La clasificación del riesgo y la ejecución de respuestas pertenecen a sus respectivos Bounded Contexts.
 </p>
 
-<p align="justify">
-Este Bounded Context soporta principalmente:
-</p>
+La supervisión de edificaciones, zonas, mediciones y dispositivos corresponde a las historias US01, US02, US03, US04 y US05.
 
-- **US01 — Consultar el estado general de una edificación.**
-- **US02 — Consultar el estado de una zona.**
-- **US03 — Consultar mediciones actuales.**
-- **US04 — Conocer el estado operativo de un dispositivo.**
-- **US05 — Supervisar remotamente una edificación.**
-
-<p align="justify">
-Monitoring participa tanto en el entorno <strong>Edge</strong> como en <strong>Cloud</strong>: en Edge recibe y conserva temporalmente las mediciones provenientes de los dispositivos IoT, mientras que en Cloud almacena la información histórica, mantiene los estados operacionales y expone la información requerida por las aplicaciones Web y Mobile.
-</p>
-
-<p align="justify">
-Monitoring no administra la configuración de los dispositivos, la estructura de las edificaciones, las reglas de detección, las políticas de respuesta ni el ciclo de vida de los incidentes. Para ello colabora respectivamente con <strong>Device Management</strong>, <strong>Building Management</strong>, <strong>Risk Detection</strong>, <strong>Alert & Response Management</strong> e <strong>Incident Management</strong>.
-</p>
-
-<p align="justify">
-Los principales conceptos identificados para este Bounded Context son <strong>Measurement</strong>, <strong>Measurement Value</strong>, <strong>Device Monitoring State</strong>, <strong>Zone Monitoring State</strong>, <strong>Device Availability</strong>, <strong>Freshness Policy</strong> y <strong>Monitored Condition</strong>.
-</p>
-
-<p align="justify">
-Las principales responsabilidades del Bounded Context <strong>Monitoring</strong> son:
-</p>
-
-- Recibir y registrar las mediciones generadas por los dispositivos IoT.
-- Mantener actualizado el estado operativo de los dispositivos monitoreados.
-- Mantener actualizado el estado operativo de las zonas monitoreadas.
-- Asociar cada medición con el dispositivo, zona y edificación correspondientes.
-- Conservar la fecha y hora original en la que se generó cada medición.
-- Determinar si una medición continúa siendo vigente de acuerdo con la política de actualidad definida.
-- Proporcionar el estado actual de edificaciones, zonas y dispositivos a las aplicaciones de ResQ.
-- Proporcionar mediciones válidas al Bounded Context **Risk Detection** para su posterior evaluación.
-- Proporcionar a **Incident Management** información actualizada sobre las condiciones de una zona cuando sea requerida para el seguimiento de un incidente.
-- Actualizar las representaciones de monitoreo cuando se reciben cambios relevantes relacionados con el estado de un riesgo.
-- Mantener el historial de mediciones de los sensores para su posterior consulta y análisis.
-- Conservar temporalmente las mediciones en el entorno Edge cuando la comunicación con Cloud no se encuentre disponible.
-- Permitir la sincronización posterior de las mediciones pendientes sin modificar el momento original en que fueron obtenidas.
-- Mantener las responsabilidades de Monitoring separadas de la clasificación de riesgos, ejecución de respuestas, gestión de incidentes y administración de dispositivos o edificaciones.
-
-#### Class Dictionary
+#### Diccionario de clases
 
 | Class / Interface | Layer | Runtime | Purpose | Main attributes | Main operations |
 |---|---|---|---|---|---|
-| `Measurement` | Domain | Edge / Cloud | Representa una medición obtenida desde un dispositivo IoT. | `measurementId`, `deviceId`, `buildingId`, `zoneId`, `variableType`, `value`, `unit`, `measuredAt` | `isCurrent(referenceTime, freshnessPolicy)` |
-| `MeasurementValue` | Domain | Edge / Cloud | Value Object que representa el valor cuantitativo y su unidad. | `value`, `unit` | `value()`, `unit()` |
-| `DeviceMonitoringState` | Domain | Cloud | Representa el estado operacional observado de un dispositivo. | `deviceId`, `zoneId`, `availability`, `lastMeasurementAt`, `updatedAt` | `recordCommunication()`, `markUnavailable()`, `isAvailable()` |
-| `ZoneMonitoringState` | Domain | Cloud | Representa el estado operacional observado de una zona. | `zoneId`, `buildingId`, `lastUpdatedAt`, `activeRiskId`, `conditionCode` | `updateObservation()`, `markRiskActive()`, `clearRisk()` |
-| `DeviceAvailability` | Domain | Cloud | Enumeración del estado de disponibilidad observado. | `AVAILABLE`, `UNAVAILABLE`, `UNKNOWN` | — |
-| `FreshnessPolicy` | Domain | Cloud | Value Object que determina cuándo una medición puede considerarse vigente. | `maximumAge` | `isCurrent(measuredAt, referenceTime)` |
-| `MeasurementRepository` | Domain | Cloud / Edge | Abstracción para almacenar y consultar mediciones. | — | `save()`, `findLatestByDevice()`, `findLatestByZone()` |
-| `DeviceMonitoringStateRepository` | Domain | Cloud | Abstracción de persistencia de estados operacionales de dispositivos. | — | `findByDeviceId()`, `save()` |
-| `ZoneMonitoringStateRepository` | Domain | Cloud | Abstracción de persistencia de estados observados de zonas. | — | `findByZoneId()`, `findByBuildingId()`, `save()` |
-| `MonitoringStateService` | Domain | Cloud | Coordina la actualización de estados a partir de nuevas observaciones. | — | `updateDeviceState()`, `updateZoneState()` |
-| `RecordMeasurementCommand` | Application | Edge | Representa el ingreso de una nueva medición. | `deviceId`, `variableType`, `value`, `unit`, `measuredAt` | — |
-| `RecordMeasurementCommandHandler` | Application | Edge | Coordina el registro local y publicación de una medición. | Dependencies | `handle()` |
-| `MeasurementRecordedEvent` | Domain | Edge / Cloud | Representa el hecho de que una medición válida fue registrada. | Measurement data | — |
-| `MeasurementReceivedEventHandler` | Application | Cloud | Procesa una medición proveniente del flujo Edge. | Dependencies | `handle()` |
-| `RiskStateChangedEventHandler` | Application | Cloud | Actualiza la proyección de estado de una zona cuando cambia un riesgo. | Dependencies | `handle()` |
-| `GetBuildingStatusQuery` | Application | Cloud | Solicita el estado actual de una edificación. | `buildingId` | — |
-| `GetBuildingStatusQueryHandler` | Application | Cloud | Construye la vista operacional de una edificación. | Dependencies | `handle()` |
-| `GetZoneStatusQuery` | Application | Cloud | Solicita el estado actual de una zona. | `zoneId` | — |
-| `GetZoneStatusQueryHandler` | Application | Cloud | Recupera el estado observado de una zona. | Dependencies | `handle()` |
-| `GetCurrentMeasurementsQuery` | Application | Cloud | Solicita las mediciones vigentes de un dispositivo o zona. | `deviceId` / `zoneId` | — |
-| `GetCurrentMeasurementsQueryHandler` | Application | Cloud | Recupera mediciones y aplica la política de vigencia. | Dependencies | `handle()` |
-| `GetDeviceStatusQuery` | Application | Cloud | Solicita el estado operacional de un dispositivo. | `deviceId` | — |
-| `GetDeviceStatusQueryHandler` | Application | Cloud | Determina la disponibilidad observada del dispositivo. | Dependencies | `handle()` |
-| `MeasurementEventPublisher` | Application | Edge | Abstracción para publicar mediciones hacia Cloud. | — | `publish()` |
-| `DeviceContextResolver` | Application | Edge / Cloud | Obtiene el contexto mínimo de un dispositivo desde Device Management. | — | `resolve(deviceId)` |
-| `MeasurementIngestionController` | Interface | Edge | Recibe mediciones provenientes del Embedded System. | Handler dependency | `recordMeasurement()` |
-| `MonitoringQueryController` | Interface | Cloud | Expone consultas de monitoreo mediante REST. | Query handlers | `getBuildingStatus()`, `getZoneStatus()`, `getMeasurements()`, `getDeviceStatus()` |
-| `MeasurementEventConsumer` | Interface | Cloud | Consume mediciones publicadas desde Edge. | Handler dependency | `consume()` |
-| `RiskStateEventConsumer` | Interface | Cloud | Consume cambios relevantes provenientes de Risk Detection. | Handler dependency | `consume()` |
-| `EdgeMeasurementRepositoryAdapter` | Infrastructure | Edge | Implementa almacenamiento local temporal mediante SQLite/Peewee. | SQLite / Peewee | `save()`, `findPending()` |
-| `MeasurementEventPublisherAdapter` | Infrastructure | Edge | Publica mediciones hacia el flujo distribuido. | Communication dependency | `publish()` |
-| `MeasurementTimeSeriesRepositoryAdapter` | Infrastructure | Cloud | Persiste mediciones longitudinales en InfluxDB. | InfluxDB | `save()`, `findLatestByDevice()`, `findLatestByZone()` |
-| `MonitoringStateRepositoryAdapter` | Infrastructure | Cloud | Persiste estados operacionales en PostgreSQL. | PostgreSQL | `find()`, `save()` |
-| `DeviceContextIntegrationAdapter` | Infrastructure | Edge / Cloud | Traduce información proveniente de Device Management. | Integration dependency | `resolve()` |
-| `BuildingContextIntegrationAdapter` | Infrastructure | Cloud | Obtiene el contexto mínimo de edificaciones y zonas. | Integration dependency | `resolveZone()`, `resolveBuilding()` |
+| `Measurement` | Domain | Cloud | Medición histórica inmutable. | Id, OrganizationId, DeviceId, BuildingId, ZoneId, VariableType, MeasurementValue, MeasuredAt, RecordedAt | Create, IsCurrent, BelongsToDevice, BelongsToZone |
+| `MeasurementValue` | Domain | Cloud | Valor y unidad de medición. | Value, Unit | Constructor |
+| `DeviceMonitoringState` | Domain | Cloud | Estado operacional del dispositivo. | Id, OrganizationId, DeviceId, ZoneId, Availability, LastMeasurementAt, UpdatedAt | Create, RecordCommunication, UpdateZone, MarkUnavailable, MarkAvailable, MarkUnknown, IsAvailable |
+| `ZoneMonitoringState` | Domain | Cloud | Estado observado de la zona. | Id, OrganizationId, ZoneId, BuildingId, LastUpdatedAt, ActiveRiskId, ConditionCode | Create, UpdateObservation, MarkRiskActive, ClearRisk |
+| `EDeviceAvailability` | Domain | Cloud | Disponibilidad observada. | Available, Unavailable, Unknown | — |
+| `FreshnessPolicy` | Domain | Cloud | Política de vigencia. | MaximumAge | IsFresh |
+| `MonitoringSettings` | Domain | Cloud | Configuración de vigencia. | SectionName, MeasurementMaxAgeSeconds, FreshnessPolicy | — |
+| `MonitoringCodes` | Domain | Cloud | Normalización de códigos. | — | NormalizeVariableType, ToCode |
+| `IMonitoringStateService` / `MonitoringStateService` | Domain | Cloud | Actualización de estados. | — | RecordMeasurement, RecordObservation, MarkRisk |
+| `IMeasurementRepository` | Domain | Cloud | Consultas de mediciones. | — | FindCurrentByDeviceIdAsync, FindCurrentByZoneIdAsync, FindHistoryByDeviceIdAsync, FindHistoryByZoneIdAsync |
+| `IDeviceMonitoringStateRepository` | Domain | Cloud | Consultas de estados de dispositivos. | — | FindByDeviceIdAsync, FindAllAsync |
+| `IZoneMonitoringStateRepository` | Domain | Cloud | Consultas de estados de zonas. | — | FindByZoneIdAsync, FindByBuildingIdAsync |
+| `MonitoringCommandService` | Application | Cloud | Registro y actualización de estados; evaluación de riesgos. | Dependencias de dominio e integración | Procesamiento de RecordMeasurementCommand |
+| `MonitoringQueryService` | Application | Cloud | Consulta de estados y mediciones. | Repositorios y fachadas | Consultas actuales e históricas |
+| `MonitoringController` | Interface | Cloud | API de registro y consulta. | Servicios de aplicación | Registro, consultas actuales, históricas y estados |
+| `ZoneMonitoringProfilesController` | Interface | Cloud | Consulta y actualización de reglas por zona. | Fachadas y servicios de reglas | Consulta y sustitución de reglas |
+| `ThingSpeakPrototypeController` | Interface | Cloud | Consulta de telemetría reciente de ThingSpeak. | ThingSpeakFeedClient | Consulta de telemetría |
+| `MonitoringContextFacade` | Interface | Cloud | Contrato de integración para otros contextos. | Servicio de consultas | Consulta de estado de zona |
+| `ThingSpeakImportWorker` | Infrastructure | Cloud | Importación periódica de telemetría. | Cliente, mapper, política de heartbeat | Importación y registro |
+| `ThingSpeakFeedClient` | Infrastructure | Cloud | Cliente REST de ThingSpeak. | ThingSpeakOptions | Consulta de feeds |
+| `ThingSpeakMeasurementMapper` | Infrastructure | Cloud | Conversión de campos de telemetría. | — | Mapeo de mediciones |
+| `ThingSpeakHeartbeatPolicy` | Infrastructure | Cloud | Determina la actualidad de publicaciones para heartbeat. | — | Evaluación de vigencia |
+| `MeasurementRepository` | Infrastructure | Cloud | Persistencia de mediciones. | AppDbContext | Implementación de IMeasurementRepository |
+| `DeviceMonitoringStateRepository` | Infrastructure | Cloud | Persistencia de estados de dispositivos. | AppDbContext | Implementación de IDeviceMonitoringStateRepository |
+| `ZoneMonitoringStateRepository` | Infrastructure | Cloud | Persistencia de estados de zonas. | AppDbContext | Implementación de IZoneMonitoringStateRepository |
+| `UnitOfWork` / `AppDbContext` | Infrastructure | Cloud | Confirmación de cambios y mapeo relacional. | EF Core | Persistencia de cambios |
 
-<p align="justify">
-Monitoring conserva únicamente las referencias externas necesarias para asociar una medición con el dispositivo, zona y edificación correspondientes.
-</p>
-
-<p align="justify">
-El ciclo de vida de <code>IoT Device</code>, <code>Building</code> y <code>Zone</code> continúa perteneciendo a sus respectivos Bounded Contexts.
-</p>
-
----
 
 #### 4.2.6.1. Domain Layer
 
-<p align="justify">
-La <strong>Domain Layer</strong> contiene los conceptos y reglas que permiten representar las mediciones y el estado operacional observado de la infraestructura.
-</p>
-
-<p align="justify">
-Esta capa es independiente de HTTP, Flask, bases de datos, frameworks Cloud y mecanismos de comunicación.
-</p>
-
-<p align="justify">
-Los principales Aggregate Roots son <code>Measurement</code>, <code>DeviceMonitoringState</code> y <code>ZoneMonitoringState</code>.
-</p>
+El dominio contiene tres Aggregate Roots, dos Value Objects, una enumeración, servicios de dominio y contratos de persistencia.
 
 ##### Measurement
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root / Entity.
-</p>
+Representa una observación inmutable y conserva el momento original de la medición y su ubicación al registrarse.
 
-<p align="justify">
-<strong>Propósito:</strong> Representar una observación cuantitativa producida por un dispositivo IoT en un momento determinado.
-</p>
+- `Id`, `OrganizationId`, `DeviceId`, `BuildingId`: Guid.
+- `ZoneId`: Guid opcional.
+- `VariableType`: string.
+- `MeasurementValue`: MeasurementValue.
+- `MeasuredAt`, `RecordedAt`: DateTimeOffset.
 
-**Atributos:**
-
-- `measurementId: UUID`
-- `deviceId: UUID`
-- `buildingId: UUID`
-- `zoneId: UUID`
-- `variableType: String`
-- `measurementValue: MeasurementValue`
-- `measuredAt: Instant`
-- `recordedAt: Instant`
-
-<p align="justify">
-<code>deviceId</code>, <code>buildingId</code> y <code>zoneId</code> representan referencias externas hacia otros Bounded Contexts.
-</p>
-
-**Operaciones:**
-
-- `isCurrent(referenceTime, freshnessPolicy)`
-- `belongsToDevice(deviceId)`
-- `belongsToZone(zoneId)`
-
-<p align="justify">
-Una medición representa un hecho ocurrido y, por lo tanto, no debe ser modificada posteriormente para reflejar nuevos valores.
-</p>
+Sus operaciones son `Create`, `IsCurrent`, `BelongsToDevice` y `BelongsToZone`. Los identificadores externos permiten relacionar la medición con otros contextos sin incorporar sus agregados.
 
 ##### MeasurementValue
 
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar el valor cuantitativo de una medición junto con su unidad.
-</p>
-
-**Atributos:**
-
-- `value: Decimal`
-- `unit: String`
+Value Object compuesto por `Value: decimal` y `Unit: string`. La unidad es obligatoria, tiene una longitud máxima de 30 caracteres y se normaliza a mayúsculas.
 
 ##### DeviceMonitoringState
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root.
-</p>
+Mantiene el estado observado de un dispositivo. Contiene `Id`, `OrganizationId`, `DeviceId`, `ZoneId` opcional, `Availability: EDeviceAvailability`, `LastMeasurementAt: DateTimeOffset?` y `UpdatedAt: DateTimeOffset`.
 
-<p align="justify">
-<strong>Propósito:</strong> Mantener la representación operacional de un dispositivo sin apropiarse de su configuración administrativa.
-</p>
-
-**Atributos:**
-
-- `deviceId: UUID`
-- `zoneId: UUID`
-- `availability: DeviceAvailability`
-- `lastMeasurementAt: Instant?`
-- `updatedAt: Instant`
-
-**Operaciones:**
-
-- `recordCommunication(measuredAt)`
-- `markUnavailable()`
-- `markAvailable()`
-- `isAvailable()`
+Sus operaciones son `Create`, `RecordCommunication`, `UpdateZone`, `MarkUnavailable`, `MarkAvailable`, `MarkUnknown` e `IsAvailable`. La disponibilidad inicial es Unknown y se actualiza utilizando la información de Connectivity Management.
 
 ##### ZoneMonitoringState
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root.
-</p>
+Representa la condición observada de una zona. Contiene `Id`, `OrganizationId`, `ZoneId`, `BuildingId`, `LastUpdatedAt`, `ActiveRiskId` opcional y `ConditionCode`. La condición inicial es NORMAL.
 
-<p align="justify">
-<strong>Propósito:</strong> Mantener una representación resumida de las condiciones observadas en una zona.
-</p>
+Sus operaciones son `Create`, `UpdateObservation`, `MarkRiskActive` y `ClearRisk`. El identificador del riesgo constituye una referencia lógica hacia Risk Detection.
 
-**Atributos:**
+##### EDeviceAvailability
 
-- `zoneId: UUID`
-- `buildingId: UUID`
-- `lastUpdatedAt: Instant`
-- `activeRiskId: UUID?`
-- `conditionCode: String`
+Define los valores Available, Unavailable y Unknown. El estado ONLINE se representa como Available; OFFLINE o TIMEOUT como Unavailable; y los estados restantes o ausentes como Unknown.
 
-**Operaciones:**
+##### FreshnessPolicy, MonitoringSettings y MonitoringCodes
 
-- `updateObservation(at)`
-- `markRiskActive(riskDetectionId, conditionCode)`
-- `clearRisk()`
+`FreshnessPolicy` contiene `MaximumAge: TimeSpan` y la operación `IsFresh(measuredAt, referenceTime)`. La antigüedad máxima es positiva y las mediciones futuras no se consideran vigentes. `MonitoringSettings` establece 300 segundos como valor predeterminado mediante `MeasurementMaxAgeSeconds`. `MonitoringCodes` normaliza el tipo de variable y convierte la disponibilidad a su código correspondiente.
 
-<p align="justify">
-<code>activeRiskId</code> constituye una referencia externa hacia Risk Detection. Monitoring no administra el riesgo.
-</p>
+##### Servicios y repositorios del dominio
 
-##### DeviceAvailability
+`MonitoringStateService` implementa `IMonitoringStateService` mediante las operaciones `RecordMeasurement`, `RecordObservation` y `MarkRisk`, coordinando la actualización de los estados del dispositivo y la zona.
 
-<p align="justify">
-<strong>Categoría:</strong> Enumeration.
-</p>
+Los contratos `IMeasurementRepository`, `IDeviceMonitoringStateRepository` e `IZoneMonitoringStateRepository` extienden `IBaseRepository<TEntity>`, que proporciona operaciones de adición, búsqueda, actualización, eliminación y listado. Los contratos especializados permiten recuperar mediciones actuales e históricas y estados por organización, dispositivo, zona o edificación.
 
-**Valores:**
+##### Reglas de negocio
 
-- `AVAILABLE`
-- `UNAVAILABLE`
-- `UNKNOWN`
+1. Cada medición conserva su identificador, organización, dispositivo, valor, unidad y momento original.
+2. La ubicación registrada se mantiene como referencia histórica; la zona es opcional.
+3. La vigencia se evalúa mediante FreshnessPolicy y no se presentan mediciones futuras como actuales.
+4. La disponibilidad operacional se obtiene de Connectivity Management y es independiente del estado administrativo del dispositivo.
+5. El estado de zona puede incluir una referencia opcional a un riesgo activo sin administrar su ciclo de vida.
+6. El registro y las consultas mantienen el alcance de la organización correspondiente.
 
-<p align="justify">
-La disponibilidad representa el estado observado del dispositivo y no su estado administrativo dentro de Device Management.
-</p>
-
-##### FreshnessPolicy
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Determinar si una medición puede presentarse como información actual.
-</p>
-
-**Atributo:**
-
-- `maximumAge: Duration`
-
-**Operación:**
-
-- `isCurrent(measuredAt, referenceTime)`
-
-<p align="justify">
-Esto permite satisfacer el requerimiento de no presentar una medición antigua como si fuera vigente.
-</p>
-
-##### MeasurementRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-**Operaciones:**
-
-- `save(measurement)`
-- `findLatestByDevice(deviceId)`
-- `findLatestByZone(zoneId)`
-- `findByTimeRange(deviceId, from, to)`
-
-##### DeviceMonitoringStateRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-**Operaciones:**
-
-- `findByDeviceId(deviceId)`
-- `save(deviceMonitoringState)`
-
-##### ZoneMonitoringStateRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-**Operaciones:**
-
-- `findByZoneId(zoneId)`
-- `findByBuildingId(buildingId)`
-- `save(zoneMonitoringState)`
-
-##### MonitoringStateService
-
-<p align="justify">
-<strong>Categoría:</strong> Domain Service.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Coordinar actualizaciones del estado operacional cuando estas requieren combinar una nueva observación con el estado previamente conocido.
-</p>
-
-**Operaciones:**
-
-- `updateDeviceState(state, measurement)`
-- `updateZoneState(state, measurement)`
-- `evaluateAvailability(state, referenceTime, expectedCommunicationPeriod)`
-
-##### Business Rules
-
-<p align="justify">
-El dominio Monitoring aplica las siguientes reglas:
-</p>
-
-1. Toda medición registrada debe mantener un identificador único.
-
-2. Toda medición debe estar asociada con el dispositivo que la originó.
-
-3. Cuando el contexto de ubicación se encuentra disponible, la medición debe conservar las referencias de la zona y edificación correspondientes.
-
-4. Una medición conserva permanentemente el momento original en el que fue obtenida.
-
-5. Las mediciones históricas no deben modificarse cuando un dispositivo sea posteriormente trasladado a otra zona.
-
-6. Una medición solo puede presentarse como vigente cuando cumple la política de frescura configurada.
-
-7. Cuando no exista una medición vigente, ResQ debe indicar que no dispone de información actual en lugar de presentar información histórica como si fuera reciente.
-
-8. Un dispositivo se considera disponible cuando mantiene comunicación dentro del periodo esperado.
-
-9. Cuando un dispositivo deja de comunicar información durante el periodo establecido, su estado observado debe reflejar indisponibilidad.
-
-10. Monitoring no determina si una medición representa un riesgo.
-
-11. La clasificación del tipo y nivel del riesgo pertenece a Risk Detection.
-
-12. Monitoring puede conservar una referencia a un riesgo activo para construir sus vistas operacionales, pero no administra su ciclo de vida.
-
-13. El estado de una zona debe actualizarse cuando exista nueva información operacional relevante.
-
-14. El estado general de una edificación debe construirse a partir de la información disponible de sus zonas sin apropiarse del modelo de Building Management.
-
-15. Solo mediciones consideradas válidas por el flujo de ingreso pueden ser incorporadas al estado operacional.
-
----
 
 #### 4.2.6.2. Interface Layer
 
-<p align="justify">
-La <strong>Interface Layer</strong> permite que las aplicaciones, dispositivos y otros Bounded Contexts interactúen con las capacidades de Monitoring. Su responsabilidad es recibir solicitudes o eventos externos, transformar la información recibida al formato requerido por la Application Layer y devolver las respuestas correspondientes.
-</p>
+En Cloud, la capa de interfaz expone las capacidades de Monitoring mediante los siguientes componentes:
 
-<p align="justify">
-Monitoring cuenta con interfaces tanto en el entorno <strong>Edge</strong> como en <strong>Cloud</strong>, debido a que las mediciones son recibidas inicialmente cerca del dispositivo y posteriormente son almacenadas y consultadas desde los servicios centrales de ResQ.
-</p>
+- **MonitoringController:** registro de mediciones, consulta de valores actuales, históricos y estados operacionales.
+- **ZoneMonitoringProfilesController:** consulta y sustitución de reglas de monitoreo por zona; valida la existencia de la zona y las reglas entrantes antes de actualizar el perfil mediante Detection Rule Services de Risk Detection.
+- **ThingSpeakPrototypeController:** consulta de la telemetría más reciente a través de ThingSpeakFeedClient.
+- **MonitoringContextFacade:** proporciona información del estado de las zonas a otros Bounded Contexts.
 
-##### MeasurementIngestionController
+En Edge, las interfaces del firmware son GasDetector (MQ-2 mediante ADC), TemperatureSensor (DHT22), MotionDetector (PIR HC-SR501) y LocalControls (botones y consola serial).
 
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>MeasurementIngestionController</code> recibe las mediciones enviadas por los dispositivos IoT hacia el Edge Service.
-</p>
-
-Ejemplo conceptual:
-
-```text
-POST /edge/v1/measurements
-```
-
-<p align="justify">
-La solicitud contiene información como:
-</p>
-
-- Identificador del dispositivo.
-- Tipo de variable medida.
-- Valor obtenido.
-- Unidad de medida.
-- Fecha y hora original de la medición.
-
-<p align="justify">
-El controlador transforma la información recibida en un <code>RecordMeasurementCommand</code> y delega su procesamiento a <code>RecordMeasurementCommandHandler</code>.
-</p>
-
-<p align="justify">
-Este componente no determina si una medición representa una situación de riesgo, ya que dicha responsabilidad corresponde a <strong>Risk Detection</strong>.
-</p>
-
-##### MonitoringQueryController
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>MonitoringQueryController</code> expone las operaciones que permiten a las aplicaciones Web y Mobile consultar el estado actual de la infraestructura monitoreada.
-</p>
-
-Ejemplos conceptuales:
-
-```text
-GET /api/v1/monitoring/buildings/{buildingId}/status
-GET /api/v1/monitoring/zones/{zoneId}/status
-GET /api/v1/monitoring/devices/{deviceId}/status
-GET /api/v1/monitoring/devices/{deviceId}/measurements/current
-```
-
-<p align="justify">
-Estas operaciones permiten consultar:
-</p>
-
-- Estado general de una edificación.
-- Estado actual de una zona.
-- Disponibilidad de un dispositivo.
-- Mediciones actuales.
-
-<p align="justify">
-Cada solicitud es delegada al Query Handler correspondiente dentro de la Application Layer.
-</p>
-
-##### MeasurementEventConsumer
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>MeasurementEventConsumer</code> recibe las mediciones publicadas desde el entorno Edge y las entrega a <code>MeasurementReceivedEventHandler</code>.
-</p>
-
-<p align="justify">
-Su función consiste en adaptar el mensaje recibido al modelo utilizado por la Application Layer, sin implementar reglas del dominio.
-</p>
-
-##### RiskStateEventConsumer
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>RiskStateEventConsumer</code> recibe eventos relevantes provenientes de <strong>Risk Detection</strong>, como la detección o finalización de una situación de riesgo.
-</p>
-
-<p align="justify">
-Estos eventos permiten actualizar la representación operacional de las zonas mostradas por Monitoring.
-</p>
-
-<p align="justify">
-Monitoring únicamente conserva la información necesaria para representar el estado actual; la lógica utilizada para determinar el riesgo continúa perteneciendo a Risk Detection.
-</p>
-
----
 
 #### 4.2.6.3. Application Layer
 
-<p align="justify">
-La <strong>Application Layer</strong> coordina los casos de uso del Bounded Context Monitoring y conecta las interfaces externas con las reglas definidas en la Domain Layer.
-</p>
+`MonitoringCommandService` coordina el registro de mediciones mediante `RecordMeasurementCommand`, obtiene el contexto del dispositivo, consulta su conectividad, actualiza los estados mediante MonitoringStateService y solicita la evaluación a RiskDetectionContextFacade. Los cambios de persistencia se coordinan mediante UnitOfWork.
 
-<p align="justify">
-Esta capa organiza principalmente los procesos de:
-</p>
+`MonitoringQueryService` recupera mediciones actuales, registros históricos y estados operacionales utilizando los repositorios de Monitoring y la información de ubicación y conectividad de las fachadas correspondientes.
 
-- Registro de mediciones.
-- Publicación de mediciones desde Edge.
-- Almacenamiento de mediciones en Cloud.
-- Actualización del estado de dispositivos y zonas.
-- Consulta del estado de edificaciones.
-- Consulta del estado de zonas.
-- Consulta de mediciones actuales.
-- Consulta de disponibilidad de dispositivos.
+En el firmware, `ResQMonitorDevice` coordina el muestreo periódico, la validación de lecturas, la retención del estado de movimiento y la publicación de telemetría. `DemoController` administra escenarios temporales de demostración y `SensorSimulator` proporciona lecturas sintéticas cuando se configuran rutas de sensores simulados. `ResQConfig` define los parámetros de muestreo y `SafetyStatusRecord` representa la instantánea de telemetría con su fuente de medición.
 
-##### RecordMeasurementCommand
-
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-Representa la solicitud de registrar una nueva medición obtenida desde un dispositivo IoT.
-</p>
-
-**Atributos:**
-
-- `deviceId: UUID`
-- `variableType: String`
-- `value: Decimal`
-- `unit: String`
-- `measuredAt: Instant`
-
-##### RecordMeasurementCommandHandler
-
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-Coordina el ingreso de una nueva medición al sistema.
-</p>
-
-<p align="justify">
-El flujo principal es:
-</p>
-
-1. Recibir el `RecordMeasurementCommand`.
-2. Obtener el contexto mínimo del dispositivo mediante `DeviceContextResolver`.
-3. Construir el objeto `Measurement`.
-4. Conservar temporalmente la medición en el entorno Edge cuando sea necesario.
-5. Crear un `MeasurementRecordedEvent`.
-6. Publicar el evento mediante `MeasurementEventPublisher`.
-
-<p align="justify">
-La fecha y hora original de la medición se conserva durante todo el proceso.
-</p>
-
-##### MeasurementReceivedEventHandler
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-Procesa las mediciones provenientes del entorno Edge.
-</p>
-
-<p align="justify">
-Su flujo principal es:
-</p>
-
-1. Recibir un `MeasurementRecordedEvent`.
-2. Reconstruir la medición.
-3. Almacenar la medición en la base de datos longitudinal.
-4. Recuperar el estado operacional del dispositivo.
-5. Actualizar la última comunicación del dispositivo.
-6. Recuperar el estado operacional de la zona.
-7. Actualizar la última observación de la zona.
-8. Persistir los estados actualizados.
-
-<p align="justify">
-Una vez registrada, la medición puede ser utilizada por <strong>Risk Detection</strong> para evaluar posibles situaciones de riesgo.
-</p>
-
-##### RiskStateChangedEventHandler
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-Procesa eventos provenientes de Risk Detection cuando cambia el estado de riesgo asociado a una zona.
-</p>
-
-<p align="justify">
-Permite:
-</p>
-
-- Asociar un riesgo activo con una zona.
-- Actualizar la condición mostrada en Monitoring.
-- Eliminar la referencia cuando el riesgo deja de estar activo.
-
-<p align="justify">
-Este handler no determina la existencia ni severidad del riesgo.
-</p>
-
-##### GetBuildingStatusQuery
-
-<p align="justify">
-Representa una solicitud para consultar el estado actual de una edificación.
-</p>
-
-**Atributo:**
-
-- `buildingId: UUID`
-
-##### GetBuildingStatusQueryHandler
-
-<p align="justify">
-Construye la vista actual de una edificación utilizando los estados disponibles de sus diferentes zonas.
-</p>
-
-<p align="justify">
-La respuesta puede contener:
-</p>
-
-- Última actualización.
-- Zonas monitoreadas.
-- Estado operacional de cada zona.
-- Disponibilidad de dispositivos.
-- Referencia a riesgos activos, cuando corresponda.
-
-##### GetZoneStatusQuery
-
-<p align="justify">
-Representa una solicitud para consultar el estado de una zona.
-</p>
-
-**Atributo:**
-
-- `zoneId: UUID`
-
-##### GetZoneStatusQueryHandler
-
-<p align="justify">
-Recupera la información operacional disponible para la zona indicada, incluyendo su condición actual y la fecha de última actualización.
-</p>
-
-##### GetCurrentMeasurementsQuery
-
-<p align="justify">
-Permite solicitar las mediciones actuales asociadas con un dispositivo o zona.
-</p>
-
-<p align="justify">
-Puede contener:
-</p>
-
-- `deviceId: UUID`, o
-- `zoneId: UUID`.
-
-##### GetCurrentMeasurementsQueryHandler
-
-<p align="justify">
-Obtiene las mediciones más recientes y utiliza <code>FreshnessPolicy</code> para determinar si pueden considerarse actuales.
-</p>
-
-<p align="justify">
-Cuando la última medición supera el periodo permitido, el sistema debe indicar que no existe información vigente en lugar de presentar una medición antigua como actual.
-</p>
-
-##### GetDeviceStatusQuery
-
-<p align="justify">
-Representa una solicitud para consultar el estado operacional de un dispositivo.
-</p>
-
-**Atributo:**
-
-- `deviceId: UUID`
-
-##### GetDeviceStatusQueryHandler
-
-<p align="justify">
-Obtiene <code>DeviceMonitoringState</code> y devuelve información como:
-</p>
-
-- Disponibilidad.
-- Última comunicación.
-- Zona asociada.
-- Fecha de última actualización.
-
-##### MeasurementEventPublisher
-
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-Abstracción utilizada para publicar las nuevas mediciones hacia el flujo distribuido de ResQ.
-</p>
-
-**Operación:**
-
-```text
-publish(event)
-```
-
-<p align="justify">
-La Application Layer no depende directamente del mecanismo de comunicación utilizado.
-</p>
-
-##### DeviceContextResolver
-
-<p align="justify">
-Permite obtener el contexto mínimo necesario del dispositivo que originó una medición.
-</p>
-
-**Operación:**
-
-```text
-resolve(deviceId)
-```
-
-<p align="justify">
-La información obtenida puede incluir:
-</p>
-
-- `deviceId`.
-- `buildingId`.
-- `zoneId`.
-
-<p align="justify">
-Monitoring no copia ni administra el modelo completo de Device Management.
-</p>
-
----
 
 #### 4.2.6.4. Infrastructure Layer
 
-<p align="justify">
-La <strong>Infrastructure Layer</strong> implementa los mecanismos técnicos necesarios para almacenar, transmitir y recuperar la información utilizada por Monitoring.
-</p>
+La infraestructura Edge utiliza `WiFiConnection` para gestionar conectividad y RSSI, `OledStatusDisplay` para mostrar las mediciones y `ThingSpeakPublisher` para encolar instantáneas y publicarlas mediante una tarea independiente. El diseño contempla MQTT/TLS a través de `ThingSpeakMqtt` y publicación HTTP mediante la biblioteca ThingSpeak; `ThingSpeakTelemetry` prepara los tópicos, payloads y metadatos correspondientes.
 
-<p align="justify">
-Debido a que el Bounded Context maneja distintos tipos de información, se utiliza una estrategia de persistencia diferenciada:
-</p>
+En Cloud, `ThingSpeakImportWorker` consulta periódicamente los feeds mediante `ThingSpeakFeedClient` por HTTPS. Su habilitación requiere la configuración de organización y dispositivo mediante ThingSpeakOptions. `ThingSpeakMeasurementMapper` convierte los campos a mediciones y `ThingSpeakHeartbeatPolicy` determina si una publicación reciente permite registrar un heartbeat mediante ConnectivityContextFacade. El importador evita duplicados por organización, dispositivo, variable y fecha de medición.
 
-- **InfluxDB** para las mediciones longitudinales o series temporales.
-- **PostgreSQL** para los estados operacionales actuales.
-- **SQLite**, mediante **Peewee ORM**, para el almacenamiento temporal utilizado por el Edge Service.
+| Variable | Unidad |
+|---|---|
+| GAS_ADC | ADC |
+| TEMPERATURE_C | C |
+| WIFI_RSSI | DBM |
+| ALERT_FLAG | BOOLEAN |
+| MOTION | BOOLEAN |
+| HUMIDITY | PERCENT |
 
-##### EdgeMeasurementRepositoryAdapter
+El valor del MQ-2 representa una lectura ADC, no una concentración calibrada en ppm.
 
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
+La persistencia Cloud utiliza MeasurementRepository, DeviceMonitoringStateRepository y ZoneMonitoringStateRepository mediante EF Core y AppDbContext. UnitOfWork coordina la confirmación de los cambios en MySQL.
 
-<p align="justify">
-Implementa el almacenamiento temporal de mediciones mediante <strong>SQLite y Peewee ORM</strong>.
-</p>
-
-<p align="justify">
-Sus principales responsabilidades son:
-</p>
-
-- Almacenar mediciones pendientes.
-- Conservar el timestamp original.
-- Recuperar registros pendientes.
-- Actualizar el estado de sincronización cuando la información haya sido enviada correctamente.
-
-<p align="justify">
-Este almacenamiento soporta el patrón <strong>store-and-forward</strong> utilizado cuando existe una interrupción temporal de la conectividad.
-</p>
-
-##### MeasurementEventPublisherAdapter
-
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-Implementa <code>MeasurementEventPublisher</code>.
-</p>
-
-<p align="justify">
-Se encarga de transmitir las mediciones registradas hacia los servicios Cloud mediante el mecanismo de comunicación definido por la arquitectura general de ResQ.
-</p>
-
-##### MeasurementTimeSeriesRepositoryAdapter
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-Implementa la persistencia de mediciones utilizando <strong>InfluxDB</strong>.
-</p>
-
-<p align="justify">
-InfluxDB resulta apropiado para esta información debido a que las mediciones se generan continuamente y se encuentran asociadas a un instante de tiempo.
-</p>
-
-<p align="justify">
-Permite realizar operaciones como:
-</p>
-
-- Registrar una medición.
-- Obtener la medición más reciente de un dispositivo.
-- Consultar mediciones de una zona.
-- Recuperar series de mediciones dentro de un intervalo temporal.
-
-##### MonitoringStateRepositoryAdapter
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-Implementa la persistencia de <code>DeviceMonitoringState</code> y <code>ZoneMonitoringState</code> utilizando <strong>PostgreSQL</strong>.
-</p>
-
-<p align="justify">
-PostgreSQL almacena los estados operacionales actuales que requieren consistencia y consultas frecuentes desde la aplicación.
-</p>
-
-##### DeviceContextIntegrationAdapter
-
-<p align="justify">
-Permite obtener la información necesaria desde <strong>Device Management</strong>.
-</p>
-
-<p align="justify">
-Este adapter traduce el contrato externo hacia la representación que Monitoring necesita, evitando depender directamente del modelo interno de Device Management.
-</p>
-
-##### BuildingContextIntegrationAdapter
-
-<p align="justify">
-Permite obtener el contexto mínimo necesario desde <strong>Building Management</strong>, principalmente la relación entre edificaciones y zonas.
-</p>
-
-<p align="justify">
-Monitoring utiliza esta información como referencia, pero no modifica ni administra estos elementos.
-</p>
-
-##### Consideraciones de persistencia
-
-<p align="justify">
-Monitoring utiliza una estrategia de persistencia políglota:
-</p>
-
-- Las **mediciones históricas** se almacenan en InfluxDB debido a su naturaleza temporal.
-- Los **estados actuales de dispositivos y zonas** se almacenan en PostgreSQL.
-- Las **mediciones pendientes del Edge Service** se conservan temporalmente en SQLite.
-
-<p align="justify">
-Esta separación permite utilizar el almacenamiento más adecuado según las características de cada tipo de dato.
-</p>
-
----
 
 #### 4.2.6.5. Bounded Context Software Architecture Component Level Diagrams
 
-<p align="justify">
-Monitoring participa tanto en el <strong>ResQ Edge Service</strong> como en el <strong>ResQ Cloud RESTful API</strong>. Por esta razón, se representan dos Component Level Diagrams.
-</p>
-
 ##### Monitoring — ResQ Edge Service Component Diagram
 
-<p align="justify">
-Los principales componentes del entorno Edge son:
-</p>
-
-- **Measurement Ingestion Interface**, encargado de recibir mediciones del Embedded Application.
-- **Edge Monitoring Application**, responsable de coordinar el registro y publicación de las mediciones.
-- **Monitoring Domain**, que contiene los conceptos y reglas relacionados con las mediciones.
-- **Local Measurement Buffer**, encargado de conservar temporalmente las mediciones utilizando SQLite y Peewee.
-- **Device Context Integration**, utilizado para obtener información mínima sobre el dispositivo y su ubicación.
-- **Measurement Event Publisher**, encargado de transmitir las mediciones hacia Cloud.
-
-<p align="justify">
-El flujo principal puede representarse de la siguiente manera:
-</p>
-
-```text
-ESP32 / Embedded Application
-            |
-            v
-Measurement Ingestion Interface
-            |
-            v
-Edge Monitoring Application
-            |
-            v
-Monitoring Domain
-       /           \
-      v             v
-Device Context   Local SQLite Buffer
- Integration
-      \             /
-       \           /
-            v
-Measurement Event Publisher
-            |
-            v
-ResQ Cloud
-```
-
-**DIAGRAM — Monitoring Edge Component Level Diagram**
+La Figura 80 representa las cuatro capas del firmware ESP32. ResQMonitorDevice integra los sensores y controles locales, utiliza ResQConfig y SafetyStatusRecord para construir instantáneas y delega la presentación y publicación a los componentes de infraestructura. ThingSpeak recibe y almacena la telemetría del dispositivo.
 
 ![MonitoringEdgeComponentLevelDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringEdgeComponentLevelDiagram.png)
 
@@ -8902,56 +6074,7 @@ ResQ Cloud
 
 ##### Monitoring — ResQ Cloud RESTful API Component Diagram
 
-<p align="justify">
-Los principales componentes del entorno Cloud son:
-</p>
-
-- **Monitoring Query API**
-- **Measurement Event Consumer**
-- **Risk State Event Consumer**
-- **Monitoring Application**
-- **Monitoring Domain**
-- **Time-Series Persistence**
-- **Operational State Persistence**
-- **Device Management Integration**
-- **Building Management Integration**
-
-<p align="justify">
-El flujo principal puede representarse como:
-</p>
-
-```text
-                   Web / Mobile Applications
-                             |
-                             v
-                    Monitoring Query API
-                             |
-                             v
-                   Monitoring Application
-                             |
-                             v
-                     Monitoring Domain
-                      /             \
-                     v               v
-         Operational State       Time-Series
-           Persistence           Persistence
-           PostgreSQL             InfluxDB
-
-
-Edge Measurement Flow
-        |
-        v
-Measurement Event Consumer
-        |
-        v
-Monitoring Application
-```
-
-<p align="justify">
-Los eventos relevantes provenientes de Risk Detection ingresan mediante <code>Risk State Event Consumer</code> para actualizar las representaciones operacionales utilizadas por Monitoring.
-</p>
-
-**DIAGRAM — Monitoring Cloud Component Level Diagram**
+La Figura 81 representa los controladores REST, servicios de aplicación, dominio e infraestructura de Monitoring. La aplicación web consulta mediciones y estados y administra perfiles por zona. El importador obtiene los feeds de ThingSpeak, registra mediciones y heartbeats y utiliza los repositorios de EF Core para acceder a MySQL. Las fachadas de Device Management, Building Management, Risk Detection y Connectivity Management delimitan la colaboración entre contextos.
 
 ![MonitoringCloudComponentLevelDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringCloudComponentLevelDiagrampng.png)
 
@@ -8959,116 +6082,12 @@ Los eventos relevantes provenientes de Risk Detection ingresan mediante <code>Ri
   <strong>Figura 81. MonitoringCloudComponentLevelDiagram.</strong>
 </p>
 
----
 
 #### 4.2.6.6. Bounded Context Software Architecture Code Level Diagrams
 
-<p align="justify">
-Los <strong>Code Level Diagrams</strong> representan la estructura interna del Bounded Context Monitoring con un mayor nivel de detalle.
-</p>
-
-<p align="justify">
-Para Monitoring se elaboran dos diagramas principales:
-</p>
-
-- **Domain Layer Class Diagram**, que representa las clases, Value Objects, enumeraciones, repositorios y servicios del dominio.
-- **Database Design Diagram**, que representa las estructuras de persistencia utilizadas en Cloud y Edge.
-
----
-
 ##### 4.2.6.6.1. Bounded Context Domain Layer Class Diagrams
 
-<p align="justify">
-El Domain Layer Class Diagram debe representar los siguientes elementos.
-</p>
-
-**Aggregate Roots / Entities**
-
-- `Measurement`
-- `DeviceMonitoringState`
-- `ZoneMonitoringState`
-
-**Value Objects**
-
-- `MeasurementValue`
-- `FreshnessPolicy`
-
-**Enumeration**
-
-- `DeviceAvailability`
-
-**Repository Interfaces**
-
-- `MeasurementRepository`
-- `DeviceMonitoringStateRepository`
-- `ZoneMonitoringStateRepository`
-
-**Domain Service**
-
-- `MonitoringStateService`
-
-<p align="justify">
-Las principales relaciones son:
-</p>
-
-```text
-Measurement "1" *-- "1" MeasurementValue
-
-DeviceMonitoringState "1" --> "1" DeviceAvailability
-
-ZoneMonitoringState "1" ..> Measurement : updated from
-
-MeasurementRepository ..> Measurement : persists
-
-DeviceMonitoringStateRepository ..> DeviceMonitoringState : persists
-
-ZoneMonitoringStateRepository ..> ZoneMonitoringState : persists
-
-MonitoringStateService ..> Measurement
-MonitoringStateService ..> DeviceMonitoringState
-MonitoringStateService ..> ZoneMonitoringState
-
-FreshnessPolicy ..> Measurement : evaluates freshness
-```
-
-<p align="justify">
-<code>Measurement</code> conserva como referencias externas:
-</p>
-
-```text
-deviceId
-buildingId
-zoneId
-```
-
-<p align="justify">
-Por esta razón, los siguientes conceptos no deben modelarse como Aggregates pertenecientes a Monitoring:
-</p>
-
-- `IoT Device`
-- `Building`
-- `Zone`
-- `Risk`
-- `Incident`
-- `Alert`
-
-<p align="justify">
-Estos conceptos pertenecen a otros Bounded Contexts.
-</p>
-
-<p align="justify">
-El diagrama debe mostrar:
-</p>
-
-- Atributos.
-- Métodos.
-- Visibilidad UML.
-- Relaciones.
-- Multiplicidades.
-- Composiciones.
-- Dependencias.
-
-**DIAGRAM — Monitoring Domain Layer Class Diagram**
+La Figura 82 representa los agregados Measurement, DeviceMonitoringState y ZoneMonitoringState, los Value Objects MeasurementValue y FreshnessPolicy, la enumeración EDeviceAvailability, los componentes de configuración y normalización, el servicio de dominio y los contratos de repositorios. Measurement contiene un MeasurementValue mediante composición y utiliza FreshnessPolicy para evaluar la vigencia. Los repositorios especializados extienden IBaseRepository y el servicio de dominio aplica las reglas de actualización de estados.
 
 ![MonitoringDomainLayerClassDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringDomainLayerClassDiagram.png)
 
@@ -9076,146 +6095,57 @@ El diagrama debe mostrar:
   <strong>Figura 82. MonitoringDomainLayerClassDiagram.</strong>
 </p>
 
----
 
 ##### 4.2.6.6.2. Bounded Context Database Design Diagram
 
-<p align="justify">
-El diseño de persistencia de Monitoring se divide en tres componentes:
-</p>
+La persistencia de Monitoring utiliza MySQL con el motor InnoDB. Las tres tablas separan las mediciones históricas de los estados actuales.
 
-1. **InfluxDB**, para almacenar las mediciones longitudinales.
-2. **PostgreSQL**, para almacenar los estados operacionales actuales.
-3. **SQLite**, para mantener el buffer temporal utilizado en Edge.
+###### measurements
 
-###### Cloud — InfluxDB
-
-<p align="justify">
-Las mediciones se almacenan conceptualmente en:
-</p>
-
-`monitoring_measurements`
-
-| Elemento | Tipo | Descripción |
+| Column | Type | Constraint |
 |---|---|---|
-| `time` | Timestamp | Momento original de la medición. |
-| `measurement_id` | UUID | Identificador único de la medición. |
-| `device_id` | UUID | Referencia al dispositivo de origen. |
-| `building_id` | UUID | Referencia externa a la edificación. |
-| `zone_id` | UUID | Referencia externa a la zona. |
-| `variable_type` | String | Variable observada. |
-| `value` | Decimal | Valor medido. |
-| `unit` | String | Unidad de medida. |
+| id | CHAR(36) | PK |
+| organization_id | CHAR(36) | NOT NULL |
+| device_id | CHAR(36) | NOT NULL |
+| building_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NULL |
+| variable_type | VARCHAR(50) | NOT NULL |
+| value | DECIMAL(18,4) | NOT NULL |
+| unit | VARCHAR(30) | NOT NULL |
+| measured_at | DATETIME(6) | NOT NULL |
+| recorded_at | DATETIME(6) | NOT NULL |
 
-<p align="justify">
-Los identificadores de dispositivo, edificación y zona se utilizan como referencias y no implican que Monitoring sea propietario de estos conceptos.
-</p>
+Los índices (organization_id, device_id, measured_at) y (organization_id, zone_id, measured_at) facilitan las consultas temporales. Value y Unit se almacenan como columnas del Value Object MeasurementValue.
 
-###### Cloud — PostgreSQL
+###### device_monitoring_states
 
-###### `monitoring_device_states`
+| Column | Type | Constraint |
+|---|---|---|
+| id | CHAR(36) | PK |
+| organization_id | CHAR(36) | NOT NULL |
+| device_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NULL |
+| availability | VARCHAR(20) | NOT NULL |
+| last_measurement_at | DATETIME(6) | NULL |
+| updated_at | DATETIME(6) | NOT NULL |
 
-<p align="justify">
-Almacena el estado operacional actual de cada dispositivo.
-</p>
+El índice único (organization_id, device_id) mantiene un estado por dispositivo dentro de cada organización.
 
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| `device_id` | UUID | PRIMARY KEY | Referencia externa al dispositivo. |
-| `zone_id` | UUID | NOT NULL | Zona asociada. |
-| `availability_status` | VARCHAR(20) | NOT NULL | Disponibilidad observada. |
-| `last_measurement_at` | TIMESTAMP | NULL | Última medición recibida. |
-| `updated_at` | TIMESTAMP | NOT NULL | Última actualización del estado. |
+###### zone_monitoring_states
 
-###### `monitoring_zone_states`
+| Column | Type | Constraint |
+|---|---|---|
+| id | CHAR(36) | PK |
+| organization_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NOT NULL |
+| building_id | CHAR(36) | NOT NULL |
+| last_updated_at | DATETIME(6) | NOT NULL |
+| active_risk_id | CHAR(36) | NULL |
+| condition_code | VARCHAR(50) | NOT NULL |
 
-<p align="justify">
-Almacena el estado operacional actual de cada zona.
-</p>
+El índice único (organization_id, zone_id) mantiene un estado por zona dentro de cada organización. La condición inicial es NORMAL.
 
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| `zone_id` | UUID | PRIMARY KEY | Referencia externa a la zona. |
-| `building_id` | UUID | NOT NULL | Referencia externa a la edificación. |
-| `active_risk_id` | UUID | NULL | Referencia externa al riesgo activo. |
-| `condition_code` | VARCHAR(50) | NOT NULL | Condición operacional actual. |
-| `last_updated_at` | TIMESTAMP | NOT NULL | Última actualización disponible. |
-
-<p align="justify">
-<code>active_risk_id</code> no constituye una clave foránea hacia la persistencia interna de Risk Detection, evitando acoplamiento directo entre bases de datos pertenecientes a distintos Bounded Contexts.
-</p>
-
-###### Edge — SQLite
-
-###### `edge_measurement_buffer`
-
-<p align="justify">
-Mantiene temporalmente las mediciones pendientes de envío hacia Cloud.
-</p>
-
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| `measurement_id` | UUID | PRIMARY KEY | Identificador de la medición. |
-| `device_id` | UUID | NOT NULL | Dispositivo de origen. |
-| `building_id` | UUID | NULL | Edificación asociada. |
-| `zone_id` | UUID | NULL | Zona asociada. |
-| `variable_type` | VARCHAR(100) | NOT NULL | Variable observada. |
-| `measured_value` | DECIMAL | NOT NULL | Valor registrado. |
-| `unit` | VARCHAR(50) | NOT NULL | Unidad de medida. |
-| `measured_at` | DATETIME | NOT NULL | Fecha y hora original. |
-| `sync_status` | VARCHAR(20) | NOT NULL | Estado de sincronización. |
-| `retry_count` | INTEGER | NOT NULL | Número de intentos realizados. |
-
-<p align="justify">
-Esta tabla permite soportar el patrón <strong>store-and-forward</strong>, conservando la información cuando la comunicación con Cloud se encuentra temporalmente interrumpida.
-</p>
-
-<p align="justify">
-Conceptualmente, la persistencia queda organizada de la siguiente manera:
-</p>
-
-```text
-                    MONITORING
-
-          ┌──────────── CLOUD ────────────┐
-          │                               │
-          │          InfluxDB             │
-          │  monitoring_measurements      │
-          │                               │
-          │         PostgreSQL            │
-          │ ┌───────────────────────────┐ │
-          │ │ monitoring_device_states │ │
-          │ │ monitoring_zone_states   │ │
-          │ └───────────────────────────┘ │
-          └───────────────────────────────┘
-                          ▲
-                          │
-                    sincronización
-                          │
-          ┌──────────── EDGE ─────────────┐
-          │                               │
-          │       SQLite + Peewee         │
-          │ edge_measurement_buffer       │
-          │                               │
-          └───────────────────────────────┘
-```
-
-<p align="justify">
-Monitoring no debe crear tablas propias para:
-</p>
-
-- Devices.
-- Buildings.
-- Zones.
-- Risks.
-- Alerts.
-- Incidents.
-
-<p align="justify">
-Estos conceptos continúan perteneciendo a sus respectivos Bounded Contexts.
-</p>
-
-**DIAGRAM — Monitoring Database Design Diagram**
+La Figura 83 presenta las tres tablas y sus restricciones. Los identificadores externos son referencias lógicas y no se configuran claves foráneas físicas entre estas estructuras.
 
 ![MonitoringDatabaseLayerClassDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringDatabaseDesignDiagram.png)
 
@@ -9224,228 +6154,115 @@ Estos conceptos continúan perteneciendo a sus respectivos Bounded Contexts.
 </p>
 
 
-
 ### 4.2.7. Bounded Context: User
 
 <p align="justify">
-El Bounded Context User es responsable de gestionar la información del perfil personal, los datos de contacto y las preferencias de las personas que interactúan con la plataforma ResQ, ya sean administradores de edificaciones, responsables de seguridad, facility managers o usuarios integradores.
+El Bounded Context <strong>User</strong>, implementado en el módulo Profiles, administra los datos personales, la información de contacto y las preferencias de los usuarios de ResQ. IAM gestiona la cuenta de acceso y ambos contextos utilizan el mismo identificador entero del usuario para relacionar la cuenta con el perfil.
 </p>
 
-<p align="justify">
-Este Bounded Context atiende las necesidades de personalización y contacto del sistema. Asegura que la plataforma disponga de la información necesaria para identificar humanamente a los usuarios, enviarles notificaciones de emergencia a través de los canales adecuados y adaptar la experiencia del sistema a sus preferencias, sin mezclar estos datos con la lógica estricta de control de acceso.
-</p>
+#### Responsabilidades principales
 
-<p align="justify">
-Como se definió en la arquitectura de la solución, este contexto está estrictamente separado del Bounded Context Identity and Access Management (IAM). Mientras IAM se encarga de las credenciales, hashes, roles y tokens de sesión, el contexto User gestiona nombres, números de teléfono y configuraciones personales.
-</p>
-
-#### Responsabilidades Principales
-
-<p align="justify">
-Las principales responsabilidades de este Bounded Context son:
-</p>
-
-* **Gestión de Identidad Humana:** Almacenar y gestionar la información personal básica del usuario (nombres, apellidos).
-* **Canales de Comunicación:** Mantener actualizados los canales de contacto (correo electrónico, número de teléfono) necesarios para el envío de alertas y notificaciones del sistema.
-* **Personalización del Sistema:** Gestionar las preferencias del usuario (ej. idioma de la interfaz, preferencias de recepción de alertas, zona horaria).
-* **Integración de Datos:** Proveer información de perfil a otros contextos cuando sea necesario (por ejemplo, para que el contexto `Incident` pueda mostrar el nombre real del responsable asignado, referenciando el ID).
-* **Aislamiento de Dominio:** Mantener el modelo de dominio independiente de los mecanismos de autenticación y autorización.
-
-<p align="justify">
-Los principales conceptos identificados para el Bounded Context User son <code>UserProfile</code>, <code>UserId</code>, <code>FullName</code>, <code>ContactInformation</code> y <code>UserPreferences</code>.
-</p>
+* **Gestión del perfil:** Inicializar el perfil durante el registro de una cuenta y permitir su consulta.
+* **Información de contacto:** Mantener actualizados el correo electrónico y el número de teléfono mediante cambios parciales.
+* **Preferencias personales:** Representar la zona horaria y la configuración de recepción de alertas SMS.
+* **Integración con IAM:** Facilitar la creación del perfil mediante ProfilesContextFacade utilizando el identificador asignado por IAM.
 
 #### Diccionario de clases
 
-<p align="justify">
-La siguiente tabla resume las principales clases e interfaces que conforman el Bounded Context User.
-</p>
-
-
 | Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **UserProfile** | Domain | Representa el perfil de un usuario en ResQ. Es el Aggregate Root responsable de mantener la coherencia de la información personal y de contacto. | id: UserId, name: FullName, contactInfo: ContactInformation, preferences: UserPreferences | updateContactInfo(info), updatePreferences(prefs), changeName(name) | Compone UserId, FullName, ContactInformation, UserPreferences. |
-| **UserId** | Domain | Value Object que representa el identificador único del usuario. Coincide con el identificador utilizado en IAM para correlacionar la identidad con el perfil. | value: UUID | value() | Compuesto por UserProfile. |
-| **FullName** | Domain | Value Object que encapsula el nombre y apellido del usuario, asegurando que no estén vacíos. | firstName: String, lastName: String | formattedName() | Compuesto por UserProfile. |
-| **ContactInformation** | Domain | Value Object que centraliza los canales de comunicación del usuario para la recepción de alertas. | email: String, phoneNumber: String | hasValidPhone() | Compuesto por UserProfile. |
-| **UserPreferences** | Domain | Value Object que almacena configuraciones específicas del usuario para la plataforma. | language: String, timeZone: String, receiveSMSAlerts: Boolean | isSmsEnabled() | Compuesto por UserProfile. |
-| **UserProfileRepository** | Domain | Abstracción utilizada para recuperar y persistir agregados UserProfile sin acoplarse a una base de datos específica. | — | findById(userId), save(profile) | Persiste y recupera agregados UserProfile. |
-| **CreateUserProfileCommand** | Application | Representa la solicitud para inicializar un perfil de usuario, típicamente invocada tras un registro exitoso en IAM. | userId: UUID, firstName: String, lastName: String, email: String | — | Gestionado por CreateUserProfileCommandHandler. |
-| **CreateUserProfileCommandHandler** | Application | Coordina la creación del perfil inicial y lo persiste en el repositorio. | Dependencia de UserProfileRepository | handle(command) | Utiliza UserProfileRepository. |
-| **UpdateContactInfoCommand** | Application | Representa la solicitud para actualizar el correo o teléfono del usuario. | userId: UUID, newEmail: String, newPhone: String | — | Gestionado por UpdateContactInfoCommandHandler. |
-| **UpdateContactInfoCommandHandler** | Application | Recupera el perfil, aplica los cambios en el dominio y persiste el estado actualizado. | Dependencia de UserProfileRepository | handle(command) | Utiliza UserProfileRepository. |
-| **GetUserProfileQuery** | Application | Representa una solicitud de lectura para obtener los datos del perfil de un usuario. | userId: UUID | — | Gestionada por GetUserProfileQueryHandler. |
-| **GetUserProfileQueryHandler** | Application | Orquesta la lectura de datos del perfil para presentarlos en las interfaces cliente. | Dependencia de UserProfileRepository o DAO | handle(query) | Recupera DTOs para la vista. |
-| **UserProfileController** | Interface | Recibe solicitudes HTTP REST (GET, PUT, PATCH) para la gestión del perfil y las delega a la capa de aplicación. | Dependencias de Command/Query Handlers | getProfile(...), updateContact(...) | Delega a la Application Layer. |
-| **JpaUserProfileRepository** | Infrastructure | Implementa UserProfileRepository utilizando Spring Data JPA para la persistencia en base de datos. | Dependencia de base de datos | findById(), save() | Implementa UserProfileRepository. |
+| **UserProfile** | Domain | Aggregate Root del perfil personal. | Id: int, Name: FullName, ContactInfo: ContactInformation, Preferences: UserPreferences | UserProfile(id, firstName, lastName, email), UpdateContactInfo(email: string?, phoneNumber: string?): void | Compone los tres Value Objects. |
+| **FullName** | Domain | Representa el nombre y apellido. | FirstName: string, LastName: string | GetFullName(): string | Compuesto por UserProfile. |
+| **ContactInformation** | Domain | Representa los datos de contacto. | Email: string, PhoneNumber: string | HasValidPhone(): bool | Compuesto por UserProfile. |
+| **UserPreferences** | Domain | Representa las preferencias personales. | TimeZone: string, ReceiveSmsAlerts: bool | IsSmsEnabled(): bool | Compuesto por UserProfile. |
+| **IUserProfileRepository** | Domain | Contrato de persistencia de perfiles. | — | Recuperación y persistencia de perfiles | Implementado por UserProfileRepository. |
+| **UserProfileCommandService** | Application | Coordina la creación de perfiles y actualización de contacto. | Repositorio y unidad de trabajo | Creación y actualización de contacto | Utiliza UserProfile, IUserProfileRepository y UnitOfWork. |
+| **UserProfileQueryService** | Application | Recupera perfiles por el identificador IAM. | Repositorio de perfiles | Consulta de perfiles | Utiliza IUserProfileRepository. |
+| **ProfilesContextFacade** | Interface | Fachada de integración con IAM. | Servicio de comandos | Solicitud de creación de perfil | Recibe solicitudes de AuthenticationController y delega al servicio de comandos. |
+| **UserProfilesController** | Interface | Expone operaciones REST autenticadas. | Servicios de comandos y consultas | Consulta de perfil y actualización de contacto | Delega a los servicios de aplicación. |
+| **UserProfileRepository** | Infrastructure | Implementa la persistencia mediante EF Core y el repositorio base compartido. | Contexto de base de datos | Consulta y persistencia de perfiles | Implementa IUserProfileRepository y utiliza AppDbContext. |
+| **UnitOfWork** | Infrastructure | Coordina la confirmación de cambios. | Contexto de base de datos | Confirmación de cambios | Utiliza AppDbContext. |
+| **AppDbContext** | Infrastructure | Configura el mapeo relacional de perfiles y Value Objects. | Configuración de EF Core | Lectura y escritura de datos | Se conecta a MySQL. |
 
----
 
 #### 4.2.7.1. Domain Layer
 
 <p align="justify">
-La Domain Layer contiene la lógica centrada en la validez de la información personal. Se asegura de que los datos de contacto tengan formatos correctos y que las preferencias se mantengan dentro de los valores soportados por el sistema (ej. zonas horarias válidas). 
-</p>
-
-<p align="justify">
-El agregado principal es <code>UserProfile</code>.
-</p>
-
-<p align="justify">
-Un <code>UserProfile</code> es identificado de manera única por un <code>UserId</code>, el cual hace de puente lógico directo con la identidad gestionada en el Bounded Context de IAM.
+La capa de dominio concentra las reglas de negocio del perfil. UserProfile es el Aggregate Root y posee un Id de tipo int que coincide con el identificador de IAM. Contiene tres Value Objects mediante relaciones de composición uno a uno.
 </p>
 
 ##### UserProfile
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root / Entity.
-</p>
+El agregado dispone de un constructor protegido sin parámetros y un constructor público que recibe el identificador, nombre, apellido y correo electrónico. Durante la creación del perfil, el número de teléfono se inicializa como una cadena vacía, la zona horaria como UTC y la recepción de alertas SMS como desactivada.
 
-<p align="justify">
-<strong>Propósito:</strong> Representar el perfil de un usuario en ResQ, responsabilizándose de mantener la coherencia y consistencia de la información personal, canales de comunicación y preferencias de configuración.
-</p>
+La operación `UpdateContactInfo(email: string?, phoneNumber: string?)` admite cambios parciales. El correo electrónico debe tener un formato válido y una longitud máxima de 150 caracteres; el teléfono no puede superar los 20 caracteres.
 
-**Atributos / Elementos del Dominio:**
+##### Value Objects
 
-* **Value Objects:**
-    * **`id`:** UserId — Identificador único del usuario correlacionado con IAM.
-    * **`name`:** FullName — Objeto de valor que encapsula y valida el nombre y apellido del usuario.
-    * **`contactInfo`:** ContactInformation — Centraliza y valida los canales de comunicación (correo y teléfono).
-    * **`preferences`:** UserPreferences — Almacena las configuraciones de idioma, zona horaria y alertas SMS.
+* **FullName:** Contiene FirstName y LastName. GetFullName() combina ambos valores y elimina los espacios de los extremos del resultado.
+* **ContactInformation:** Contiene Email y PhoneNumber. HasValidPhone() comprueba que el teléfono no esté vacío ni compuesto únicamente por espacios.
+* **UserPreferences:** Contiene TimeZone y ReceiveSmsAlerts. IsSmsEnabled() indica si la recepción de alertas SMS está habilitada.
 
-* **Repositories (Interfaces):**
-    * **`UserProfileRepository`:** Define la abstracción necesaria para recuperar y persistir agregados `UserProfile` sin acoplarse a tecnologías específicas.
+IUserProfileRepository define el contrato para recuperar y persistir perfiles sin introducir dependencias de la tecnología de almacenamiento en el dominio.
 
 #### 4.2.7.2. Interface Layer
 
 <p align="justify">
-La Interface Layer proporciona los endpoints RESTful para que las aplicaciones móviles o web de ResQ consulten y modifiquen la información del usuario logueado.
+UserProfilesController es un controlador ASP.NET Core que expone operaciones REST autenticadas para consultar perfiles y actualizar información de contacto. La aplicación web desarrollada con Angular y TypeScript consume estas operaciones mediante HTTPS, JSON y JWT.
 </p>
 
 <p align="justify">
-El controlador principal es <code>UserProfileController</code>.
+ProfilesContextFacade actúa como capa anticorrupción (ACL) para la integración con IAM. Recibe las solicitudes de creación de perfiles procedentes de AuthenticationController durante el registro y las delega al servicio de comandos.
 </p>
-
-<p align="justify">
-Un <code>UserProfileController</code> recibe las solicitudes HTTP, extrae las identidades del contexto de seguridad y delega las operaciones hacia la Application Layer.
-</p>
-
-##### UserProfileController
-
-<p align="justify">
-<strong>Categoría:</strong> REST Controller / Interface.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Exponer los servicios HTTP para la lectura del perfil propio, actualización de datos de contacto y parametrización de preferencias.
-</p>
-
-**Endpoints Principales:**
-
-* **`GET /api/v1/users/me`:** Recupera el perfil detallado del usuario autenticado.
-* **`PUT /api/v1/users/me/contact`:** Actualiza el número de teléfono y correo electrónico del usuario.
-* **`PATCH /api/v1/users/me/preferences`:** Modifica las preferencias de notificaciones y visualización de la plataforma.
 
 #### 4.2.7.3. Application Layer
 
 <p align="justify">
-La Application Layer aplica el patrón CQRS a nivel lógico para separar de forma clara la lectura del perfil de las operaciones de modificación de datos.
+La capa de aplicación separa las operaciones de escritura de las consultas siguiendo el enfoque CQRS. Los servicios coordinan los casos de uso mediante los contratos del dominio.
 </p>
 
-<p align="justify">
-Los componentes orquestadores se dividen según su responsabilidad de comandos o consultas.
-</p>
-
-##### Application Components
-
-<p align="justify">
-<strong>Categoría:</strong> Application Services / CQRS Handlers.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Coordinar los casos de uso relacionados con el perfil del usuario, gestionando las transacciones y abstrayendo los accesos de lectura.
-</p>
-
-**Componentes Principales:**
-
-* **Command Handlers (Escritura):**
-    * **`CreateUserProfileCommandHandler`:** Coordina la inicialización del perfil base tras un registro exitoso en el sistema.
-    * **`UpdateContactInfoCommandHandler`:** Valida la existencia del perfil, delega la actualización de datos (`updateContactInfo`) al agregado de dominio y persiste el estado modificado.
-
-* **Query Handlers (Lectura):**
-    * **`GetUserProfileQueryHandler`:** Proyecta la información recuperada directamente hacia DTOs limpios para optimizar la velocidad de carga en la interfaz de usuario.
+* **UserProfileCommandService:** Coordina la creación de perfiles, recupera el agregado para actualizar los datos de contacto, aplica las reglas de dominio y confirma los cambios mediante UnitOfWork.
+* **UserProfileQueryService:** Recupera los perfiles mediante el identificador del usuario de IAM utilizando IUserProfileRepository.
 
 #### 4.2.7.4. Infrastructure Layer
 
 <p align="justify">
-La Infrastructure Layer maneja la persistencia de los perfiles utilizando un ORM sobre una base de datos relacional, implementando los contratos definidos por el dominio.
+La capa de infraestructura implementa la persistencia mediante Entity Framework Core y la base de datos MySQL de ResQ.
 </p>
 
-##### Infrastructure Components
-
-<p align="justify">
-<strong>Categoría:</strong> Infrastructure Services / Adapters.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Proveer las herramientas técnicas concretas para el almacenamiento e integración de datos del perfil.
-</p>
-
-**Componentes de Persistencia:**
-
-* **`JpaUserProfileRepository`:** Implementación concreta de `UserProfileRepository` utilizando Spring Data JPA para abstraer las transacciones con la base de datos.
-* **`UserProfileEntity`:** Entidad de infraestructura mapeada a la tabla correspondiente en PostgreSQL. Mapea los Value Objects del dominio (como `FullName` y `ContactInformation`) a columnas de una misma tabla (patrón *Embedded*) para optimizar el rendimiento de acceso.
+* **UserProfileRepository:** Implementa IUserProfileRepository mediante el repositorio base compartido y utiliza AppDbContext para consultar y actualizar perfiles.
+* **UnitOfWork:** Coordina la confirmación de los cambios realizados por las operaciones de escritura.
+* **AppDbContext:** Configura el mapeo de UserProfile y sus Value Objects a las columnas de la tabla user_profiles y permite leer y escribir información mediante SQL.
 
 #### 4.2.7.5. Bounded Context Software Architecture Component Level Diagrams
 
 <p align="justify">
-El diagrama representa la arquitectura interna del User Bounded Context de ResQ, aplicando una separación por capas basada en Clean Architecture y DDD.
+La arquitectura de componentes del contexto User se organiza en cuatro capas dentro de ResQ Cloud RESTful API. UserProfilesController atiende las solicitudes autenticadas de la aplicación web y ProfilesContextFacade recibe las solicitudes de creación de perfiles desde IAM. Ambos delegan las operaciones a los servicios de aplicación correspondientes.
 </p>
 
-**Interface Layer**
-* User Profile Controller recibe las solicitudes HTTP relacionadas con el perfil y las preferencias del usuario.
+<p align="justify">
+UserProfileCommandService utiliza el agregado y el contrato de persistencia para crear perfiles y actualizar sus datos de contacto. UserProfileQueryService recupera los perfiles mediante IUserProfileRepository. En infraestructura, UserProfileRepository implementa dicho contrato y trabaja con AppDbContext, al igual que UnitOfWork, para almacenar los cambios en MySQL.
+</p>
 
-**Application Layer**
-* Profile Command Handlers gestiona operaciones de escritura.
-* Profile Query Handlers se encarga de las consultas.
-
-**Domain Layer**
-* User Profile Aggregate concentra los datos y reglas de negocio del perfil.
-* User Profile Repository Interface define el contrato que debe cumplir la persistencia.
-
-**Infrastructure Layer**
-* JPA User Profile Repository implementa el repositorio utilizando Spring Data JPA.
-
-**Base de datos**
-* User Database almacena perfiles, información de contacto y preferencias.
-
-**Flujo principal**
-* Las solicitudes llegan al controlador → pasan a la capa de aplicación → interactúan con el agregado y el repositorio → finalmente se persisten o consultan los datos en PostgreSQL.
-
-![User Component Level Diagrams](assets/images/chapter-04-solution-software-design/imagen5-user.png)
+![User Component Level Diagrams](assets/images/chapter-04-solution-software-design/user-management/imagen5-user.png)
 
 <p align="center">
   <strong>Figura 84. User Component Level Diagrams.</strong>
 </p>
 
 #### 4.2.7.6. Bounded Context Software Architecture Code Level Diagrams
+
 <p align="justify">
-Esta sección detalla la estructura técnica e interna del Bounded Context. Se compone de dos representaciones visuales:
+Los diagramas de código representan la estructura del modelo de dominio y el diseño relacional utilizado para almacenar los perfiles de usuario.
 </p>
-
-- Diagrama de Clases (Domain Layer): Modela la lógica de negocio orientada a objetos, ilustrando las entidades, Value Objects, sus atributos y las relaciones entre ellos.   
-
-- Diagrama de Diseño de Base de Datos: Muestra el esquema de persistencia física, detallando las tablas, columnas y llaves (Entity-Relationship) utilizadas para almacenar la información del dominio.
 
 ##### 4.2.7.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El diagrama representa la estructura del perfil de usuario, agrupando su identidad, nombre, información de contacto y preferencias.
-<code>UserProfile</code> actúa como elemento central y contiene los diferentes <code>Value Objects</code> que representan cada aspecto del usuario.
-Esta organización permite encapsular los datos y comportamientos del dominio, manteniendo una estructura modular y coherente.
+El diagrama presenta a UserProfile como Aggregate Root y establece sus relaciones de composición uno a uno con FullName, ContactInformation y UserPreferences. Los Value Objects contienen propiedades de inicialización y operaciones para obtener el nombre completo, comprobar la existencia de un teléfono y consultar la configuración de alertas SMS. El agregado centraliza las actualizaciones parciales de contacto y las restricciones de longitud y formato correspondientes.
 </p>
 
-![User Domain Layer Diagrams](assets/images/chapter-04-solution-software-design/imagen6-user.png)
+![User Domain Layer Diagrams](assets/images/chapter-04-solution-software-design/user-management/imagen6-user.png)
 
 <p align="center">
   <strong>Figura 85. User Domain Layer Diagrams.</strong>
@@ -9454,405 +6271,297 @@ Esta organización permite encapsular los datos y comportamientos del dominio, m
 ##### 4.2.7.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-Propósito: Representa el esquema físico de persistencia (modelo relacional) diseñado para almacenar el estado de los agregados del Bounded Context <code>User</code>.
+El diseño de base de datos utiliza una única tabla denominada user_profiles en MySQL. Los atributos de los tres Value Objects se integran como columnas de la misma tabla mediante la configuración de Entity Framework Core.
 </p>
 
-- Estructura Principal: Se centra en una tabla única denominada USER_PROFILES, la cual consolida todos los datos del perfil de un usuario.
-- Estrategia de Mapeo (Embedded Pattern): Los atributos que en el dominio están encapsulados en Value Objects (FullName, ContactInformation, UserPreferences) se "aplanan" y se convierten en columnas directas dentro de la misma tabla (ej. first_name, email, pref_language). Esto optimiza las consultas al evitar joins innecesarios.
-- Punto de Integración: Destaca que la llave primaria (id) está diseñada como un UUID que coincide exactamente con el identificador de identidad gestionado en el Bounded Context IAM, estableciendo el puente lógico entre la autenticación y los datos personales sin acoplar las tablas.
+| Columna | Tipo de dato | Descripción |
+| :--- | :--- | :--- |
+| id | INT | Llave primaria; coincide con el identificador IAM y no se genera automáticamente. |
+| first_name | VARCHAR(50) | Nombre del usuario; obligatorio. |
+| last_name | VARCHAR(50) | Apellido del usuario; obligatorio. |
+| email | VARCHAR(150) | Correo electrónico; obligatorio. |
+| phone_number | VARCHAR(20) | Número de teléfono; se inicializa como cadena vacía. |
+| time_zone | VARCHAR(50) | Zona horaria; valor inicial UTC. |
+| receive_sms_alerts | TINYINT(1) | Indicador de recepción de alertas SMS; valor inicial 0. |
 
-![User Database Desing Diagram](assets/images/chapter-04-solution-software-design/imagen7-user.png)
+<p align="justify">
+La llave primaria id establece una referencia lógica con el usuario de IAM sin una llave foránea física configurada. Esta estructura mantiene la separación entre ambos contextos y permite recuperar los datos del perfil desde una sola tabla.
+</p>
+
+![User Database Design Diagram](assets/images/chapter-04-solution-software-design/user-management/imagen7-user.png)
 
 <p align="center">
-  <strong>Figura 86. User Database Desing Diagram.</strong>
+  <strong>Figura 86. User Database Design Diagram.</strong>
 </p>
 
 ### 4.2.8. Bounded Context: Incident
 
 <p align="justify">
-El Bounded Context <strong>Incident</strong> es responsable de gestionar el ciclo de vida de los incidentes generados a partir de las situaciones de riesgo o emergencias (como sismos, fugas de gas o incendios) detectadas en las edificaciones monitoreadas por ResQ.
-Este Bounded Context atiende las necesidades operativas y de seguimiento del sistema, asegurando que cada emergencia crítica tenga un registro formal que permita conocer su estado, asignar personal responsable para su atención, registrar su resolución y proveer un historial confiable para posteriores auditorías o cálculos de métricas de seguridad.
-Sus responsabilidades se derivan principalmente de los requisitos relacionados con la trazabilidad de las emergencias y la gestión humana de las mismas una vez que la plataforma ha emitido las alertas iniciales. En particular, ResQ exige que los administradores y responsables de seguridad puedan coordinar las acciones físicas revisando y actualizando el estado de los incidentes en tiempo real.
-El Bounded Context Incident soporta principalmente US14 — Consultar el estado de un incidente, US15 — Asignar un responsable de atención, US16 — Registrar la resolución de un incidente, así como las historias de consulta histórica US17 — Consultar incidentes anteriores, US18 — Buscar incidentes históricos, US19 — Consultar la secuencia de un incidente y TS09 — Procesar información cuantitativa para indicadores.
-El Bounded Context Incident no gestiona la configuración física de los edificios, la creación de zonas, ni el inventario de dispositivos (sensores o actuadores). Estas responsabilidades pertenecen al Bounded Context Building / Infrastructure. Incident solo mantiene la referencia al identificador de la zona para saber dónde ocurrió la emergencia.
-Asimismo, Incident no se encarga de ejecutar la lógica de procesamiento local (Edge Computing) que captura mediciones y evalúa si existe un riesgo en tiempo real; esto pertenece al Bounded Context Detection o Monitoring. Incident actúa como el registro oficial y el flujo de trabajo posterior a la confirmación de la detección.
+El Bounded Context <strong>Incident</strong> gestiona la atención de los incidentes en las edificaciones monitoreadas por ResQ, desde su registro hasta su cierre. Durante la atención se asignan responsables, se registran las intervenciones humanas y se verifican las condiciones de seguridad. Cada incidente mantiene referencias a la organización, la zona y, cuando corresponde, a la detección de riesgo y la alerta asociadas.
 </p>
 
-<p align="justify">
-Las principales responsabilidades de este Bounded Context son:
-</p>
+La atención, consulta histórica y trazabilidad de incidentes corresponden a las historias US14 a US19 y TS09.
 
-- Registrar automáticamente un nuevo incidente a partir de un evento de detección de riesgo.
-- Mantener el estado actual del incidente (ej. activo, en progreso, resuelto, cerrado).
-- Vincular el evento crítico con la zona específica de la edificación donde se originó.
-- Permitir la asignación de un usuario autenticado (responsable de seguridad) para la atención de la emergencia.
-- Registrar el cierre o resolución del incidente, incluyendo notas, tipificación u observaciones finales.
-- Mantener un registro cronológico de los cambios de estado (event sequence) durante la emergencia.
-- Proveer mecanismos de consulta filtrada y paginada del historial de incidentes para cálculos cuantitativos e indicadores.
-- Evitar la modificación de un incidente una vez que este ha sido cerrado formalmente.
-- Mantener el modelo de dominio independiente de los detalles de hardware de los dispositivos.
+#### Responsabilidades principales
 
-<p align="justify">
-Los principales conceptos identificados para el Bounded Context Incident son <strong>Incident</strong>, <strong>IncidentId</strong>, <strong>ZoneId</strong>, <strong>RiskType RiskLevel</strong>, <strong>IncidentStatus</strong> y <strong>AttendantId</strong>.
-</p>
+* **Gestión de incidentes:** Registrar incidentes y controlar las transiciones de su ciclo de vida.
+* **Asignación de responsables:** Asociar incidentes a responsables y registrar su liberación.
+* **Trazabilidad operativa:** Conservar las intervenciones humanas, los usuarios responsables, las notas y las fechas.
+* **Verificación de seguridad:** Evaluar las mediciones actuales y las reglas de detección aplicables antes de resolver incidentes críticos.
+* **Consulta histórica:** Recuperar detalles e historiales de incidentes dentro del ámbito de una organización.
+* **Integración:** Obtener información de zonas, dispositivos, detecciones y mediciones de los contextos correspondientes.
 
 #### Diccionario de clases
 
-<p align="justify">
-La siguiente tabla resume las principales clases e interfaces que conforman el Bounded Context Incident.
-</p>
-
-
 | Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Incident** | Domain | Representa una emergencia confirmada. Es el Aggregate Root responsable de mantener el estado de la incidencia, controlar sus transiciones y registrar a los responsables. | id: IncidentId, zoneId: ZoneId, type: RiskType, level: RiskLevel, status: IncidentStatus, assignedTo: AttendantId, createdAt: LocalDateTime, resolvedAt: LocalDateTime, resolutionNotes: String | assignAttendant(attendantId), resolveIncident(notes), changeRiskLevel(newLevel) | Compone IncidentId, RiskType, RiskLevel, IncidentStatus; utiliza ZoneId y AttendantId como referencias externas. |
-| **IncidentId** | Domain | Value Object que representa el identificador único de un incidente en el sistema. | value: UUID | value() | Compuesto por Incident. |
-| **ZoneId** | Domain | Value Object que referencia la zona de la infraestructura donde ocurre el incidente. | value: UUID | value() | Utilizado por Incident (referencia externa). |
-| **AttendantId** | Domain | Value Object que referencia al usuario (responsable de seguridad) asignado para atender el incidente. | value: UUID | value() | Utilizado por Incident (referencia externa). |
-| **RiskType** | Domain | Enumeración que define la naturaleza del incidente detectado. | EARTHQUAKE, FIRE, GAS_LEAK, UNKNOWN | — | Utilizada por Incident. |
-| **RiskLevel** | Domain | Enumeración que indica la severidad actual del incidente. | LOW, MEDIUM, HIGH, CRITICAL | — | Utilizada por Incident. |
-| **IncidentStatus** | Domain | Enumeración que controla el flujo de vida del incidente. | ACTIVE, IN_PROGRESS, RESOLVED, CLOSED | — | Utilizada por Incident. |
-| **IncidentRepository** | Domain | Abstracción de Repository utilizada para recuperar y persistir agregados Incident sin acoplar la Domain Layer a una tecnología específica. | — | findById(id), findAllByZoneId(zoneId), save(incident) | Persiste y recupera agregados Incident. |
-| **CreateIncidentCommand** | Application | Representa la solicitud para iniciar un nuevo incidente tras una detección del sistema. | zoneId: UUID, type: String, level: String | — | Gestionado por CreateIncidentCommandHandler. |
-| **CreateIncidentCommandHandler** | Application | Coordina la creación del incidente en base a la información de detección y lo persiste. | Dependencia de IncidentRepository y EventPublisher | handle(command) | Utiliza IncidentRepository. |
-| **AssignIncidentCommand** | Application | Representa una solicitud de un usuario autorizado para tomar o asignar la responsabilidad de un incidente activo. | incidentId: UUID, attendantId: UUID | — | Gestionado por AssignIncidentCommandHandler. |
-| **AssignIncidentCommandHandler** | Application | Recupera el incidente, invoca la asignación y persiste el cambio de estado. | Dependencia de IncidentRepository | handle(command) | Utiliza IncidentRepository. |
-| **ResolveIncidentCommand** | Application | Representa una solicitud para cerrar un incidente, aportando un reporte o resumen de las acciones tomadas. | incidentId: UUID, resolutionNotes: String | — | Gestionado por ResolveIncidentCommandHandler. |
-| **ResolveIncidentCommandHandler** | Application | Ejecuta la lógica de resolución en el dominio, validando que el incidente esté en un estado transicionable. | Dependencia de IncidentRepository | handle(command) | Utiliza IncidentRepository. |
-| **GetHistoricalIncidentsQuery** | Application | Representa una solicitud de lectura para buscar incidentes cerrados bajo ciertos filtros (zona, fecha, tipo). | zoneId: UUID, startDate: Date, endDate: Date, status: String | — | Gestionada por GetHistoricalIncidentsQueryHandler. |
-| **GetHistoricalIncidentsQueryHandler** | Application | Orquesta la lectura de datos históricos sin modificar el estado del sistema. | Dependencia de abstracciones de lectura/Data Access | handle(query) | Recupera DTOs para la vista. |
-| **IncidentController** | Interface | Recibe solicitudes HTTP REST (asignar, resolver, consultar) y las delega al Command o Query Handler correspondiente. | Dependencias de Command/Query Handlers | assign(...), resolve(...), getIncidents(...) | Delega a la Application Layer. |
-| **KafkaIncidentEventPublisher** | Infrastructure | Implementa el mecanismo de publicación de Domain Events (IncidentCreatedEvent, IncidentResolvedEvent) hacia un bus de mensajes para integración asíncrona. | Dependencia de cliente Kafka/Broker | publish(event) | Implementa la interfaz de publicación del dominio. |
-| **JpaIncidentRepository** | Infrastructure | Implementa IncidentRepository utilizando JPA/Hibernate para persistir los incidentes en una base de datos relacional. | Dependencia de persistencia (Base de Datos) | findById(), save(), findAllByZoneId() | Implementa IncidentRepository. |
-
-<p align="justify">
-Las relaciones entre estas clases preservan estrictamente los límites del Bounded Context. <code>Incident</code> mantiene únicamente el zoneId para contextualizar geográficamente la emergencia, pero no almacena detalles del edificio ni la lista de sensores.
-</p>
-
-<p align="justify">
-Del mismo modo, almacena el <code>AttendantId</code> para indicar quién está atendiendo el problema, pero delega la gestión de información personal, permisos y credenciales de ese empleado al Bounded Context correspondiente (User o IAM).
-</p>
-
----
+| **Incident** | Domain | Aggregate Root que controla el ciclo de vida del incidente. | Id: IncidentId, ZoneId: ZoneId, OrganizationId: Guid, RiskDetectionId: Guid?, AlertId: Guid?, Type: ERiskType, Level: ERiskLevel, Status: EIncidentStatus, AssignedTo: AttendantId?, AssignedUserId: int?, ResolutionNotes: string? | Create, AssignAttendant, AssignCurrentUser, Release, ResolveIncident, AddHumanAction, RecordSafetyVerification, HasValidSafetyVerification, ChangeStatus, ChangeRiskLevel | Compone identificadores, acciones humanas y verificaciones. |
+| **IncidentHumanAction** | Domain | Entidad que registra intervenciones humanas. | Id: Guid, IncidentId: IncidentId, UserId: int, ActionCode: string, Notes: string?, PerformedAt: DateTimeOffset | Create | Pertenece a Incident. |
+| **IncidentSafetyVerification** | Domain | Entidad que conserva el resultado y evidencia de seguridad. | Id: Guid, IncidentId: IncidentId, VerifiedByUserId: int, Safe: bool, Reason: string, DeviceId: Guid?, MeasurementId: Guid?, MeasuredValue: decimal?, MeasuredAt: DateTimeOffset?, RuleSnapshot: string?, LinkedRuleId: Guid?, LinkedRuleSuperseded: bool, EvaluatedRuleIds: string?, VerifiedAt: DateTimeOffset | Create | Pertenece a Incident y referencia mediciones y reglas. |
+| **IncidentId** | Domain | Value Object de identificación del incidente. | Value: Guid | IncidentId(value), New() | Compuesto por Incident; referenciado por sus entidades. |
+| **ZoneId** | Domain | Value Object de identificación de la zona. | Value: Guid | ZoneId(value) | Compuesto por Incident. |
+| **AttendantId** | Domain | Value Object del identificador de responsable utilizado por el modelo de asignación previo. | Value: Guid | AttendantId(value) | Composición opcional en Incident. |
+| **ERiskType** | Domain | Enumeración de tipos de riesgo. | Earthquake, Fire, GasLeak, Unknown | — | Utilizada por Incident. |
+| **ERiskLevel** | Domain | Enumeración de niveles de riesgo. | Low, Medium, High, Critical | — | Utilizada por Incident. |
+| **EIncidentStatus** | Domain | Enumeración de estados del incidente. | Active, InProgress, Resolved, Closed | — | Utilizada por Incident. |
+| **IIncidentCommandService** | Domain | Contrato de las operaciones de escritura. | — | Handle para los diez comandos | Implementado por IncidentCommandService. |
+| **IIncidentQueryService** | Domain | Contrato de las consultas. | — | Handle para GetIncidentByIdQuery y GetHistoricalIncidentsQuery | Implementado por IncidentQueryService. |
+| **IIncidentRepository** | Domain | Contrato de persistencia y recuperación de incidentes. | — | FindByIncidentIdAsync, FindByRiskDetectionIdAsync, FindAllByZoneIdAsync, FindAllAsync | Extiende IBaseRepository de Incident. |
+| **IBaseRepository** | Domain compartido | Contrato base de persistencia. | — | AddAsync, FindByIdAsync, Update, Remove, ListAsync | Especializado por IIncidentRepository. |
+| **IncidentCommandService** | Application | Coordina los casos de uso de escritura y verificación de seguridad. | Repositorio, unidad de trabajo y dependencias de otros contextos | Handle de comandos | Utiliza el agregado, el repositorio y los componentes de integración. |
+| **IncidentQueryService** | Application | Recupera detalles e historial por organización. | Repositorio de incidentes | Handle de consultas | Utiliza IIncidentRepository. |
+| **IncidentsController** | Interface | Expone operaciones REST autenticadas de gestión y consulta. | Servicios de comandos y consultas | Gestión del ciclo de vida y consultas | Delega a los servicios de aplicación. |
+| **IncidentContextFacade** | Interface | Fachada de integración para crear incidentes desde otros contextos. | Servicio de comandos | Solicitud de creación de incidentes | Utilizada por AlertManagementRiskDetectionEventPublisher. |
+| **IncidentRepository** | Infrastructure | Implementa la persistencia de incidentes y sus entidades. | Contexto de base de datos | Recuperación y persistencia | Implementa IIncidentRepository y utiliza AppDbContext. |
+| **UnitOfWork** | Infrastructure | Confirma los cambios y evidencias operativas. | Contexto de base de datos | Confirmación de cambios | Utiliza AppDbContext. |
+| **AppDbContext** | Infrastructure | Configura el mapeo relacional del agregado y sus entidades. | Configuración de EF Core | Lectura y escritura de datos | Se conecta a MySQL. |
 
 #### 4.2.8.1. Domain Layer
 
 <p align="justify">
-La Domain Layer encapsula la lógica de negocio central y las reglas para la gestión de incidentes, asegurando que las transiciones de estado sean válidas y coherentes con la realidad física de la emergencia.
+La capa de dominio contiene el agregado Incident, las entidades IncidentHumanAction e IncidentSafetyVerification, los objetos de valor de identificación, las enumeraciones y los contratos de comandos, consultas y persistencia. El agregado mantiene la consistencia del estado y las reglas de asignación y resolución.
 </p>
 
-**Aggregate Root**
- * **`Incident`:**
+##### Incident
 
-<p align="justify">
-Un <code>Incident</code> representa una emergencia detectada en una zona específica de la edificación. Controla su propio ciclo de vida y asegura la consistencia de sus datos.
-</p>
+El agregado conserva los identificadores de organización, zona, detección y alerta; la clasificación del riesgo; las asignaciones y las fechas de creación, asignación, resolución y cierre. AssignedTo conserva el identificador de responsable de tipo AttendantId, mientras que AssignedUserId identifica al usuario autenticado de IAM mediante un entero. ResolvedByUserId y ClosedByUserId permiten identificar a los usuarios que realizan las operaciones correspondientes. Las fechas del dominio utilizan DateTimeOffset.
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root / Entity.
-</p>
+El estado inicial es Active. Las transiciones permitidas son:
 
-<p align="justify">
-<strong>Propósito:</strong> Representar la entidad principal de una emergencia dentro del sistema, gestionando sus estados, asignaciones y resoluciones bajo reglas estrictas de dominio.
-</p>
+| Estado de origen | Estado de destino | Operación |
+| :--- | :--- | :--- |
+| Active | InProgress | Inicio de atención. |
+| Active | Resolved | Resolución conforme a las reglas del dominio. |
+| InProgress | Resolved | Resolución del incidente en atención. |
+| InProgress | Active | Liberación del incidente. |
+| Resolved | Closed | Cierre del incidente. |
 
-**Atributos / Elementos del Dominio:**
+Las notas de resolución son obligatorias. Los incidentes críticos requieren asignación y una verificación de seguridad válida antes de su resolución. La operación HasValidSafetyVerification evalúa la vigencia de la evidencia y el agregado impide modificaciones incompatibles con un incidente cerrado.
 
-* **Value Objects:**
-    * **`incidentId`:** IncidentId — Identificador único del incidente.
-    * **`zoneId`:** ZoneId — Referencia a la zona donde se originó el problema (vinculación con el contexto de Infraestructura/Edificación).
-    * **`type`:** RiskType — Tipo de emergencia (e.g., EARTHQUAKE, FIRE, GAS_LEAK).
-    * **`level`:** RiskLevel — Nivel de gravedad del incidente (e.g., LOW, MEDIUM, HIGH, CRITICAL).
-    * **`status`:** IncidentStatus — Estado actual del incidente (e.g., ACTIVE, IN_PROGRESS, RESOLVED, CLOSED).
-    * **`assignedTo`:** AttendantId — Identificador del usuario responsable de seguridad asignado a la atención.
+##### IncidentHumanAction
 
-* **Domain Events:**
-    * **`IncidentCreatedEvent`:** Emitido cuando el sistema registra un nuevo incidente tras una detección crítica.
-    * **`IncidentAssignedEvent`:** Emitido cuando un responsable asume o es asignado a la atención del incidente.
-    * **`IncidentResolvedEvent`:** Emitido cuando se registra la solución del evento, permitiendo a otros contextos (como notificaciones o analítica) reaccionar.
+Registra las intervenciones del usuario asignado mediante su identificador, código de acción, notas opcionales y fecha de ejecución. Los códigos se normalizan a mayúsculas. La liberación del incidente también se registra como una acción humana.
 
-* **Domain Services:**
-    * **`IncidentMetricsService`:** Servicio de dominio para calcular tiempos de respuesta y resolución en base al historial.
+##### IncidentSafetyVerification
 
-* **Repositories (Interfaces):**
-    * **`IncidentRepository`:** Define los contratos para persistir y recuperar agregados `Incident`.
+Conserva el resultado de seguridad, el motivo, el usuario que realiza la verificación y las evidencias utilizadas. Incluye referencias opcionales al dispositivo, medición y regla vinculada, así como el valor medido, su fecha, la representación de la regla original y los identificadores de las reglas evaluadas.
+
+Una verificación exitosa tiene una vigencia de diez minutos. La aparición de evidencia de riesgo más reciente puede impedir la resolución de un incidente crítico. Cuando dos verificaciones tienen la misma fecha y hora, prevalece el resultado inseguro. La autorización de una respuesta no sustituye la verificación de seguridad.
+
+##### Value Objects y enumeraciones
+
+IncidentId, ZoneId y AttendantId encapsulan valores Guid de solo lectura. IncidentId permite generar nuevos identificadores mediante New(). El agregado contiene un IncidentId, un ZoneId y un AttendantId opcional. Las colecciones de acciones humanas y verificaciones se exponen como colecciones de solo lectura.
+
+Las enumeraciones ERiskType, ERiskLevel y EIncidentStatus representan respectivamente el tipo de riesgo, su nivel de severidad y el estado del incidente.
+
+##### Contratos del dominio
+
+| Comando | Atributos | Responsabilidad |
+| :--- | :--- | :--- |
+| CreateIncidentCommand | OrganizationId: Guid, ZoneId: Guid, Type: string, Level: string, RiskDetectionId: Guid?, AlertId: Guid? | Crear un incidente asociado a una zona y una posible detección o alerta. |
+| AssignIncidentCommand | OrganizationId: Guid, IncidentId: Guid, AttendantId: Guid | Asignar un responsable. |
+| ChangeIncidentStatusCommand | IncidentId: IncidentId, Status: EIncidentStatus | Solicitar una transición de estado. |
+| ResolveIncidentCommand | IncidentId: Guid, ResolutionNotes: string | Resolver un incidente con notas. |
+| AssignIncidentToCurrentUserCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int | Asignar el incidente al usuario autenticado. |
+| ReleaseIncidentCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int, Reason: string? | Liberar el incidente y registrar la intervención. |
+| RecordIncidentHumanActionCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int, ActionCode: string, Notes: string? | Registrar una acción humana. |
+| ResolveIncidentAsCurrentUserCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int, ResolutionNotes: string | Resolver el incidente como usuario autenticado. |
+| ChangeIncidentStatusAsCurrentUserCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int, Status: EIncidentStatus | Cambiar el estado como usuario autenticado. |
+| VerifyIncidentSafetyCommand | OrganizationId: Guid, IncidentId: Guid, UserId: int | Solicitar una verificación de seguridad en el servidor. |
+
+IIncidentCommandService define las operaciones Handle de los diez comandos. Las operaciones de registro de acciones humanas y verificación devuelven respectivamente IncidentHumanAction e IncidentSafetyVerification de forma asíncrona; las demás devuelven un Incident opcional.
+
+| Consulta | Atributos | Responsabilidad |
+| :--- | :--- | :--- |
+| GetIncidentByIdQuery | OrganizationId: Guid, IncidentId: Guid | Recuperar un incidente dentro de una organización. |
+| GetHistoricalIncidentsQuery | OrganizationId: Guid, ZoneId: Guid?, StartDate: DateOnly?, EndDate: DateOnly?, Status: string? | Solicitar el historial de incidentes. |
+
+IIncidentQueryService define las operaciones Handle para ambas consultas, con resultados asíncronos de un incidente opcional o una colección de incidentes. El contrato histórico incluye filtros de zona, fechas y estado; el servicio aplica el ámbito de organización y el filtro de zona.
+
+IIncidentRepository extiende IBaseRepository de Incident y define búsquedas por identificador de incidente, por organización e identificador de incidente, por organización y detección de riesgo, por zona y por organización con zona opcional. La búsqueda por detección permite evitar la creación de incidentes duplicados. Las búsquedas específicas utilizan identificadores Guid, mientras que el contrato base compartido incluye FindByIdAsync con identificador entero.
 
 #### 4.2.8.2. Interface Layer
 
 <p align="justify">
-La Interface Layer define los puntos de entrada al Bounded Context, exponiendo las capacidades de ResQ hacia las aplicaciones cliente (web o móvil) mediante una API RESTful.
+IncidentsController es el controlador ASP.NET Core que expone operaciones REST autenticadas de consulta y gestión del ciclo de vida. La aplicación web desarrollada con Angular y TypeScript consume estas operaciones mediante HTTPS, JSON y JWT para visualizar incidentes, asignar responsables, registrar acciones humanas, verificar la seguridad, resolver y cerrar casos.
 </p>
 
 <p align="justify">
-El controlador principal es <code>IncidentController</code>.
+IncidentContextFacade actúa como capa anticorrupción para la integración con otros contextos. AlertManagementRiskDetectionEventPublisher, perteneciente a Risk Detection, solicita mediante esta fachada la creación de incidentes para las detecciones que cumplen las condiciones correspondientes.
 </p>
-
-<p align="justify">
-Un <code>IncidentController</code> maneja las peticiones HTTP relacionadas con la gestión de incidentes, validando los datos de entrada y delegando la ejecución hacia la Application Layer.
-</p>
-
-##### IncidentController
-
-<p align="justify">
-<strong>Categoría:</strong> REST Controller / Interface.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Exponer los endpoints HTTP para la consulta, asignación y resolución de emergencias e incidentes en el sistema.
-</p>
-
-**Endpoints Principales:**
-
-* **`GET /api/v1/incidents`:** Recupera la lista de incidentes (activos e históricos) con soporte para filtros por zona, tipo y estado.
-* **`GET /api/v1/incidents/{incidentId}`:** Obtiene los detalles y el contexto de un incidente específico.
-* **`PATCH /api/v1/incidents/{incidentId}/assign`:** Asigna un responsable de seguridad a un incidente activo.
-* **`PATCH /api/v1/incidents/{incidentId}/resolve`:** Registra la resolución de un incidente, cambiando su estado y almacenando las observaciones finales.
-
-**Data Transfer Objects (DTOs):**
-
-* **`IncidentResponseDTO`:** Representación plana del incidente para la vista.
-* **`AssignIncidentCommandDTO`:** Payload con los datos del responsable asignado.
-* **`ResolveIncidentCommandDTO`:** Payload con el resumen o tipificación de la resolución.
 
 #### 4.2.8.3. Application Layer
 
 <p align="justify">
-La Application Layer orquesta los flujos de trabajo delegando la ejecución a los objetos del dominio. Se implementa utilizando el patrón CQRS (Command Query Responsibility Segregation) a nivel lógico para separar las operaciones de lectura y escritura.
+La capa de aplicación separa las operaciones de escritura y consulta mediante los servicios IncidentCommandService e IncidentQueryService. El servicio de comandos coordina la creación, asignación, liberación, registro de acciones, verificación, resolución y cierre de incidentes, aplicando las reglas del agregado y confirmando los cambios mediante UnitOfWork. El servicio de consultas recupera los detalles y registros históricos dentro del ámbito de la organización.
 </p>
 
-<p align="justify">
-Los manejadores se dividen según su responsabilidad en comandos y consultas.
-</p>
+La coordinación de los casos de uso utiliza los siguientes componentes externos:
 
-**Application Components**
-<p align="justify">
-<strong>Categoría:</strong> Application Services / CQRS Handlers.
-</p>
+| Componente | Bounded Context | Responsabilidad |
+| :--- | :--- | :--- |
+| BuildingsContextFacade | Building Management | Validar la existencia de la zona dentro de la organización. |
+| DevicesContextFacade | Device Management | Obtener el registro, estado administrativo y ubicación del dispositivo de origen. |
+| RiskDetectionQueryService | Risk Detection | Recuperar la detección de riesgo y sus evidencias. |
+| DetectionRuleQueryService | Risk Detection | Obtener las reglas vinculadas y las reglas activas aplicables. |
+| MonitoringQueryService | Monitoring | Consultar mediciones actuales y disponibilidad efectiva de dispositivos. |
 
-<p align="justify">
-<strong>Propósito:</strong> Coordinar los casos de uso del sistema, gestionando las transacciones de escritura y abstrayendo las consultas de lectura sin alterar el estado del dominio.
-</p>
-
-**Componentes Principales:**
-
-* **Command Handlers (Escritura):**
-    * **`CreateIncidentCommandHandler`:** Orquesta la creación de un nuevo incidente (generalmente invocado por un evento asíncrono desde el contexto de Detección).
-    * **`AssignIncidentCommandHandler`:** Valida los permisos y ejecuta el método de asignación en el Aggregate Root.
-    * **`ResolveIncidentCommandHandler`:** Ejecuta la lógica de cierre del incidente y persiste el cambio.
-
-* **Query Handlers (Lectura):**
-    * **`GetIncidentByIdQueryHandler`:** Recupera los detalles de un incidente específico.
-    * **`GetHistoricalIncidentsQueryHandler`:** Ejecuta búsquedas paginadas y filtradas para la consulta de incidentes anteriores.
+La verificación de seguridad se ejecuta en el servidor utilizando las mediciones actuales y las reglas de detección aplicables. El resultado y la evidencia se incorporan al agregado para mantener la trazabilidad de la evaluación.
 
 #### 4.2.8.4. Infrastructure Layer
 
 <p align="justify">
-La Infrastructure Layer implementa las interfaces definidas en las capas superiores, gestionando la persistencia en la base de datos y la comunicación externa con el bus de mensajes.
+IncidentRepository implementa IIncidentRepository mediante Entity Framework Core y recupera los incidentes junto con sus acciones humanas y verificaciones de seguridad. UnitOfWork confirma los cambios del ciclo de vida y las evidencias operativas. AppDbContext configura el mapeo del agregado y sus entidades a las tablas relacionales de MySQL.
 </p>
-
-<p align="justify">
-Los componentes se dividen en mecanismos de persistencia y adaptadores dirigidos por eventos.
-</p>
-
-##### Infrastructure Components
-
-<p align="justify">
-<strong>Categoría:</strong> Infrastructure Services / Adapters.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Proveer las implementaciones técnicas concretas para el almacenamiento de datos y la integración asíncrona con otros sistemas.
-</p>
-
-**Componentes de Persistencia:**
-
-* **`JpaIncidentRepository`:** Implementación de `IncidentRepository` utilizando Spring Data JPA para la gestión del ciclo de vida de los datos.
-* **`IncidentEntity`:** Entidad de infraestructura mapeada directamente a las tablas de la base de datos relacional (MySQL/PostgreSQL).
-* **`IncidentMapper`:** Componente encargado de transformar los datos entre `IncidentEntity` (Infraestructura) e `Incident` (Dominio) para mantener el desacoplamiento.
-
-**Componentes de Mensajería (Event-Driven):**
-
-* **`KafkaIncidentEventPublisher`:** Implementación encargada de publicar los *Domain Events* hacia un tópico de Apache Kafka (e.g., `resq.incident.events`), facilitando la integración asíncrona con los contextos de Notificaciones o Analítica.
-* **`DetectionEventListener`:** Consumidor de Kafka que escucha activamente los eventos de riesgo crítico detectados en el Edge para instanciar automáticamente los incidentes en el sistema.
 
 #### 4.2.8.5. Bounded Context Software Architecture Component Level Diagrams
 
- ##### Flujo Principal de Interacción
-
 <p align="justify">
-El flujo principal del Incident Bounded Context se desarrolla de manera secuencial a través de las distintas capas de la arquitectura para garantizar el cumplimiento de las reglas de negocio y el desacoplamiento técnico:
+El diagrama C4 presenta las cuatro capas del contexto dentro de ResQ Cloud RESTful API. Las solicitudes de creación procedentes de Risk Detection ingresan por IncidentContextFacade, mientras que las operaciones autenticadas de la aplicación web ingresan por IncidentsController. Los servicios de aplicación coordinan las reglas del agregado, las consultas a otros contextos y el acceso al contrato de persistencia. IncidentRepository y UnitOfWork utilizan AppDbContext para consultar y almacenar los incidentes y sus evidencias en MySQL.
 </p>
 
-1. **Solicitud del usuario:** El cliente (aplicación web o móvil) envía una solicitud HTTP para consultar, asignar o resolver un incidente.
-2. **IncidentController:** La Interface Layer recibe la petición, valida el formato del DTO de entrada y la dirige al manejador correspondiente en la capa superior.
-3. **Application Layer:** El componente de aplicación toma el control utilizando el patrón CQRS; un `IncidentCommandHandler` procesa las operaciones de escritura, mientras que un `IncidentQueryHandler` gestiona las consultas de lectura.
-4. **Incident Aggregate:** En operaciones de escritura, el agregador `Incident` ejecuta la lógica de negocio central, valida las transiciones de estado y asegura la consistencia de la emergencia.
-5. **Repository Interface:** La capa de aplicación utiliza la abstracción `IncidentRepository` para solicitar la persistencia o recuperación del agregado sin acoplarse a la tecnología de almacenamiento.
-6. **JPA Repository:** La Infrastructure Layer, a través de `JpaIncidentRepository`, implementa dicho contrato y realiza las consultas u operaciones físicas sobre la base de datos PostgreSQL.
-7. **Kafka Publisher:** Si la regla de negocio del agregador generó un cambio significativo, `KafkaIncidentEventPublisher` publica los eventos de dominio resultantes (como `IncidentCreatedEvent` o `IncidentResolvedEvent`) en el bus de mensajes.
-8. **Respuesta:** El resultado del proceso se transforma de nuevo a un DTO y retorna a través del `IncidentController` hacia el cliente con el estado HTTP correspondiente.
-
-
-![Flujo Process Diagram](assets/images/chapter-04-solution-software-design/imagen2.png)
-
-<p align="center">
-  <strong>Figura 87. Flujo Process Diagram.</strong>
-</p>
-
-**Diagrama - Incident Component Level Diagram**
- 
-<p align="justify">
- El siguiente diagrama C4 (Nivel 3: Componentes) detalla la estructura interna del Bounded Context de Incidentes organizada en cuatro capas:
-</p>
-
-- Interface Layer: recibe y gestiona las solicitudes mediante el Incident Controller.
-- Application Layer: coordina los casos de uso de incidentes, separando operaciones de escritura y consulta.
-- Domain Layer: contiene las reglas de negocio mediante el Incident Aggregate y define el contrato de persistencia mediante Incident Repository Interface.
-- Infrastructure Layer: implementa la persistencia con JPA Incident Repository y la comunicación mediante eventos con Kafka Event Publisher.
-- Base de datos: almacena la información de los incidentes y registros relacionados.
-
-<p align="justify">
-Las relaciones entre los componentes muestran cómo las solicitudes atraviesan las diferentes capas, manteniendo una separación de responsabilidades y facilitando el mantenimiento y evolución del sistema.
-</p>
-
-![Incident Component Level Diagram](assets/images/chapter-04-solution-software-design/imagen1.png)
+![Incident Component Level Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen1.png)
 
 <p align="center">
   <strong>Figura 88. Incident Component Level Diagram.</strong>
 </p>
 
-
 #### 4.2.8.6. Bounded Context Software Architecture Code Level Diagrams
-
-<p align="justify">
-Esta sección presenta los diagramas de nivel de código del Bounded Context de Incident Management de ResQ, detallando la estructura interna de sus principales elementos de software.
-</p>
-
-- Domain Layer: representa el Incident Aggregate, Value Objects, enumeraciones y reglas de negocio.
-- Application Layer: muestra los servicios encargados de coordinar los casos de uso y operaciones sobre incidentes.
-- Infrastructure Layer: representa los componentes de persistencia y publicación de eventos.
-- Interface Layer: muestra los controladores responsables de exponer las funcionalidades del contexto.
-- Relaciones: permiten visualizar las dependencias entre clases, componentes y responsabilidades, facilitando la comprensión de la implementación del Bounded Context.
 
 ##### 4.2.8.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El siguiente diagrama de clases ilustra el modelo de dominio rico, destacando el Aggregate Root, sus Value Objects y métodos principales:
+El modelo de dominio presenta a Incident como Aggregate Root, con relaciones de composición de uno a cero o muchos hacia IncidentHumanAction e IncidentSafetyVerification. Incluye tres Value Objects de identificación y las enumeraciones de tipo, nivel de riesgo y estado. Las operaciones del agregado controlan las transiciones, la asignación de responsables y las condiciones de seguridad requeridas para la resolución.
 </p>
 
-- Aggregate Root: Incident centraliza la información y reglas de negocio relacionadas con un incidente.
-- Value Objects: IncidentId, ZoneId y AttendantId representan identificadores utilizados por el agregado.
-- Enumeraciones: RiskType, RiskLevel e IncidentStatus definen el tipo de riesgo, nivel de criticidad y estado del incidente.
-- Comportamientos: Incident encapsula operaciones como asignar un encargado, resolver el incidente y modificar su nivel de riesgo.
-- Relaciones: el agregado mantiene referencias a sus Value Objects y utiliza las enumeraciones para controlar su     comportamiento y estado.
-
-![Incident Layar Class Diagrams](assets/images/chapter-04-solution-software-design/imagen3.png)
+![Incident Domain Model Class Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen3.png)
 
 <p align="center">
-  <strong>Figura 89. Incident Layar Class Diagrams.</strong>
+  <strong>Figura 89. Incident Domain Model Class Diagram.</strong>
+</p>
+
+<p align="justify">
+El diagrama de contratos presenta los diez comandos, las dos consultas, las interfaces IIncidentCommandService e IIncidentQueryService y el contrato IIncidentRepository. Los comandos de operación del usuario autenticado incluyen su identificador entero y el ámbito de organización. El repositorio extiende las operaciones compartidas y proporciona búsquedas específicas por identificador, detección, zona y organización.
+</p>
+
+![Incident Domain Contracts Class Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen2.png)
+
+<p align="center">
+  <strong>Figura 87. Incident Domain Contracts Class Diagram.</strong>
 </p>
 
 ##### 4.2.8.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-El diseño de la base de datos refleja la persistencia del estado de los incidentes, optimizado para almacenar el histórico y soportar las consultas de indicadores y secuencias:
+El modelo relacional utiliza MySQL con el motor InnoDB y tres tablas. Los identificadores Guid se representan mediante CHAR(36), los identificadores de usuarios IAM mediante INT y las fechas mediante DATETIME(6).
 </p>
 
-- INCIDENTS: almacena la información principal de los incidentes, incluyendo su tipo, nivel de riesgo, estado, zona, responsable y fechas de creación y resolución.
+| Tabla | Columnas | Restricciones e índices |
+| :--- | :--- | :--- |
+| incidents | id, organization_id, zone_id, risk_detection_id, alert_id: CHAR(36); type, level, status, resolution_notes: LONGTEXT; assigned_to: CHAR(36); assigned_user_id, resolved_by_user_id, closed_by_user_id: INT; assigned_at, created_at, resolved_at, closed_at: DATETIME(6) | PK id; índice único (organization_id, risk_detection_id). |
+| incident_human_actions | id, incident_id: CHAR(36); user_id: INT; action_code: VARCHAR(80); notes: VARCHAR(1000); performed_at: DATETIME(6) | PK id; FK incident_id hacia incidents.id; índice (incident_id, performed_at). |
+| incident_safety_verifications | id, incident_id, device_id, measurement_id, linked_rule_id: CHAR(36); verified_by_user_id: INT; safe, linked_rule_superseded: TINYINT(1); reason, evaluated_rule_ids: VARCHAR(1000); rule_snapshot: VARCHAR(2000); measured_value: DECIMAL(18,4); measured_at, verified_at: DATETIME(6) | PK id; FK incident_id hacia incidents.id; índice (incident_id, verified_at); linked_rule_superseded con valor predeterminado 0. |
 
-- INCIDENT_EVENTS_LOG: registra los eventos generados durante el ciclo de vida de cada incidente, permitiendo mantener un historial de cambios.
+Las claves foráneas de las dos tablas dependientes se relacionan con incidents.id y utilizan eliminación en cascada. Las referencias a organizaciones, zonas, detecciones, alertas, usuarios, dispositivos, mediciones y reglas son referencias lógicas externas. El índice único compuesto de incidents evita duplicados para una misma detección dentro de una organización cuando risk_detection_id tiene valor; MySQL admite múltiples valores NULL en índices únicos.
 
-- Relación: cada incidente puede generar múltiples eventos registrados en INCIDENT_EVENTS_LOG.
+Las columnas opcionales permiten representar incidentes sin detección o alerta vinculada, sin asignación o que todavía no se han resuelto o cerrado. Las verificaciones conservan los identificadores de reglas evaluadas como una cadena separada por comas y permiten almacenar evidencias opcionales de mediciones y reglas. Las notas de las acciones humanas también son opcionales.
 
-<p align="justify">
-Trazabilidad: esta estructura permite conservar una secuencia histórica de acciones y cambios asociados a cada incidente.
-</p>
-
-![Incident Database Design Diagram](assets/images/chapter-04-solution-software-design/imagen4.png)
+![Incident Database Design Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen4.png)
 
 <p align="center">
   <strong>Figura 90. Incident Database Design Diagram.</strong>
 </p>
 
+
 ### 4.2.9. Bounded Context: Connectivity Management
 
 <p align="justify">
-El Connectivity Management Bounded Context es responsable de gestionar y supervisar el estado de conexión de red de todos los sensores físicos de emergencia (sismos, fugas de gas, temperatura, etc.) en el sistema. Este contexto asegura que los dispositivos mantengan una comunicación constante mediante señales de vida (heartbeats), detectando caídas de red, gestionando reconexiones y garantizando que el sistema central sepa en tiempo real si un área está desprotegida por falta de conectividad.
+El Bounded Context <strong>Connectivity Management</strong> supervisa la conexión de los dispositivos IoT de ResQ mediante señales de vida (heartbeats). Registra estas señales, evalúa el tiempo transcurrido desde el último registro e informa a los demás contextos cuando un dispositivo pierde la conexión. Cada equipo se identifica mediante su Guid de Device Management y la organización a la que pertenece.
 </p>
+
+#### Responsabilidades principales
+
+* Registrar heartbeats y conservar su historial.
+* Evaluar el vencimiento de la última señal de vida y actualizar los estados de conexión.
+* Consultar el estado efectivo de los dispositivos de una organización.
+* Integrar los heartbeats derivados de publicaciones recientes de ThingSpeak.
+* Comunicar pérdidas de conectividad a Alert & Response Management.
+
+#### Diccionario de clases
+
+| Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| SensorConnection | Domain | Aggregate Root de conectividad. | Id: Guid, OrganizationId: Guid, SensorId: Guid, Status: EConnectionStatus, LastHeartbeat: DateTimeOffset, SignalStrength: SignalStrength?, StatusChangedAt: DateTimeOffset | Open, RegisterHeartbeat, IsTimeoutExceeded, GetEffectiveStatus, MarkAsTimedOut, MarkAsOffline | Compone HeartbeatRecord y genera eventos. |
+| HeartbeatRecord | Domain | Entidad de historial de señales de vida. | Id: Guid, Timestamp: DateTimeOffset, SignalStrength: SignalStrength? | Constructor de registro | Pertenece a SensorConnection. |
+| SignalStrength | Domain | Value Object de intensidad de señal. | Dbm: int | Create(dbm) | Utilizado por SensorConnection y HeartbeatRecord. |
+| EConnectionStatus | Domain | Enumeración de conectividad. | Online, Offline, Timeout | — | Utilizada por SensorConnection. |
+| ConnectivitySettings | Domain | Configuración de evaluación de conectividad. | HeartbeatTimeoutSeconds, TimeoutScanIntervalSeconds, RaiseDisconnectionAlerts | — | Utilizada por los servicios y la política de importación. |
+| IConnectivityDomainEvent | Domain | Contrato de eventos de conectividad. | — | — | Implementado por los eventos del agregado. |
+| ConnectionLostEvent | Domain | Registra una transición a un estado desconectado. | SensorId, NewStatus, LastHeartbeat, OccurredAt | — | Generado por SensorConnection. |
+| HeartbeatReceivedEvent | Domain | Registra un heartbeat aceptado. | SensorId, estado anterior, fecha del heartbeat | — | Generado por SensorConnection. |
+| ISensorConnectionRepository | Domain | Contrato de persistencia. | — | FindBySensorIdAsync, FindOnlineWithLastHeartbeatBeforeAsync, FindDisconnectedAsync | Extiende IBaseRepository de SensorConnection. |
+| IConnectivityCommandService | Domain | Contrato de comandos. | — | Handle | Implementado por ConnectivityCommandService. |
+| IConnectivityQueryService | Domain | Contrato de consultas. | — | Handle | Implementado por ConnectivityQueryService. |
+| ConnectivityCommandService | Application | Coordina el registro de heartbeats y las transiciones de estado. | Repositorio, unidad de trabajo, configuración y fachadas externas | Handle | Utiliza el agregado y los contextos Device Management y Alert & Response. |
+| ConnectivityQueryService | Application | Recupera estados y conexiones vencidas. | Repositorio y configuración | Handle | Utiliza ISensorConnectionRepository. |
+| SensorTimeoutBackgroundService | Application | Ejecuta evaluaciones periódicas de timeout. | Configuración de intervalos | Evaluación periódica | Coordina el comando EvaluateSensorTimeoutsCommand. |
+| ConnectivityController | Interface | Expone operaciones REST autenticadas. | Servicios de comandos y consultas, configuración | Registrar heartbeat y consultar conectividad | Delega a los servicios de aplicación. |
+| IConnectivityContextFacade / ConnectivityContextFacade | Interface | Contrato y fachada de integración. | Servicios de comandos y consultas, configuración | GetSensorConnectionStatusAsync, MarkSensorOfflineAsync, RegisterDeviceHeartbeatAsync | Utilizada por Monitoring y otros contextos. |
+| SensorConnectionResource / RegisterHeartbeatResource | Interface | Recursos REST de consulta y registro. | SensorId, intensidad de señal y datos del estado según el recurso | — | Utilizados por el controlador y transformadores. |
+| SensorConnectionResourceFromEntityAssembler / RegisterHeartbeatCommandFromResourceAssembler | Interface | Transformadores entre recursos, comandos y entidades. | — | Conversión de recursos | Utilizados por ConnectivityController. |
+| SensorConnectionRepository | Infrastructure | Persistencia mediante EF Core. | AppDbContext | Búsquedas y persistencia | Implementa ISensorConnectionRepository. |
+| UnitOfWork / AppDbContext | Infrastructure compartida | Confirmación de cambios y mapeo relacional. | Contexto y configuración EF Core | Confirmar, leer y escribir | Persisten en MySQL. |
+| ThingSpeakImportWorker / ThingSpeakHeartbeatPolicy | Infrastructure de Monitoring | Importación y evaluación de publicaciones recientes. | Configuración de conectividad y datos de publicación | Evaluar frescura y registrar heartbeat | Utilizan IConnectivityContextFacade. |
 
 #### 4.2.9.1. Domain Layer
 
 <p align="justify">
-La <strong>Domain Layer</strong> del Connectivity Management Bounded Context encapsula la lógica de negocio relacionada con la supervisión de red. En esta capa, se definen los elementos principales del dominio, como agregados, entidades, objetos de valor, comandos, consultas y eventos, que representan los conceptos clave del sistema.
+SensorConnection representa el estado de red de un dispositivo. Sus identificadores Id, OrganizationId y SensorId son Guid; el identificador de dispositivo es una referencia lógica a Device Management. El agregado mantiene el último heartbeat, la intensidad de señal opcional, la fecha del último cambio de estado y las colecciones de registros y eventos de dominio. Los identificadores de organización y dispositivo no pueden ser Guid vacíos.
 </p>
 
-**Aggregates**
+##### Aggregate Root y entidades
 
-1. `SensorConnection`
-   * **Propósito:** Representa el estado de red y la sesión de conectividad actual de un sensor físico específico.
-   * **Atributos:**
-      * `id`: Identificador de la conexión (`Guid`).
-      * `organizationId`: Organización propietaria del sensor (`Guid`).
-      * `sensorId`: Identificador del sensor (`Guid`). Corresponde al id del dispositivo registrado en Device Management.
-      * `status`: Estado operativo actual de la conexión (`ONLINE`, `OFFLINE`, `TIMEOUT`), representado por la enumeración `EConnectionStatus`.
-      * `lastHeartbeat`: Fecha y hora del último latido recibido exitosamente.
-      * `signalStrength`: Intensidad de señal reportada en el último latido (opcional), representada por el objeto de valor `SignalStrength`.
-      * `statusChangedAt`: Fecha y hora del último cambio de estado.
-   * **Características:**
-      * Gestiona la lógica para determinar si el tiempo transcurrido desde el `lastHeartbeat` excede el límite permitido (`IsTimeoutExceeded`, `MarkAsTimedOut`), cambiando el estado a `TIMEOUT`.
-      * `RegisterHeartbeat` añade un `HeartbeatRecord`. Si el sensor estaba `OFFLINE` o `TIMEOUT`, lo devuelve a `ONLINE`; `MarkAsOffline` lo fuerza a `OFFLINE`.
-      * `GetEffectiveStatus` reporta como `TIMEOUT` a un sensor `ONLINE` cuyo latido ya venció, aunque el cambio aún no se haya persistido.
-      * La implementación actual no almacena `macAddress`: el sensor se identifica por el `Guid` del dispositivo, y Device Management no registra direcciones físicas.
+El método Open crea una conexión con el primer heartbeat y estado Online. RegisterHeartbeat ignora las señales con fecha igual o anterior al último registro, añade un HeartbeatRecord cuando la fecha es nueva y restablece el estado Online si la conexión estaba Offline o Timeout. HeartbeatRecord contiene Id de tipo Guid, Timestamp de tipo DateTimeOffset y SignalStrength opcional.
 
-**Entities**
+IsTimeoutExceeded compara el tiempo transcurrido con el límite configurado. GetEffectiveStatus devuelve Timeout para una conexión Online cuyo heartbeat ha vencido, incluso antes de que el servicio periódico persista el cambio. MarkAsTimedOut cambia el estado cuando se cumplen las condiciones de vencimiento y MarkAsOffline permite establecer explícitamente el estado Offline. Las transiciones a estados desconectados generan ConnectionLostEvent y los registros aceptados generan HeartbeatReceivedEvent.
 
-1. `HeartbeatRecord`
-   * **Propósito:** Representa un latido individual enviado por el sensor para notificar que sigue vivo.
-   * **Atributos:**
-      * `timestamp`: Fecha y hora exacta en la que se recibió la señal.
-      * `signalStrength`: Nivel de intensidad de la red, representado como un objeto de valor `SignalStrength`.
+##### Value Objects, enumeraciones y configuración
 
-**Value Objects**
+SignalStrength encapsula la intensidad de señal en dBm con valores entre -100 y 0. EConnectionStatus define Online, Offline y Timeout, expuestos por la API mediante los códigos ONLINE, OFFLINE y TIMEOUT.
 
-1. `SensorId`
-   * **Propósito:** Representa el identificador único de un sensor.
-   * **Validaciones:** El identificador es un `Guid` no vacío y debe corresponder a un dispositivo registrado en Device Management (validado mediante `IDevicesContextFacade`).
-2. `ConnectionStatus`
-   * **Propósito:** Enumera los estados posibles de conectividad (`ONLINE`, `OFFLINE`, `TIMEOUT`). Se implementa como la enumeración `EConnectionStatus`.
-3. `SignalStrength`
-   * **Propósito:** Representa la calidad de la conexión inalámbrica.
-   * **Validaciones:** Debe estar entre -100 dBm y 0 dBm; un valor fuera de rango produce `400 Bad Request`.
-4. `ConnectivitySettings`
-   * **Propósito:** Configuración leída de la sección `ConnectivitySettings` de `appsettings.json`. Incluye `HeartbeatTimeoutSeconds` (60 por defecto), `TimeoutScanIntervalSeconds` (15) y `RaiseDisconnectionAlerts` (`true`).
+ConnectivitySettings define el tiempo de espera de heartbeat (60 segundos como valor predeterminado de la clase), el intervalo de evaluación (15 segundos) y la habilitación de alertas de desconexión (true). La configuración appsettings.json establece un timeout de 120 segundos, un intervalo de 15 segundos y las alertas habilitadas.
 
-**Commands**
+##### Contratos de comandos y consultas
 
-1. `RegisterHeartbeatCommand`
-   * **Propósito:** Representa la solicitud para registrar un nuevo latido.
-   * **Atributos:** `organizationId`, `sensorId`, `timestamp`, `signalStrength`.
-2. `MarkSensorOfflineCommand`
-   * **Propósito:** Solicitud interna para forzar el estado de un sensor a `OFFLINE`, por ejemplo desde otro Bounded Context mediante `IConnectivityContextFacade`.
-   * **Atributos:** `organizationId`, `sensorId`.
-3. `EvaluateSensorTimeoutsCommand`
-   * **Propósito:** Solicitud interna que marca como `TIMEOUT` a todo sensor `ONLINE` cuyo último latido supera `HeartbeatTimeoutSeconds`.
-   * **Atributos:** `evaluatedAt`.
+| Contrato | Atributos principales | Propósito |
+| :--- | :--- | :--- |
+| RegisterHeartbeatCommand | OrganizationId: Guid, SensorId: Guid, Timestamp: DateTimeOffset, SignalStrength: int? | Registrar un heartbeat. |
+| MarkSensorOfflineCommand | OrganizationId: Guid, SensorId: Guid | Establecer el estado Offline. |
+| EvaluateSensorTimeoutsCommand | EvaluatedAt: DateTimeOffset | Evaluar conexiones vencidas. |
+| GetSensorConnectionStatusQuery | OrganizationId: Guid, SensorId: Guid | Consultar el estado de un dispositivo. |
+| GetAllOfflineSensorsQuery | OrganizationId: Guid | Recuperar dispositivos desconectados de una organización. |
 
-**Queries**
-
-1. `GetSensorConnectionStatusQuery`
-   * **Propósito:** Recupera el estado actual de red de un sensor específico.
-2. `GetAllOfflineSensorsQuery`
-   * **Propósito:** Recupera una lista de todos los sensores que actualmente han perdido conexión.
-
-**Events**
-
-1. `ConnectionLostEvent`
-   * **Propósito:** Evento crítico que se dispara cuando un sensor pasa a estado `OFFLINE` o `TIMEOUT`.
-   * **Atributos:** `sensorId`, `newStatus`, `lastHeartbeat`, `occurredAt`.
-2. `HeartbeatReceivedEvent`
-   * **Propósito:** Evento que se dispara cada vez que se registra un latido exitoso.
-
----
+IConnectivityCommandService e IConnectivityQueryService definen los métodos Handle correspondientes. ISensorConnectionRepository extiende el repositorio base compartido y permite consultar conexiones por organización y sensor, identificar conexiones vencidas y recuperar dispositivos desconectados.
 
 #### 4.2.9.2. Interface Layer
 
@@ -9897,9 +6606,9 @@ La <strong>Interface Layer</strong> del Connectivity Management Bounded Context 
 
 1. `IConnectivityContextFacade` / `ConnectivityContextFacade`
    * **Propósito:** Fachada expuesta a otros Bounded Contexts (por ejemplo, Monitoring).
-   * **Métodos:** `GetSensorConnectionStatusAsync(organizationId, sensorId)` y `MarkSensorOfflineAsync(organizationId, sensorId)`.
+   * **Métodos:** `GetSensorConnectionStatusAsync(organizationId, sensorId)`, `MarkSensorOfflineAsync(organizationId, sensorId)` y `RegisterDeviceHeartbeatAsync(organizationId, sensorId, publishedAt, signalStrengthDbm)`.
 
----
+
 #### 4.2.9.3. Application Layer
 
 <p align="justify">
@@ -9911,7 +6620,7 @@ La <strong>Application Layer</strong> coordina las operaciones de negocio, manej
 1. `ConnectivityCommandService`
    * **Propósito:** Gestiona las operaciones relacionadas con el procesamiento de señales de vida y actualización de estados.
    * **Métodos principales:**
-      * `Handle(RegisterHeartbeatCommand command)`: Verifica que el sensor exista y actualiza su `lastHeartbeat`. En el primer latido crea la `SensorConnection`; si estaba `OFFLINE` o `TIMEOUT`, la devuelve a `ONLINE`.
+      * `Handle(RegisterHeartbeatCommand command)`: Verifica que el sensor exista y actualiza su `lastHeartbeat`. Confirma los cambios mediante UnitOfWork. En el primer latido crea la `SensorConnection`; si estaba `OFFLINE` o `TIMEOUT`, la devuelve a `ONLINE`.
       * `Handle(MarkSensorOfflineCommand command)`: Fuerza el estado `OFFLINE`.
       * `Handle(EvaluateSensorTimeoutsCommand command)`: Cambia a `TIMEOUT` los sensores cuyo latido superó el tiempo de espera.
    * **Dependencias:**
@@ -9927,7 +6636,7 @@ La <strong>Application Layer</strong> coordina las operaciones de negocio, manej
       * `Handle(GetSensorConnectionStatusQuery query)`: Recupera el estado de un sensor por su ID.
       * `Handle(GetAllOfflineSensorsQuery query)`: Recupera los sensores `OFFLINE` o `TIMEOUT`, incluidos los que ya vencieron aunque la evaluación periódica aún no los haya marcado.
 
-**Event Handlers**
+**Background Services**
 
 1. `SensorTimeoutBackgroundService`
    * **Propósito:** Servicio en segundo plano (`BackgroundService`) que evalúa periódicamente los tiempos de espera de los sensores que no han reportado actividad.
@@ -9940,7 +6649,6 @@ La <strong>Application Layer</strong> coordina las operaciones de negocio, manej
 2. `IDevicesContextFacade` (Device Management)
    * **Propósito:** Verifica la existencia del sensor y obtiene su ubicación.
 
----
 
 #### 4.2.9.4. Infrastructure Layer
 
@@ -9966,729 +6674,238 @@ La <strong>Infrastructure Layer</strong> proporciona las implementaciones técni
 *   **Persistencia:** El repositorio `SensorConnectionRepository` proporciona acceso a los datos almacenados, permitiendo a las capas superiores interactuar con las entidades del dominio.
 *   **Validación:** Los servicios externos (ACL) son utilizados para validar la existencia de los sensores comunicándose con el contexto correspondiente.
 
----
 
 #### 4.2.9.5. Bounded Context Software Architecture Component Level Diagrams
 
 <p align="justify">
-En esta sección se presenta el diagrama de componentes del <strong>Connectivity Management Bounded Context</strong>, el cual detalla los principales módulos y sus interacciones dentro del contexto delimitado. Este diagrama sigue el enfoque del C4 Model para representar los componentes clave, como servicios de aplicación, controladores, repositorios y servicios externos, junto con sus relaciones.
+El diagrama presenta los componentes de Connectivity Management dentro de ResQ Cloud RESTful API. El ESP32 publica telemetría en ThingSpeak, desde donde ThingSpeakImportWorker recupera las entradas. ThingSpeakHeartbeatPolicy acepta únicamente publicaciones nuevas y recientes, con una tolerancia de reloj de 30 segundos; el RSSI del campo 3 se utiliza cuando es válido. El importador registra el heartbeat mediante ConnectivityContextFacade antes de procesar las mediciones. Solo las publicaciones recientes aceptadas por la política actualizan la conectividad.
 </p>
 
 <p align="justify">
-El propósito de este diagrama es proporcionar una visión clara y estructurada de cómo se organizan los componentes dentro del contexto, facilitando la comprensión de su arquitectura y permitiendo identificar puntos de integración y responsabilidades.
+ConnectivityController expone adicionalmente operaciones REST autenticadas. ConnectivityCommandService coordina el agregado, valida el dispositivo mediante Device Management, procesa los comandos de timeout y comunica las desconexiones a Alert & Response Management. ConnectivityQueryService proporciona el estado efectivo a los clientes y a otros contextos. SensorTimeoutBackgroundService ejecuta evaluaciones periódicas y la persistencia utiliza SensorConnectionRepository, UnitOfWork y AppDbContext sobre MySQL.
 </p>
 
-![Connectivity Management Diagram1](assets/diagram-sources/chapter-04-solution-software-design/Connectivity/Connectivity1.png)
+![Connectivity Management Component Level Diagram](assets/images/chapter-04-solution-software-design/connectivity/Connectivity1.svg)
 
 <p align="center">
-  <strong>Figura 91. Connectivity Management Diagram1.</strong>
+  <strong>Figura 91. Connectivity Management Component Level Diagram.</strong>
 </p>
-<p align="justify">
-El <strong>Connectivity Management Bounded Context</strong> está compuesto por los siguientes módulos principales:
-</p>
-
-1. **Application Layer:**
-   * Coordina las operaciones de negocio relacionadas con el monitoreo de conectividad y latidos (*heartbeats*).
-   * Incluye servicios de comandos y consultas que interactúan con la **Domain Layer** y la **Infrastructure Layer**.
-   * Maneja eventos críticos relacionados con la desconexión de sensores y evaluaciones de *timeout*.
-
-2. **Interface Layer:**
-   * Expone los puntos de entrada al sistema a través de controladores REST (ej. webhooks para los dispositivos IoT).
-   * Incluye recursos y transformadores que aseguran una representación adecuada de los datos de red y su conversión entre las capas de la aplicación.
-
-3. **Domain Layer:**
-   * Encapsula la lógica de negocio relacionada con la supervisión de red.
-   * Define los agregados, entidades y objetos de valor que representan los conceptos clave del dominio (como el estado de conexión y la intensidad de la señal).
-
-4. **Infrastructure Layer:**
-   * Proporciona las implementaciones técnicas necesarias para soportar las operaciones del sistema.
-   * Incluye repositorios para la persistencia del estado de los sensores y componentes (ACL) que conectan la lógica de negocio con otros servicios externos de alertas.
 
 #### 4.2.9.6. Bounded Context Software Architecture Code Level Diagrams
-
-<p align="justify">
-En este apartado se presentan los diagramas que ofrecen un mayor nivel de detalle sobre la implementación de los componentes del <strong>Connectivity Management Bounded Context</strong>. Estos diagramas están diseñados para ilustrar cómo se estructuran las clases, interfaces y relaciones dentro de las capas del contexto, proporcionando una visión técnica que facilita el desarrollo, mantenimiento y evolución del sistema.
-</p>
 
 ##### 4.2.9.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El diagrama de clases correspondiente a la <strong>Domain Layer</strong> del <strong>Connectivity Management Bounded Context</strong> incluye las clases principales, como agregados, entidades y objetos de valor, así como las interfaces y enumeraciones que definen el comportamiento del dominio. También se destacan las relaciones entre estos elementos, como asociaciones, composiciones y dependencias.
+El diagrama representa SensorConnection como Aggregate Root y su relación de composición de uno a cero o muchos con HeartbeatRecord. SignalStrength representa la intensidad opcional, EConnectionStatus define los estados de conectividad e ISensorConnectionRepository establece el contrato de persistencia. Los eventos del dominio registran la recepción de heartbeats y las pérdidas de conexión, mientras que ConnectivitySettings define los parámetros de evaluación.
 </p>
 
-![Connectivity Management Diagram2](assets/diagram-sources/chapter-04-solution-software-design/Connectivity/Connectivity2.png)
+![Connectivity Management Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/connectivity/Connectivity2.svg)
 
 <p align="center">
-  <strong>Figura 92. Connectivity Management Diagram2.</strong>
+  <strong>Figura 92. Connectivity Management Domain Layer Class Diagram.</strong>
 </p>
-
-**Elementos principales del diagrama:**
-
-1. **Aggregates:**
-   * `SensorConnection`: Agregado principal que encapsula la lógica de negocio relacionada con la sesión de red del dispositivo.
-     * **Atributos:** `sensorId`, `macAddress`, `status`, `lastHeartbeat`.
-     * **Métodos:** `registerHeartbeat()`, `markAsOffline()`, `isTimeoutExceeded()`.
-
-2. **Entities:**
-   * `HeartbeatRecord`: Entidad que representa cada señal de vida individual enviada por el sensor.
-     * **Atributos:** `timestamp`, `signalStrength`.
-
-3. **Value Objects:**
-   * `SensorId`: Representa el identificador único del hardware.
-   * `MacAddress`: Representa la dirección de red física del sensor.
-   * `ConnectionStatus`: Enumera los estados posibles de conectividad (`ONLINE`, `OFFLINE`, `TIMEOUT`).
-   * `SignalStrength`: Representa la intensidad de la red (en dBm).
-
-**Relaciones destacadas:**
-* El agregado `SensorConnection` gestiona las relaciones y el registro transaccional con la entidad `HeartbeatRecord` (relación 1 a muchos).
-* Los objetos de valor encapsulan datos inmutables y validaciones específicas de red, asegurando la consistencia en el dominio.
 
 ##### 4.2.9.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-El diseño de la base de datos para el <strong>Connectivity Management Bounded Context</strong> refleja la estructura del dominio, asegurando que las entidades y relaciones definidas en la <strong>Domain Layer</strong> se representen de manera eficiente en el modelo relacional.
+El esquema relacional utiliza las tablas sensor_connections y heartbeat_records en MySQL. El mapeo de EF Core utiliza identificadores Guid generados por el dominio, fechas con precisión de seis decimales y conversión de SignalStrength a un entero opcional. Los eventos de dominio no se persisten.
 </p>
 
-![Connectivity Management Diagram3](assets/diagram-sources/chapter-04-solution-software-design/Connectivity/Connectivity3.png)
+| Tabla | Columnas | Restricciones |
+| :--- | :--- | :--- |
+| sensor_connections | id, organization_id, sensor_id: CHAR(36); status: VARCHAR(16); last_heartbeat, status_changed_at: DATETIME(6); signal_strength: INT NULL | PK id; índice único (organization_id, sensor_id). |
+| heartbeat_records | id, sensor_connection_id: CHAR(36); timestamp: DATETIME(6); signal_strength: INT NULL | PK id; FK sensor_connection_id hacia sensor_connections.id con eliminación en cascada. |
+
+Los identificadores de organización y sensor constituyen referencias lógicas a otros contextos. La restricción única evita múltiples conexiones para el mismo dispositivo dentro de una organización. La relación entre ambas tablas permite conservar múltiples registros de heartbeat por conexión.
+
+![Connectivity Management Database Design Diagram](assets/images/chapter-04-solution-software-design/connectivity/Connectivity3.svg)
 
 <p align="center">
-  <strong>Figura 93. Connectivity Management Diagram3.</strong>
+  <strong>Figura 93. Connectivity Management Database Design Diagram.</strong>
 </p>
-
-**Este diseño incluye las siguientes tablas principales:**
-
-1. **SENSOR_CONNECTIONS:**
-   * Representa la sesión operativa y el estado actual de conexión en el sistema.
-   * **Atributos principales:**
-     * `id`: Identificador único de la conexión (PK).
-     * `sensor_id`: Identificador físico del dispositivo asociado (FK).
-     * `mac_address`: Dirección de red del dispositivo.
-     * `status`: Estado actual (`ONLINE`, `OFFLINE`, `TIMEOUT`).
-     * `last_heartbeat`: Fecha y hora del último latido recibido.
-
-2. **HEARTBEAT_LOGS:**
-   * Representa el historial de latidos enviados por los dispositivos.
-   * **Atributos principales:**
-     * `id`: Identificador único del registro (PK).
-     * `sensor_connection_id`: Identificador de la conexión asociada (FK).
-     * `timestamp`: Fecha y hora exacta en la que se recibió la señal.
-     * `signal_strength`: Intensidad de la señal de red reportada.
 
 ### 4.2.10. Bounded Context: Subscriptions
 
-El Bounded Context Subscriptions es responsable de gestionar el ciclo de vida de las suscripciones asociadas a las organizaciones que utilizan ResQ. Su principal propósito es mantener el estado de vigencia de una suscripción y proporcionar las operaciones necesarias para crearla, consultarla, cancelarla, expirar su vigencia y renovarla.
+<p align="justify">
+El Bounded Context <strong>Subscriptions</strong> administra las suscripciones de las organizaciones que utilizan ResQ. Controla su creación, vigencia, cancelación, expiración y renovación. Las operaciones REST utilizan el identificador Guid de la organización obtenido del contexto de autenticación.
+</p>
 
-La suscripción se encuentra asociada a una organización mediante un organizationId, utilizado como referencia externa. De esta manera, el contexto mantiene aislado su modelo de dominio y no incorpora dentro de su propio modelo la información correspondiente a la organización, cuya gestión pertenece a otros componentes de la solución.
+<p align="justify">
+El alcance del contexto se limita a la vigencia y el estado de las suscripciones. La autenticación, los perfiles y los datos de las organizaciones pertenecen a otros contextos; el módulo no procesa cobros externos.
+</p>
 
-El Bounded Context Subscriptions utiliza el contexto de autenticación para identificar la organización que realiza una operación. Las operaciones expuestas por el Web Service requieren autenticación y las consultas por identificador validan que la suscripción pertenezca a la organización autenticada.  
+#### Responsabilidades principales
 
-El contexto soporta las siguientes operaciones principales:
-- Crear una suscripción para una organización.
-- Consultar la suscripción de una organización.
-- Consultar una suscripción mediante su identificador.
-- Cancelar una suscripción activa.
-- Expirar una suscripción cuando alcanza su fecha de finalización.
-- Renovar una suscripción que ya se encuentra expirada.
+* Crear suscripciones y validar sus fechas de inicio y finalización.
+* Determinar la vigencia de una suscripción a partir de su estado y período.
+* Controlar las transiciones de cancelación, expiración y renovación.
+* Evitar la creación de una suscripción cuando existe otra con estado Active para la organización.
+* Consultar suscripciones por organización o identificador, manteniendo el aislamiento organizacional.
+* Persistir los cambios del ciclo de vida mediante el repositorio correspondiente.
 
-El ciclo de vida de una suscripción se encuentra representado mediante los estados Active, Cancelled y Expired. La creación genera inicialmente una suscripción Active, mientras que las operaciones de cancelación, expiración y renovación producen las transiciones correspondientes.
+#### Diccionario de clases
 
-Subscriptions no administra la autenticación, los datos personales de los usuarios, la información de las organizaciones ni otros conceptos externos. Estos elementos son utilizados mediante identificadores o información obtenida desde el contexto de autenticación.
-
-Los principales conceptos identificados para este Bounded Context son Subscription, SubscriptionId, ESubscriptionStatus, OrganizationId, StartDate y EndDate.
-
-<br>
-
-**Responsabilidades principales:**
-
-Las principales responsabilidades del Bounded Context Subscriptions son:
-- Crear suscripciones asociadas a una organización.
-- Validar las fechas de inicio y finalización de una suscripción.
-- Mantener el estado actual de cada suscripción.
-- Determinar si una suscripción se encuentra actualmente activa.
-- Evitar la creación de una nueva suscripción cuando la organización ya posee una suscripción activa.
-- Cancelar una suscripción que se encuentra activa.
-- Expirar una suscripción únicamente cuando ha alcanzado su fecha de finalización.
-- Renovar una suscripción que se encuentra expirada.
-- Mantener la fecha de inicio y finalización correspondiente al período de vigencia.
-- Consultar una suscripción utilizando su identificador y organización.
-- Mantener el aislamiento entre organizaciones durante las operaciones de consulta y modificación.
-- Persistir el estado de las suscripciones mediante el repositorio correspondiente.
-
-<br>
-
-**Diccionario de clases:**
-
-| Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales |
-|---|---|---|---|---|
-| `Subscription` | Domain | Aggregate Root que representa una suscripción de una organización y controla su ciclo de vida. | `Id`, `OrganizationId`, `Status`, `StartDate`, `EndDate` | `Create()`, `IsActive()`, `Cancel()`, `Expire()`, `Renew()` |
-| `SubscriptionId` | Domain | Value Object que representa el identificador único de una suscripción. | `Value: Guid` | Validación del identificador |
-| `ESubscriptionStatus` | Domain | Enumeración que representa el estado de la suscripción. | `Active`, `Cancelled`, `Expired` | — |
-| `ISubscriptionRepository` | Domain | Contrato para la persistencia y recuperación de suscripciones. | — | `FindByIdAsync()`, `FindByOrganizationIdAsync()`, `ExistsByOrganizationIdAsync()`, `AddAsync()`, `Update()` |
-| `SubscriptionCommandService` | Application | Coordina las operaciones que modifican el estado de una suscripción. | Repositorio, Unit of Work | Crear, cancelar, renovar y expirar |
-| `SubscriptionQueryService` | Application | Coordina las operaciones de consulta. | Repositorio | Consultar por organización e identificador |
-| `CreateSubscriptionCommand` | Application | Representa la intención de crear una suscripción. | `OrganizationId`, `StartDate`, `EndDate` | — |
-| `CancelSubscriptionCommand` | Application | Representa la intención de cancelar una suscripción. | `OrganizationId`, `SubscriptionId` | — |
-| `RenewSubscriptionCommand` | Application | Representa la intención de renovar una suscripción. | `OrganizationId`, `SubscriptionId`, `NewEndDate` | — |
-| `ExpireSubscriptionCommand` | Application | Representa la intención de expirar una suscripción. | `OrganizationId`, `SubscriptionId` | — |
-| `GetSubscriptionByOrganizationQuery` | Application | Solicita la suscripción asociada a una organización. | `OrganizationId` | — |
-| `GetSubscriptionByIdQuery` | Application | Solicita una suscripción específica dentro del ámbito de una organización. | `OrganizationId`, `SubscriptionId` | — |
-| `SubscriptionsController` | Interface | Expone las operaciones del contexto mediante Web Services REST. | Command/Query Services | Crear, consultar, renovar, cancelar y expirar |
-| `SubscriptionResource` | Interface | Representa la suscripción en la comunicación HTTP. | Identificador, organización, estado y fechas | — |
-| `SubscriptionRepository` | Infrastructure | Implementa `ISubscriptionRepository` utilizando Entity Framework Core. | `AppDbContext` | Consultar y persistir suscripciones |
-| `AppDbContext` | Infrastructure | Gestiona la persistencia de las entidades mediante Entity Framework Core. | DbSet / configuración EF | Acceso a base de datos |
+| Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Subscription** | Domain | Aggregate Root que controla la vigencia y el estado de una suscripción. | Id: SubscriptionId, OrganizationId: Guid, Status: ESubscriptionStatus, StartDate: DateTime, EndDate: DateTime | Create, IsActive, Cancel, Expire, Renew | Compone SubscriptionId y utiliza ESubscriptionStatus. |
+| **SubscriptionId** | Domain | Value Object de identificación de la suscripción. | Value: Guid | SubscriptionId(value), New() | Compuesto por Subscription. |
+| **ESubscriptionStatus** | Domain | Enumeración del ciclo de vida. | Active, Cancelled, Expired | — | Utilizada por Subscription. |
+| **ISubscriptionRepository** | Domain | Contrato de recuperación y persistencia. | — | FindByIdAsync, FindByOrganizationIdAsync, ExistsByOrganizationIdAsync | Extiende IBaseRepository de Subscription. |
+| **IBaseRepository** | Domain compartido | Contrato base de persistencia. | — | AddAsync, Update y operaciones compartidas | Especializado por ISubscriptionRepository. |
+| **ISubscriptionCommandService** | Domain | Contrato de operaciones de escritura. | — | Handle para los cuatro comandos | Implementado por SubscriptionCommandService. |
+| **ISubscriptionQueryService** | Domain | Contrato de operaciones de lectura. | — | Handle para las dos consultas | Implementado por SubscriptionQueryService. |
+| **CreateSubscriptionCommand** | Domain | Solicita la creación de una suscripción. | OrganizationId: Guid, StartDate: DateTime, EndDate: DateTime | — | Procesado por SubscriptionCommandService. |
+| **CancelSubscriptionCommand** | Domain | Solicita la cancelación. | OrganizationId: Guid, SubscriptionId: Guid | — | Procesado por SubscriptionCommandService. |
+| **RenewSubscriptionCommand** | Domain | Solicita la renovación. | OrganizationId: Guid, SubscriptionId: Guid, NewEndDate: DateTime | — | Procesado por SubscriptionCommandService. |
+| **ExpireSubscriptionCommand** | Domain | Solicita la expiración. | OrganizationId: Guid, SubscriptionId: Guid | — | Procesado por SubscriptionCommandService. |
+| **GetSubscriptionByOrganizationQuery** | Domain | Solicita la suscripción de una organización. | OrganizationId: Guid | — | Procesado por SubscriptionQueryService. |
+| **GetSubscriptionByIdQuery** | Domain | Solicita una suscripción dentro de una organización. | OrganizationId: Guid, SubscriptionId: Guid | — | Procesado por SubscriptionQueryService. |
+| **SubscriptionCommandService** | Application | Coordina las operaciones que modifican el estado. | ISubscriptionRepository, IUnitOfWork | Handle | Utiliza Subscription y confirma cambios mediante la unidad de trabajo. |
+| **SubscriptionQueryService** | Application | Coordina las consultas de suscripciones. | Repositorio de suscripciones | Handle | Utiliza ISubscriptionRepository. |
+| **SubscriptionsController** | Interface | Expone operaciones REST autenticadas. | ISubscriptionCommandService, ISubscriptionQueryService | Crear, consultar, cancelar, renovar y expirar | Delega a los servicios de aplicación. |
+| **CreateSubscriptionResource / RenewSubscriptionResource** | Interface | Representan las solicitudes HTTP de creación y renovación. | Fechas del período según el recurso | — | Convertidos a comandos mediante assemblers. |
+| **SubscriptionResource** | Interface | Representa la información de una suscripción en HTTP. | Identificador, organización, estado y fechas | — | Construido a partir de Subscription. |
+| **CreateSubscriptionCommandFromResourceAssembler / RenewSubscriptionCommandFromResourceAssembler** | Interface | Transforman recursos HTTP en comandos. | — | ToCommandFromResource | Utilizados por SubscriptionsController. |
+| **SubscriptionResourceFromEntityAssembler** | Interface | Transforma el agregado en un recurso de respuesta. | — | ToResourceFromEntity | Utilizado por SubscriptionsController. |
+| **SubscriptionRepository** | Infrastructure | Implementa el contrato de persistencia mediante EF Core. | AppDbContext | Consultar y persistir suscripciones | Implementa ISubscriptionRepository y extiende BaseRepository de Subscription. |
+| **UnitOfWork / AppDbContext** | Infrastructure compartida | Confirman los cambios y configuran el mapeo relacional. | Contexto de base de datos y configuración de EF Core | CompleteAsync, lectura y escritura | Permiten persistir las suscripciones en MySQL. |
 
 #### 4.2.10.1. Domain Layer
 
-La Domain Layer contiene el modelo y las reglas de negocio relacionadas con el ciclo de vida de las suscripciones. Esta capa es independiente de HTTP, Entity Framework Core y del motor de base de datos.
-
-El principal Aggregate Root es `Subscription`.
+<p align="justify">
+La capa de dominio contiene el agregado Subscription, el objeto de valor SubscriptionId, la enumeración ESubscriptionStatus y los contratos de servicios y persistencia. Subscription concentra las reglas de negocio y mantiene sus propiedades con modificación restringida a las operaciones del agregado.
+</p>
 
 ##### Subscription
 
-**Categoría:** Aggregate Root / Entity.
+El agregado posee un constructor protegido sin parámetros y un constructor privado que inicializa el identificador, la organización, el estado y las fechas. La operación estática Create(organizationId: Guid, startDate: DateTime, endDate: DateTime) valida que el identificador de organización no sea vacío, que la fecha de finalización sea posterior a la de inicio y que se encuentre en el futuro. Una creación válida genera un SubscriptionId y establece el estado Active.
 
-Subscription representa la suscripción perteneciente a una organización y concentra las reglas necesarias para controlar su vigencia y sus transiciones de estado.
+IsActive() evalúa la vigencia utilizando DateTime.UtcNow. Retorna true cuando el estado es Active, la fecha actual es igual o posterior a StartDate y anterior a EndDate. Al alcanzar EndDate, IsActive() devuelve false aunque el estado almacenado siga siendo Active. Expire() realiza el cambio de estado.
 
-**Atributos:**
-- `Id: SubscriptionId`
-- `OrganizationId: Guid`
-- `Status: ESubscriptionStatus`
-- `StartDate: DateTime`
-- `EndDate: DateTime`
+| Estado de origen | Estado de destino | Operación | Condición |
+| :--- | :--- | :--- | :--- |
+| Active | Cancelled | Cancel() | El estado almacenado es Active. |
+| Active | Expired | Expire() | El estado almacenado es Active y se ha alcanzado EndDate. |
+| Expired | Active | Renew(newEndDate: DateTime) | La nueva fecha de finalización es futura. |
 
-`OrganizationId` constituye una referencia externa. El agregado no contiene ni administra la información de la organización.
+La renovación establece StartDate en la fecha actual UTC, actualiza EndDate y devuelve el estado a Active. La cancelación y expiración no modifican el período registrado. El agregado no define una transición de renovación desde Cancelled ni desde Active.
 
-**Operaciones principales:**
-- `Create(organizationId, startDate, endDate)`
-- `IsActive()`
-- `Cancel()`
-- `Expire()`
-- `Renew(newEndDate)`
+##### SubscriptionId y ESubscriptionStatus
 
-La operación `Create` valida que exista una organización válida, que la fecha de finalización sea posterior a la fecha de inicio y que la fecha de finalización se encuentre en el futuro. Cuando la creación es válida, la suscripción inicia con estado `Active`.
+SubscriptionId encapsula un Guid de solo lectura. Su constructor rechaza Guid.Empty y la operación estática New() genera un nuevo identificador. El agregado mantiene una relación de composición uno a uno con SubscriptionId y utiliza ESubscriptionStatus, cuyos valores son Active, Cancelled y Expired.
 
-`IsActive()` determina si la suscripción se encuentra actualmente activa considerando tanto su estado como su período de vigencia. Una suscripción es activa cuando su estado es `Active`, la fecha actual es igual o posterior a StartDate y todavía es anterior a `EndDate`.
+##### Contratos del dominio
 
-`Cancel()` permite realizar la transición:
+ISubscriptionRepository extiende IBaseRepository de Subscription y define las siguientes operaciones específicas:
 
-`Active → Cancelled`
+| Operación | Resultado |
+| :--- | :--- |
+| FindByIdAsync(subscriptionId: Guid, organizationId: Guid) | Task de Subscription opcional; restringe el resultado a la organización indicada. |
+| FindByOrganizationIdAsync(organizationId: Guid) | Task de Subscription opcional; recupera la suscripción priorizada de la organización. |
+| ExistsByOrganizationIdAsync(organizationId: Guid) | Task de bool; comprueba si existe una suscripción con estado Active. |
 
-`Expire()` permite realizar la transición:
-
-`Active → Expired`
-
-pero únicamente cuando la fecha de finalización ya ha sido alcanzada.
-
-Finalmente, Renew(newEndDate) permite renovar una suscripción que se encuentra Expired. La renovación requiere una nueva fecha de finalización válida y devuelve la suscripción al estado Active, actualizando también su fecha de inicio al momento de la renovación.
-
-
-##### SubscriptionId
-
-**Categoría:** Value Object.
-
-`SubscriptionId` encapsula el identificador único de la suscripción. Su valor interno es un Guid y no permite utilizar un identificador vacío.
-
-Esto permite que el dominio trabaje con un identificador propio en lugar de utilizar directamente un Guid en todas sus operaciones.
-
-
-##### ESubscriptionStatus
-
-**Categoría:** Enumeration.
-
-Representa los estados posibles del ciclo de vida de una suscripción:
-
-```text
-Active
-Cancelled
-Expired
-```
-
-Las principales transiciones son:
-
-```text
-                 ┌──────────────┐
-                 │    Active    │
-                 └──────┬───────┘
-                        │
-              ┌─────────┴─────────┐
-              │                   │
-          Cancel()            Expire()
-              │                   │
-              v                   v
-       ┌────────────┐      ┌────────────┐
-       │  Cancelled │      │  Expired   │
-       └────────────┘      └──────┬─────┘
-                                  │
-                              Renew()
-                                  │
-                                  v
-                            ┌────────────┐
-                            │   Active   │
-                            └────────────┘
-```
-
-
-##### ISubscriptionRepository
-
-**Categoría:** Repository Interface.
-Define el contrato que necesita el dominio para recuperar y persistir suscripciones sin depender directamente de Entity Framework Core.
-
-Las principales operaciones son:
-- FindByIdAsync(subscriptionId, organizationId)
-- FindByOrganizationIdAsync(organizationId)
-- ExistsByOrganizationIdAsync(organizationId)
-- AddAsync(subscription)
-- Update(subscription)
-
-La utilización de organizationId en las consultas permite mantener el aislamiento entre las diferentes organizaciones.
-
-**Reglas de negocio:**
-
-El dominio Subscriptions aplica las siguientes reglas:
-1. Una suscripción debe estar asociada a una organización válida.
-2. SubscriptionId no puede contener un Guid.Empty.
-3. La fecha de finalización debe ser posterior a la fecha de inicio.
-4. Una suscripción nueva debe tener una fecha de finalización futura.
-5. Una suscripción creada correctamente inicia en estado Active.
-6. Una suscripción es considerada activa únicamente cuando su estado es Active y la fecha actual se encuentra dentro de su período de vigencia.
-7. Una suscripción Active puede pasar a Cancelled mediante Cancel().
-8. Una suscripción solo puede expirar cuando su fecha de finalización ya ha sido alcanzada.
-9. Una suscripción expirada puede renovarse mediante Renew().
-10. Una renovación requiere una nueva fecha de finalización futura.
-11. Una renovación devuelve la suscripción al estado Active.
-12. Una suscripción Active no puede renovarse directamente.
-13. Una suscripción Active no puede expirar antes de alcanzar su fecha de finalización.
-14. Las operaciones sobre una suscripción deben realizarse dentro del ámbito de la organización correspondiente.
-
+ISubscriptionCommandService define las operaciones Handle para CreateSubscriptionCommand, CancelSubscriptionCommand, ExpireSubscriptionCommand y RenewSubscriptionCommand. ISubscriptionQueryService define las operaciones Handle para GetSubscriptionByOrganizationQuery y GetSubscriptionByIdQuery. Los contratos permiten que la capa de aplicación coordine los casos de uso sin acoplar el dominio a HTTP o EF Core.
 
 #### 4.2.10.2. Interface Layer
 
-La Interface Layer expone las capacidades de Subscriptions mediante Web Services REST. Su responsabilidad consiste en recibir las solicitudes HTTP, obtener la organización desde el contexto de autenticación, transformar los recursos en Commands o Queries y delegar la ejecución a la Application Layer.
-
-El controlador principal es:
-
-`SubscriptionsController`
-
-y se encuentra expuesto mediante:
-
-`/api/v1/subscriptions`
-
-El controlador requiere autenticación y utiliza el OrganizationId disponible en el contexto de la solicitud. 
-
-**Endpoints principales:**
+<p align="justify">
+SubscriptionsController es un controlador ASP.NET Core que expone operaciones REST autenticadas bajo la ruta /api/v1/subscriptions. Obtiene OrganizationId del contexto de autenticación y lo incorpora a los comandos y consultas, evitando depender de un identificador de organización enviado por el cliente.
+</p>
 
 | Método | Endpoint | Operación |
-|---|---|---|
-| `POST` | `/api/v1/subscriptions` | Crear suscripción |
-| `GET` | `/api/v1/subscriptions` | Consultar suscripción de la organización |
-| `GET` | `/api/v1/subscriptions/{id}` | Consultar suscripción por ID |
-| `PUT` | `/api/v1/subscriptions/{id}/renew` | Renovar suscripción |
-| `PUT` | `/api/v1/subscriptions/{id}/cancel` | Cancelar suscripción |
-| `PUT` | `/api/v1/subscriptions/{id}/expire` | Expirar suscripción |
+| :--- | :--- | :--- |
+| POST | /api/v1/subscriptions | Crear una suscripción. |
+| GET | /api/v1/subscriptions | Consultar la suscripción de la organización. |
+| GET | /api/v1/subscriptions/{id} | Consultar una suscripción por identificador. |
+| PUT | /api/v1/subscriptions/{id}/renew | Renovar una suscripción expirada. |
+| PUT | /api/v1/subscriptions/{id}/cancel | Cancelar una suscripción con estado Active. |
+| PUT | /api/v1/subscriptions/{id}/expire | Expirar una suscripción que alcanzó su fecha de finalización. |
 
-La creación utiliza `CreateSubscriptionResource` y transforma la información recibida mediante `CreateSubscriptionCommandFromResourceAssembler`. Una creación exitosa retorna `201 Created`, mientras que una organización que ya posee una suscripción genera `409 Conflict`.
+CreateSubscriptionResource contiene las fechas de inicio y finalización, mientras que RenewSubscriptionResource contiene la nueva fecha de finalización. Los assemblers correspondientes transforman los recursos en comandos y SubscriptionResourceFromEntityAssembler convierte el agregado en SubscriptionResource para la respuesta HTTP.
 
-La consulta general utiliza `GetSubscriptionByOrganizationQuery`, mientras que la consulta específica utiliza `GetSubscriptionByIdQuery`, incluyendo siempre el organizationId para limitar el acceso a la organización autenticada.
-
-Las operaciones de renovación, cancelación y expiración reciben el identificador de la suscripción y delegan la operación a `ISubscriptionCommandService`. Los estados que no permiten una determinada transición se traducen en respuestas `409 Conflict`.
-
-**Resources y Assemblers:**
-
-La Interface Layer utiliza recursos para separar el modelo HTTP del modelo de dominio.
-
-Entre los principales elementos se encuentran:
-- `CreateSubscriptionResource`
-- `RenewSubscriptionResource`
-- `SubscriptionResource`
-- `CreateSubscriptionCommandFromResourceAssembler`
-- `RenewSubscriptionCommandFromResourceAssembler`
-- `SubscriptionResourceFromEntityAssembler`
-
-Los Assemblers permiten transformar:
-
-```text
-HTTP Resource
-      ↓
-Command / Query
-      ↓
-Application Layer
-```
-
-y posteriormente:
-
-```text
-Domain Entity
-      ↓
-Resource
-      ↓
-HTTP Response
-```
-
-De esta manera, `SubscriptionsController` no contiene las reglas de negocio del agregado.
-
+La creación exitosa devuelve 201 Created y las consultas y modificaciones exitosas devuelven 200 OK. La ausencia de organización autenticada produce 401 Unauthorized; las suscripciones inexistentes o ajenas a la organización producen 404 Not Found en las operaciones por identificador. Las fechas inválidas se traducen en 400 Bad Request y las transiciones no permitidas o la existencia de una suscripción con estado Active durante la creación producen 409 Conflict.
 
 #### 4.2.10.3. Application Layer
 
-La Application Layer coordina los casos de uso del Bounded Context. Su función es conectar las solicitudes provenientes de la Interface Layer con el dominio y la persistencia, sin trasladar las reglas de negocio fuera de Subscription.
-
-En la implementación actual se utilizan dos servicios principales:
-- `SubscriptionCommandService`
-- `SubscriptionQueryService`
-
+<p align="justify">
+La capa de aplicación separa los comandos de las consultas. SubscriptionCommandService coordina las operaciones de escritura mediante ISubscriptionRepository e IUnitOfWork. SubscriptionQueryService recupera las suscripciones mediante el contrato de repositorio.
+</p>
 
 ##### SubscriptionCommandService
 
-SubscriptionCommandService coordina las operaciones que modifican el estado de una suscripción.
+* **Creación:** Consulta ExistsByOrganizationIdAsync. Si existe una suscripción con estado Active, devuelve un resultado nulo; de lo contrario, crea el agregado, lo añade al repositorio y confirma los cambios mediante CompleteAsync().
+* **Cancelación:** Recupera la suscripción por identificador y organización, ejecuta Cancel(), actualiza el repositorio y confirma los cambios.
+* **Expiración:** Recupera la suscripción y ejecuta Expire(), que valida la fecha de finalización antes de modificar el estado.
+* **Renovación:** Recupera la suscripción y ejecuta Renew(newEndDate), que valida el estado Expired y actualiza el período de vigencia. El servicio persiste y confirma el cambio.
 
-**Crear suscripción**
-
-El flujo principal es:
-1. Recibir `CreateSubscriptionCommand`.
-2. Verificar si la organización ya posee una suscripción activa.
-3. Crear el Aggregate `Subscription`.
-4. Persistirlo mediante `ISubscriptionRepository`.
-5. Confirmar la operación mediante `IUnitOfWork`.
-6. Retornar la suscripción creada.
-
-<br>
-
-**Cancelar suscripción**
-
-El flujo es:
-1. Recibir CancelSubscriptionCommand.
-2. Buscar la suscripción mediante `SubscriptionId` y `OrganizationId`.
-3. Ejecutar `Cancel()` sobre el Aggregate.
-4. Persistir el nuevo estado.
-5. Confirmar la transacción.
-6. Retornar la suscripción actualizada.
-
-<br>
-
-**Expirar suscripción**
-
-El servicio:
-1. Recupera la suscripción correspondiente.
-2. Ejecuta `Expire()`.
-3. El propio dominio valida que se haya alcanzado `EndDate`.
-4. Persiste el cambio.
-5. Confirma la operación.
-
-<br>
-
-**Renovar suscripción**
-
-El servicio:
-1. Recupera la suscripción.
-2. Ejecuta `Renew(newEndDate)`.
-3. El dominio valida que la suscripción se encuentre `Expired`.
-4. Actualiza el período de vigencia.
-5. Cambia el estado nuevamente a `Active`.
-6. Persiste la suscripción.
-7. Confirma la operación.
-
+Las operaciones de modificación devuelven un resultado nulo si la suscripción no pertenece a la organización o no existe.
 
 ##### SubscriptionQueryService
 
-`SubscriptionQueryService` gestiona las operaciones de consulta.
-
-Sus principales casos de uso son:
-- Obtener una suscripción por organización.
-- Obtener una suscripción por identificador y organización.
-
-El uso combinado de SubscriptionId y OrganizationId evita que una organización pueda consultar una suscripción perteneciente a otra.
+El servicio procesa las consultas por organización y por identificador. La consulta por organización prioriza las suscripciones con estado Active y, dentro de la prioridad correspondiente, ordena por StartDate descendente. La consulta por identificador verifica la pertenencia a la organización autenticada antes de devolver el resultado.
 
 #### 4.2.10.4. Infrastructure Layer
 
-La Infrastructure Layer proporciona la implementación concreta de persistencia requerida por Subscriptions.
+<p align="justify">
+SubscriptionRepository implementa ISubscriptionRepository y extiende BaseRepository de Subscription mediante Entity Framework Core. AppDbContext configura el mapeo del agregado y la unidad de trabajo confirma los cambios de las operaciones de escritura.
+</p>
 
-El repositorio principal es:
+La configuración ApplySubscriptionConfiguration transforma SubscriptionId a Guid para su almacenamiento y establece ValueGeneratedNever(), debido a que el identificador se genera en el dominio. ESubscriptionStatus se convierte a texto y las propiedades OrganizationId, Status, StartDate y EndDate son obligatorias. La convención snake_case establece los nombres físicos de las columnas.
 
-`SubscriptionRepository`
-
-que implementa:
-
-`ISubscriptionRepository`
-
-y utiliza `Entity Framework Core` junto con `AppDbContext`.
-
-<br>
-
-**SubscriptionRepository:**
-
-`SubscriptionRepository` implementa las operaciones de recuperación y persistencia de Subscription.
-
-Entre sus operaciones se encuentran:
-- `FindByIdAsync(subscriptionId, organizationId)`
-- `FindByOrganizationIdAsync(organizationId)`
-- `ExistsByOrganizationIdAsync(organizationId)`
-- `AddAsync(subscription)`
-- `Update(subscription)`
-
-Una característica importante de esta implementación es que las consultas utilizan `OrganizationId` como criterio de aislamiento. De esta manera, una suscripción solo puede recuperarse dentro del contexto organizacional correspondiente.
-
-<br>
-
-**Persistencia mediante Entity Framework Core:**
-El Aggregate `Subscription` se persiste mediante `AppDbContext`.
-
-La entidad se mapea hacia la tabla:
-
-`Subscriptions`
-
-El identificador `SubscriptionId` se convierte a su valor Guid para su almacenamiento. Además, se utiliza `ValueGeneratedNever()` debido a que el identificador es generado por el propio dominio.
-
-El estado `ESubscriptionStatus` se almacena mediante una conversión a texto.
-
-La estructura persistente principal está compuesta por:
-
-| Campo | Tipo conceptual | Restricción |
-|---|---|---|
-| `id` | UUID / GUID | Primary Key |
-| `organization_id` | UUID / GUID | Required |
-| `status` | String | Required |
-| `start_date` | DateTime | Required |
-| `end_date` | DateTime | Required |
-
-`organization_id` representa una referencia externa y no una relación de navegación hacia un Aggregate perteneciente a otro Bounded Context.
-
-El `AppDbContext` utiliza además la convención de nombres `snake_case`, por lo que los nombres persistidos siguen una representación como `organization_id`, `start_date` y `end_date`.
-
-La regla de una suscripción activa por organización se controla desde el dominio/Application Layer mediante `ExistsByOrganizationIdAsync`; en el mapping actual no se configura una restricción única adicional sobre `organization_id`.
+El repositorio comprueba la existencia de una suscripción con estado Active por organización, sin utilizar IsActive() para esa comprobación. La capa de aplicación comprueba la existencia de una suscripción Active antes de crear otra. La columna organization_id admite varios registros y carece de un índice único que impida creaciones concurrentes.
 
 #### 4.2.10.5. Bounded Context Software Architecture Component Level Diagrams
 
-El Bounded Context Subscriptions se encuentra concentrado en el ResQ Cloud RESTful API, por lo que, a diferencia de Monitoring, no es necesario dividir el Component Diagram entre Edge y Cloud.
+<p align="justify">
+El diagrama C4 representa Subscriptions dentro de ResQ Cloud RESTful API. Las aplicaciones web y móvil se presentan como clientes de la API REST mediante HTTPS. El componente Subscriptions API corresponde al controlador ASP.NET Core, que delega los comandos a SubscriptionCommandService y las consultas a SubscriptionQueryService.
+</p>
 
-El diagrama debe representar los siguientes componentes:
-- Subscriptions REST API
-- Subscription Application
-- Subscription Domain
-- Subscription Persistence
-- AppDbContext
-- Subscriptions Database
-- Authentication / Organization Context como dependencia externa.
-
-El flujo principal puede representarse de la siguiente manera:
-
-```text
-                 Client Application
-                        |
-                        v
-             Subscriptions REST API
-             (SubscriptionsController)
-                        |
-             +----------+----------+
-             |                     |
-             v                     v
-   Subscription Command     Subscription Query
-        Service                  Service
-             |                     |
-             +----------+----------+
-                        |
-                        v
-               Subscription Domain
-                        |
-                        v
-             ISubscriptionRepository
-                        |
-                        v
-             SubscriptionRepository
-                        |
-                        v
-                   AppDbContext
-                        |
-                        v
-              Subscriptions Table
-```
-
-El contexto de autenticación participa transversalmente para proporcionar el `OrganizationId` utilizado por las operaciones protegidas:
-
-```text
-Authentication Context
-        |
-        | OrganizationId
-        v
-SubscriptionsController
-```
-
-Las operaciones de escritura atraviesan `SubscriptionCommandService`, mientras que las operaciones de lectura atraviesan `SubscriptionQueryService`. Ambos servicios utilizan el mismo modelo de dominio y repositorio, manteniendo separadas las responsabilidades de comandos y consultas.
-
-<br>
-
-**DIAGRAM — Subscriptions Component Level Diagram:**
+<p align="justify">
+El servicio de comandos aplica las reglas del componente Subscription Domain y utiliza Subscription Persistence para almacenar los cambios. El servicio de consultas recupera la información por organización e identificador mediante el mismo componente de persistencia. Subscription Persistence agrupa el acceso relacional mediante Entity Framework Core a la base de datos de ResQ.
+</p>
 
 ![SubscriptionsComponentLevelDiagram](./assets/images/chapter-04-solution-software-design/subscriptions/SubscriptionsComponentLevelDiagram.png)
 
 <p align="center">
-  <strong>Figura 94. SubscriptionsComponentLevelDiagram.</strong>
+  <strong>Figura 94. Subscriptions Component Level Diagram.</strong>
 </p>
 
 #### 4.2.10.6. Bounded Context Software Architecture Code Level Diagrams
 
-Los Code Level Diagrams representan con mayor detalle la estructura interna del Bounded Context Subscriptions.
-
-Para este contexto se elaboran dos diagramas principales:
-
-- Domain Layer Class Diagram, que representa el Aggregate Root, Value Object, enumeración y Repository Interface.
-- Database Design Diagram, que representa la estructura física utilizada para almacenar las suscripciones.
-
-A diferencia de otros Bounded Contexts, Subscriptions posee un modelo de dominio pequeño y concentrado en un único Aggregate Root.
-
 ##### 4.2.10.6.1. Bounded Context Domain Layer Class Diagrams
 
-El Domain Layer Class Diagram debe representar los siguientes elementos.
-
-**Aggregate Root / Entity:**
-- Subscription
-
-**Value Object:**
-- SubscriptionId
-
-**Enumeration:**
-- ESubscriptionStatus
-
-**Repository Interface:**
-- ISubscriptionRepository
-
-Las principales relaciones son:
-
-```text
-Subscription "1" *-- "1" SubscriptionId
-
-Subscription "1" --> "1" ESubscriptionStatus
-
-ISubscriptionRepository ..> Subscription : persists
-```
-
-Subscription mantiene como referencia externa:
-
-`OrganizationId : Guid`
-
-<br>
-
-Por lo tanto, Organization no debe modelarse como un Aggregate perteneciente a Subscriptions.
-
-El diagrama también debe mostrar los principales atributos y comportamientos:
-
-```text
-Subscription
---------------------------------
-- Id : SubscriptionId
-- OrganizationId : Guid
-- Status : ESubscriptionStatus
-- StartDate : DateTime
-- EndDate : DateTime
---------------------------------
-+ Create(...)
-+ IsActive()
-+ Cancel()
-+ Expire()
-+ Renew(...)
-```
-
-`SubscriptionId:`
-
-```text
-SubscriptionId
--------------------------
-- Value : Guid
--------------------------
-+ Value
-```
-
-`ESubscriptionStatus:`
-
-```text
-ESubscriptionStatus
--------------------------
-Active
-Cancelled
-Expired
-```
-
-<br>
-
-El diagrama debe representar:
-
-- Atributos.
-- Métodos.
-- Visibilidad UML.
-- Composición entre Subscription y SubscriptionId.
-- Dependencia con ESubscriptionStatus.
-- Dependencia de ISubscriptionRepository.
-- Referencia externa mediante OrganizationId.
-
-<br>
-
-**DIAGRAM — Subscriptions Domain Layer Class Diagram:**
+<p align="justify">
+El diagrama presenta Subscription como Aggregate Root, con una relación de composición uno a uno con SubscriptionId y una dependencia de ESubscriptionStatus. ISubscriptionRepository define las operaciones específicas de recuperación y extiende el contrato compartido IBaseRepository de Subscription. OrganizationId se mantiene como una referencia externa de tipo Guid, sin incorporar la organización al agregado.
+</p>
 
 ![SubscriptionsDomainLayerClassDiagram](./assets/images/chapter-04-solution-software-design/subscriptions/SubscriptionsDomainLayerClassDiagram.png)
 
 <p align="center">
-  <strong>Figura 95. SubscriptionsDomainLayerClassDiagram.</strong>
+  <strong>Figura 95. Subscriptions Domain Layer Class Diagram.</strong>
 </p>
 
-##### 4.2.10.6.2. Bounded Context Database Diagram
+##### 4.2.10.6.2. Bounded Context Database Design Diagram
 
-La persistencia de Subscriptions se concentra en una única estructura principal:
+<p align="justify">
+El diseño relacional presenta la tabla subscriptions con cinco columnas obligatorias. SubscriptionId se almacena como identificador de la fila y el estado del agregado se representa mediante texto. El esquema mantiene organization_id como referencia lógica externa, sin una llave foránea física configurada hacia el agregado de organización.
+</p>
 
-`Subscriptions`
+| Columna | Tipo de dato representado | Restricción | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| id | CHAR(36) | PK, NOT NULL | Identificador generado por el dominio. |
+| organization_id | CHAR(36) | NOT NULL | Identificador de la organización propietaria. |
+| status | VARCHAR(20) | NOT NULL | Estado Active, Cancelled o Expired. |
+| start_date | DATETIME | NOT NULL | Inicio del período de vigencia. |
+| end_date | DATETIME | NOT NULL | Finalización del período de vigencia. |
 
-La tabla almacena el estado persistente del Aggregate Subscription.
-
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| `id` | UUID / GUID | PRIMARY KEY | Identificador único de la suscripción. |
-| `organization_id` | UUID / GUID | NOT NULL | Identificador externo de la organización propietaria. |
-| `status` | VARCHAR | NOT NULL | Estado actual: `Active`, `Cancelled` o `Expired`. |
-| `start_date` | DATETIME | NOT NULL | Inicio del período de vigencia. |
-| `end_date` | DATETIME | NOT NULL | Finalización del período de vigencia. |
-
-Conceptualmente, la persistencia puede representarse como:
-
-```text
-             SUBSCRIPTIONS DATABASE
-                       |
-                       v
-               ┌───────────────────┐
-               │   Subscriptions   │
-               ├───────────────────┤
-               │ id                │ PK
-               │ organization_id   │
-               │ status            │
-               │ start_date        │
-               │ end_date          │
-               └───────────────────┘
-```
-
-`organization_id` no debe representarse como una Foreign Key hacia una tabla de organizaciones perteneciente a otro Bounded Context. Se mantiene como identificador externo para conservar el aislamiento entre contextos.
-
-La relación conceptual entre el modelo de dominio y la persistencia es:
-
-```text
-Subscription
-     |
-     | EF Core Mapping
-     v
-Subscriptions
-     |
-     +-- id
-     +-- organization_id
-     +-- status
-     +-- start_date
-     +-- end_date
-```
-
-El identificador `SubscriptionId` se convierte a Guid para su almacenamiento, mientras que `ESubscriptionStatus` se convierte a una representación textual.
-
-<br>
-
-**DIAGRAM — Subscriptions Database Design Diagram:**
+<p align="justify">
+La regla de evitar una nueva suscripción cuando existe otra con estado Active se aplica mediante la comprobación del repositorio durante la creación. El diseño no establece una restricción única sobre organization_id, lo que permite conservar suscripciones canceladas o expiradas de una misma organización.
+</p>
 
 ![SubscriptionsDatabaseDesignDiagram](./assets/images/chapter-04-solution-software-design/subscriptions/SubscriptionsDatabaseDesignDiagram.png)
 
 <p align="center">
-  <strong>Figura 96. SubscriptionsDatabaseDesignDiagram.</strong>
+  <strong>Figura 96. Subscriptions Database Design Diagram.</strong>
 </p>
 
 # Capítulo V: Solution UI/UX Design
@@ -12088,252 +8305,106 @@ La implementación futura puede utilizar el Router de Angular para actualizar <c
 ## 5.6. IoT Device Design
 
 <p align="justify">
-
-ResQ propone una solución IoT orientada al monitoreo de condiciones de riesgo y la respuesta coordinada ante emergencias en edificaciones mediante la integración de dispositivos físicos, procesamiento local y servicios distribuidos. Como parte de la propuesta de diseño, el equipo desarrolló en Cirkit Designer un circuito electrónico basado en ESP32 que contempla sensores ambientales y de movimiento, elementos de visualización y señalización, y actuadores destinados a representar posibles mecanismos físicos de respuesta ante situaciones de riesgo.
-
+ResQ incorpora un dispositivo IoT basado en ESP32 para el monitoreo de condiciones ambientales y la señalización local de riesgos en edificaciones. El diseño integra sensores de gas, temperatura, humedad y movimiento con una interfaz física de visualización, indicadores luminosos y un buzzer. La adquisición, el procesamiento Edge y la publicación de telemetría se coordinan desde el firmware modular en C++. La integración Cloud utiliza ThingSpeak y los servicios REST de ResQ.
 </p>
 
+### Implementación del dispositivo — Sprint 3
+
 <p align="justify">
-
-Para el alcance de TB1 y Sprint 1, el diseño parte de un MVP básico de detección de gas o humo mediante un sensor MQ-2, una pantalla OLED, indicadores LED y un buzzer. Adicionalmente, el esquema elaborado en Cirkit Designer contempla la integración de un sensor DHT22 para medir temperatura y humedad, un sensor PIR para detectar movimiento, un servomotor y un motor de corriente continua. Estos elementos amplían las posibilidades de sensado y actuación del dispositivo, pero su representación en el circuito no implica que todas sus funcionalidades hayan sido implementadas o probadas físicamente durante el Sprint.
-
+El firmware de ResQ se organiza en módulos C++ bajo <code>sketch/</code>. <code>sketch.ino</code> instancia ResQMonitorDevice con la ruta 3 (sensores reales y alarma), que coordina adquisición, evaluación local, interfaz y publicación. GasDetector, TemperatureSensor, MotionDetector, StatusLed, AlarmBuzzer, OledStatusDisplay, PushButton, DemoController, WiFiConnection y ThingSpeakPublisher separan las responsabilidades del dispositivo. La configuración de pines y tiempos se encuentra en sketch.ino y ResQConfig.h. El circuito de Sprint 3 presentado en esta sección refleja el mapa de pines del firmware actualizado.
 </p>
 
+| Elemento | GPIO configurado en firmware |
+|---|---|
+| MQ-2 (ADC) | 34 |
+| DHT22 | 4 |
+| PIR | 33 |
+| LED verde | 23 |
+| LED rojo | 22 |
+| LED amarillo | 25 |
+| LED integrado | 2 |
+| Buzzer | 27 |
+| Botón BOOT | 0 |
+| OLED I²C SDA / SCL | 21 / 19 (dirección 0x3C) |
+
 <p align="justify">
-
-Las decisiones de diseño se relacionan con la Information Architecture y las Style Guidelines para IoT Device Physical Interfaces de ResQ. La interacción propuesta se organiza mediante una secuencia de adquisición de mediciones, procesamiento de información, presentación del estado y activación de respuestas permitidas. La pantalla OLED se plantea como el medio principal para comunicar información breve y contextualizada; los LEDs rojo y verde permiten diferenciar visualmente estados de alerta y normalidad; y el buzzer complementa la comunicación mediante una señal audible. Esta combinación evita depender exclusivamente del color para identificar situaciones que requieren atención.
-
+ResQConfig establece lectura cada 2 s, actualización de salidas cada 20 ms, interfaz cada 250 ms y publicación programada cada 20 s. Los umbrales demostrativos de gas son 1400 ADC (precaución) y 2500 ADC (peligro), con histéresis de 120 ADC; temperatura 40/50 °C y humedad 90/95 %. Estas constantes no equivalen a umbrales de seguridad certificados ni a ppm calibradas. El firmware contempla estados de calentamiento, normalidad, precaución, peligro y error de sensor, y utiliza modos de demostración de gas, temperatura, humedad y movimiento que atraviesan el mismo evaluador y publicador. Los botones y la consola permiten la interacción local; las alarmas no requieren conexión a Internet. La tabla de GPIO describe la configuración del firmware y distingue el mapa lógico de conexiones del diseño físico.
 </p>
 
+| Campo ThingSpeak | Medición |
+|---|---|
+| 1 | Gas MQ-2 (ADC crudo) |
+| 2 | Temperatura (°C) |
+| 3 | RSSI Wi-Fi (dBm) |
+| 4 | Indicador de alarma (0/1) |
+| 5 | Movimiento (0/1) |
+| 6 | Humedad relativa (%) |
+
 <p align="justify">
-
-Asimismo, el diseño considera la separación funcional entre dispositivos de entrada, procesamiento y salida. Esta organización permite relacionar las capacidades del nodo IoT con los Bounded Contexts Monitoring, Risk Detection, Alert & Response Management y Device Management definidos en la arquitectura de ResQ, manteniendo una distinción entre el comportamiento local propuesto y las integraciones futuras con Edge Computing y Cloud Computing.
-
+SafetyStatusRecord agrupa las mediciones y ThingSpeakPublisher omite muestras con temperatura o humedad inválidas. La versión de la rama principal publica mediante ThingSpeak.writeFields con la clave de escritura y el backend consulta el canal 3577021 por HTTPS. La arquitectura objetivo mantiene los seis campos e incorpora MQTT/TLS y validación HMAC como mecanismos de comunicación y seguridad. Los motores y la etapa MOSFET del esquema inicial no forman parte del mapa de pines de este firmware.
 </p>
 
 ### MVP Device Prototype
 
 <p align="justify">
-
-El dispositivo IoT de ResQ utiliza un ESP32 como unidad central de procesamiento, encargado de recibir señales de sensores y coordinar las salidas del circuito mediante un firmware que deberá implementar las reglas correspondientes. El diseño extendido registrado en Cirkit Designer incorpora tres fuentes de información: un módulo MQ-2 para detectar variaciones relacionadas con determinados gases combustibles y humo, un sensor DHT22 o AM2302 para adquirir mediciones de temperatura y humedad relativa, y un sensor PIR para detectar movimiento mediante cambios en la radiación infrarroja del entorno.
-
+El prototipo se organiza en tres grupos funcionales: adquisición de mediciones, procesamiento local e interacción física. El ESP32 centraliza la lectura del MQ-2, DHT22 y PIR; la pantalla OLED presenta las mediciones y los estados del equipo, mientras que los LEDs y el buzzer proporcionan señalización visual y audible. El botón BOOT permite navegar por la interfaz y acceder a los escenarios de demostración definidos en el firmware.
 </p>
 
-<p align="justify">
-
-Para la interacción con el usuario, el circuito incluye una pantalla OLED con comunicación I2C, un buzzer y dos LEDs de señalización. Adicionalmente, incorpora un servomotor y un motor DC de 3–6 V, que pueden utilizarse para representar acciones físicas en escenarios de respuesta. El diseño del accionamiento del motor contempla un MOSFET IRLZ44N, un diodo y resistencias, junto con una fuente externa nominal de 5 V. La compatibilidad eléctrica de estos componentes, su cableado y las protecciones necesarias deberán verificarse antes del montaje o la energización.
-
-</p>
-
-<p align="justify">
-
-La siguiente tabla presenta los componentes identificados en el circuito elaborado en Cirkit Designer, tomando como referencia la evidencia gráfica incorporada al Project Report durante el Sprint 1. Se diferencian sus funciones dentro de la propuesta de ResQ, sin asumir que la totalidad de los componentes haya sido adquirida, ensamblada o validada físicamente.
-
-</p>
-
-| Componente | Cantidad | Especificación identificada | Función dentro de ResQ |
-|---|---:|---|---|
-| ESP32 | 1 | Placa de desarrollo ESP32 DevKit basada en ESP32-WROOM-32 | Centralizar la adquisición de señales, ejecutar las reglas de procesamiento local y coordinar las salidas del dispositivo. |
-| Sensor MQ-2 | 1 | Módulo sensor de gases combustibles y humo | Proporcionar una señal relacionada con la presencia de determinados gases combustibles y humo para evaluar condiciones de riesgo. |
-| Sensor DHT22 | 1 | AM2302 / DHT22 | Capturar mediciones de temperatura ambiental y humedad relativa. |
-| Sensor PIR | 1 | Módulo infrarrojo pasivo de tres conexiones | Detectar variaciones de radiación infrarroja asociadas con movimiento en el área supervisada. |
-| Pantalla OLED | 1 | Módulo de cuatro conexiones con interfaz I2C | Mostrar información breve sobre el estado del dispositivo y las variables monitoreadas. |
-| Buzzer | 1 | Zumbador electrónico de dos terminales | Proporcionar una señal sonora para advertir una condición de alerta. |
-| LED rojo | 1 | Indicador luminoso | Representar visualmente una condición de alerta o riesgo. |
-| LED verde | 1 | Indicador luminoso | Representar visualmente un estado normal u operativo. |
-| Servomotor | 1 | Actuador con alimentación y señal de control | Representar movimientos controlados asociados con un mecanismo físico de respuesta. |
-| Motor DC | 1 | Motor de corriente continua de 3–6 V | Representar una acción motorizada dentro de un escenario de respuesta. |
-| MOSFET IRLZ44N | 1 | Transistor MOSFET de canal N | Formar parte de la etapa de conmutación prevista para el accionamiento de una carga motorizada. |
-| Diodo | 1 | Diodo de protección; modelo no confirmado | Formar parte de la protección eléctrica prevista para la etapa de accionamiento del motor. |
-| Resistencias | 6 | Resistencias rotuladas como 200 Ω en el esquema | Integrar los elementos resistivos del circuito para las conexiones de señalización, sensado y control propuestas. |
-| Fuente de alimentación | 1 | Fuente nominal de 5 V | Representar el suministro eléctrico externo previsto para los componentes que requieran alimentación compatible. |
-
-<p align="justify">
-
-El esquema corresponde a una representación electrónica de componentes y conexiones, por lo que no muestra necesariamente todos los materiales requeridos para el ensamblaje físico. Para las actividades de montaje y programación pueden emplearse una protoboard, cables jumper y un cable USB compatible con el ESP32, según la disposición definitiva del dispositivo. Estos materiales permiten organizar conexiones provisionales y facilitar modificaciones durante las pruebas, pero su inclusión física deberá comprobarse en el montaje real.
-
-</p>
-
-<p align="justify">
-
-La incorporación de varios sensores permite ampliar las fuentes de información disponibles para el monitoreo. No obstante, cada sensor presenta alcances y limitaciones que deben considerarse en la lógica de detección. El MQ-2 no identifica de manera inequívoca el tipo específico de gas presente; el DHT22 proporciona mediciones ambientales que requieren reglas y umbrales definidos; y el PIR detecta movimiento, pero no confirma por sí solo la identidad ni la permanencia de una persona. Por ello, las condiciones de riesgo deberán evaluarse mediante reglas explícitas y pruebas de calibración, evitando interpretar una lectura individual como confirmación automática de una emergencia.
-
-</p>
+| Componente | Función |
+|---|---|
+| ESP32 DevKit V1 | Adquisición, evaluación local y comunicación Wi-Fi. |
+| MQ-2 | Lectura analógica de gas o humo en unidades ADC. |
+| DHT22 | Temperatura ambiental y humedad relativa. |
+| PIR | Detección de movimiento. |
+| OLED I²C | Visualización de mediciones y estados. |
+| LEDs verde, amarillo y rojo | Señalización de condiciones operacionales. |
+| Buzzer | Señalización audible de alertas. |
+| Botón BOOT | Navegación y control de los modos de demostración. |
 
 #### Physical Design
 
 <p align="justify">
-
-El diseño físico del dispositivo considera la organización de los componentes de acuerdo con sus funciones de sensado, procesamiento, visualización y actuación. El ESP32 constituye el elemento central del prototipo, mientras que la pantalla OLED, los LEDs y el buzzer se consideran elementos de interacción local. Los sensores deben ubicarse de manera que puedan captar adecuadamente las condiciones del entorno y reducir interferencias derivadas del propio montaje.
-
-</p>
-
-<p align="justify">
-
-Para la disposición física se prioriza la visibilidad de la pantalla OLED y de los indicadores luminosos, permitiendo reconocer rápidamente una condición normal o de alerta. El sensor MQ-2 debe contar con exposición adecuada al ambiente y separarse de elementos que puedan alterar sus lecturas. El DHT22 requiere una ubicación que permita medir temperatura y humedad sin interferencias térmicas innecesarias, mientras que el PIR debe orientarse considerando el área de detección prevista. Los componentes motorizados deben ubicarse de manera que sus movimientos no obstaculicen los sensores ni comprometan las conexiones eléctricas.
-
-</p>
-
-<p align="justify">
-
-Como referencia inicial del diseño físico, la Figura 252 presenta la disposición conceptual del núcleo básico del MVP, conformado por el ESP32, el sensor MQ-2, la pantalla OLED, el buzzer y los indicadores luminosos. Esta representación sirve para ilustrar la organización física de los elementos principales de sensado y alertamiento, mientras que el esquema electrónico ampliado de la Figura 253 incorpora los sensores y actuadores adicionales contemplados en Cirkit Designer.
-
+El diseño físico del MVP de Sprint 3 utiliza una placa de pruebas y una base de cartón para alojar el ESP32, los sensores y los elementos de señalización local. La distribución prioriza la visibilidad de la pantalla OLED y los indicadores luminosos, la exposición de los sensores al ambiente y el acceso al botón BOOT y a las conexiones del microcontrolador. La Figura 252 presenta el montaje del prototipo físico, destinado al monitoreo ambiental y a la demostración de alertas locales.
 </p>
 
 ![ResQ IoT Device Physical Design](assets/images/chapter-05-solution-ui-ux-design/resq-iot-device-physical-design.png)
 
 <p align="center">
-
-  <strong>Figura 252. Diseño físico conceptual del núcleo inicial del dispositivo IoT ResQ.</strong>
-
-</p>
-
-<p align="justify">
-
-La Figura 252 representa una propuesta de distribución física para el nodo inicial y permite identificar la posición relativa de sus principales componentes. No constituye evidencia de ensamblaje, calibración ni prueba eléctrica. La disposición definitiva deberá incorporar los elementos adicionales del circuito ampliado, considerar los requisitos de alimentación y mantener protegidas las conexiones. Asimismo, deberá contemplar acceso adecuado a los componentes para realizar mantenimiento, ajustes y verificaciones durante la implementación.
-
+  <strong>Figura 252. Prototipo físico del dispositivo IoT ResQ — Sprint 3.</strong>
 </p>
 
 #### Circuit Design
 
 <p align="justify">
-
-El diseño del circuito electrónico de ResQ fue elaborado mediante Cirkit Designer, herramienta utilizada por el equipo para representar los componentes del prototipo y las conexiones propuestas entre ellos. Este esquema constituye una evidencia de diseño desarrollada durante Sprint 1 y registrada en la sección 6.2.1.6. Execution Evidence for Sprint Review del Project Report.
-
+El circuito actualizado en Cirkit Designer representa el diseño electrónico del dispositivo IoT de Sprint 3. Integra el ESP32, el sensor MQ-2, el DHT22, el PIR, la pantalla OLED I²C, tres LEDs y el buzzer. Las conexiones de señal corresponden a la tabla GPIO de esta sección. El diseño se limita al monitoreo ambiental y a la señalización local, sin etapas de actuación motorizada.
 </p>
 
-<p align="justify">
-
-El esquema presenta al ESP32 como controlador central, conectado con el módulo MQ-2, el sensor DHT22, el sensor PIR, la pantalla OLED, los indicadores LED, el buzzer y los actuadores motorizados. También incluye una etapa de control eléctrico representada mediante un MOSFET IRLZ44N, un diodo y resistencias, así como una fuente de alimentación nominal de 5 V. La existencia de estas conexiones dentro del esquema permite analizar la integración propuesta, pero no demuestra por sí sola la compatibilidad de tensión, la correcta asignación de GPIO ni el funcionamiento del firmware.
-
-</p>
-
-<p align="justify">
-
-Los principales grupos de conexiones y su propósito funcional se resumen en la siguiente tabla. Se describen a nivel de interfaz y función, ya que la imagen disponible no permite certificar de manera inequívoca todos los números GPIO y la continuidad eléctrica de cada conexión.
-
-</p>
-
-| Elemento | Interfaz o conexión propuesta | Propósito de la interacción |
-|---|---|---|
-| MQ-2 | Alimentación y señal de salida hacia el ESP32 | Adquirir información relacionada con determinados gases combustibles y humo. |
-| DHT22 | Alimentación, GND y línea de datos | Obtener las mediciones de temperatura y humedad mediante comunicación digital. |
-| PIR | Alimentación, GND y salida digital | Comunicar un evento de detección de movimiento al microcontrolador. |
-| OLED | Alimentación y líneas I2C SDA/SCL | Presentar mediciones, estados y mensajes breves generados por el sistema. |
-| LED rojo | Línea de control y elemento limitador de corriente | Señalizar una condición de alerta. |
-| LED verde | Línea de control y elemento limitador de corriente | Señalizar una condición normal. |
-| Buzzer | Conexión de control y retorno eléctrico | Emitir advertencias sonoras cuando corresponda. |
-| Servomotor | Alimentación, referencia de tierra y señal de control | Ejecutar un movimiento angular controlado. |
-| Motor DC | Alimentación y etapa de accionamiento mediante MOSFET | Representar un mecanismo motorizado de respuesta. |
-| Diodo | Etapa de accionamiento del motor | Integrar la protección eléctrica prevista para la carga inductiva, previa verificación de su polaridad y ubicación. |
-| Fuente de 5 V | Distribución de alimentación según requerimientos de los módulos | Suministrar energía a los componentes compatibles, considerando sus necesidades eléctricas. |
-
-<p align="justify">
-
-El circuito electrónico se presenta en la Figura 253. La representación corresponde al proyecto de Cirkit Designer utilizado por el equipo y permite observar la disposición de los sensores, el microcontrolador, los dispositivos de visualización y señalización, los actuadores y los elementos auxiliares de control.
-
-</p>
-
-![ResQ IoT Circuit Design](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/iot-circuit.png)
+![ResQ IoT Circuit Design](assets/images/chapter-05-solution-ui-ux-design/resq-iot-circuit-design.png)
 
 <p align="center">
-
-  <strong>Figura 253. Diseño del circuito electrónico ampliado del dispositivo IoT ResQ en Cirkit Designer.</strong>
-
+  <strong>Figura 253. Diseño electrónico del dispositivo IoT ResQ en Cirkit Designer — Sprint 3.</strong>
 </p>
 
-<p align="justify">
-
-El proyecto del circuito puede consultarse en el siguiente enlace: [ResQ - Circuit Design en Cirkit Designer](https://app.cirkitdesigner.com/project/3e0f76cd-08f5-4b6b-ac4b-5b528297da13).
-
-</p>
+Proyecto de diseño electrónico: [ResQ - Circuit Design en Cirkit Designer](https://app.cirkitdesigner.com/project/3e0f76cd-08f5-4b6b-ac4b-5b528297da13).
 
 <p align="justify">
-
-Como parte de la revisión del diseño electrónico, se identifican aspectos que deben verificarse antes de realizar el montaje físico. En primer lugar, corresponde comprobar la asignación exacta de GPIO del ESP32 y la correspondencia de las conexiones con los terminales reales de cada módulo. También deben revisarse los niveles de tensión, especialmente en las señales conectadas a entradas del ESP32, cuya lógica opera a 3.3 V, y en los módulos que puedan requerir una alimentación nominal de 5 V. La distribución de GND y la referencia eléctrica común entre los componentes también deben comprobarse.
-
-</p>
-
-<p align="justify">
-
-Asimismo, se debe verificar la capacidad de alimentación para el servomotor y el motor DC, considerando que las cargas motorizadas pueden requerir corrientes superiores a las admitidas por los GPIO del microcontrolador. La etapa de accionamiento mediante MOSFET deberá revisarse en cuanto a su conexión de compuerta, drenador y fuente, así como la orientación del diodo de protección y la compatibilidad con el motor utilizado. Estas comprobaciones son necesarias para evitar interpretar el esquema conceptual como un circuito listo para energizar sin una evaluación eléctrica previa.
-
-</p>
-
-<p align="justify">
-
-En la exportación de Cirkit Designer se observan seis resistencias rotuladas como 200 Ω. Sus valores, funciones y posiciones deberán contrastarse con las hojas técnicas y las necesidades de cada conexión antes del ensamblaje definitivo. De igual manera, deberán revisarse posibles extremos de cableado sin conexión y confirmar la continuidad de las rutas eléctricas correspondientes. No se consideran validados los niveles eléctricos, las conexiones GPIO ni las protecciones únicamente por aparecer representados gráficamente.
-
-</p>
-
-<p align="justify">
-
-La documentación de implementación correspondiente al Sprint 1 presenta el circuito como parte del avance del prototipo IoT, asociado con las Technical Stories TS01 - Capturar mediciones desde los Embedded Systems y TS03 - Procesar reglas de detección localmente. Para acreditar la ejecución completa de estas funcionalidades será necesario contar con firmware, mediciones reproducibles y pruebas que demuestren la adquisición de datos, el procesamiento de reglas y el comportamiento de los dispositivos de salida.
-
+El diseño electrónico utiliza una referencia GND común. El MQ-2 se alimenta a 5 V y su salida analógica se conecta a GPIO34 mediante un divisor resistivo de 10 kΩ entre AO y GPIO34 y 15 kΩ entre GPIO34 y GND, que reduce una salida de 5 V a aproximadamente 3.0 V. El DHT22 incorpora una resistencia pull-up de 10 kΩ entre DATA y 3.3 V. Los LEDs verde, rojo y amarillo incluyen resistencias limitadoras de 220 Ω. La pantalla OLED se comunica mediante I²C y el buzzer recibe la señal de GPIO27. En el esquema, el PIR se alimenta a 3.3 V y el piezo se conecta directamente al GPIO; la compatibilidad eléctrica de ambos módulos requiere confirmación según sus especificaciones. La revisión estática del diagrama no sustituye la comprobación de continuidad ni la validación eléctrica del montaje físico.
 </p>
 
 #### MVP Interaction Flow
 
 <p align="justify">
-
-El flujo de interacción propuesto para el dispositivo IoT de ResQ se organiza en cuatro etapas principales: adquisición de información, evaluación local, comunicación del estado y respuesta física cuando corresponda. Este flujo busca representar cómo pueden colaborar los sensores, el microcontrolador y los elementos de salida para reconocer condiciones que requieren atención dentro de una edificación.
-
+El dispositivo adquiere las mediciones ambientales y evalúa las condiciones de riesgo mediante los parámetros de ResQConfig. La interfaz local presenta información de operación y los indicadores luminosos y acústicos señalizan las condiciones detectadas. Los escenarios de demostración utilizan el mismo evaluador y publicador de telemetría. El funcionamiento de la alarma local es independiente de la conectividad a Internet.
 </p>
 
 <p align="justify">
-
-Durante la adquisición, el MQ-2 proporciona información relacionada con la presencia de determinados gases combustibles o humo, el DHT22 aporta valores de temperatura y humedad, y el PIR comunica cambios asociados con movimiento. El ESP32 debe recibir y procesar estas entradas mediante un firmware que establezca los mecanismos de lectura y las condiciones necesarias para su interpretación.
-
-</p>
-
-<p align="justify">
-
-En la etapa de evaluación, las mediciones deben contrastarse con reglas y umbrales previamente definidos y validados. Para una condición considerada normal, se propone presentar el estado correspondiente en la pantalla OLED y utilizar el LED verde como señal visual. Cuando se identifique una condición de alerta conforme a las reglas establecidas, el dispositivo podrá mostrar una advertencia en la pantalla OLED, activar el LED rojo y emitir una señal audible mediante el buzzer.
-
-</p>
-
-<p align="justify">
-
-De manera complementaria, el circuito contempla el servomotor y el motor DC como mecanismos para representar respuestas físicas. Su utilización deberá vincularse con escenarios definidos y acciones previamente autorizadas, como el movimiento controlado de un mecanismo de demostración. No se plantea asumir automáticamente que estos actuadores constituyen dispositivos de evacuación, ventilación o control de infraestructura real sin contar con una implementación y validación específica para cada función.
-
-</p>
-
-<p align="justify">
-
-Esta secuencia conceptual permite relacionar los componentes físicos con las capacidades de monitoreo, detección y respuesta de ResQ. Su aplicación práctica depende de completar y verificar el firmware, comprobar las mediciones de cada sensor y validar el comportamiento de las salidas. La captura del circuito acredita el avance en diseño, pero no constituye evidencia suficiente de una ejecución integral del flujo en condiciones físicas reales.
-
+La publicación de las seis variables permite que Monitoring registre mediciones a través del importador ThingSpeak, Risk Detection evalúe las reglas de negocio y Connectivity Management interprete publicaciones recientes como señales de vida. La aplicación web responsive presenta la información mediante los servicios REST del backend. La autorización de respuestas corresponde al flujo de gestión de alertas e incidentes, sin implicar el accionamiento remoto de motores.
 </p>
 
 ### Projected Evolution of the IoT Device
 
 <p align="justify">
-
-La evolución del dispositivo IoT de ResQ contempla su integración progresiva con la arquitectura distribuida definida en el Project Report, organizada mediante Embedded Systems, Edge Computing y Cloud Computing. En este modelo, la Embedded Application tendrá la responsabilidad de adquirir las señales de los sensores y gestionar las interacciones locales del dispositivo, mientras que los servicios Edge permitirán incorporar capacidades complementarias de procesamiento, persistencia temporal y coordinación de operaciones.
-
-</p>
-
-<p align="justify">
-
-El Bounded Context Monitoring gestionará las mediciones recibidas desde los dispositivos, mientras que Risk Detection permitirá evaluar condiciones de riesgo mediante reglas configuradas. Alert & Response Management coordinará las acciones de advertencia y respuesta permitidas, considerando los estados del sistema y las restricciones de autorización. Device Management administrará la identificación, las capacidades y la asignación de los nodos IoT a las zonas supervisadas.
-
-</p>
-
-<p align="justify">
-
-Asimismo, Connectivity Management permitirá supervisar la disponibilidad y comunicación de los dispositivos, mientras que Incident Management registrará y facilitará el seguimiento de situaciones que requieran intervención. Cuando exista conectividad, la arquitectura proyectada permitirá sincronizar información con los servicios Cloud y poner a disposición de la Web Application los estados y registros necesarios para las actividades de supervisión y gestión.
-
-</p>
-
-<p align="justify">
-
-Para los servicios Edge, la arquitectura del proyecto considera Python, Flask, Peewee ORM y SQLite, con la posibilidad de aplicar mecanismos de almacenamiento temporal y sincronización posterior mediante el patrón store-and-forward. Sin embargo, estas capacidades forman parte del diseño arquitectónico proyectado y requieren implementación y validación antes de considerarse disponibles en el prototipo. De igual manera, la comunicación entre el ESP32 y los servicios Edge deberá definirse y comprobarse mediante protocolos y contratos concretos.
-
-</p>
-
-<p align="justify">
-
-Las siguientes etapas de desarrollo deberán concentrarse en validar las conexiones eléctricas, implementar el firmware de adquisición y procesamiento, calibrar los sensores según su aplicación, comprobar los mecanismos de señalización y verificar el accionamiento seguro de los motores. Posteriormente, será necesario evaluar la comunicación con los servicios Edge y Cloud, así como el comportamiento del sistema ante interrupciones de conectividad. Estos resultados permitirán evolucionar el circuito diseñado durante TB1 hacia un prototipo funcional con evidencias verificables, manteniendo coherencia con los requisitos y objetivos de ResQ.
-
+La arquitectura objetivo incorpora MQTT sobre TLS con el broker administrado por ThingSpeak y mecanismos de autenticación HMAC, control de secuencia y vigencia de mensajes. El procesamiento Edge se mantiene en el ESP32 y la persistencia operacional corresponde al backend con MySQL. El alcance del prototipo se centra en el monitoreo ambiental, la señalización local y la integración de telemetría. La evolución del dispositivo contempla el fortalecimiento de la comunicación y la seguridad de los datos.
 </p>
 
 # Capítulo VI: Product Implementation, Validation & Deployment
@@ -12443,7 +8514,7 @@ La Landing Page se encuentra en el repositorio <code>resq-landing-page</code> y 
 **Despliegue de Web Application:**
 
 <p align="justify">
-La Frontend Web Application se encuentra en el repositorio <code>resq-frontend</code>. Su archivo <code>wrangler.jsonc</code> configura la distribución de los archivos estáticos compilados mediante Cloudflare Workers, incluyendo el tratamiento de rutas como Single Page Application. Aunque el despliegue público está disponible, la configuración vigente conserva adaptadores simulados para los Bounded Contexts; por ello, su publicación no demuestra una integración completa con el Backend.
+La Frontend Web Application se encuentra en el repositorio <code>resq-frontend</code>. Su archivo <code>wrangler.jsonc</code> configura la distribución de los archivos estáticos compilados mediante Cloudflare Workers, incluyendo el tratamiento de rutas como Single Page Application. La configuración de producción define la URL base <code>https://resq-api-79xy.onrender.com</code> mediante <code>src/environments/api-origin.ts</code>. En <code>app.config.ts</code> se registran los diez adaptadores HTTP reales de los Bounded Contexts y el interceptor de autenticación. Wrangler distribuye <code>dist/resq-frontend/browser</code> con resolución de rutas SPA. Esta configuración centraliza el acceso a los servicios REST y mantiene la distribución del frontend independiente del backend.
 </p>
 
 **Despliegue de Web Services:**
@@ -12464,6 +8535,25 @@ La persistencia del Backend se mantiene separada del contenedor de la aplicació
 | <code>DevelopmentSettings__OrganizationId</code> | Identificador de organización utilizado por la configuración actual del Backend |
 | <code>TokenSettings__Secret</code> | Clave utilizada para la generación y validación de tokens JWT |
 
+**Configuración de integración IoT:**
+
+| Variable del backend | Propósito / configuración predeterminada |
+|---|---|
+| <code>ThingSpeak__Enabled</code> | Habilita el importador; deshabilitado por defecto. |
+| <code>ThingSpeak__ChannelId</code> | Canal 3577021. |
+| <code>ThingSpeak__ReadApiKey</code> | Credencial de lectura, almacenada como secreto del servidor. |
+| <code>ThingSpeak__OrganizationId</code> | Organización asociada al dispositivo. |
+| <code>ThingSpeak__DeviceId</code> | Dispositivo registrado asociado al canal. |
+| <code>ThingSpeak__PollIntervalSeconds</code> | Intervalo predeterminado de 30 segundos. |
+| <code>ThingSpeak__FetchCount</code> | 10 entradas por consulta por defecto. |
+| <code>ThingSpeak__RequestTimeoutSeconds</code> | 15 segundos por defecto. |
+| <code>ThingSpeak__ImportHistorical</code> | Importación histórica deshabilitada por defecto. |
+| <code>ThingSpeak__PublicDemoEnabled</code> | Exposición pública de demostración deshabilitada por defecto. |
+
+<p align="justify">
+El importador requiere identificadores de organización y dispositivo válidos y una configuración de acceso al canal. En el ESP32, la configuración de Arduino IDE selecciona DOIT ESP32 DEVKIT V1; las credenciales Wi-Fi y de escritura se mantienen en <code>secrets.h</code> a partir de <code>secrets.example.h</code>. La rama principal utiliza <code>ThingSpeak.writeFields</code> para publicar telemetría. El diseño de integración MQTT/TLS utiliza el broker <code>mqtt3.thingspeak.com:8883</code> y el mismo canal de mediciones.
+</p>
+
 **Deployment Diagram — C4 Model:**
 
 ![DeploymentDiagramC4](./assets/images/chapter-06-product-implementation-validation-deployment/DeploymentDiagramC4.png)
@@ -12473,7 +8563,7 @@ La persistencia del Backend se mantiene separada del contenedor de la aplicació
 </p>
 
 <p align="justify">
-El diagrama representa a GitHub como origen del código, GitHub Pages y Cloudflare como plataformas de publicación de los productos web, Render como entorno del contenedor del Backend y Aiven como servicio de persistencia. La comunicación prevista entre la Frontend Web Application y los Web Services se realiza mediante HTTPS; su integración funcional completa permanece pendiente de validación.
+El diagrama representa a GitHub como origen del código, GitHub Pages y Cloudflare como plataformas de publicación de los productos web, Render como entorno del contenedor del Backend y Aiven como servicio de persistencia. La figura conserva la representación de alojamiento de los productos web y backend. La configuración vigente utiliza HTTPS entre la aplicación web y los Web Services y añade la integración externa ThingSpeak descrita en esta sección y en la Figura 61. Esta vista documenta la configuración de alojamiento y las relaciones entre los productos de ResQ.
 </p>
 
 ## 6.2. Landing Page, Services & Applications Implementation
@@ -13882,6 +9972,290 @@ Al cierre del Sprint 3, el integrante responsable confirmó el estado final de l
 La correspondencia entre los identificadores de la tabla y las tarjetas de Trello vincula la planificación de TB2 con el cierre de los Work-items. El registro de requisitos y configuración de Fernando puede consultarse en el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/commit/1f6bdbf">commit 1f6bdbf</a>.
 </p>
 
+#### 6.2.3.5. Testing Suite Evidence for Sprint Review.
+
+Durante el Sprint 3 se ejecutaron las suites de pruebas automatizadas del Backend, la Frontend Web Application y el firmware del dispositivo IoT de ResQ. Las pruebas se realizaron el 1 de diciembre de 2026 sobre los repositorios actualizados de la rama `main`, en un entorno local de desarrollo. Se evaluaron los comportamientos de los componentes de software, la persistencia de datos y la lógica de monitoreo y señalización del dispositivo.
+
+**Backend Web Services**
+
+Las pruebas del Backend se ejecutaron con .NET 10 y xUnit, mediante el proyecto `ResQ.API.Tests`. La suite comprende pruebas de regresión, integración y persistencia relacionadas con la gestión de edificaciones e incidentes, la detección de riesgos, los heartbeats de ThingSpeak, los perfiles de monitoreo y el manejo de excepciones.
+
+En la primera ejecución se aprobaron 42 de los 53 casos y se omitieron 11 debido a que las pruebas de persistencia requerían una instancia MySQL. Para completar la evaluación se habilitó una instancia local y aislada de MySQL 8.4 mediante Docker, configurada a través de la variable de entorno `RESQ_TEST_MYSQL`. La ejecución definitiva se realizó con el siguiente comando:
+
+```powershell
+dotnet test ResQ-Backend.sln -c Release
+```
+
+Se aprobaron los 53 casos de prueba, sin errores ni omisiones, en 41.4 segundos. Se registraron dos advertencias de compilación asociadas a una referencia de paquete, las cuales no impidieron la ejecución.
+
+**Evidencia de ejecución del Backend.**
+
+![Resultados de las pruebas automatizadas del Backend](assets/images/chapter-06-product-implementation-validation-deployment/testing-sprint3/backend-testing-sprint3.png)
+
+**Frontend Web Application**
+
+La suite de la aplicación web se ejecutó con Angular y Vitest 4.1.12. Se evaluaron 14 archivos de pruebas que comprenden el registro de dispositivos ESP32, los modelos de dominio, la gestión de edificaciones y espacios, los servicios de almacenamiento de planos, la presentación de mediciones, el dashboard, la analítica, los incidentes y el manejo de errores HTTP.
+
+```powershell
+npm test -- --watch=false
+```
+
+La ejecución finalizó con 86 casos aprobados de un total de 86, distribuidos en 14 archivos, sin errores ni omisiones. El tiempo total reportado fue de 8.56 segundos.
+
+**Evidencia de ejecución del Frontend.**
+
+![Resultados de las pruebas automatizadas del Frontend](assets/images/chapter-06-product-implementation-validation-deployment/testing-sprint3/frontend-testing-sprint3.png)
+
+**Firmware del dispositivo IoT**
+
+Las pruebas del firmware se ejecutaron en un contenedor Docker con GCC 14.4.0 y el estándar C++17. Se utilizaron las implementaciones simuladas disponibles en `tests/fakes` para evaluar la lógica del dispositivo sin depender de la conexión física del ESP32.
+
+La suite `tests/telemetry.cpp` verifica la selección del transporte, los seis campos de telemetría, la procedencia de las mediciones, el tratamiento de muestras inválidas, las condiciones de MQTT/TLS y la reconexión. La suite `tests/display.cpp` verifica la navegación OLED, las alertas persistentes y simultáneas, las salidas GPIO, los gestos del botón BOOT, la operación sin conectividad y en modo DEMO, los reintentos Wi-Fi y el diagnóstico de eventos.
+
+Durante la compilación inicial de la segunda suite se identificó un posible truncamiento del texto correspondiente al tiempo transcurrido desde el último envío. Se corrigió el formato en `ResQMonitorDevice.cpp`, conservando el límite de caracteres de la pantalla OLED, mediante el commit [51d9049](https://github.com/educmz/resq-firmware/commit/51d90495c38900dc173563ffcc7c534eb034a305). Posteriormente se ejecutaron ambas suites con las opciones de compilación estricta:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic -I tests/fakes -I sketch tests/telemetry.cpp -o /tmp/resq-telemetry-test && /tmp/resq-telemetry-test
+g++ -std=c++17 -Wall -Wextra -Werror -pedantic -I tests/fakes -I sketch tests/display.cpp sketch/ResQMonitorDevice.cpp -o /tmp/resq-display-test && /tmp/resq-display-test
+```
+
+Ambas suites finalizaron con el resultado `PASS`, sin advertencias ni errores de compilación.
+
+**Evidencia de ejecución del Firmware.**
+
+![Resultados de las suites de telemetría y pantalla OLED](assets/images/chapter-06-product-implementation-validation-deployment/testing-sprint3/firmware-testing-sprint3.png)
+
+**Consolidado de resultados**
+
+| Producto | Framework / entorno | Total | Aprobadas | Fallidas | Omitidas | Duración |
+|---|---|---:|---:|---:|---:|---|
+| Backend | xUnit / .NET 10 / MySQL 8.4 | 53 casos | 53 | 0 | 0 | 41.4 s |
+| Frontend | Angular / Vitest 4.1.12 | 86 casos | 86 | 0 | 0 | 8.56 s |
+| Firmware | GCC 14.4.0 / C++17 | 2 suites | 2 | 0 | 0 | No registrada |
+
+Los resultados muestran que los 139 casos automatizados de Backend y Frontend, así como las dos suites del firmware, finalizaron satisfactoriamente. La aprobación corresponde a los escenarios evaluados y no representa una medición de cobertura de código. Las pruebas del firmware mediante componentes simulados validan la lógica de software, mientras que la validación eléctrica del prototipo y la comunicación extremo a extremo con los servicios desplegados corresponden a las pruebas funcionales y de integración del dispositivo IoT.
+
+#### 6.2.3.6. Execution Evidence for Sprint Review
+
+<p align="justify">
+La revisión de ejecución del Sprint 3 de ResQ comprende dos recorridos complementarios: la interacción con la aplicación web y la integración del dispositivo IoT con los servicios de telemetría y monitoreo. Ambos recorridos se relacionan con el alcance funcional del producto y permiten distinguir la operación de la interfaz web del procesamiento local realizado por el nodo ESP32.
+</p>
+
+##### Pruebas funcionales de la aplicación web
+
+<p align="justify">
+Las pruebas funcionales del Sprint 3 se orientaron a comprobar el comportamiento de ResQ desde la perspectiva del usuario y contrastar las operaciones de la interfaz con las respuestas de los servicios REST. Se evaluaron autenticación, edificaciones, espacios, dispositivos, dashboard, monitoreo, alertas, incidentes, analítica y persistencia. La evaluación complementa las pruebas automatizadas de la sección 6.2.3.5 y se limita al funcionamiento de la aplicación web y sus servicios REST. La integración física del ESP32 se aborda por separado.
+</p>
+
+**Entorno y versiones de referencia**
+
+<p align="justify">
+El 1 de diciembre de 2026 se evaluaron los flujos de usuario mediante interacciones automatizadas en el navegador (Playwright 1.63.0 y Chromium 153.0.8010.12 sobre Windows), respuestas HTTP y consultas de los recursos persistidos. Las evidencias se registraron en resoluciones de 1920 × 1080 píxeles para escritorio y 390 × 844 píxeles para móvil, con escala 1. Se utilizaron servicios REST reales, sin respuestas simuladas ni alteraciones de la interfaz.
+</p>
+
+| Entorno | Frontend y Backend | Datos y alcance |
+|---|---|---|
+| Productos desplegados | [Web Application en Cloudflare Workers](https://resq-frontend.ffaaliceht2003.workers.dev/login) y API en `https://resq-api-79xy.onrender.com` | Autenticación y consultas de información existente. |
+| Desarrollo aislado | Frontend en `http://127.0.0.1:4200`, configuración `qa`; Backend en `http://127.0.0.1:5058`, .NET 10 | Instancia independiente de MySQL 8.0.46 en `127.0.0.1:34061`, base `resq_pf_s3`, cuenta local y registros sintéticos exclusivos de esta ejecución. Importador ThingSpeak y vista pública IoT desactivados. |
+| Versiones de referencia | Frontend [`65683d3`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/65683d3e53f360f5d15c31dafd04fd6c7f7a2805) y [`ebe8954`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/ebe89542ab5a9e5cb8a328f47b81d305e28042ed); Backend [`116fe83`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/116fe8360d1316e7417ef3ff4f4c7061214d15f6) | Versiones utilizadas en la evaluación local. |
+
+<p align="justify">
+Para preservar los registros de producción, las operaciones de creación y los cambios de estado se limitaron al entorno local aislado. El edificio «ResQ PF Sprint 3 — Pruebas», la zona «Laboratorio PF — Sprint 3» y el dispositivo `PF_MULTI_01` se registraron desde la interfaz. Las precondiciones de monitoreo se prepararon mediante la API real local: activación del dispositivo, seis capacidades de medición, heartbeat, regla crítica de temperatura y muestras sintéticas. Estas muestras validan el procesamiento de software y no representan mediciones adquiridas por sensores físicos.
+</p>
+
+**Metodología y relación con los requisitos**
+
+<p align="justify">
+Se revisaron las rutas de Angular, los contratos REST y los criterios de aceptación relacionados con autenticación (US27), consulta de edificaciones y mediciones (US01 y US03), alertas (US10), seguimiento de incidentes (US14–US16) y servicios REST (TS06). Cada caso se consideró aprobado únicamente cuando cumplió el resultado funcional esperado, incluida la retroalimentación de la interfaz y la respuesta del servicio cuando correspondía. Las tres verificaciones responsive se contabilizaron por separado de los doce escenarios funcionales principales.
+</p>
+
+| ID / funcionalidad | Precondiciones y acción realizada | Resultado esperado | Resultado obtenido | Estado | Evidencia |
+|---|---|---|---|---|---|
+| PF-01. Inicio de sesión válido | Cuenta autorizada; completar el formulario de la aplicación desplegada e iniciar sesión. | Acceso autenticado al dashboard y recuperación del perfil. | `POST authentication/sign-in` devolvió 200; `GET profiles/me` devolvió 200; la aplicación abrió `/dashboard` y recuperó datos operativos. | **Aprobado** | [PF-01](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-01-login-success.png) |
+| PF-02. Inicio de sesión inválido | Sesión local independiente; enviar credenciales incorrectas y, después, credenciales locales válidas. | Rechazo de acceso y mensaje visible; recuperación mediante una autenticación válida posterior. | La API real local devolvió 401 y el formulario mostró `Invalid username or password`; en español, «Usuario o contraseña incorrectos». El acceso válido posterior abrió el dashboard sin conservar el error. | **Aprobado (local)** | [PF-02](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-02-login-validation.png) |
+| PF-03. Edificaciones | Cuenta y base locales; completar el asistente con nombre, dirección sintética y dos pisos; crear y consultar. | Alta persistida y detalle consistente con los datos registrados. | `POST /api/v1/buildings` devolvió 201. Se abrió el detalle del edificio y se mostraron sus dos pisos. | **Aprobado** | [PF-03](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-03-buildings-management.png) |
+| PF-04. Espacios | Edificio local existente; registrar la zona `PF_ZONE_01` mediante Add Zone y consultar Spaces. | Zona asociada al edificio y al piso, visible en el listado. | La API devolvió 201 y Spaces mostró «Laboratorio PF — Sprint 3», asociada a Floor 1. | **Aprobado** | [PF-04](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-04-spaces-management.png) |
+| PF-05. Dispositivos | Edificio y zona locales; registrar `PF_MULTI_01`, seleccionar ambos destinos y definir seis capacidades. | Alta, consulta y asignación correctas. | La API devolvió 201; la interfaz presentó el dispositivo y su ubicación. La consulta REST confirmó edificio, zona y seis capacidades. El alta inicial quedó INACTIVE, conforme al ciclo administrativo; la activación posterior se preparó mediante la API local. | **Aprobado** | [PF-05](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-05-devices-management.png) |
+| PF-06. Dashboard | Sesión desplegada; esperar la sincronización y contrastar indicadores con servicios de catálogo y monitoreo. | Indicadores y mediciones disponibles, con antigüedad y conectividad identificadas. | Se mostraron 4 edificios, 2 dispositivos, 9 alertas activas y 2 incidentes abiertos. Las mediciones antiguas conservaron la etiqueta Stale y el dispositivo mostró Timeout; las consultas REST devolvieron datos existentes. | **Aprobado** | [PF-06](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-06-dashboard.png) |
+| PF-07. Monitoreo | Dispositivo local ACTIVE con heartbeat y capacidades; registrar muestras sintéticas mediante Monitoring y abrir el detalle. | Visualización de temperatura, humedad, gas y movimiento con sus unidades y origen persistido. | Se visualizaron 26.5 °C, 55 %, 600 ADC y ausencia de movimiento. La vista mostró las seis capacidades, la ubicación y el estado de conexión disponible al ejecutar el caso. | **Aprobado** | [PF-07](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-07-monitoring.png) |
+| PF-08. Alertas | Organización local de prueba, regla FIRE crítica `TEMPERATURE_C ≥ 50` y muestra de 55 °C; consultar primero la respuesta REST y luego abrir el detalle de la alerta. Preparar también alertas locales Warning e Info. | Detalle coherente con la severidad real de cada alerta, con textos descriptivos consistentes. | El Backend devolvió `context.severityCode=Critical` y Alert Context presentó Critical; Warning e Info también coincidieron con sus respuestas REST. El texto lateral describe el contexto sin presuponer un nivel de severidad. Se verificó asimismo la traducción Crítico. | **Aprobado (local)** | [PF-08](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-08-alerts.png) |
+| PF-09. Incidentes | Incidente local correlacionado con el riesgo crítico; asignar, registrar acción sintética, verificar condición insegura, enviar 25 °C y heartbeat, verificar condición segura, resolver y cerrar. | Transiciones controladas, resolución condicionada a evidencia segura y conservación del historial. | El servidor registró una verificación `safe=false` a 55 °C y otra `safe=true` a 25 °C. La interfaz permitió resolver y, tras confirmación, cerrar. Después de recargar, la API devolvió Closed, una acción y ambas verificaciones. | **Aprobado** | [PF-09a](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents-unsafe.png), [PF-09b](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png) |
+| PF-10. Analítica | Históricos disponibles en la aplicación desplegada; cambiar de Temperature a Humidity. | Actualización del gráfico, tabla, cantidad de lecturas y unidades según el filtro. | La serie de temperatura presentó 34 lecturas; al seleccionar humedad se mostraron 33 lecturas, último valor 77.2 % y rango 76.9–77.3 %. Se conservaron las dos vistas para documentar el cambio. | **Aprobado** | [PF-10a](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics-temperature.png), [PF-10b](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics.png) |
+| PF-11. Persistencia | Registros locales creados y caso de incidente cerrado; recargar las páginas y consultar nuevamente los recursos REST. | Conservación de identificadores, relaciones y estado después de recargar. | Se conservaron el edificio, sus dos pisos, la zona, la asignación del dispositivo y el incidente Closed. El historial local devolvió ocho mediciones persistidas. | **Aprobado** | [PF-11](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-11-data-persistence.png), [PF-09b](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png) |
+| PF-12. API REST | Recursos locales persistidos y consultas desplegadas autorizadas; ejecutar GET en Swagger y comprobar acceso sin token en una solicitud independiente. | Respuestas HTTP y datos consistentes; rechazo de acceso no autenticado. | Swagger local devolvió 200 para el dispositivo, con código, asignación y capacidades correctas; el historial devolvió ocho registros. `GET /api/v1/devices` sin token devolvió 401. Las consultas desplegadas confirmaron cuatro edificios, quince alertas totales y un lote de doscientas mediciones con las seis variables. | **Aprobado** | [PF-12](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-12-api-validation.png) |
+| PF-13. Dashboard responsive | Sesión desplegada; viewport de 390 × 844; esperar datos y revisar disposición. | Indicadores accesibles y ausencia de desbordamiento horizontal de la página. | El dashboard mostró los indicadores en disposición móvil; el ancho del documento y del viewport fue de 390 px. | **Aprobado** | [PF-13](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-13-dashboard-responsive.png) |
+| PF-14. Dispositivos responsive | Catálogo local con dispositivo registrado; consultar desde viewport móvil y desplazar hasta el registro. | Registro y filtros accesibles sin desbordamiento global de la página. | Se localizó el dispositivo en la vista móvil; documento y viewport midieron 390 px. La comprobación no equivale a una auditoría completa de accesibilidad. | **Aprobado** | [PF-14](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-14-devices-responsive.png) |
+| PF-15. Incidentes responsive | Incidente local cerrado; abrir detalle a 390 × 844. | Estado y guía del ciclo de vida consultables en móvil. | Se mostró el estado Closed y la confirmación de pasos completados; documento y viewport midieron 390 px. | **Aprobado** | [PF-15](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-15-incidents-responsive.png) |
+
+**Evidencias visuales de ejecución**
+
+<p align="justify">
+Las figuras presentan los resultados de cada caso funcional en escritorio o móvil, según corresponda. Se distinguen los datos de prueba locales de los recursos desplegados y se preserva la confidencialidad de las credenciales y los tokens de acceso.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-01-login-success.png" alt="PF-01. Acceso autenticado al dashboard del producto desplegado." width="85%">
+  <br>
+  <strong>Figura PF-01. Acceso autenticado al dashboard del producto desplegado.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-02-login-validation.png" alt="PF-02. Mensaje visible de credenciales incorrectas en el Frontend local." width="85%">
+  <br>
+  <strong>Figura PF-02. Validación local: mensaje visible después del rechazo HTTP 401, con contraseña enmascarada.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-03-buildings-management.png" alt="PF-03. Edificio creado mediante la interfaz en el entorno local aislado." width="85%">
+  <br>
+  <strong>Figura PF-03. Edificio creado mediante la interfaz en el entorno local aislado.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-04-spaces-management.png" alt="PF-04. Zona de prueba persistida y presentada en Spaces." width="85%">
+  <br>
+  <strong>Figura PF-04. Zona de prueba persistida y presentada en Spaces.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-05-devices-management.png" alt="PF-05. Registro del multisensor y asignación a edificio y zona." width="85%">
+  <br>
+  <strong>Figura PF-05. Registro del multisensor y asignación a edificio y zona.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-06-dashboard.png" alt="PF-06. Indicadores y lecturas desplegadas, con antigüedad y Timeout explícitos." width="85%">
+  <br>
+  <strong>Figura PF-06. Indicadores y lecturas desplegadas, con antigüedad y Timeout explícitos.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-07-monitoring.png" alt="PF-07. Mediciones sintéticas persistidas y consultadas en el entorno local." width="85%">
+  <br>
+  <strong>Figura PF-07. Mediciones sintéticas persistidas y consultadas en el entorno local.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-08-alerts.png" alt="PF-08. Alerta Critical y contexto coherente en el Frontend local." width="85%">
+  <br>
+  <strong>Figura PF-08. Validación local: severidad Critical recibida de la API y presentada coherentemente en el contexto.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents-unsafe.png" alt="PF-09a. Incidente local asignado, con condición insegura y resolución aún no disponible." width="85%">
+  <br>
+  <strong>Figura PF-09a. Incidente local asignado, con condición insegura y resolución aún no disponible.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png" alt="PF-09b. Incidente cerrado y consultado después de recargar, con evidencia original conservada." width="85%">
+  <br>
+  <strong>Figura PF-09b. Incidente cerrado y consultado después de recargar, con evidencia original conservada.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics-temperature.png" alt="PF-10a. Analítica de temperatura antes del cambio de variable." width="85%">
+  <br>
+  <strong>Figura PF-10a. Analítica de temperatura antes del cambio de variable.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics.png" alt="PF-10b. Analítica filtrada por humedad, con serie, tabla y unidades actualizadas." width="85%">
+  <br>
+  <strong>Figura PF-10b. Analítica filtrada por humedad, con serie, tabla y unidades actualizadas.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-11-data-persistence.png" alt="PF-11. Edificio y relaciones conservados después de recargar la aplicación." width="85%">
+  <br>
+  <strong>Figura PF-11. Edificio y relaciones conservados después de recargar la aplicación.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-12-api-validation.png" alt="PF-12. Respuesta HTTP 200 real del dispositivo local en Swagger, sin token visible." width="85%">
+  <br>
+  <strong>Figura PF-12. Respuesta HTTP 200 real del dispositivo local en Swagger, sin token visible.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-13-dashboard-responsive.png" alt="PF-13. Dashboard desplegado en viewport móvil de 390 × 844." width="30%">
+  <br>
+  <strong>Figura PF-13. Dashboard desplegado en viewport móvil de 390 × 844.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-14-devices-responsive.png" alt="PF-14. Registro del dispositivo local consultado en viewport móvil." width="30%">
+  <br>
+  <strong>Figura PF-14. Registro del dispositivo local consultado en viewport móvil.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-15-incidents-responsive.png" alt="PF-15. Estado y guía del incidente cerrado en viewport móvil." width="30%">
+  <br>
+  <strong>Figura PF-15. Estado y guía del incidente cerrado en viewport móvil.</strong>
+</p>
+
+**Consolidado de resultados**
+
+| Grupo | Ejecutadas | Aprobadas | Fallidas | No ejecutadas |
+|---|---:|---:|---:|---:|
+| Funcionales principales, PF-01–PF-12 | 12 | 12 | 0 | 0 |
+| Verificaciones responsive, PF-13–PF-15 | 3 | 3 | 0 | 0 |
+| **Total consolidado** | **15** | **15** | **0** | **0** |
+
+<p align="justify">
+El consolidado presenta el último resultado de cada uno de los quince casos evaluados, incluyendo las repeticiones locales de PF-02 y PF-08. Las evidencias visuales se complementan con los [resultados de ejecución](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/execution-results.json), los [registros HTTP](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/http-observations.json) y las [condiciones de reproducción](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/reproduction.txt).
+</p>
+
+**Pruebas de regresión y verificación técnica**
+
+| Regresión / verificación | Resultado | Registro |
+|---|---|---|
+| Login inválido y acceso válido posterior | Mensaje visible en inglés y español; una autenticación válida posterior accede al dashboard y elimina el error anterior. | [Resultados de repetición](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-results.json) |
+| Severidades Critical, Warning e Info | Coincidencia con los recursos obtenidos de la API real local; traducción de Critical comprobada en navegador. Las seis combinaciones de severidad e idioma también se cubren en regresión automatizada. | [Observaciones HTTP posteriores](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-http-observations.json) |
+| Suite completa del Frontend | 96/96 pruebas aprobadas, 16 archivos, 0 fallidas y 0 omitidas; 12.30 s. | [Resultados de Vitest](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/frontend-regression-tests.log) |
+| Compilación de producción | <code>npm run build</code> finalizó con código 0; compilación Angular registrada en 23.047 s. | [Salida original de compilación](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/frontend-production-build.log) |
+| Integración continua | Compilación satisfactoria. | [GitHub Actions](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/actions/runs/46697665904) |
+| Alcance de la validación pública | PF-02 y PF-08 cuentan con aceptación funcional local; la aceptación de la versión correspondiente en producción permanece pendiente. | [Registro de validación](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-results.json) |
+
+<p align="justify">
+La validación funcional de PF-02 y PF-08 corresponde al entorno local. La comprobación de estas funcionalidades en el despliegue público queda fuera de los resultados consolidados.
+</p>
+
+**Análisis de resultados y limitaciones**
+
+
+<p align="justify">
+La inicialización del entorno local requirió establecer <code>DEFAULT 1</code> en <code>floor_plan_layouts.version</code>, conforme a la validación del esquema de persistencia.
+</p>
+
+<p align="justify">
+Las lecturas del entorno desplegado identificadas como Stale corresponden a mediciones anteriores. Las muestras locales permiten evaluar el procesamiento de datos mediante los servicios REST. La transmisión física de sensores y la integración IoT se evalúan por separado. La persistencia se verificó mediante la recarga de las vistas y la consulta de los recursos registrados.
+</p>
+
+**Conclusiones técnicas**
+
+<p align="justify">
+La evaluación funcional permitió comprobar la gestión de infraestructura, la visualización de mediciones, el filtrado analítico y el ciclo de vida de los incidentes. En el entorno local, la resolución de incidentes distinguió correctamente las condiciones críticas de las condiciones seguras. En la aplicación desplegada se verificaron el acceso autenticado, las consultas de datos y la identificación de lecturas antiguas. El consolidado de resultados alcanzó 15 de 15 casos aprobados (100 %), considerando las verificaciones en los entornos descritos y la repetición local de PF-02 y PF-08. El resultado respalda el alcance funcional evaluado; la aceptación de la versión evaluada en producción y la integración física del dispositivo requieren verificaciones independientes.
+</p>
+
+
+##### Video de ejecución de la aplicación web
+
+<p align="justify">
+El recorrido de ejecución de la aplicación web abarca el acceso al sistema, la consulta del dashboard, la gestión de edificaciones, espacios y dispositivos, el monitoreo ambiental y la consulta de alertas, incidentes e indicadores analíticos. La demostración se orienta a las funcionalidades disponibles para el usuario y a la interacción de la interfaz con los servicios del Backend.
+</p>
+
+**Video de ejecución web**
+
+##### Video de integración IoT
+
+<p align="justify">
+El recorrido de integración IoT abarca el prototipo físico basado en ESP32, la adquisición de mediciones mediante los sensores MQ-2, DHT22 y PIR, la visualización en la pantalla OLED y la señalización local mediante LEDs y buzzer. La ruta de telemetría comprende la publicación en ThingSpeak, la consulta de los servicios REST del Backend y la presentación de los datos en la aplicación web. Los valores de gas se expresan en unidades ADC y los escenarios DEMO se distinguen de las lecturas reales del dispositivo.
+</p>
+
+**Video de integración IoT**
+
 #### 6.2.3.7. Services Documentation Evidence for Sprint Review
 
 <p align="justify">
@@ -14043,6 +10417,58 @@ La figura 300 documenta un PUT en Swagger local para otro identificador de zona,
 
 <p align="center">
   <strong>Figura 303. Evidencia histórica del perfil específico de Monitoring para LAB4 en la aplicación desplegada.</strong>
+</p>
+
+#### 6.2.3.8. Software Deployment Evidence for Sprint Review.
+
+<p align="justify">
+Durante el Sprint 3 se documentó la disponibilidad de los tres productos digitales de ResQ mediante sus respectivas URLs públicas. Las evidencias muestran la Landing Page publicada en GitHub Pages, la aplicación web en Cloudflare Workers y la documentación de los servicios REST en Render.
+</p>
+
+**Landing Page**
+
+<p align="justify">
+La Landing Page presenta la propuesta de valor de ResQ, sus beneficios y el acceso a la aplicación. La Figura 324 muestra la página publicada bajo el dominio de GitHub Pages utilizado en esta entrega.
+</p>
+
+**Enlace:** https://educmz.github.io/resq-landing-page/
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/landing-page-deployment.png" alt="Landing Page de ResQ en GitHub Pages" width="85%">
+  <br>
+  <strong>Figura 324. Landing Page de ResQ desplegada en GitHub Pages durante el Sprint 3.</strong>
+</p>
+
+**Web Application**
+
+<p align="justify">
+La aplicación web responsive se encuentra publicada en Cloudflare Workers. La Figura 325 muestra el dashboard en una sesión autenticada, con las mediciones de temperatura, humedad, gas en unidades ADC y movimiento asociadas al dispositivo ESP32 ResQ. La interfaz presenta los estados de monitoreo y conectividad reportados por la aplicación.
+</p>
+
+**Enlace:** https://resq-frontend.ffaaliceht2003.workers.dev/login
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/web-application-deployment.png" alt="Dashboard de ResQ desplegado en Cloudflare Workers" width="85%">
+  <br>
+  <strong>Figura 325. Dashboard de monitoreo de ResQ desplegado en Cloudflare Workers.</strong>
+</p>
+
+**Backend Web Services**
+
+<p align="justify">
+Los servicios REST de ResQ se alojan en Render mediante la configuración Docker del backend ASP.NET Core. La Figura 326 muestra la documentación Swagger UI de ResQ.API v1, incluidos los recursos de autenticación y usuarios disponibles para consulta.
+</p>
+
+**Enlace:** https://resq-api-79xy.onrender.com/swagger/index.html
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/backend-api-deployment.png" alt="Swagger UI de ResQ.API desplegado en Render" width="85%">
+  <br>
+  <strong>Figura 326. Documentación Swagger UI de ResQ.API desplegada en Render.</strong>
+</p>
+
+<p align="justify">
+Las tres vistas acreditan el acceso a los productos digitales en sus entornos públicos de alojamiento. La validación funcional de las operaciones REST y de la transmisión IoT corresponde a las evidencias de pruebas e integración.
 </p>
 
 #### 6.2.3.9. Team Collaboration Insights during Sprint
@@ -14899,6 +11325,246 @@ La reevaluación presenta cuatro hallazgos de severidad 3 y cinco de severidad 2
   <strong>Figura 335. Selección de Humedad junto con su gráfico histórico tras una interacción real en el Dashboard.</strong>
 </p>
 
+## 6.4. Video About-the-Product
+
+<p align="justify">
+En esta sección se presenta el video promocional About The Product de ResQ, elaborado por SecurityBear al cierre del Sprint 3. El video resume la problemática de la gestión de emergencias en edificaciones, la propuesta de valor de ResQ y su modelo de negocio orientado a los dos segmentos objetivo: propietarios y administradores de edificaciones, y empresas integradoras de automatización y gestión de edificios inteligentes.
+</p>
+
+<p align="justify">
+A lo largo del video se recorre el Landing Page y la Frontend Web Application en funcionamiento: el panel principal con los indicadores dinámicos de temperatura, humedad, gas (en valores ADC), movimiento y conectividad; el monitoreo por pisos con la zona afectada resaltada en el plano; el detalle de una alerta que explica qué ocurrió, dónde, cuándo y qué verificar; el seguimiento del incidente generado y la analítica histórica con filtros temporales. Para la demostración, las lecturas de los nodos ESP32 se generaron mediante un simulador conectado a un entorno local del backend, reproduciendo un escenario de fuga de gas que escala de precaución a situación crítica. Finalmente, el video incorpora opiniones de representantes de ambos segmentos objetivo obtenidas en las entrevistas de validación descritas en la sección 6.3.2.
+</p>
+
+![AboutTheProduct-ResQ](assets/images/chapter-06-product-implementation-validation-deployment/AboutTheProduct_ResQ.png)
+
+<p align="center">
+  <strong>Figura 327. Video About-the-Product de ResQ.</strong>
+</p>
+
+| Información | Detalle |
+|---|---|
+| **Nombre del archivo** | upc-pre-202620-1asi0572-16518-SecurityBear-about-the-product-sprint-3.mp4 |
+| **Enlace (Microsoft Stream)** | [Ver video en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202222001_upc_edu_pe/IQAphOHfdFKqQaHnBg99RYDcAf2TpVxBACHWFqYLDGjGt0M?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=8G3YEZ) |
+| **Enlace (YouTube)** | [https://youtu.be/E9D19_SAaoQ](https://youtu.be/E9D19_SAaoQ) |
+
+# Conclusión del ciclo de vida del proyecto
+
+<p align="justify">
+El desarrollo de ResQ, propuesta tecnológica de la startup SecurityBear, se realizó siguiendo un enfoque ágil, iterativo, incremental y dirigido por el dominio. A lo largo del proyecto, el equipo pasó por diferentes etapas que permitieron transformar una problemática relacionada con la seguridad en edificaciones en una solución basada en Internet of Things (IoT), Edge Computing y Cloud Computing.
+
+Este proceso comprendió actividades de investigación, análisis de requisitos, diseño, implementación, integración, validación y despliegue, permitiendo aplicar los conocimientos adquiridos durante el curso.
+</p>
+
+## Etapa 1. Investigación y conceptualización de la solución
+
+<p align="justify">
+El proyecto comenzó con la identificación de una problemática relacionada con la fragmentación de los sistemas de seguridad en edificaciones, lo que dificulta el monitoreo centralizado y la coordinación ante emergencias. A partir de esta necesidad surgió ResQ, una solución orientada a integrar tecnologías que faciliten la detección de riesgos y la coordinación de respuestas.
+
+Mediante el enfoque Lean UX, se elaboraron los Problem Statements, Assumptions, Hypothesis Statements y Lean UX Canvas, estableciendo una propuesta de valor dirigida a propietarios y administradores de edificaciones, así como a empresas integradoras de automatización y gestión de edificios inteligentes.
+</p>
+
+![LeanUXCanvas-ResQ](./assets/images/chapter-01-introduction/LeanUXCanvas-ResQ.png)
+
+<p align="center">
+  <strong>Figura 308. Lean UX Canvas de ResQ.</strong>
+</p>
+
+## Etapa 2. Elicitación, análisis y especificación de requisitos
+
+<p align="justify">
+Se realizaron entrevistas y análisis de competidores para comprender las necesidades de los segmentos objetivo. Los resultados se organizaron mediante herramientas de Needfinding, como User Personas, User Task Matrix, User Journey Mapping y Empathy Mapping.
+
+Esta información permitió elaborar las User Stories, el Impact Mapping y el Product Backlog, priorizando funcionalidades relacionadas con la gestión de edificaciones y dispositivos, el monitoreo ambiental, la detección de riesgos, la generación de alertas y la atención de incidentes.
+</p>
+
+![Entrevistas-ResQ](./assets/images/conclusions/Entrevistas-ResQ.png)
+
+<p align="center">
+  <strong>Figura 309. Entrevistas a usuarios objetivos.</strong>
+</p>
+
+## Etapa 3. Diseño de la arquitectura y modelado del dominio
+
+<p align="justify">
+El diseño de ResQ se desarrolló aplicando Domain-Driven Design (DDD) a nivel estratégico y táctico. Mediante técnicas como Big Picture EventStorming y Design-Level EventStorming, se identificaron los procesos del negocio y las responsabilidades de los diferentes Bounded Contexts.
+
+Asimismo, se elaboraron diagramas de arquitectura siguiendo el modelo C4, complementados con diagramas de clases y diseños de bases de datos. Como resultado, se planteó una arquitectura distribuida y modular que integra dispositivos IoT, procesamiento local, servicios en la nube y aplicaciones digitales.
+</p>
+
+![Entrevistas-ResQ](./assets/images/conclusions/BigPictureEventStorming-ResQ.png)
+
+<p align="center">
+  <strong>Figura 310. Big Picture EventStorming de ResQ.</strong>
+</p>
+
+## Etapa 4. Diseño de la experiencia de usuario y del dispositivo IoT
+
+<p align="justify">
+El diseño UX/UI se realizó considerando las necesidades identificadas durante la investigación. Para ello, se elaboraron Style Guidelines, Wireframes, Mock-ups, Wireflows, User Flows y prototipos, priorizando la claridad de la información y la facilidad de navegación.
+
+En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, considerando un microcontrolador ESP32, sensores, pantalla OLED, indicadores LED y un buzzer. A partir de este diseño, se seleccionaron y adquirieron los componentes electrónicos necesarios para la construcción del prototipo físico.
+</p>
+
+![Mockups-ResQ](./assets/images/conclusions/Mockups-ResQ.png)
+
+<p align="center">
+  <strong>Figura 311. Diseño de las interfaces digitales de ResQ.</strong>
+</p>
+
+<br>
+
+![Cirkit-ResQ](./assets/images/conclusions/Cirkit-ResQ.png)
+
+<p align="center">
+  <strong>Figura 312. Diseño electrónico del dispositivo IoT en Cirkit Designer.</strong>
+</p>
+
+<br>
+
+![ComponentesSeleccionados-ResQ](./assets/images/conclusions/ComponentesSeleccionados-ResQ.jpg)
+
+<p align="center">
+  <strong>Figura 313. Componentes electrónicos seleccionados para la construcción del prototipo.</strong>
+</p>
+
+## Etapa 5. Implementación incremental de la solución
+
+<p align="justify">
+La implementación se organizó mediante Sprints, permitiendo desarrollar progresivamente las funcionalidades priorizadas en el Product Backlog.
+
+Durante el Sprint 1 (TB1), se desarrollaron las primeras versiones de la Landing Page, la Frontend Web Application, los Backend Web Services y el prototipo IoT, estableciendo las bases del Minimum Viable Product (MVP).
+</p>
+
+![PrimeraVersion-ResQ](./assets/images/conclusions/PrimeraVersion-ResQ.png)
+
+<p align="center">
+  <strong>Figura 314. Primeras versiones de los productos digitales de ResQ.</strong>
+</p>
+
+<p align="justify">
+En el Sprint 2 (AV2), se incorporaron los Bounded Contexts Connectivity Management, Risk Detection y Monitoring, además de avanzar en la integración de la aplicación web con el backend y el desarrollo del firmware.
+
+La construcción del prototipo comenzó con el montaje de los componentes sobre la protoboard y las conexiones iniciales con el ESP32.
+</p>
+
+![MontajeInicial-ResQ](./assets/images/conclusions/MontajeInicial-ResQ.jpg)
+
+<p align="center">
+  <strong>Figura 315. Montaje inicial del circuito electrónico.</strong>
+</p>
+
+<br>
+
+![PrototipoEnsamblado-ResQ](./assets/images/conclusions/PrototipoEnsamblado-ResQ.jpg)
+
+<p align="center">
+  <strong>Figura 316. Integración de los componentes del prototipo IoT.</strong>
+</p>
+
+<p align="justify">
+Finalmente, el Sprint 3 (TB2) se orientó a consolidar los avances anteriores, atender las oportunidades de mejora y verificar la integración de los componentes de la solución.
+</p>
+
+## Etapa 6. Integración de IoT, Edge Computing y Cloud Computing
+
+<p align="justify">
+El ESP32 incorporó capacidades de procesamiento local para evaluar determinadas condiciones ambientales y activar mecanismos de señalización sin depender continuamente de una conexión a Internet.
+
+Mediante ThingSpeak, se estableció un mecanismo de transmisión de telemetría hacia la nube. El backend incorporó capacidades para consultar y almacenar esta información, mientras que la aplicación web permitió avanzar en su visualización.
+
+Durante las pruebas en modo de simulación, se verificó la presentación de las variables monitoreadas, el estado operativo del dispositivo y la comunicación con la nube mediante la pantalla OLED.
+</p>
+
+![PantallaOled-ResQ](./assets/images/conclusions/PantallaOled-ResQ.jpg)
+
+<p align="center">
+  <strong>Figura 317. Pantalla OLED del dispositivo.</strong>
+</p>
+
+<br>
+
+![iot-thingspeak-graficos](./assets/images/conclusions/iot-thingspeak-graficos.png)
+
+<p align="center">
+  <strong>Figura 318. Registro y visualización de telemetría mediante ThingSpeak.</strong>
+</p>
+
+<p align="justify">
+Esta integración permitió aplicar los conceptos de IoT, Edge Computing y Cloud Computing, aunque todavía se requiere fortalecer la validación física de extremo a extremo en condiciones reales de operación.
+</p>
+
+## Etapa 7. Pruebas y validación de la solución
+
+<p align="justify">
+Durante el desarrollo se incorporaron pruebas unitarias, de integración y de aceptación, además de scripts orientados a verificar los servicios de Connectivity Management, Risk Detection y Monitoring.
+
+También se realizaron entrevistas de validación y evaluaciones heurísticas que permitieron identificar oportunidades de mejora relacionadas con la navegación, la claridad de la información y la visualización del estado de los dispositivos y las alertas.
+
+Los resultados obtenidos sirvieron como retroalimentación para la evolución del producto, reforzando la importancia de realizar actividades de validación durante todo el desarrollo.
+</p>
+
+![TestsBackend-ResQ](./assets/images/conclusions/TestsBackend-ResQ.png)
+
+<p align="center">
+  <strong>Figura 319. Ejecución de las pruebas automatizadas del backend.</strong>
+</p>
+
+<br>
+
+![iot-alarma-local](./assets/images/conclusions/iot-alarma-local.png)
+
+<p align="center">
+  <strong>Figura 320. Prueba de señalización local ante una condición de riesgo simulada.</strong>
+</p>
+
+## Etapa 8. Despliegue de los productos digitales
+
+<p align="justify">
+La Landing Page fue desplegada mediante GitHub Pages, la Frontend Web Application mediante Cloudflare Workers y los Backend Web Services mediante Render, utilizando Docker y una base de datos MySQL administrada en Aiven.
+
+Asimismo, se documentaron los servicios mediante Swagger y OpenAPI, facilitando la consulta y prueba de los endpoints. Las verificaciones de compilación previas al despliegue contribuyeron a reducir errores durante la publicación de nuevas versiones.
+
+Estas actividades permitieron disponer de productos digitales accesibles desde Internet y establecer una infraestructura para la evolución de ResQ.
+</p>
+
+![Deployments-ResQ](./assets/images/conclusions/Deployments-ResQ.png)
+
+<p align="center">
+  <strong>Figura 321. Evidencias de despliegue de los productos digitales de ResQ.</strong>
+</p>
+
+
+## Etapa 9. Gestión del proyecto y colaboración del equipo
+
+<p align="justify">
+Durante todo el ciclo de vida, los integrantes de SecurityBear trabajaron de manera colaborativa, distribuyendo las responsabilidades correspondientes al diseño, desarrollo, pruebas y documentación.
+
+El uso de Jira, Trello y GitHub facilitó la planificación de actividades, el seguimiento de tareas y el control de versiones mediante ramas, commits y pull requests. Asimismo, el Project Report permitió documentar los avances y las evidencias de cada entrega.
+
+Esta experiencia fortaleció las capacidades de comunicación, liderazgo compartido, planificación y trabajo en equipo, en concordancia con el ABET – EAC Student Outcome 5 establecido para el curso.
+</p>
+
+![Contributors-ResQ](./assets/images/conclusions/Contributors-ResQ.png)
+
+<p align="center">
+  <strong>Figura 321. Evidencias de colaboración y contribuciones del equipo en GitHub.</strong>
+</p>
+
+## Conclusión general del ciclo de vida
+
+<p align="justify">
+El desarrollo de ResQ permitió aplicar los conocimientos adquiridos durante el curso en las diferentes etapas del ciclo de vida de una solución IoT, desde la identificación de una problemática hasta la construcción de un prototipo físico y el despliegue de sus componentes de software.
+
+Uno de los principales aprendizajes fue comprender la importancia de coordinar el hardware, el software, los mecanismos de comunicación y las necesidades de los usuarios, considerando la arquitectura, las pruebas y la validación como elementos fundamentales del desarrollo.
+
+Los resultados obtenidos establecen una base tecnológica para continuar mejorando ResQ. Entre los aspectos que deberán fortalecerse se encuentran la confiabilidad de los dispositivos, la precisión de las mediciones, la seguridad de las comunicaciones y la validación integral en condiciones reales.
+
+Finalmente, el proyecto permitió consolidar los conocimientos técnicos y las habilidades de trabajo colaborativo del equipo, estableciendo las bases para la mejora continua y futura evolución de ResQ.
+
+<p align="justify">
+El cierre del proyecto comprendió la sustentación y la consolidación de sus evidencias académicas.
+</p>
+
 # Conclusiones y recomendaciones
 
 <p align="justify">
@@ -15049,6 +11715,38 @@ En el Backend se completaron los Bounded Contexts Connectivity Management, Risk 
 Para TB2 se recomienda completar las entrevistas de validación con representantes de los dos segmentos objetivo y contrastar sus resultados con los hallazgos de la evaluación heurística, corregir los problemas de mayor severidad identificados en la interfaz, publicar una nueva versión de la Landing Page alineada con el estado actual del producto y ampliar las pruebas automatizadas hacia los flujos extremo a extremo entre el dispositivo, el Backend y la Frontend Web Application.
 </p>
 
+<p align="justify">
+Durante TB2, ResQ permitió consolidar los avances de las entregas anteriores mediante la integración progresiva de los productos digitales, los servicios backend y el prototipo IoT. La aplicación de Domain-Driven Design facilitó la organización de las funcionalidades y la evolución de los componentes de la solución.
+</p>
+
+<p align="justify">
+La construcción del prototipo físico basado en ESP32 permitió aplicar los conceptos de IoT y Edge Computing mediante la lectura de sensores, el procesamiento local y la señalización de condiciones de riesgo. Asimismo, el uso de ThingSpeak permitió avanzar en la comunicación entre el dispositivo y los servicios en la nube.
+</p>
+
+<p align="justify">
+Las pruebas técnicas, las entrevistas de validación y las evaluaciones heurísticas permitieron identificar oportunidades de mejora relacionadas con el funcionamiento y la experiencia de usuario. Sin embargo, todavía se requiere validar la solución en condiciones reales y comprobar el cumplimiento de los Business Goals definidos durante Lean UX.
+</p>
+
+<p align="justify">
+Finalmente, el desarrollo de ResQ permitió fortalecer los conocimientos técnicos y las habilidades de trabajo colaborativo del equipo. La distribución de responsabilidades, la planificación mediante Sprints y la resolución de dificultades durante la implementación contribuyeron al cumplimiento del Student Outcome 5.
+</p>
+
+<p align="justify">
+Se recomienda completar las pruebas de integración entre el dispositivo IoT, ThingSpeak, el backend y la aplicación web, verificando la transmisión de información y el comportamiento de la solución ante pérdidas de conectividad.
+</p>
+
+<p align="justify">
+Respecto al prototipo físico, se recomienda calibrar los sensores, evaluar la precisión de las mediciones y realizar pruebas de funcionamiento prolongado. También resulta importante fortalecer la arquitectura Edge y la seguridad de las comunicaciones antes de considerar su implementación en edificaciones reales.
+</p>
+
+<p align="justify">
+Se recomienda continuar mejorando la experiencia de usuario a partir de los resultados de las validaciones, avanzar en el desarrollo de la Mobile Application y realizar un piloto que permita evaluar los criterios de éxito establecidos durante Lean UX.
+</p>
+
+<p align="justify">
+Finalmente, se recomienda mantener buenas prácticas de desarrollo y mantenimiento, incluyendo pruebas automatizadas, copias de seguridad, control de versiones y actualización de la documentación técnica, con el propósito de facilitar la evolución y confiabilidad de ResQ.
+</p>
+
 <div style="page-break-before: always; break-before: page;"></div>
 
 # Video About-the-Team
@@ -15099,6 +11797,24 @@ Nielsen, J. (1994). <em>10 usability heuristics for user interface design</em>. 
 
 Schwaber, K., & Sutherland, J. (2020). <em>The Scrum Guide</em>. https://scrumguides.org/scrum-guide.html
 
+Angular. (s. f.). <em>Angular documentation</em>. https://angular.dev/overview
+
+Docker. (s. f.). <em>Docker documentation</em>. https://docs.docker.com/
+
+Espressif Systems. (s. f.). <em>Arduino ESP32 documentation</em>. https://docs.espressif.com/projects/arduino-esp32/en/latest/
+
+Fagan, M., Megas, K. N., Scarfone, K., & Smith, M. (2020). <em>IoT device cybersecurity capability core baseline</em> (NISTIR 8259A). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.IR.8259A
+
+MathWorks. (s. f.). <em>ThingSpeak</em>. https://www.mathworks.com/products/thingspeak.html
+
+Microsoft. (s. f.). <em>Overview of Entity Framework Core</em>. https://learn.microsoft.com/en-us/ef/core/
+
+Oracle. (s. f.). <em>MySQL 8.0 reference manual</em>. https://dev.mysql.com/doc/refman/8.0/en/
+
+Render. (s. f.). <em>Deploying on Render</em>. https://render.com/docs/deploys
+
+Shi, W., Cao, J., Zhang, Q., Li, Y., & Xu, L. (2016). Edge computing: Vision and challenges. <em>IEEE Internet of Things Journal, 3</em>(5), 637–646. https://doi.org/10.1109/JIOT.2016.2579198
+
 # Anexos
 
 ## Anexo A. Videos de Exposiciones
@@ -15111,7 +11827,7 @@ Schwaber, K., & Sutherland, J. (2020). <em>The Scrum Guide</em>. https://scrumgu
   <strong>Figura 337. Video de exposición correspondiente a la entrega AV1.</strong>
 </p>
 
-**URL:** [Video exposición AV1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
+**URL:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
 
 <p align="justify">
 <strong>Duración:</strong> 29:19
@@ -15131,7 +11847,7 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 
 <p align="justify">
 
-**URL:** [Video de exposición TB1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCsmY-cR5luQ53A7LCgaycqAckRMiZWxzlA1lXEERdSdYc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=kQCz8a)
+**URL:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCsmY-cR5luQ53A7LCgaycqAckRMiZWxzlA1lXEERdSdYc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=kQCz8a](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCsmY-cR5luQ53A7LCgaycqAckRMiZWxzlA1lXEERdSdYc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=kQCz8a)
 </p>
 
 <p align="justify">
