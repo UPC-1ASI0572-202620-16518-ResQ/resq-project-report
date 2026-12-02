@@ -4811,386 +4811,285 @@ Una regla puede estar referenciada por varias detecciones; cada detección conse
 ### 4.2.3. Bounded Context: Alert & Response Management
 
 <p align="justify">
-<strong>Implementación vigente del Sprint 3.</strong> AlertOperationalStatusService calcula el estado operacional ACTIVE o CLEARED sin reescribir el evento histórico Alert. Para alertas de riesgo consulta la fuente de detección y las mediciones posteriores de la misma variable; para alertas de desconexión consulta el estado ONLINE mediante Connectivity. Cuando no existe una fuente resoluble emplea la ventana de correlación. Este estado derivado se expone en los recursos REST de alertas. El registro de una autorización no acredita por sí solo la ejecución física remota ni la entrega efectiva de notificaciones externas.
+El Bounded Context <strong>Alert &amp; Response Management</strong> gestiona las alertas generadas ante condiciones de riesgo, los intentos de notificación, las políticas de respuesta y las solicitudes de ejecución asociadas. Su modelo permite conservar el contexto histórico de cada alerta, consultar su estado operacional y registrar las decisiones de autorización humana cuando una acción lo requiere.
 </p>
 
 <p align="justify">
-El Bounded Context <strong>Alert & Response Management</strong> registra las alertas tempranas que ResQ genera cuando se detecta un riesgo, conserva los intentos de notificación asociados y gestiona las acciones de respuesta solicitadas sobre los actuadores, incluida la autorización humana de las acciones de alto impacto.
+Risk Detection proporciona las detecciones que originan las alertas. Monitoring aporta las mediciones necesarias para determinar si una condición de riesgo continúa presente, mientras que Connectivity Management proporciona el estado de conectividad de los dispositivos. Building Management y Device Management permiten validar la ubicación y las capacidades de los dispositivos asociados a las acciones de respuesta.
 </p>
 
 <p align="justify">
-Una alerta avisa de un riesgo antes de que se convierta en emergencia. La emergencia en curso se gestiona como incidente en <strong>Incident Management</strong>: una alerta no escala a incidente. En la aplicación web, una alerta corresponde a un umbral de advertencia superado; cuando la medición alcanza el umbral crítico, la alerta activa se cierra y Incident Management registra el incidente de forma independiente.
+Las alertas permiten advertir sobre condiciones de riesgo; los incidentes se gestionan de manera independiente en Incident Management. El registro de una solicitud de respuesta o de su autorización no constituye una confirmación de actuación física. Las políticas permiten definir acciones aplicables según la organización, la zona, el tipo de riesgo y la severidad.
 </p>
-
-
-<p align="justify">
-Alert & Response Management no determina si existe un riesgo: recibe la detección ya clasificada desde <strong>Risk Detection</strong>. Tampoco administra dispositivos, edificaciones, zonas, usuarios ni incidentes. Valida edificaciones y zonas mediante <strong>Building Management</strong>, valida actuadores mediante <strong>Device Management</strong> y obtiene la organización y el usuario autenticado desde <strong>IAM</strong>. Del resto de contextos solo conserva identificadores como <code>riskDetectionId</code>, <code>buildingId</code>, <code>zoneId</code>, <code>targetDeviceId</code>, <code>recipientUserId</code> y <code>decidedByUserId</code>.
-</p>
-
-<p align="justify">
-Sus responsabilidades son:
-</p>
-
-- Generar una alerta a partir de una detección de riesgo, conservando su tipo, severidad, ubicación y momento de detección.
-- Registrar un intento de notificación por cada destinatario de la alerta.
-- Registrar las acciones de respuesta solicitadas con la alerta y el actuador sobre el que se ejecutan.
-- Distinguir las acciones automáticas de las que requieren autorización humana.
-- Registrar una única decisión de aprobación o rechazo por acción, tomada por un usuario autenticado.
-- Consultar las alertas de una organización y las ejecuciones de respuesta de cada alerta.
 
 #### Diccionario de clases
 
-| Clase / Interfaz | Capa | Propósito |
-|---|---|---|
-| `Alert` | Domain | Aggregate Root. Alerta generada a partir de una detección de riesgo, con sus intentos de notificación. |
-| `ResponseExecution` | Domain | Aggregate Root. Acción de respuesta solicitada para una alerta y su autorización. |
-| `NotificationDelivery` | Domain | Entity de `Alert`. Intento de notificar la alerta a un destinatario por un canal. |
-| `AlertContext` | Domain | Value Object. Instantánea del riesgo: detección, tipo, severidad, ubicación y fecha. |
-| `NotificationRecipient` | Domain | Value Object. Destinatario, canal y destino de una notificación. |
-| `ResponseActionSnapshot` | Domain | Value Object. Acción solicitada, actuador objetivo y modo de autorización. |
-| `ResponseAuthorization` | Domain | Value Object. Decisión humana registrada sobre una ejecución. |
-| `ExecutionResult` | Domain | Value Object. Resultado de una acción ejecutada; hoy solo lo maneja la aplicación web. |
-| `RiskCodes`, `EnumCode` | Domain | Normalización de códigos de riesgo, severidades y enumeraciones. |
-| `EAuthorizationMode`, `EAuthorizationDecision`, `EResponseExecutionStatus`, `ENotificationDeliveryStatus` | Domain | Enumeraciones del contexto. |
-| `GenerateAlertCommand`, `DecideResponseAuthorizationCommand` | Domain | Comandos del contexto. |
-| `GetAlertsQuery`, `GetAlertByIdQuery`, `GetResponseExecutionsByAlertIdQuery` | Domain | Consultas del contexto. |
-| `IAlertRepository`, `IResponseExecutionRepository` | Domain | Contratos de persistencia de los agregados. |
-| `IAlertCommandService`, `IAlertQueryService`, `IResponseExecutionCommandService`, `IResponseExecutionQueryService` | Domain | Contratos de los servicios de aplicación. |
-| `AlertCommandService`, `AlertQueryService`, `ResponseExecutionCommandService`, `ResponseExecutionQueryService` | Application | Implementan los casos de uso. |
-| `AlertsController` | Interface | Expone las alertas y sus ejecuciones mediante REST. |
-| `IAlertsContextFacade`, `AlertsContextFacade` | Interface | Fachada para que Risk Detection genere alertas. |
-| `AlertRepository`, `ResponseExecutionRepository` | Infrastructure | Implementan la persistencia con Entity Framework Core y MySQL. |
-
----
+| Clase / Interfaz | Capa | Responsabilidad | Atributos u operaciones principales |
+|---|---|---|---|
+| `Alert` | Domain | Aggregate Root que conserva una alerta y sus intentos de notificación. | Id, OrganizationId, Context, GeneratedAt, Deliveries; Generate(). |
+| `ResponseExecution` | Domain | Aggregate Root que registra una solicitud de respuesta y su autorización. | Id, OrganizationId, AlertId, RiskDetectionId, Action, Status, RequestedAt, Authorization; Request(), DecideAuthorization(). |
+| `ResponsePolicy` | Domain | Aggregate Root que define las políticas de respuesta. | Id, OrganizationId, ZoneId, RiskTypeCode, SeverityCode, ActionsJson, Active, UpdatedByUserId, UpdatedAt; Create(), Update(). |
+| `NotificationDelivery` | Domain | Entity que registra un intento de notificación. | Id, RecipientUserId, Channel, Destination, Status, RequestedAt, CompletedAt, FailureReason. |
+| `AlertContext` | Domain | Value Object que conserva el contexto del riesgo. | RiskDetectionId, RiskTypeCode, SeverityCode, BuildingId, ZoneId, DetectedAt; Create(). |
+| `NotificationRecipient` | Domain | Value Object que identifica un destinatario. | RecipientUserId, Channel, Destination. |
+| `ResponseActionSnapshot` | Domain | Value Object que describe la acción solicitada. | ActionId, ActionCode, TargetDeviceId, TargetCapabilityCode, AuthorizationMode, Critical. |
+| `ResponseAuthorization` | Domain | Value Object que conserva una decisión de autorización. | AuthorizationId, Decision, DecidedByUserId, DecidedAt. |
+| `EAuthorizationMode`, `EAuthorizationDecision`, `EResponseExecutionStatus`, `ENotificationDeliveryStatus` | Domain | Enumeraciones que representan modos, decisiones y estados. | Valores definidos por cada enumeración. |
+| `GenerateAlertCommand`, `DecideResponseAuthorizationCommand` | Domain | Comandos de generación y autorización. | Datos de la alerta y de la decisión. |
+| `GetAlertsQuery`, `GetAlertByIdQuery`, `GetResponseExecutionsByAlertIdQuery` | Domain | Consultas de alertas y ejecuciones. | Criterios de búsqueda e identificadores. |
+| `IAlertRepository`, `IResponseExecutionRepository` | Domain | Contratos de recuperación y persistencia. | Consultas delimitadas por organización. |
+| `IAlertCommandService`, `IAlertQueryService` | Domain | Contratos de generación y consulta de alertas. | Handle(). |
+| `IResponseExecutionCommandService`, `IResponseExecutionQueryService` | Domain | Contratos de autorización y consulta de ejecuciones. | Handle(). |
+| `AlertCommandService`, `AlertQueryService` | Application | Coordinan los casos de uso de alertas. | Generación y consulta. |
+| `ResponseExecutionCommandService`, `ResponseExecutionQueryService` | Application | Coordinan la autorización y consulta de respuestas. | Registro de decisiones y recuperación de ejecuciones. |
+| `AlertOperationalStatusService` | Application | Determina el estado operacional de las alertas. | Evaluación de evidencias, mediciones y conectividad. |
+| `AlertsController` | Interface | Expone los servicios REST de alertas y ejecuciones. | Generación, consulta y autorización. |
+| `ResponsePoliciesController` | Interface | Expone la configuración y consulta de políticas. | Recuperación, creación y actualización de políticas. |
+| `IAlertsContextFacade`, `AlertsContextFacade` | Interface | Integran el contexto con Risk Detection. | Generación de alertas y recuperación de políticas aplicables. |
+| `AlertRepository`, `ResponseExecutionRepository` | Infrastructure | Implementan la persistencia de alertas y ejecuciones. | Acceso a datos mediante Entity Framework Core. |
+| `AppDbContext` | Infrastructure | Gestiona el acceso relacional y la persistencia de políticas. | Operaciones de persistencia en MySQL. |
 
 #### 4.2.3.1. Domain Layer
 
-**Aggregates**
-
-`Alert`
-
 <p align="justify">
-<strong>Descripción:</strong> Raíz del agregado que representa una alerta temprana de una organización. Conserva el contexto del riesgo que la originó y un intento de notificación por destinatario. Su generación no implica que la notificación haya sido entregada.
+La Domain Layer contiene los agregados Alert, ResponseExecution y ResponsePolicy, junto con las entidades, objetos de valor, enumeraciones y contratos que representan las reglas de negocio del contexto.
 </p>
 
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador de la alerta. |
-| organizationId | Guid | Private | Organización a la que pertenece la alerta. |
-| context | AlertContext | Private | Instantánea del riesgo que originó la alerta. |
-| generatedAt | DateTimeOffset | Private | Fecha y hora UTC de generación. |
-| deliveries | List\<NotificationDelivery\> | Private | Intentos de notificación de la alerta. |
-| status | ACTIVE \| CLEARED | Private | Estado operacional derivado por AlertOperationalStatusService; no modifica el evento histórico Alert. |
-| clearedAt | DateTimeOffset? | Private | Momento en que la alerta se cerró. Solo aplicación web. |
-| clearReason | RETURNED_TO_NORMAL \| CRITICAL_THRESHOLD_REACHED | Private | Motivo de cierre: la medición volvió a la normalidad o alcanzó el umbral crítico. Solo aplicación web. |
+##### Alert
 
-| Método | Tipo de retorno | Descripción |
+**Categoría:** Aggregate Root.
+
+Representa el registro histórico de una alerta y conserva la información de riesgo que motivó su generación.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| Generate(organizationId, context, recipients) | Alert | Crea la alerta con fecha UTC actual y un `NotificationDelivery` en estado PENDING por destinatario. Rechaza una organización vacía y destinatarios repetidos para el mismo canal y destino. |
+| Id | Guid | Identificador de la alerta. |
+| OrganizationId | Guid | Organización a la que pertenece. |
+| Context | AlertContext | Contexto del riesgo. |
+| GeneratedAt | DateTimeOffset | Momento de generación. |
+| Deliveries | IReadOnlyCollection<NotificationDelivery> | Intentos de notificación asociados. |
 
-`ResponseExecution`
+**Operación:** `Generate(organizationId, context, recipients): Alert` crea la alerta y un intento de notificación por cada destinatario, evitando destinatarios duplicados.
 
-<p align="justify">
-<strong>Descripción:</strong> Raíz del agregado que representa una acción de respuesta solicitada para una alerta, por ejemplo cerrar una válvula de gas. Es un agregado independiente de Alert porque su autorización cambia después de generada la alerta.
-</p>
+El estado operacional se determina en la Application Layer sin modificar los datos históricos del agregado.
 
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador de la ejecución. |
-| organizationId | Guid | Private | Organización de la ejecución. |
-| alertId | Guid | Private | Alerta que originó la acción. |
-| riskDetectionId | string | Private | Detección de riesgo de origen, hasta 64 caracteres. |
-| action | ResponseActionSnapshot | Private | Acción solicitada y actuador objetivo. |
-| status | EResponseExecutionStatus | Private | Estado actual de la ejecución. |
-| requestedAt | DateTimeOffset | Private | Fecha y hora UTC de la solicitud. |
-| authorization | ResponseAuthorization? | Private | Decisión humana, cuando la acción la requiere y ya fue registrada. |
-| executionRequestedAt | DateTimeOffset? | Private | Momento en que se pidió la acción al actuador. Solo aplicación web. |
-| result | ExecutionResult? | Private | Resultado de la acción. Solo aplicación web. |
+##### ResponseExecution
 
-| Método | Tipo de retorno | Descripción |
+**Categoría:** Aggregate Root.
+
+Representa una solicitud de respuesta vinculada a una alerta. Su ciclo de autorización se gestiona de forma independiente del registro histórico de la alerta.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| Request(organizationId, alertId, riskDetectionId, action) | ResponseExecution | Crea la ejecución. Una acción AUTOMATIC queda en EXECUTION_REQUESTED y una HUMAN_REQUIRED en PENDING_AUTHORIZATION. |
-| DecideAuthorization(decision, decidedByUserId) | void | Registra la decisión. Solo aplica a acciones HUMAN_REQUIRED en PENDING_AUTHORIZATION y una sola vez. APPROVED pasa a AUTHORIZED y REJECTED a REJECTED. |
+| Id | Guid | Identificador de la ejecución. |
+| OrganizationId | Guid | Ámbito organizacional. |
+| AlertId | Guid | Referencia a la alerta. |
+| RiskDetectionId | string | Identificador de la detección de origen. |
+| Action | ResponseActionSnapshot | Acción solicitada y dispositivo objetivo. |
+| Status | EResponseExecutionStatus | Estado de la solicitud. |
+| RequestedAt | DateTimeOffset | Momento de la solicitud. |
+| Authorization | ResponseAuthorization? | Decisión humana, cuando corresponde. |
 
-**Entities**
+**Operaciones:**
 
-`NotificationDelivery`
+- `Request(organizationId, alertId, riskDetectionId, action): ResponseExecution` registra la solicitud. Las acciones Automatic se inicializan en ExecutionRequested y las HumanRequired en PendingAuthorization.
+- `DecideAuthorization(decision, decidedByUserId): void` registra una única decisión sobre una acción pendiente de autorización. La aprobación establece Authorized y el rechazo establece Rejected.
 
-<p align="justify">
-<strong>Descripción:</strong> Intento de notificar una alerta a un destinatario por un canal. Pertenece a una única Alert y se crea en estado PENDING. El modelo contempla un proveedor externo de notificaciones; su entrega efectiva queda fuera del flujo implementado.
-</p>
+##### ResponsePolicy
 
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador del intento. |
-| recipientUserId | string | Private | Usuario destinatario, hasta 64 caracteres. |
-| channel | string | Private | Canal, en mayúsculas y hasta 30 caracteres; por ejemplo, PUSH. |
-| destination | string | Private | Destino requerido por el canal, hasta 200 caracteres. |
-| status | ENotificationDeliveryStatus | Private | Estado del intento. |
-| requestedAt | DateTimeOffset | Private | Momento de la solicitud. |
-| completedAt | DateTimeOffset? | Private | Momento en que terminó el intento. |
-| failureReason | string? | Private | Causa del fallo, hasta 500 caracteres. |
+**Categoría:** Aggregate Root.
 
-**Value Objects**
+Define las acciones de respuesta asociadas a una combinación de organización, zona, tipo de riesgo y severidad.
 
-| Value Object (`record`) | Atributos | Validación y significado |
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| AlertContext | riskDetectionId: string, riskTypeCode: string, severityCode: string, buildingId: Guid?, zoneId: Guid?, detectedAt: DateTimeOffset | `riskDetectionId` obligatorio, hasta 64 caracteres. `riskTypeCode` se normaliza a mayúsculas con letras, dígitos y guion bajo, hasta 50 caracteres; por ejemplo, GAS_LEAK. `severityCode` admite Info, Warning o Critical. Una zona exige su edificación. `detectedAt` es obligatorio y no puede superar en más de 5 minutos la hora actual. |
-| NotificationRecipient | recipientUserId: string, channel: string, destination: string | Datos de entrada para crear un `NotificationDelivery`. |
-| ResponseActionSnapshot | actionId: Guid, actionCode: string, targetDeviceId: Guid, targetCapabilityCode: string, authorizationMode: EAuthorizationMode, critical: bool | `actionId` se genera al crearla. `actionCode` se guarda en mayúsculas, hasta 80 caracteres. `targetDeviceId` no puede ser vacío. `targetCapabilityCode` tiene hasta 80 caracteres. |
-| ResponseAuthorization | authorizationId: Guid, decision: EAuthorizationDecision, decidedByUserId: string, decidedAt: DateTimeOffset | `decidedByUserId` es obligatorio; `decidedAt` es la hora UTC del registro. |
-| ExecutionResult | successful: bool, resultCode: string, message: string?, completedAt: DateTimeOffset | Resultado mostrado por la aplicación web; por ejemplo, ACTUATOR_CONFIRMED. La ejecución física del actuador queda fuera del alcance del registro de autorización. |
+| Id | Guid | Identificador de la política. |
+| OrganizationId | Guid | Organización propietaria. |
+| ZoneId | Guid? | Zona de aplicación, cuando corresponde. |
+| RiskTypeCode | string | Tipo de riesgo. |
+| SeverityCode | string | Severidad asociada. |
+| ActionsJson | string | Acciones de respuesta representadas en JSON. |
+| Active | bool | Estado de activación de la política. |
+| UpdatedByUserId | int | Usuario responsable de la actualización. |
+| UpdatedAt | DateTimeOffset | Momento de la actualización. |
 
-<p align="justify">
-<code>RiskCodes</code> normaliza el tipo de riesgo y la severidad. <code>EnumCode</code> convierte las enumeraciones al formato de los contratos JSON, por ejemplo <code>HumanRequired</code> a <code>HUMAN_REQUIRED</code>, y rechaza valores no definidos. Los identificadores de otros contextos se guardan como referencias: <code>riskDetectionId</code>, <code>recipientUserId</code> y <code>decidedByUserId</code> son texto porque provienen de Risk Detection e IAM con formatos propios.
-</p>
+**Operaciones:**
 
-**Enumerations**
+- `Create(organizationId, zoneId, riskTypeCode, severityCode, actionsJson, active, userId): ResponsePolicy` crea una política.
+- `Update(riskTypeCode, severityCode, actionsJson, active, userId): void` actualiza su configuración y registra la información de actualización.
 
-| Enumeración | Valores | Significado |
+##### NotificationDelivery
+
+**Categoría:** Entity perteneciente a Alert.
+
+Registra un intento de notificación asociado a un destinatario y canal. Se inicializa en estado Pending.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| EAuthorizationMode | AUTOMATIC, HUMAN_REQUIRED | La acción se ejecuta sin intervención o requiere una decisión humana. |
-| EAuthorizationDecision | APPROVED, REJECTED | Decisión registrada sobre una acción HUMAN_REQUIRED. |
-| EResponseExecutionStatus | PENDING, PENDING_AUTHORIZATION, AUTHORIZED, EXECUTION_REQUESTED, SUCCEEDED, FAILED, REJECTED | Estado de una ejecución. El backend usa EXECUTION_REQUESTED, PENDING_AUTHORIZATION, AUTHORIZED y REJECTED; SUCCEEDED y FAILED los muestra la aplicación web con el resultado; PENDING no se usa. |
-| ENotificationDeliveryStatus | PENDING, DELIVERED, FAILED | Estado de un intento de notificación. |
+| Id | Guid | Identificador del intento. |
+| RecipientUserId | string | Usuario destinatario. |
+| Channel | string | Canal de notificación. |
+| Destination | string | Destino de la notificación. |
+| Status | ENotificationDeliveryStatus | Estado del intento. |
+| RequestedAt | DateTimeOffset | Momento de solicitud. |
+| CompletedAt | DateTimeOffset? | Momento de finalización, cuando corresponde. |
+| FailureReason | string? | Motivo del fallo, cuando corresponde. |
 
-<p align="justify">
-El flujo de una acción automática es <code>EXECUTION_REQUESTED</code> → <code>SUCCEEDED</code> o <code>FAILED</code>. El de una acción que requiere autorización es <code>PENDING_AUTHORIZATION</code> → <code>AUTHORIZED</code> o <code>REJECTED</code>; una acción rechazada no se ejecuta.
-</p>
+##### Value Objects
 
-**Commands**
+| Objeto de valor | Atributos | Responsabilidad |
+|---|---|---|
+| AlertContext | RiskDetectionId: string, RiskTypeCode: string, SeverityCode: string, BuildingId: Guid?, ZoneId: Guid?, DetectedAt: DateTimeOffset | Conserva la información del riesgo mediante Create(). |
+| NotificationRecipient | RecipientUserId: string, Channel: string, Destination: string | Proporciona los datos necesarios para generar un intento de notificación. |
+| ResponseActionSnapshot | ActionId: Guid, ActionCode: string, TargetDeviceId: Guid, TargetCapabilityCode: string, AuthorizationMode: EAuthorizationMode, Critical: bool | Conserva la descripción de la acción solicitada. |
+| ResponseAuthorization | AuthorizationId: Guid, Decision: EAuthorizationDecision, DecidedByUserId: string, DecidedAt: DateTimeOffset | Registra la decisión, el responsable y el momento de autorización. |
 
-<p align="justify">
-<code>organizationId</code> procede del contexto autorizado y <code>decidedByUserId</code> del usuario autenticado; el cliente no los envía.
-</p>
+Los identificadores de detección, edificación, zona, dispositivo y usuario permiten relacionar la información con los contextos responsables sin incorporar sus agregados al dominio de Alert & Response Management.
 
-| Command (`record`) | Datos |
+##### Enumeraciones
+
+| Enumeración | Valores |
 |---|---|
-| GenerateAlertCommand | organizationId, riskDetectionId, riskTypeCode, severityCode, buildingId?, zoneId?, detectedAt, recipients, responseActions |
-| DecideResponseAuthorizationCommand | organizationId, alertId, responseExecutionId, decision, decidedByUserId |
+| EAuthorizationMode | Automatic, HumanRequired. |
+| EAuthorizationDecision | Approved, Rejected. |
+| EResponseExecutionStatus | Pending, PendingAuthorization, Authorized, ExecutionRequested, Succeeded, Failed, Rejected. |
+| ENotificationDeliveryStatus | Pending, Delivered, Failed. |
 
-**Queries**
+Las enumeraciones representan los estados y modos del dominio. Una solicitud en ExecutionRequested o Authorized expresa una etapa del flujo de respuesta, no la confirmación de una actuación física.
 
-| Query (`record`) | Datos | Resultado |
-|---|---|---|
-| GetAlertsQuery | organizationId, buildingId?, zoneId?, riskTypeCode?, from?, to? | IEnumerable\<Alert\> |
-| GetAlertByIdQuery | organizationId, alertId | Alert? |
-| GetResponseExecutionsByAlertIdQuery | organizationId, alertId | IEnumerable\<ResponseExecution\> |
+##### Comandos y consultas
 
-**Services**
+| Clase | Datos principales |
+|---|---|
+| GenerateAlertCommand | organizationId, riskDetectionId, riskTypeCode, severityCode, buildingId?, zoneId?, detectedAt, recipients, responseActions. |
+| DecideResponseAuthorizationCommand | organizationId, alertId, responseExecutionId, decision, decidedByUserId. |
+| GetAlertsQuery | organizationId, buildingId?, zoneId?, riskTypeCode?, from?, to?. |
+| GetAlertByIdQuery | organizationId, alertId. |
+| GetResponseExecutionsByAlertIdQuery | organizationId, alertId. |
 
-| Interfaz | Método | Tipo de retorno |
-|---|---|---|
-| IAlertCommandService | Handle(GenerateAlertCommand) | Alert? |
-| IAlertQueryService | Handle(GetAlertByIdQuery) | Alert? |
-| IAlertQueryService | Handle(GetAlertsQuery) | IEnumerable\<Alert\> |
-| IResponseExecutionCommandService | Handle(DecideResponseAuthorizationCommand) | ResponseExecution? |
-| IResponseExecutionQueryService | Handle(GetResponseExecutionsByAlertIdQuery) | IEnumerable\<ResponseExecution\> |
+##### Contratos de dominio
 
-**Repositories**
+| Interfaz | Operaciones principales |
+|---|---|
+| IAlertRepository | FindByIdAndOrganizationIdAsync(alertId, organizationId), FindAllAsync(organizationId, buildingId, zoneId, riskTypeCode, from, to). |
+| IResponseExecutionRepository | FindByIdAndAlertIdAsync(responseExecutionId, alertId, organizationId), FindAllByAlertIdAsync(alertId, organizationId). |
+| IAlertCommandService | Handle(GenerateAlertCommand). |
+| IAlertQueryService | Handle(GetAlertsQuery), Handle(GetAlertByIdQuery). |
+| IResponseExecutionCommandService | Handle(DecideResponseAuthorizationCommand). |
+| IResponseExecutionQueryService | Handle(GetResponseExecutionsByAlertIdQuery). |
 
-| Interfaz | Método | Tipo de retorno |
-|---|---|---|
-| IAlertRepository | FindByIdAndOrganizationIdAsync(alertId, organizationId) | Alert? |
-| IAlertRepository | FindAllAsync(organizationId, buildingId?, zoneId?, riskTypeCode?, from?, to?) | IEnumerable\<Alert\> |
-| IResponseExecutionRepository | FindByIdAndAlertIdAsync(responseExecutionId, alertId, organizationId) | ResponseExecution? |
-| IResponseExecutionRepository | FindAllByAlertIdAsync(alertId, organizationId) | IEnumerable\<ResponseExecution\> |
+##### Reglas de negocio
 
-<p align="justify">
-Ambos repositorios extienden <code>IBaseRepository</code>, que aporta <code>AddAsync</code>. Todas las consultas se restringen a la organización del solicitante.
-</p>
-
-**Reglas de negocio**
-
-1. Una alerta conserva la detección, el tipo de riesgo, la severidad, el momento de detección y, cuando existe, la edificación y la zona. Una zona no puede indicarse sin su edificación.
-2. Si la alerta indica edificación o zona, ambas deben existir y estar activas en la organización.
-3. Cada destinatario genera un único intento de notificación en estado PENDING; no se repite el mismo usuario, canal y destino.
-4. Cada acción de respuesta debe apuntar a un dispositivo activo de la organización que tenga la capacidad de actuación indicada.
-5. Una acción AUTOMATIC se registra como EXECUTION_REQUESTED sin intervención humana.
-6. Una acción HUMAN_REQUIRED queda en PENDING_AUTHORIZATION hasta que un usuario autenticado la apruebe o rechace.
-7. Una ejecución admite una sola decisión; no puede decidirse una acción AUTOMATIC ni una ya decidida.
-8. La aplicación web exige además que el usuario tenga permiso para autorizar respuestas críticas y que el incidente de la misma detección esté en curso y asignado a él.
-
----
+- Las alertas, ejecuciones y políticas se gestionan dentro de su ámbito organizacional.
+- La alerta conserva el contexto original del riesgo; una zona informada requiere su edificación correspondiente.
+- Los destinatarios duplicados se rechazan durante la generación de la alerta.
+- Las acciones de respuesta identifican un dispositivo objetivo y su capacidad de actuación.
+- Una acción automática se registra en ExecutionRequested; una acción que requiere intervención humana se registra en PendingAuthorization.
+- La autorización se registra una sola vez y únicamente para una acción pendiente que requiere una decisión humana.
+- Las políticas conservan sus acciones en formato JSON, su estado de activación y los datos de actualización.
 
 #### 4.2.3.2. Interface Layer
 
-**REST Controllers**
-
-`AlertsController`
-
 <p align="justify">
-<strong>Descripción:</strong> Expone la generación y consulta de alertas y la autorización de sus ejecuciones. Todas las rutas requieren autenticación; la organización se toma del contexto de la solicitud. Las ejecuciones se exponen anidadas en su alerta.
+La Interface Layer permite consultar y generar alertas, gestionar las autorizaciones y configurar políticas de respuesta mediante la API REST. Asimismo, proporciona una fachada de integración para recibir solicitudes procedentes de Risk Detection.
 </p>
 
-| Método | Ruta | Descripción | Respuesta exitosa |
-|---|---|---|---|
-| GetAlerts() | GET /api/v1/alerts | Lista las alertas de la más reciente a la más antigua; admite buildingId, zoneId, riskTypeCode, from y to sobre generatedAt. | 200, List\<AlertResource\> |
-| GetAlertById() | GET /api/v1/alerts/{alertId} | Consulta una alerta con su contexto y notificaciones. | 200, AlertResource |
-| GenerateAlert() | POST /api/v1/alerts | Genera una alerta, sus notificaciones y, si se envían responseActions, una ejecución por acción. | 201, AlertResource y Location |
-| GetResponseExecutionsByAlertId() | GET /api/v1/alerts/{alertId}/response-executions | Lista las ejecuciones de la alerta en el orden en que se solicitaron. | 200, List\<ResponseExecutionResource\> |
-| DecideResponseAuthorization() | PUT /api/v1/alerts/{alertId}/response-executions/{responseExecutionId}/authorization | Aprueba o rechaza una ejecución HUMAN_REQUIRED pendiente. | 200, ResponseExecutionResource |
+##### AlertsController
 
-<p align="justify">
-Mientras Risk Detection no genere alertas automáticamente en el backend, <code>POST /api/v1/alerts</code> es el punto de entrada para crearlas.
-</p>
-
-**Resources**
-
-| Resource (`record`) | Contenido |
-|---|---|
-| GenerateAlertResource | riskDetectionId, riskTypeCode, severityCode, buildingId?, zoneId?, detectedAt, recipients?, responseActions? |
-| NotificationRecipientResource | recipientUserId, channel, destination |
-| RequestResponseActionResource | actionCode, targetDeviceId, targetCapabilityCode, authorizationMode, critical |
-| DecideResponseAuthorizationResource | decision |
-| AlertResource | alertId, organizationId, context, generatedAt, deliveries |
-| AlertContextResource | riskDetectionId, riskTypeCode, severityCode, buildingId?, zoneId?, detectedAt |
-| NotificationDeliveryResource | deliveryId, recipientUserId, channel, destination, status, requestedAt, completedAt?, failureReason? |
-| ResponseExecutionResource | responseExecutionId, organizationId, alertId, riskDetectionId, action, status, requestedAt, authorization? |
-| ResponseActionSnapshotResource | actionId, actionCode, targetDeviceId, targetCapabilityCode, authorizationMode, critical |
-| ResponseAuthorizationResource | authorizationId, decision, decidedByUserId, decidedAt |
-
-<p align="justify">
-Los estados y modos viajan como códigos en mayúsculas, por ejemplo <code>PENDING_AUTHORIZATION</code>. Ejemplo de cuerpo para generar una alerta con una acción que requiere autorización:
-</p>
-
-```json
-{
-  "riskDetectionId": "RISK-0001",
-  "riskTypeCode": "GAS_LEAK",
-  "severityCode": "Warning",
-  "buildingId": "{buildingId}",
-  "zoneId": "{zoneId}",
-  "detectedAt": "2026-10-03T15:00:00Z",
-  "recipients": [
-    { "recipientUserId": "1", "channel": "PUSH", "destination": "registered-mobile-device" }
-  ],
-  "responseActions": [
-    {
-      "actionCode": "CLOSE_GAS_VALVE",
-      "targetDeviceId": "{deviceId}",
-      "targetCapabilityCode": "gas-valve",
-      "authorizationMode": "HUMAN_REQUIRED",
-      "critical": true
-    }
-  ]
-}
-```
-
-**Assemblers**
-
-| Assembler | Responsabilidad |
-|---|---|
-| GenerateAlertCommandFromResourceAssembler | Construye GenerateAlertCommand con el recurso y la organización autorizada; convierte destinatarios y acciones. |
-| DecideResponseAuthorizationCommandFromResourceAssembler | Construye DecideResponseAuthorizationCommand con la decisión, las rutas y el usuario autenticado. |
-| AlertResourceFromEntityAssembler | Convierte Alert y sus notificaciones en AlertResource. |
-| ResponseExecutionResourceFromEntityAssembler | Convierte ResponseExecution en ResponseExecutionResource. |
-
-**Contrato de errores**
-
-<p align="justify">
-<code>AlertRequestContext</code> lee la organización y el usuario de la solicitud y traduce las excepciones del dominio a respuestas con el cuerpo <code>{ "message": "..." }</code>.
-</p>
-
-| Código HTTP | Situación |
-|---|---|
-| 400 | Datos inválidos: severidad, tipo de riesgo, modo o decisión no admitidos; zona sin edificación; fechas inválidas o `from` posterior a `to`; destinatarios repetidos. |
-| 401 | Usuario no autenticado u organización ausente. |
-| 404 | Alerta o ejecución no encontrada dentro de la organización. |
-| 409 | Edificación, zona o dispositivo inexistente o inactivo; dispositivo sin la capacidad de actuación; ejecución que no requiere autorización o ya decidida. |
-
-**Fachada de integración**
-
-<p align="justify">
-<code>AlertsContextFacade</code> implementa <code>IAlertsContextFacade.GenerateAlertAsync(organizationId, riskDetectionId, riskTypeCode, severityCode, buildingId?, zoneId?, detectedAt, recipients)</code> y devuelve el identificador de la alerta creada. Está preparada para que Risk Detection genere alertas sin pasar por REST; no recibe acciones de respuesta.
-</p>
-
-**Consumo desde la aplicación web**
-
-<p align="justify">
-La aplicación web accede a este contexto mediante <code>AlertResponseGateway</code>. El adaptador <code>HttpAlertGateway</code> consume los servicios REST del backend. El Centro de Alertas muestra el total de alertas, las activas, las cerradas y los fallos de notificación, con filtros por texto, edificación, tipo de riesgo, estado y periodo. El detalle de una alerta muestra su contexto, la evidencia de Risk Detection, las notificaciones y las respuestas automáticas. Las acciones HUMAN_REQUIRED se aprueban o rechazan desde el detalle del incidente.
-</p>
-
-| Operación del gateway web | Endpoint del backend | Estado |
+| Método HTTP | Ruta | Responsabilidad |
 |---|---|---|
-| getAlerts(filters) | GET /api/v1/alerts | Coincide. |
-| getAlertById(alertId) | GET /api/v1/alerts/{alertId} | Coincide; el backend no devuelve status, clearedAt ni clearReason. |
-| getResponseExecutions({ riskDetectionId }) | GET /api/v1/alerts/{alertId}/response-executions | Difiere: la web filtra por detección; el backend, por alerta. |
-| decideResponseAuthorization(responseExecutionId, decision) | PUT /api/v1/alerts/{alertId}/response-executions/{responseExecutionId}/authorization | Difiere: el backend requiere alertId en la ruta. |
-| getResponseExecutionById(responseExecutionId) | No existe | Solo aplicación web. |
+| GET | /api/v1/alerts | Consulta alertas por organización y criterios de ubicación, riesgo y periodo. |
+| GET | /api/v1/alerts/{alertId} | Recupera el contexto, los intentos de notificación y la información operacional de una alerta. |
+| POST | /api/v1/alerts | Genera una alerta y registra los intentos de notificación y acciones solicitadas. |
+| GET | /api/v1/alerts/{alertId}/response-executions | Consulta las ejecuciones asociadas a la alerta. |
+| PUT | /api/v1/alerts/{alertId}/response-executions/{responseExecutionId}/authorization | Registra la aprobación o el rechazo de una solicitud pendiente de autorización. |
 
----
+Las operaciones utilizan la organización y el usuario autenticado establecidos en el contexto de la solicitud.
+
+##### ResponsePoliciesController
+
+Permite consultar, crear y actualizar las políticas de respuesta desde la aplicación web. Las políticas identifican el ámbito organizacional, la zona cuando corresponde, el riesgo, la severidad y las acciones configuradas. El componente utiliza AppDbContext para recuperar y almacenar las políticas.
+
+##### AlertsContextFacade
+
+Recibe las solicitudes de generación de alertas procedentes de Risk Detection y proporciona acceso a las políticas de respuesta aplicables. Delega la generación al servicio de comandos correspondiente.
+
+##### Recursos REST
+
+| Recurso | Contenido principal |
+|---|---|
+| GenerateAlertResource | Contexto de detección, destinatarios y acciones solicitadas. |
+| NotificationRecipientResource | Usuario destinatario, canal y destino. |
+| RequestResponseActionResource | Acción, dispositivo, capacidad, modo de autorización y criticidad. |
+| DecideResponseAuthorizationResource | Decisión de aprobación o rechazo. |
+| AlertResource | Identificación, organización, contexto, fecha, notificaciones e información operacional. |
+| AlertContextResource | Detección, tipo de riesgo, severidad, ubicación y fecha de detección. |
+| NotificationDeliveryResource | Identificación, destinatario, canal, destino, estado y fechas del intento. |
+| ResponseExecutionResource | Identificación, organización, alerta, detección, acción, estado, fecha y autorización. |
+| ResponseActionSnapshotResource | Identificación de la acción, código, dispositivo, capacidad, modo y criticidad. |
+| ResponseAuthorizationResource | Identificación, decisión, usuario responsable y fecha. |
+
+Los assemblers transforman los recursos de entrada en comandos y los agregados en recursos de salida. Los estados y modos se representan en los contratos JSON mediante códigos como PENDING_AUTHORIZATION y HUMAN_REQUIRED.
 
 #### 4.2.3.3. Application Layer
 
-`AlertCommandService`
-
 <p align="justify">
-<strong>Descripción:</strong> Implementa IAlertCommandService. Valida la ubicación y los actuadores mediante las fachadas de otros contextos y guarda la alerta y sus ejecuciones en una sola unidad de trabajo.
+La Application Layer coordina los casos de uso de generación y consulta de alertas, autorización de respuestas y determinación del estado operacional. Los servicios utilizan los agregados del dominio, los repositorios y las fachadas de los contextos relacionados.
 </p>
 
-| Método | Descripción |
+| Componente | Responsabilidad |
 |---|---|
-| Handle(GenerateAlertCommand) | Crea `AlertContext`. Si hay edificación, la valida con `IBuildingsContextFacade.ValidateAssignmentAsync`. Valida cada acción con `IDevicesContextFacade.GetDeviceCatalogEntry`: el dispositivo debe existir, estar activo y tener una capacidad de actuación con el código indicado. Genera la Alert, crea una ResponseExecution por acción y confirma con `IUnitOfWork`. |
+| AlertCommandService | Valida la ubicación y los dispositivos objetivo, genera la alerta, registra los intentos de notificación y las solicitudes de respuesta y coordina la persistencia. |
+| AlertQueryService | Recupera las alertas y sus notificaciones según la organización y los criterios de consulta. |
+| ResponseExecutionCommandService | Recupera la ejecución correspondiente, aplica las reglas de autorización y registra la decisión. |
+| ResponseExecutionQueryService | Consulta las ejecuciones asociadas a una alerta. |
+| AlertOperationalStatusService | Determina el estado operacional utilizando evidencia de riesgo, mediciones y conectividad. |
 
-`ResponseExecutionCommandService`
+##### Estado operacional de las alertas
 
-| Método | Descripción |
-|---|---|
-| Handle(DecideResponseAuthorizationCommand) | Recupera la ejecución por id, alerta y organización; si no existe lanza no encontrado. Aplica `DecideAuthorization` y confirma la unidad de trabajo. |
+<p align="justify">
+AlertOperationalStatusService determina si una alerta se encuentra ACTIVE o CLEARED sin modificar el agregado histórico Alert. Para las alertas de riesgo consulta la fuente de detección y las mediciones posteriores de la variable correspondiente. Para las alertas de desconexión consulta el estado de conectividad del dispositivo. Cuando la fuente de detección no puede resolverse, utiliza la ventana de correlación aplicable. El estado resultante se incorpora a la información de consulta de la alerta.
+</p>
 
-`AlertQueryService`
+##### Integración con otros Bounded Contexts
 
-| Método | Descripción |
-|---|---|
-| Handle(GetAlertByIdQuery) | Obtiene la alerta con sus notificaciones dentro de la organización. |
-| Handle(GetAlertsQuery) | Normaliza el tipo de riesgo y lista las alertas filtradas, de la más reciente a la más antigua. |
-
-`ResponseExecutionQueryService`
-
-| Método | Descripción |
-|---|---|
-| Handle(GetResponseExecutionsByAlertIdQuery) | Lista las ejecuciones de la alerta ordenadas por fecha de solicitud. |
-
-**Dependencias de otros contextos**
-
-| Fachada | Método | Uso |
+| Contexto | Componente | Responsabilidad |
 |---|---|---|
-| IBuildingsContextFacade (Building Management) | ValidateAssignmentAsync(organizationId, buildingId, zoneId?) | Comprueba que la edificación y la zona existen y están activas. |
-| IDevicesContextFacade (Device Management) | GetDeviceCatalogEntry(organizationId, deviceId) | Obtiene el estado y las capacidades del actuador objetivo. |
-
-<p align="justify">
-<code>AlertContextDependencyInjection</code> registra los repositorios, los servicios de comandos y consultas y la fachada del contexto.
-</p>
-
----
+| Risk Detection | Risk Detection | Proporciona las detecciones y su evidencia, y solicita la generación de alertas. |
+| Monitoring | MonitoringQueryService | Proporciona el historial de mediciones del dispositivo. |
+| Connectivity Management | ConnectivityContextFacade | Proporciona el estado de conectividad del dispositivo. |
+| Building Management | BuildingsContextFacade | Valida las referencias a edificaciones y zonas. |
+| Device Management | DevicesContextFacade | Proporciona información del catálogo y las capacidades de los dispositivos objetivo. |
 
 #### 4.2.3.4. Infrastructure Layer
 
-**Persistencia de los agregados**
+<p align="justify">
+La Infrastructure Layer implementa el acceso a MySQL mediante Entity Framework Core. AlertRepository y ResponseExecutionRepository implementan los contratos de persistencia de los agregados, mientras que AppDbContext permite recuperar y almacenar las políticas de respuesta.
+</p>
 
-| Componente | Puerto implementado | Descripción |
-|---|---|---|
-| AlertRepository | IAlertRepository | Consulta alertas con sus notificaciones en MySQL mediante Entity Framework Core, filtradas por organización y criterios opcionales. |
-| ResponseExecutionRepository | IResponseExecutionRepository | Consulta ejecuciones por alerta y organización, ordenadas por `requestedAt`. |
+| Componente | Responsabilidad |
+|---|---|
+| AlertRepository | Persiste y recupera alertas con sus intentos de notificación. |
+| ResponseExecutionRepository | Persiste y recupera ejecuciones por alerta y organización. |
+| Response Policy Persistence | Almacena y consulta las políticas mediante AppDbContext. |
 
 <p align="justify">
-<code>ApplyAlertManagementConfiguration</code> configura el modelo. <code>AlertContext</code>, <code>ResponseActionSnapshot</code> y <code>ResponseAuthorization</code> se guardan como Owned Types en la tabla de su agregado. Las enumeraciones se guardan como texto con el nombre de su valor en C#, por ejemplo <code>PendingAuthorization</code>. La convención snake_case del <code>AppDbContext</code> nombra tablas y columnas.
+AlertContext, ResponseActionSnapshot y ResponseAuthorization se representan mediante columnas embebidas en las tablas de sus agregados. NotificationDelivery se almacena como una entidad dependiente de Alert. Las acciones configuradas en ResponsePolicy se conservan en ActionsJson. Las enumeraciones se almacenan como texto.
 </p>
 
 <p align="justify">
-El proveedor externo de notificaciones y la ejecución física de acciones sobre los actuadores no están implementados en esta versión.
+El alcance de la persistencia comprende el registro de intentos de notificación, solicitudes de respuesta y decisiones de autorización. La entrega efectiva de una notificación o la ejecución física de una acción requiere una confirmación del mecanismo encargado de realizarla.
 </p>
-
----
 
 #### 4.2.3.5. Bounded Context Software Architecture Component Level Diagrams
 
-
 <p align="justify">
-El diagrama muestra los componentes de Alert & Response Management dentro de la ResQ Cloud RESTful API. La aplicación web y la móvil consumen <code>AlertsController</code>. Los servicios de aplicación coordinan el dominio, la persistencia en MySQL y las validaciones con Building Management y Device Management. Risk Detection puede generar alertas mediante <code>AlertsContextFacade</code>.
+El diagrama de componentes representa Alert &amp; Response Management dentro de ResQ Cloud RESTful API. La aplicación web responsive utiliza AlertsController para consultar alertas y registrar autorizaciones, y ResponsePoliciesController para configurar políticas. AlertsContextFacade recibe las solicitudes de generación desde Risk Detection y recupera las políticas aplicables.
 </p>
 
+<p align="justify">
+Los servicios de comandos y consultas coordinan las operaciones del dominio y sus repositorios. AlertOperationalStatusService obtiene información de Risk Detection, Monitoring y Connectivity Management para resolver el estado operacional. AlertCommandService utiliza las fachadas de Building Management y Device Management para validar las ubicaciones y dispositivos asociados. Los componentes de persistencia almacenan las alertas, notificaciones, ejecuciones y políticas en MySQL.
+</p>
 
 ![Alert & Response Management Cloud Component Level Diagram](assets/images/chapter-04-solution-software-design/alert-response-management/alert-response-management-cloud-component-level-diagram.png)
 
@@ -5198,14 +5097,20 @@ El diagrama muestra los componentes de Alert & Response Management dentro de la 
   <strong>Figura 69. Alert & Response Management Cloud Component Level Diagram.</strong>
 </p>
 
-
-
 #### 4.2.3.6. Bounded Context Software Architecture Code Level Diagrams
+
+<p align="justify">
+Los diagramas de código representan el modelo de dominio y su estructura de persistencia relacional.
+</p>
 
 ##### 4.2.3.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El diagrama muestra los dos agregados del contexto. <code>Alert</code> compone un <code>AlertContext</code> y cero o más <code>NotificationDelivery</code>. <code>ResponseExecution</code> referencia su alerta por <code>alertId</code>, compone un <code>ResponseActionSnapshot</code> y puede tener una <code>ResponseAuthorization</code>. Los atributos marcados como solo aplicación web aparecen con la nota correspondiente.
+El diagrama de clases presenta los agregados Alert, ResponseExecution y ResponsePolicy. Alert contiene un AlertContext y cero o más entidades NotificationDelivery, inicializadas a partir de NotificationRecipient. ResponseExecution referencia una alerta mediante AlertId, contiene un ResponseActionSnapshot y puede registrar una ResponseAuthorization.
+</p>
+
+<p align="justify">
+ResponsePolicy define las acciones de respuesta mediante su configuración organizacional y de riesgo. Las enumeraciones establecen los estados de notificación y ejecución, los modos de autorización y las decisiones admitidas. IAlertRepository e IResponseExecutionRepository definen los contratos de recuperación de los agregados correspondientes.
 </p>
 
 ![Alert & Response Management Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/alert-response-management/alert-response-management-domain-layer-class-diagram.png)
@@ -5214,14 +5119,88 @@ El diagrama muestra los dos agregados del contexto. <code>Alert</code> compone u
   <strong>Figura 70. Alert & Response Management Domain Layer Class Diagram.</strong>
 </p>
 
-
-
 ##### 4.2.3.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-La persistencia usa tres tablas en la base de datos MySQL de la ResQ Cloud RESTful API. Los Value Objects se guardan como columnas de la tabla de su aggregate.
+El diseño relacional comprende cuatro tablas en MySQL, correspondientes a los agregados y las entidades dependientes del contexto.
 </p>
 
+###### `alerts`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| generated_at | DATETIME(6) | NOT NULL |
+| risk_detection_id | VARCHAR(64) | NOT NULL |
+| risk_type_code | VARCHAR(50) | NOT NULL |
+| severity_code | VARCHAR(20) | NOT NULL |
+| building_id | CHAR(36) | NULL |
+| zone_id | CHAR(36) | NULL |
+| detected_at | DATETIME(6) | NOT NULL |
+
+La tabla contiene el contexto de la alerta. Los identificadores de organización, detección, edificación y zona son referencias lógicas a otros contextos.
+
+###### `notification_deliveries`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| alert_id | CHAR(36) | FOREIGN KEY |
+| recipient_user_id | VARCHAR(64) | NOT NULL |
+| channel | VARCHAR(30) | NOT NULL |
+| destination | VARCHAR(200) | NOT NULL |
+| status | VARCHAR(20) | NOT NULL |
+| requested_at | DATETIME(6) | NOT NULL |
+| completed_at | DATETIME(6) | NULL |
+| failure_reason | VARCHAR(500) | NULL |
+
+La tabla posee un índice sobre alert_id y una clave foránea hacia alerts.id con eliminación en cascada.
+
+###### `response_executions`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| alert_id | CHAR(36) | NOT NULL |
+| risk_detection_id | VARCHAR(64) | NOT NULL |
+| status | VARCHAR(30) | NOT NULL |
+| requested_at | DATETIME(6) | NOT NULL |
+| action_id | CHAR(36) | NOT NULL |
+| action_code | VARCHAR(80) | NOT NULL |
+| target_device_id | CHAR(36) | NOT NULL |
+| target_capability_code | VARCHAR(80) | NOT NULL |
+| authorization_mode | VARCHAR(20) | NOT NULL |
+| critical | TINYINT(1) | NOT NULL |
+| authorization_id | CHAR(36) | NULL |
+| authorization_decision | VARCHAR(16) | NULL |
+| decided_by_user_id | VARCHAR(64) | NULL |
+| decided_at | DATETIME(6) | NULL |
+
+La tabla contiene los datos embebidos de la acción y de la autorización. Posee un índice compuesto por organization_id y alert_id. La referencia a la alerta mediante alert_id es lógica.
+
+###### `response_policies`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NULL |
+| risk_type_code | VARCHAR(50) | NOT NULL |
+| severity_code | VARCHAR(20) | NOT NULL |
+| actions_json | LONGTEXT | NOT NULL |
+| active | TINYINT(1) | NOT NULL |
+| updated_by_user_id | INT | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+
+<p align="justify">
+La tabla posee un índice único compuesto por organization_id, zone_id, risk_type_code y severity_code. MySQL permite múltiples valores NULL en índices únicos, por lo que esta restricción no garantiza por sí sola la unicidad de las políticas cuya zona es nula. Las acciones se almacenan en formato JSON y los identificadores externos se conservan como referencias lógicas.
+</p>
+
+<p align="justify">
+Una alerta puede tener cero o más intentos de notificación y cero o más ejecuciones asociadas. Las políticas de respuesta se almacenan de forma independiente para permitir la consulta y actualización de su configuración.
+</p>
 
 ![Alert & Response Management Database Design Diagram](assets/images/chapter-04-solution-software-design/alert-response-management/alert-response-management-database-design-diagram.png)
 
