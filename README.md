@@ -9851,39 +9851,35 @@ Los registros reflejan especialización por producto: Frontend fue desarrollado 
 ### 6.2.3. Sprint 3
 
 <p align="justify">
-El Sprint 3 corresponde al incremento TB2 – Release Review de ResQ. El Sprint 2 dejó una aplicación web conectada a servicios REST, una vista pública del prototipo y una ruta de importación de telemetría de ThingSpeak con persistencia en Monitoring. La configuración del importador requiere activación explícita y asociación entre el canal y un dispositivo. En el entorno Edge, el ESP32 incorporó la evaluación local de condiciones ambientales y la indicación mediante OLED, LED y buzzer. Estos avances constituyen la base de la iteración de cierre.
+El Sprint 3 cerró el incremento TB2 – Release Review de ResQ. A partir de la aplicación web y los servicios integrados en Sprint 2, el equipo se propuso que un usuario autorizado pudiera ubicar e interpretar una condición ambiental y consultar su contexto operativo. El alcance comprendió el Dashboard, la analítica, la gestión de edificaciones y dispositivos, el seguimiento de alertas e incidentes y la verificación del prototipo IoT.
 </p>
 
 <p align="justify">
-El objetivo del incremento es que administradores e integradores puedan identificar qué condición requiere atención, ubicar su origen y distinguir una lectura reciente, un registro de prueba y la ausencia de datos de un dispositivo. El trabajo planificado comprende el refinamiento del Dashboard y la analítica temporal de temperatura, humedad, gas y movimiento, la consulta de edificios, pisos, planos, zonas y dispositivos, y la revisión del recorrido de alertas e incidentes. La documentación OpenAPI, las pruebas funcionales, la evaluación de la experiencia de usuario y las evidencias de despliegue permiten contrastar ese objetivo con una configuración de prueba reproducible.
-</p>
-
-<p align="justify">
-En las revisiones de producto consultadas al 29 de noviembre de 2026 se conserva la integración de telemetría de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/54929e1"><code>54929e1</code></a> y la configuración del importador de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/8b8f4b6"><code>8b8f4b6</code></a> como base del Sprint 2. En el periodo posterior se verificó en la rama principal del firmware <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f"><code>e34f72f</code></a>, que corrige la temporización del modo de simulación del firmware y conserva las señales sonoras cuando coinciden condiciones reales y simuladas. El Sprint Backlog y la matriz LACX vinculan las mejoras de la interfaz, la validación, la integración y la comunicación del incremento con los responsables de cada aspecto.
+El equipo completó las 49 actividades del Sprint Backlog, finalizó la aplicación web y coordinó la integración del ESP32, ThingSpeak, los servicios Backend y el Frontend. Las suites automatizadas, las pruebas funcionales y las consultas de servicios documentaron los recorridos comprobados en sus entornos respectivos. Las entrevistas y la evaluación heurística aportaron evidencia de validación y permitieron identificar limitaciones de accesibilidad, usabilidad y procedencia de datos. El equipo presentó y sustentó los resultados finales del proyecto.
 </p>
 
 #### 6.2.3.1. Sprint Planning 3
 
 <p align="justify">
-La planificación del Sprint 3 parte del alcance acordado para TB2 y de las historias priorizadas en la sección 3.3. La tabla distingue la síntesis documental de la iteración anterior, el objetivo de entrega y la capacidad propuesta. La evidencia de comparación se obtiene del recorrido registrado en Sprint 2 y de las revisiones de producto disponibles al corte de TB2.
+El equipo realizó las reuniones de planificación y coordinación del Sprint 3. Definió la meta de TB2 a partir del incremento del Sprint 2 y de las historias priorizadas en la sección 3.3. El tablero, la matriz LACX y la presentación de sustentación registran el alcance, las responsabilidades y la capacidad planificada.
 </p>
 
 | Campo | Detalle |
 |---|---|
 | Sprint # | Sprint 3 |
-| **Sprint Planning Background** | |
-| Sprint Start Date | |
-| Sprint End Date | |
-| Date | |
-| Time | |
-| Location | |
+| **Sprint Planning Background** | Continuidad del incremento de AV2 y preparación del cierre TB2. |
+| Sprint Start Date | 13/11/2026, inicio de la ventana documentada de actividad. |
+| Sprint End Date | 01/12/2026, cierre de la ventana documentada de actividad. |
+| Date | La reunión se realizó. Su fecha exacta carece de registro verificable en las evidencias de cierre. |
+| Time | Sin hora registrada en las evidencias de cierre. |
+| Location | Sin ubicación o plataforma registrada para esta reunión. |
 | Prepared By | Quispe Barzola, Fabricio Fabian |
-| Attendees | |
-| Sprint 2 Review Summary | Se documentaron funciones de detección y respuesta local, servicios de incidentes y consultas de Monitoring, Risk Detection y Connectivity Management. Se integraron la lectura del prototipo y el uso de telemetría persistida en las vistas operativas. La activación, la procedencia de las lecturas y la cobertura de los flujos se deben comprobar en cada entorno. |
+| Attendees | El equipo coordinó el Sprint. Las fuentes consultadas carecen de un registro nominal de asistencia a la reunión. |
+| Sprint 2 Review Summary | Se documentaron funciones de detección y respuesta local, servicios de incidentes y consultas de Monitoring, Risk Detection y Connectivity Management. Se integraron la lectura del prototipo y la telemetría persistida en las vistas operativas. La revisión identificó configuración y procedencia de las lecturas como condiciones para verificar cada entorno. |
 | Sprint 2 Retrospective Summary | La revisión documental identifica tres oportunidades para el cierre: verificar la cadena con un dispositivo y horario de referencia, hacer visible la procedencia de las lecturas y asignar responsables para pruebas, experiencia de usuario y publicación de evidencias. |
-| **Sprint Goal & User Stories** | |
+| **Sprint Goal & User Stories** | Selección de ocho User Stories y dos Technical Stories. |
 | Sprint 3 Goal | **Outcome:** permitir que un usuario autorizado ubique e interprete una condición ambiental y consulte su contexto operativo. **Impact:** ayudar a administradores a priorizar su atención y a integradores a comprobar qué dispositivo alimentó la vista. **Confirmación:** en la revisión se recorre edificio → zona o dispositivo → medición y detalle de alerta o incidente en datos de prueba autorizados. Se compara la identidad y la marca temporal de una lectura de ThingSpeak con Monitoring y la aplicación. Se comprueba cómo se distinguen las lecturas sintéticas, la ausencia de registros y la pérdida de conectividad. |
-| Sprint 3 Velocity | 45 Story Points como capacidad propuesta para el subconjunto estimado. Sujeta a confirmación del equipo según el esfuerzo de integración, validación y cierre. |
+| Sprint 3 Velocity | 45 Story Points de capacidad planificada. La velocidad efectiva carece de una medición independiente. |
 | Sum of Story Points | 45 Story Points según 3.3, contabilizados una vez por historia. |
 
 | Story ID | US01 | US03 | US04 | US07 | US14 | US39 | US45 | US46 | TS01 | TS06 |
@@ -9897,7 +9893,7 @@ La propuesta de capacidad prioriza el recorrido operativo y su verificación. La
 #### 6.2.3.2. Aspect Leaders and Collaborators
 
 <p align="justify">
-La Leadership-and-Collaboration Matrix (LACX) establece el liderazgo y la colaboración previstos para TB2. La aplicación web agrupa el rediseño, la navegación y la accesibilidad. El aspecto de Landing Page comprende la comunicación del producto y la incorporación de los videos. Los servicios, el firmware, las pruebas y el despliegue se coordinan alrededor del recorrido de telemetría. La validación académica y el cierre comprenden las entrevistas, el informe, la inspección heurística y la exposición.
+La Leadership-and-Collaboration Matrix (LACX) registra el liderazgo y la colaboración acordados para TB2. Sus asignaciones coinciden con la matriz presentada durante la sustentación. La aplicación web agrupa el rediseño, la navegación y la accesibilidad. El aspecto de Landing Page comprende la comunicación del producto y la incorporación de los videos. Los servicios, el firmware, las pruebas y el despliegue se coordinan alrededor del recorrido de telemetría. La validación académica y el cierre comprenden las entrevistas, el informe, la inspección heurística y la exposición.
 </p>
 
 | Team Member (Last Name, First Name) | GitHub Username | Web & UX/UI | Landing Page & About-the-Product | Backend Web Services | Embedded & IoT | Testing & Deployment | Validación e informe | Gestión del Sprint | Comunicación y cierre |
@@ -9909,7 +9905,7 @@ La Leadership-and-Collaboration Matrix (LACX) establece el liderazgo y la colabo
 | Quispe Barzola, Fabricio Fabian | `BrooklynKarmis` | C | C | **L** | C | C | C | **L** | C |
 
 <p align="justify">
-<strong>L</strong> indica liderazgo, <strong>C</strong> colaboración y <strong>—</strong> ausencia de una asignación principal en el aspecto. Para los servicios REST, el liderazgo de TB2 se aplica a la verificación del contrato y a la documentación OpenAPI. Eduardo coordina la integración y sus pruebas. Fernando lidera la consolidación de entrevistas y del informe, con Fabricio a cargo de la evaluación heurística y Student Outcome. Pedro coordina la exposición y el cierre, mientras Fabricio conduce la preparación del About-the-Team y Gonzalo prepara el About-the-Product y su incorporación al sitio. La asignación individual se registra en los Work-items.
+<strong>L</strong> indica liderazgo, <strong>C</strong> colaboración y <strong>—</strong> ausencia de una asignación principal en el aspecto. Para los servicios REST, el liderazgo de TB2 se aplica a la verificación del contrato y a la documentación OpenAPI. Eduardo coordina la integración y sus pruebas. Fernando lidera la consolidación de entrevistas y del informe, con Fabricio a cargo de la evaluación heurística y Student Outcome. Pedro coordina la exposición y el cierre, mientras Fabricio coordinó el guion de About-the-Team y Gonzalo publicó e incorporó About-the-Product en el sitio. La asignación individual se registra en los Work-items.
 </p>
 
 #### 6.2.3.3. Sprint Backlog 3
@@ -9919,11 +9915,11 @@ El Sprint Backlog organiza el trabajo para que administradores e integradores pu
 </p>
 
 <p align="justify">
-Al cierre del Sprint 3, el integrante responsable confirmó el estado final de las 49 tareas. La figura 294 documenta la distribución registrada en Trello, con 49 tareas en <em>Done</em> y ninguna en <em>To-do</em>, <em>In-Process</em> o <em>To-Review</em>. La tabla consigna el estado de cierre de cada tarea. <a href="https://trello.com/b/Y3yYHeL3/resq-sprint-3-tb2">Tablero público ResQ – Sprint 3 | TB2</a>.
+La actividad de Trello registra el cierre del tablero el 29 de noviembre de 2026. La figura 294 muestra el estado verificado el 2 de diciembre, con 49 tareas en <em>Done</em> y ninguna en <em>To-do</em>, <em>In-Process</em> o <em>To-Review</em>. La tabla consigna el estado de cierre de cada tarea. <a href="https://trello.com/b/Y3yYHeL3/resq-sprint-3-tb2">Tablero público ResQ – Sprint 3 | TB2</a>.
 </p>
 
 <p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/planning-sprint3/sprint-board.png" alt="Tablero público de Trello con 49 tareas en Done y cero en las otras listas" width="80%">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/planning-sprint3/sprint-board-tb2.jpg" alt="Tablero público de Trello con 49 tareas en Done y cero en las otras listas" width="80%">
 </p>
 
 <p align="center">
@@ -9985,6 +9981,19 @@ Al cierre del Sprint 3, el integrante responsable confirmó el estado final de l
 <p align="justify">
 La correspondencia entre los identificadores de la tabla y las tarjetas de Trello vincula la planificación de TB2 con el cierre de los Work-items. El registro de requisitos y configuración de Fernando puede consultarse en el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/commit/1f6bdbf">commit 1f6bdbf</a>.
 </p>
+
+#### 6.2.3.4. Development Evidence for Sprint Review
+
+<p align="justify">
+El incremento integró las vistas de monitoreo y gestión, el seguimiento de incidentes y el envío de telemetría desde el dispositivo IoT. Las revisiones de código y los pull requests siguientes fijan las implementaciones consultadas para la revisión. La ejecución y la cobertura de pruebas se detallan en las secciones 6.2.3.5 y 6.2.3.6.
+</p>
+
+| Producto | Incremento verificado | Evidencia |
+|---|---|---|
+| Frontend Web Application | Integración de mediciones y registros de dispositivos ESP32, ajustes al Dashboard y consultas protegidas. Corrección del mensaje de acceso inválido y presentación de la severidad real de la alerta. | [Frontend PR #8](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/pull/8), [Frontend PR #9](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/pull/9) y [ebe8954](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/ebe8954). |
+| Backend Web Services | Registro de latidos desde entradas recientes de ThingSpeak y corrección de la recuperación de incidentes. | [b9b6b18](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/b9b6b18) y [Backend PR #18](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pull/18). |
+| Firmware | Publicación MQTT/TLS en ThingSpeak, diagnósticos de asociación Wi-Fi y navegación de OLED durante alertas. | [Firmware PR #4](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/pull/4). |
+| Landing Page | Incorporación de About-the-Product a la experiencia pública. | [Landing Page PR #1](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/pull/1). |
 
 #### 6.2.3.5. Testing Suite Evidence for Sprint Review.
 
