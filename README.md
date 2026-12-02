@@ -10316,7 +10316,7 @@ Los ejemplos usan identificadores y lecturas de muestra. En Swagger se deben sus
 | ↳ | `GET /api/v1/alerts/44444444-4444-4444-8444-444444444444` | Consultar el detalle de alerta. Path: alertId (UUID). | 200, 404 | 200 devuelve AlertResource. Ejemplo de campo: `"alertId":"44444444-4444-4444-8444-444444444444"`. |
 | ↳ | `GET /api/v1/alerts/44444444-4444-4444-8444-444444444444/response-executions` | Consultar ejecuciones asociadas. Path: alertId (UUID). | 200, 404 | `[]` indica que la alerta existe y carece de ejecuciones registradas. |
 | ↳ | `PUT /api/v1/alerts/44444444-4444-4444-8444-444444444444/response-executions/66666666-6666-4666-8666-666666666666/authorization` | Registrar una decisión de autorización. Path: alertId, responseExecutionId (UUID). JSON: decision. | 200, 400, 404, 409 | 200 devuelve el estado de la ejecución y su autorización. Ejemplo de campo: `"authorization"` contiene la decisión registrada. |
-| [Incident Management](https://resq-api-79xy.onrender.com/swagger/index.html#/Incidents) | `GET /api/v1/incidents?zoneId=22222222-2222-4222-8222-222222222222` | Consultar incidentes. Query opcional: zoneId (UUID). | 200 | `[]` indica que la organización o zona consultada carece de incidentes. |
+| [Incident Management](https://resq-api-79xy.onrender.com/swagger/index.html#/Incidents) | `GET /api/v1/incidents?zoneId=22222222-2222-4222-8222-222222222222` | Consultar incidentes. Query opcional: zoneId (UUID). | 200; 401 sin JWT | `[]` indica que la organización o zona consultada carece de incidentes. |
 | ↳ | `GET /api/v1/incidents/55555555-5555-4555-8555-555555555555` | Consultar estado y seguimiento. Path: id (UUID). | 200, 404 | 200 incluye status, assignedUserId, resolvedAt, safetyVerified y trazas. Ejemplo de campo: `"safetyVerified":false`. |
 | ↳ | `PUT /api/v1/incidents/55555555-5555-4555-8555-555555555555/resolve` | Registrar la resolución. Path: id (UUID). JSON: resolutionNotes. | 200¹, 400, 404, 409 | 200 devuelve el incidente actualizado. Ejemplo de campo: `"resolutionNotes":"Verificación registrada"`. |
 | [Risk Detection](https://resq-api-79xy.onrender.com/swagger/index.html#/RiskDetections) | `GET /api/v1/risk-detections/66666666-6666-4666-8666-666666666666/evidence` | Consultar el origen de una detección. Path: riskDetectionId (UUID). | 200, 404 | Devuelve la evidencia del recurso, con contexto de medición, ubicación y severidad. Un 404 indica que no se encontró la detección. |
@@ -10348,6 +10348,18 @@ Una respuesta 201 como la del ejemplo representa una lectura persistida que no g
 
 <p align="justify">
 La interacción de solo lectura en el Swagger desplegado devolvió 401 para <code>GET /api/v1/buildings</code> sin autenticación y 404 para <code>GET /api/v1/prototype/telemetry/latest</code> con la consulta pública de telemetría deshabilitada. Las respuestas fueron emitidas por el servidor. La ejecución de muestra con datos de una organización y la comprobación de la importación requieren un entorno autorizado con registros de prueba.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint3/swagger-incidents-contract.jpg" alt="Contrato de consulta de incidentes en Swagger con el filtro opcional zoneId" width="900">
+</p>
+
+<p align="center">
+  <strong>Figura 810. Operación GET de Incidents y parámetro zoneId en Swagger al cierre de TB2.</strong>
+</p>
+
+<p align="justify">
+Se contrastaron las operaciones con el <a href="https://resq-api-79xy.onrender.com/swagger/v1/swagger.json">OpenAPI publicado</a> el 2 de diciembre de 2026. La consulta de solo lectura <code>GET /api/v1/incidents</code> devolvió HTTP 401 sin JWT. El fallo histórico HTTP 500 se originó en el mapeo de claves de Entity Framework Core. El <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pull/18">PR #18</a> integró la corrección y una prueba de regresión. El equipo registró después una consulta autenticada con HTTP 200 en Render. La comprobación acredita el resultado de esa operación en la sesión descrita.
 </p>
 
 <p align="center">
