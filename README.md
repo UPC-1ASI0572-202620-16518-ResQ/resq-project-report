@@ -5610,313 +5610,265 @@ Las relaciones físicas permiten que cada edificación contenga múltiples pisos
 ### 4.2.5. Bounded Context: Device Management
 
 <p align="justify">
-<strong>Implementación vigente del Sprint 3.</strong> El agregado Device contiene OrganizationId, DeviceCode, Name, Description, Specifications, Assignment, ExternalReference, AdministrativeStatus, Capabilities, CreatedAt, UpdatedAt y Version. DeviceCapability representa las capacidades del nodo; el registro inicia en estado Inactive y la reasignación y sustitución de capacidades exigen que el dispositivo esté inactivo. El controlador DevicesManagementController expone la gestión administrativa; esta no equivale a controlar físicamente actuadores.
+El Bounded Context <strong>Device Management</strong> administra el catálogo de dispositivos IoT registrados en ResQ. Gestiona su identificación, características técnicas, capacidades de medición y actuación, asignación a edificaciones y zonas, y estado administrativo. Un dispositivo puede reunir varias capacidades dentro del mismo registro.
 </p>
+
+<p align="justify">
+El contexto utiliza Building Management para validar las ubicaciones de los equipos y proporciona información del catálogo a los demás Bounded Contexts mediante DevicesContextFacade. El estado administrativo del dispositivo se distingue de su conectividad y de las mediciones obtenidas durante su funcionamiento.
+</p>
+
+#### Diccionario de clases
+
+| Clase / Interfaz | Capa | Responsabilidad |
+|---|---|---|
+| `Device` | Domain | Aggregate Root que administra el dispositivo, su asignación y sus capacidades. |
+| `DeviceCapability` | Domain | Entity que representa una capacidad individual de medición o actuación. |
+| `DeviceCode`, `DeviceSpecifications`, `DeviceAssignment`, `ExternalDeviceReference`, `CapabilityDefinition` | Domain | Value Objects que encapsulan la identificación, características, ubicación, referencia externa y definición de capacidades. |
+| `EDeviceAdministrativeStatus`, `ECapabilityKind` | Domain | Enumeraciones del estado administrativo y tipo de capacidad. |
+| `RegisterDeviceCommand`, `UpdateDeviceDetailsCommand`, `ReplaceDeviceCapabilitiesCommand`, `AssignDeviceToLocationCommand`, `ChangeDeviceAdministrativeStatusCommand` | Domain | Comandos de gestión de dispositivos. |
+| `GetDeviceByIdQuery`, `GetDevicesQuery`, `GetDeviceByExternalReferenceQuery` | Domain | Consultas del catálogo. |
+| `PagedResult<T>` | Domain | Resultado paginado de una consulta. |
+| `IDeviceDomainEvent` | Domain | Contrato de los eventos de dominio. |
+| `DeviceRegistered`, `DeviceDetailsUpdated`, `DeviceCapabilitiesReplaced`, `DeviceAssignedToLocation`, `DeviceAdministrativeStatusChanged` | Domain | Contratos que describen cambios en el dispositivo. |
+| `IDeviceCommandService`, `IDeviceQueryService` | Domain | Contratos de servicios de comandos y consultas. |
+| `IDeviceRepository` | Domain | Contrato de persistencia y recuperación de dispositivos. |
+| `DeviceCommandService` | Application | Coordina el registro y las modificaciones de dispositivos. |
+| `DeviceQueryService` | Application | Recupera dispositivos y sus capacidades dentro de la organización. |
+| `DevicesManagementController` | Interface | Expone los servicios REST autenticados del catálogo. |
+| `DevicesContextFacade` | Interface | Proporciona información del catálogo a otros contextos. |
+| `DeviceRepository` | Infrastructure | Implementa la persistencia y las consultas mediante EF Core. |
+| `UnitOfWork`, `AppDbContext` | Infrastructure | Coordinan la persistencia de cambios y el acceso a MySQL. |
 
 #### 4.2.5.1. Domain Layer
 
-**Aggregates**
-
-`Device`
-
 <p align="justify">
-Raíz del aggregate que representa un equipo IoT registrado en una organización. Controla sus características, capacidades y asignación física. Un mismo equipo puede medir varias variables y ejecutar acciones; por ello se utiliza una colección de capacidades en lugar de exigir que sea exclusivamente sensor o actuador.
+La Domain Layer define las reglas de administración de los dispositivos y sus capacidades. El agregado Device controla su ciclo de vida administrativo y protege la consistencia de sus características y asignación física.
 </p>
 
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador interno e inmutable del dispositivo. |
-| organizationId | Guid | Private | Identificador de la organización propietaria del registro; no representa al usuario que lo creó. |
-| deviceCode | DeviceCode | Private | Código estable y único dentro de la organización. |
-| name | string | Private | Nombre visible del equipo; obligatorio, de 1 a 120 caracteres. |
-| description | string? | Private | Descripción administrativa opcional, hasta 500 caracteres. |
-| specifications | DeviceSpecifications | Private | Fabricante, modelo y número de serie, cuando se conocen. |
-| assignment | DeviceAssignment | Private | Edificación obligatoria y zona opcional donde está instalado. |
-| externalReference | ExternalDeviceReference? | Private | Correspondencia opcional con un equipo de un sistema externo. |
-| administrativeStatus | DeviceAdministrativeStatus | Private | Estado administrativo del registro. |
-| capabilities | List\<DeviceCapability\> | Private | Capacidades de medición y actuación que pertenecen al agregado. |
-| createdAt | DateTimeOffset | Private | Fecha y hora UTC del registro. |
-| updatedAt | DateTimeOffset | Private | Fecha y hora UTC de la última modificación. |
-| version | long | Private | Versión para controlar modificaciones concurrentes y ordenar eventos. |
+##### Device
 
-| Método | Tipo de retorno | Descripción |
+**Categoría:** Aggregate Root.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| Register(...) | Device | Crea el agregado en estado `INACTIVE` con al menos una capacidad válida. |
-| UpdateDetails(name, description, specifications) | void | Modifica datos descriptivos sin alterar la identidad del equipo. |
-| ReplaceCapabilities(capabilityDefinitions) | void | Sustituye las capacidades de un dispositivo inactivo; conserva el ID de las capacidades cuyo código no cambia. |
-| AssignTo(assignment) | void | Cambia la edificación o zona de un dispositivo inactivo, previa validación externa de la ubicación. |
-| ChangeAdministrativeStatus(status) | void | Aplica una transición válida del ciclo de vida administrativo. |
+| Id | Guid | Identificador interno del dispositivo. |
+| OrganizationId | Guid | Organización propietaria. |
+| DeviceCode | DeviceCode | Código del equipo dentro de la organización. |
+| Name | string | Nombre del dispositivo. |
+| Description | string? | Descripción administrativa opcional. |
+| Specifications | DeviceSpecifications | Información técnica del equipo. |
+| Assignment | DeviceAssignment | Edificación y zona asignadas. |
+| ExternalReference | ExternalDeviceReference? | Identificación opcional en un sistema externo. |
+| AdministrativeStatus | EDeviceAdministrativeStatus | Estado administrativo. |
+| Capabilities | IReadOnlyCollection<DeviceCapability> | Capacidades del dispositivo. |
+| CreatedAt | DateTimeOffset | Fecha de registro. |
+| UpdatedAt | DateTimeOffset | Fecha de última modificación. |
+| Version | long | Versión del agregado. |
 
-**Entities**
+La colección de capacidades se administra internamente mediante la lista privada `_capabilities`.
 
-`DeviceCapability`
-
-<p align="justify">
-<strong>Descripción:</strong> Capacidad individual de un dispositivo. Tiene identidad propia dentro del agregado y solo se modifica a través de <code>Device</code>; no tiene repositorio ni controlador independiente.
-</p>
-
-| Atributo | Tipo de dato | Visibilidad | Descripción |
-|---|---|---|---|
-| id | Guid | Private | Identificador de la capacidad. |
-| code | string | Private | Código estable, de 1 a 80 caracteres, único dentro del dispositivo; por ejemplo, `ambient_temperature` o `close_valve`. |
-| kind | CapabilityKind | Private | `MEASUREMENT` o `ACTUATION`. |
-| unit | string? | Private | Unidad de una medición, hasta 30 caracteres; no aplica a capacidades de actuación. |
-
-<p align="justify">
-Las capacidades describen lo que el equipo puede hacer. No contienen valores medidos, reglas, parámetros de ejecución, resultados de acciones ni datos de conexión. Los ejemplos de códigos son ilustrativos; no constituyen un catálogo de hardware ya seleccionado.
-</p>
-
-**Value Objects**
-
-| Value Object (`record`) | Atributos | Validación y significado |
+| Operación | Retorno | Responsabilidad |
 |---|---|---|
-| DeviceCode | value: string | Entre 1 y 64 caracteres; espacios exteriores eliminados y conversión a mayúsculas. Se propone admitir letras ASCII, números, guion y guion bajo. |
-| DeviceSpecifications | manufacturer: string?, model: string?, serialNumber: string? | Metadatos opcionales de hasta 100 caracteres cada uno. El número de serie no sustituye al identificador interno ni se presume único entre fabricantes. |
-| DeviceAssignment | buildingId: Guid, zoneId: Guid? | Siempre exige una edificación. Si existe zona, esta debe pertenecer a esa edificación y a la misma organización. La comprobación de existencia se coordina desde Application Layer. |
-| ExternalDeviceReference | sourceSystem: string, externalDeviceId: string | Ambos valores son obligatorios si se proporciona la referencia, de hasta 80 y 120 caracteres. Identifican al equipo en una instancia de integración dentro de la organización. |
-| CapabilityDefinition | code: string, kind: CapabilityKind, unit: string? | Entrada inmutable para crear o reemplazar capacidades; aplica las mismas reglas que `DeviceCapability`, sin aceptar su ID desde el cliente. |
+| Register(...) | Device | Registra un dispositivo inactivo con al menos una capacidad válida. |
+| UpdateDetails(...) | void | Actualiza los datos descriptivos y las especificaciones. |
+| ReplaceCapabilities(capabilities: IEnumerable<CapabilityDefinition>) | void | Sustituye las capacidades de un dispositivo inactivo y conserva los identificadores de aquellas cuyos códigos permanecen iguales. |
+| AssignTo(assignment: DeviceAssignment) | void | Modifica la ubicación de un dispositivo inactivo. |
+| ChangeAdministrativeStatus(newStatus: EDeviceAdministrativeStatus) | void | Aplica una transición administrativa válida. |
+| EnsureInactive() | void | Verifica internamente que el dispositivo esté inactivo. |
+| EnsureNotRetired() | void | Verifica internamente que el dispositivo no esté retirado. |
+| RegisterChange() | void | Registra internamente los cambios del agregado. |
 
-<p align="justify">
-<code>sourceSystem</code> identifica una <strong>instancia</strong> de integración, por ejemplo <code>bms-campus-norte</code>, y no solo el nombre del fabricante. Se normaliza a minúsculas y admite letras ASCII, números, guion y guion bajo; <code>externalDeviceId</code> conserva mayúsculas y minúsculas y se compara exactamente tras quitar espacios exteriores. La referencia externa y <code>deviceCode</code> son inmutables en esta propuesta; sustituir físicamente el equipo requiere registrar otro <code>Device</code> y retirar el anterior.
-</p>
+##### DeviceCapability
 
-**Enumerations**
+**Categoría:** Entity perteneciente a Device.
 
-| Enumeración | Valores | Significado |
+Representa una capacidad de medición o actuación del equipo, con identidad propia dentro del agregado.
+
+| Atributo | Tipo | Descripción |
 |---|---|---|
-| DeviceAdministrativeStatus | INACTIVE, ACTIVE, RETIRED | Registrado y deshabilitado administrativamente; habilitado administrativamente; retirado de manera definitiva. |
-| CapabilityKind | MEASUREMENT, ACTUATION | Capacidad para producir una medición o para recibir una acción. |
+| Id | Guid | Identificador de la capacidad. |
+| Code | string | Código de la capacidad dentro del dispositivo. |
+| Kind | ECapabilityKind | Tipo de capacidad. |
+| Unit | string? | Unidad de medición, cuando corresponde. |
 
-<p align="justify">
-El ciclo administrativo propuesto admite INACTIVE → ACTIVE, ACTIVE → INACTIVE e INACTIVE → RETIRED. RETIRED es terminal; retirar un equipo activo exige desactivarlo primero. Estos estados no equivalen a conectado/desconectado ni al resultado de una prueba de integración. Las modificaciones de ubicación o capacidades solo se permiten en INACTIVE; un equipo retirado permanece consultable y no editable.
-</p>
+El constructor `DeviceCapability(id, definition)` inicializa la entidad a partir de CapabilityDefinition. La operación interna `Update(definition)` permite modificar sus características a través del agregado Device. Las capacidades describen las funciones del equipo y no almacenan mediciones ni resultados de actuaciones.
 
-**Commands**
+##### Value Objects
 
-<p align="justify">
-Los comandos representan intenciones de modificación. <code>organizationId</code> se obtiene del contexto autorizado del solicitante. <code>expectedVersion</code> se obtiene de <code>If-Match</code> para impedir que una edición sobrescriba cambios más recientes.
-</p>
+| Objeto de valor | Atributos | Responsabilidad |
+|---|---|---|
+| DeviceCode | Value: string | Encapsula el código del dispositivo y su normalización mediante Create(). |
+| DeviceSpecifications | Manufacturer: string?, Model: string?, SerialNumber: string? | Conserva los datos técnicos del equipo. |
+| DeviceAssignment | BuildingId: Guid, ZoneId: Guid? | Identifica la edificación obligatoria y la zona opcional. |
+| ExternalDeviceReference | SourceSystem: string, ExternalDeviceId: string | Identifica el dispositivo dentro de un sistema externo. |
+| CapabilityDefinition | Code: string, Kind: ECapabilityKind, Unit: string? | Define los datos necesarios para registrar o sustituir una capacidad. |
 
-| Command (`record`) | Datos |
+DeviceAssignment conserva referencias lógicas a Building Management. Las capacidades de actuación no pueden definir una unidad de medición.
+
+##### Enumeraciones
+
+| Enumeración | Valores | Responsabilidad |
+|---|---|---|
+| EDeviceAdministrativeStatus | Inactive, Active, Retired | Representa el ciclo de vida administrativo del dispositivo. |
+| ECapabilityKind | Measurement, Actuation | Distingue las capacidades de medición y actuación. |
+
+El estado inicial es Inactive. Las transiciones permitidas son Inactive a Active, Active a Inactive e Inactive a Retired. Un dispositivo retirado no puede modificarse. La asignación y las capacidades únicamente pueden cambiar mientras el dispositivo se encuentra inactivo.
+
+##### Comandos
+
+| Comando | Datos |
 |---|---|
-| RegisterDeviceCommand | organizationId, deviceCode, name, description?, specifications, assignment, externalReference?, capabilities: List\<CapabilityDefinition\> |
-| UpdateDeviceDetailsCommand | organizationId, deviceId, name, description?, specifications, expectedVersion |
-| ReplaceDeviceCapabilitiesCommand | organizationId, deviceId, capabilities: List\<CapabilityDefinition\>, expectedVersion |
-| AssignDeviceToLocationCommand | organizationId, deviceId, buildingId, zoneId?, expectedVersion |
-| ChangeDeviceAdministrativeStatusCommand | organizationId, deviceId, administrativeStatus, expectedVersion |
+| RegisterDeviceCommand | OrganizationId: Guid, DeviceCode: string, Name: string, Description: string?, Specifications: DeviceSpecifications, Assignment: DeviceAssignment, ExternalReference: ExternalDeviceReference?, Capabilities: IReadOnlyCollection<CapabilityDefinition> |
+| UpdateDeviceDetailsCommand | OrganizationId: Guid, DeviceId: Guid, Name: string?, Description: string?, Manufacturer: string?, Model: string?, SerialNumber: string? |
+| ReplaceDeviceCapabilitiesCommand | OrganizationId: Guid, DeviceId: Guid, Capabilities: IReadOnlyCollection<CapabilityDefinition> |
+| AssignDeviceToLocationCommand | OrganizationId: Guid, DeviceId: Guid, BuildingId: Guid, ZoneId: Guid? |
+| ChangeDeviceAdministrativeStatusCommand | OrganizationId: Guid, DeviceId: Guid, AdministrativeStatus: EDeviceAdministrativeStatus |
 
-**Queries**
+IDeviceCommandService define una operación Handle para cada uno de los cinco comandos, con retorno Task&lt;Device?&gt;.
 
-| Query (`record`) | Datos | Resultado |
+##### Consultas
+
+| Consulta | Datos | Resultado |
 |---|---|---|
-| GetDeviceByIdQuery | organizationId, deviceId | Device? |
-| GetDevicesQuery | organizationId, buildingId?, zoneId?, administrativeStatus?, page, size | PagedResult\<Device\> |
-| GetDeviceByExternalReferenceQuery | organizationId, sourceSystem, externalDeviceId | Device? |
+| GetDeviceByIdQuery | OrganizationId, DeviceId | Task&lt;Device?&gt; |
+| GetDevicesQuery | OrganizationId, BuildingId?, ZoneId?, AdministrativeStatus?, Page, Size | Task&lt;PagedResult&lt;Device&gt;&gt; |
+| GetDeviceByExternalReferenceQuery | OrganizationId, SourceSystem, ExternalDeviceId | Task&lt;Device?&gt; |
 
-**Services**
+IDeviceQueryService define una operación Handle para cada consulta. GetDevicesQuery utiliza Page = 0 y Size = 20 como valores predeterminados. PagedResult&lt;T&gt; contiene Items, Page, Size, TotalElements y TotalPages.
 
-| Interfaz | Métodos | Tipo de retorno |
-|---|---|---|
-| IDeviceCommandService | Handle(RegisterDeviceCommand) | Device |
-| IDeviceCommandService | Handle(UpdateDeviceDetailsCommand) | Device |
-| IDeviceCommandService | Handle(ReplaceDeviceCapabilitiesCommand) | Device |
-| IDeviceCommandService | Handle(AssignDeviceToLocationCommand) | Device |
-| IDeviceCommandService | Handle(ChangeDeviceAdministrativeStatusCommand) | Device |
-| IDeviceQueryService | Handle(GetDeviceByIdQuery) | Device? |
-| IDeviceQueryService | Handle(GetDevicesQuery) | PagedResult\<Device\> |
-| IDeviceQueryService | Handle(GetDeviceByExternalReferenceQuery) | Device? |
+##### Contrato de persistencia
 
-<p align="justify">
-<code>IDeviceRepository</code> es el puerto de persistencia del agregado, declarado en el dominio. Su implementación se describe en Infrastructure Layer. Los servicios anteriores son contratos; <code>DeviceCommandServiceImpl</code> y <code>DeviceQueryServiceImpl</code> son sus implementaciones de aplicación. La separación de comandos y consultas no exige bases de datos diferentes.
-</p>
+IDeviceRepository extiende IBaseRepository&lt;Device&gt; y define operaciones específicas de consulta y validación dentro de la organización.
 
-<p align="justify">
-Los contratos auxiliares <code>DeviceReadScope</code> y <code>DeviceFilters</code> contienen identificadores de ubicaciones autorizadas y filtros de consulta, respectivamente; no dependen de clases de IAM, del framework web ni de la infraestructura. <code>PagedResult&lt;T&gt;</code> contiene <code>Items</code>, <code>Page</code>, <code>Size</code>, <code>TotalElements</code> y <code>TotalPages</code>. Las propiedades públicas de records en C# siguen PascalCase; los nombres camelCase de las tablas de entrada y salida corresponden a su representación JSON. Los identificadores obligatorios rechazan <code>Guid.Empty</code>.
-</p>
-
-**Domain Events**
-
-| Evento | Se produce cuando |
+| Operación | Resultado |
 |---|---|
-| DeviceRegistered | Se registra un dispositivo. |
-| DeviceDetailsUpdated | Cambian sus datos descriptivos. |
-| DeviceCapabilitiesReplaced | Cambia su conjunto de capacidades. |
-| DeviceAssignedToLocation | Cambia su asignación física. |
-| DeviceAdministrativeStatusChanged | Se aplica una transición administrativa. |
+| FindByIdAndOrganizationIdAsync(...) | Task&lt;Device?&gt; |
+| ExistsByOrganizationIdAndDeviceCodeAsync(...) | Task&lt;bool&gt; |
+| FindByExternalReferenceAsync(...) | Task&lt;Device?&gt; |
+| ExistsByExternalReferenceAsync(...) | Task&lt;bool&gt; |
+| FindPageAsync(...) | Task&lt;PagedResult&lt;Device&gt;&gt; |
 
-<p align="justify">
-Los eventos se producen únicamente ante cambios efectivos. La aplicación los convierte en mensajes de integración con <code>eventId</code>, <code>eventType</code>, <code>schemaVersion</code>, <code>organizationId</code>, <code>deviceId</code>, <code>aggregateVersion</code>, <code>occurredAt</code> y una instantánea del catálogo del dispositivo. El evento de asignación incluye también la asignación anterior. La instantánea contiene metadatos, capacidades, estado y asignación; no contiene mediciones ni credenciales. Permite que Monitoring y Alert & Response Management actualicen su referencia del equipo sin acceder a las tablas de Devices.
-</p>
+El contrato base proporciona AddAsync, FindByIdAsync, Update, Remove y ListAsync. Las consultas específicas del contexto utilizan identificadores Guid y consideran el ámbito organizacional.
+
+##### Eventos de dominio
+
+| Contrato | Atributos |
+|---|---|
+| DeviceRegistered | DeviceId, OccurredAt |
+| DeviceDetailsUpdated | DeviceId, OccurredAt |
+| DeviceCapabilitiesReplaced | DeviceId, OccurredAt |
+| DeviceAssignedToLocation | DeviceId, PreviousAssignment, NewAssignment, OccurredAt |
+| DeviceAdministrativeStatusChanged | DeviceId, PreviousStatus, NewStatus, OccurredAt |
+
+Los cinco eventos implementan IDeviceDomainEvent, que define OccurredAt de tipo DateTimeOffset. Estos contratos representan los cambios relevantes del dominio; el flujo de registro y actualización del catálogo se coordina mediante los servicios de aplicación y la persistencia del agregado, sin publicación de estos eventos.
+
+##### Reglas de negocio
+
+- Cada dispositivo pertenece a una organización y posee un código único dentro de ella.
+- El registro requiere al menos una capacidad válida.
+- Los códigos de capacidades son únicos dentro de cada dispositivo.
+- La sustitución de capacidades conserva los identificadores correspondientes a los códigos que permanecen iguales.
+- Las capacidades de actuación no admiten una unidad de medición.
+- La asignación requiere una edificación y admite una zona opcional.
+- Las ubicaciones se validan mediante Building Management.
+- La reasignación y la sustitución de capacidades requieren el estado Inactive.
+- El estado Retired es terminal y no admite modificaciones.
+- El estado administrativo no representa el estado de conectividad del dispositivo.
 
 #### 4.2.5.2. Interface Layer
 
-**REST Controllers**
-
-`DevicesController`
-
 <p align="justify">
-<strong>Descripción:</strong> Recibe solicitudes autenticadas, valida su forma, construye comandos o consultas y transforma los resultados en recursos REST. Las reglas del agregado permanecen en Domain Layer y la coordinación de permisos, ubicación y persistencia se ejecuta en Application Layer.
+La Interface Layer recibe las solicitudes autenticadas de la aplicación web y permite que otros Bounded Contexts consulten el catálogo mediante una fachada de integración.
 </p>
 
-| Método | Ruta | Descripción | Respuesta exitosa |
-|---|---|---|---|
-| RegisterDevice() | POST /api/v1/devices | Registra el equipo con sus capacidades y ubicación inicial. | 201, DeviceResource, Location y ETag |
-| GetDevices() | GET /api/v1/devices | Lista los dispositivos visibles para el solicitante; admite buildingId, zoneId, administrativeStatus, page y size. | 200, DevicePageResource |
-| GetDeviceById() | GET /api/v1/devices/{deviceId} | Consulta un dispositivo de la organización autorizada. | 200, DeviceResource y ETag |
-| GetDeviceByExternalReference() | GET /api/v1/devices/by-external-reference?sourceSystem=...&externalDeviceId=... | Resuelve un identificador de una integración. | 200, DeviceResource y ETag |
-| UpdateDeviceDetails() | PUT /api/v1/devices/{deviceId}/details | Sustituye sus datos descriptivos. | 200, DeviceResource y ETag |
-| ReplaceDeviceCapabilities() | PUT /api/v1/devices/{deviceId}/capabilities | Sustituye el conjunto de capacidades de un equipo inactivo. | 200, DeviceResource y ETag |
-| AssignDeviceToLocation() | PUT /api/v1/devices/{deviceId}/assignment | Asigna o reasigna un equipo inactivo a una edificación y, opcionalmente, una zona. | 200, DeviceResource y ETag |
-| ChangeDeviceAdministrativeStatus() | PUT /api/v1/devices/{deviceId}/administrative-status | Habilita, deshabilita o retira administrativamente el equipo. | 200, DeviceResource y ETag |
+##### DevicesManagementController
 
-<p align="justify">
-Las modificaciones con <code>PUT</code> requieren <code>If-Match</code> con el ETag obtenido al consultar el recurso, derivado de <code>version</code>. Se propone paginación desde cero, tamaño predeterminado 20, máximo 100 y orden estable por <code>createdAt</code> e <code>id</code>. Las consultas sin filtros tampoco devuelven dispositivos fuera del ámbito autorizado. Los dispositivos retirados siguen siendo consultables; el filtro administrativo permite excluirlos. No se expone eliminación física.
-</p>
+Expone los servicios REST de registro, consulta, actualización, asignación y gestión administrativa de los dispositivos. Delega las modificaciones a DeviceCommandService y las consultas a DeviceQueryService.
 
-**Resources**
+| Operación HTTP | Ruta | Responsabilidad |
+|---|---|---|
+| POST | /api/v1/devices | Registra un dispositivo con sus capacidades y ubicación. |
+| GET | /api/v1/devices | Consulta dispositivos mediante filtros y paginación. |
+| GET | /api/v1/devices/{deviceId} | Recupera un dispositivo dentro de la organización. |
+| GET | /api/v1/devices/by-external-reference | Consulta un dispositivo mediante su referencia externa. |
+| PUT | /api/v1/devices/{deviceId}/details | Actualiza los datos descriptivos. |
+| PUT | /api/v1/devices/{deviceId}/capabilities | Sustituye las capacidades del dispositivo. |
+| PUT | /api/v1/devices/{deviceId}/assignment | Actualiza su ubicación. |
+| PUT | /api/v1/devices/{deviceId}/administrative-status | Modifica su estado administrativo. |
 
-| Resource (`record`) | Contenido |
-|---|---|
-| RegisterDeviceResource | deviceCode, name, description?, specifications, assignment, externalReference?, capabilities |
-| UpdateDeviceDetailsResource | name, description?, specifications |
-| ReplaceDeviceCapabilitiesResource | capabilities: List\<CapabilityDefinitionResource\> |
-| AssignDeviceToLocationResource | buildingId, zoneId? |
-| ChangeDeviceAdministrativeStatusResource | administrativeStatus |
-| DeviceSpecificationsResource | manufacturer?, model?, serialNumber? |
-| DeviceAssignmentResource | buildingId, zoneId? |
-| ExternalDeviceReferenceResource | sourceSystem, externalDeviceId |
-| CapabilityDefinitionResource | code, kind, unit? |
-| DeviceCapabilityResource | id, code, kind, unit? |
-| DeviceResource | id, organizationId, deviceCode, name, description?, specifications, assignment, externalReference?, administrativeStatus, capabilities, createdAt, updatedAt, version |
-| DevicePageResource | items: List\<DeviceResource\>, page, size, totalElements, totalPages |
-| ErrorResource | code, message, fieldErrors?, traceId |
+La aplicación web se comunica con el controlador mediante HTTPS y JSON, utilizando JWT para las solicitudes autenticadas.
 
-<p align="justify">
-Los recursos de entrada no aceptan <code>organizationId</code>, IDs internos de capacidades, fechas ni versión como campos editables. La organización activa se obtiene de un contexto de acceso validado; en usuarios con varias organizaciones, IAM verifica la selección. No se exponen credenciales de equipos o integraciones.
-</p>
+##### DevicesContextFacade
 
-**Assemblers**
-
-| Assembler | Responsabilidad |
-|---|---|
-| RegisterDeviceCommandFromResourceAssembler | Construye RegisterDeviceCommand con el recurso y la organización autorizada. |
-| UpdateDeviceDetailsCommandFromResourceAssembler | Construye UpdateDeviceDetailsCommand con el recurso, deviceId, organización y versión esperada. |
-| ReplaceDeviceCapabilitiesCommandFromResourceAssembler | Construye ReplaceDeviceCapabilitiesCommand. |
-| AssignDeviceToLocationCommandFromResourceAssembler | Construye AssignDeviceToLocationCommand. |
-| ChangeDeviceAdministrativeStatusCommandFromResourceAssembler | Construye ChangeDeviceAdministrativeStatusCommand. |
-| DeviceQueriesFromRequestAssembler | Convierte parámetros de ruta y consulta en las tres consultas del dominio. |
-| DeviceResourceFromEntityAssembler | Convierte Device y sus objetos anidados en DeviceResource. |
-| DevicePageResourceFromPageAssembler | Convierte una página de agregados en DevicePageResource. |
-
-**Contrato de errores**
-
-| Código HTTP | Situación |
-|---|---|
-| 400 | Campos, tipos, enumeraciones, capacidades o parámetros de paginación inválidos; falta una parte de la referencia externa. |
-| 401 | Identidad ausente o inválida. |
-| 403 | Solicitante autenticado sin permiso para la operación o la ubicación seleccionada. |
-| 404 | Dispositivo no encontrado dentro del ámbito visible, o ubicación inexistente dentro del ámbito autorizado. |
-| 409 | Código o referencia externa duplicados; transición prohibida; edición de un equipo retirado o cambio de ubicación/capacidades de un equipo activo; zona incompatible con la edificación. |
-| 412 | If-Match no coincide con la versión vigente. |
-| 428 | Falta If-Match en una modificación que lo requiere. |
-| 503 | No puede completarse una validación obligatoria contra IAM o Buildings; no se registra el cambio. |
-
-<p align="justify">
-Las lecturas de IDs ajenos al ámbito visible responden 404 sin revelar metadatos de otras organizaciones. Los errores de infraestructura no se convierten en permisos concedidos ni en ubicaciones válidas.
-</p>
-
-**Fachada de integración**
-
-<p align="justify">
-<code>DevicesContextFacade</code> expone <code>GetDeviceCatalogEntry(organizationId, deviceId)</code> para consultas entre contextos autorizados. Devuelve <code>DeviceCatalogEntry</code> con identidad, ubicación, capacidades, estado y versión, sin entidades persistentes ni tablas compartidas. Utiliza <code>IDeviceQueryService</code>; las identidades de servicio también tienen permisos limitados. Esta fachada permite consultar el catálogo inicial o recuperar información, mientras los eventos comunican cambios posteriores.
-</p>
+Proporciona información del catálogo a los demás contextos, incluyendo las capacidades, ubicación y estado administrativo de los dispositivos. Mediante GetDeviceCatalogEntry(organizationId, deviceId), recupera la información correspondiente a través de DeviceQueryService. Los consumidores utilizan estos datos para contextualizar mediciones, resolver ubicaciones o validar capacidades de actuación.
 
 #### 4.2.5.3. Application Layer
 
-`DeviceCommandServiceImpl`
+##### DeviceCommandService
 
-<p align="justify">
-<strong>Descripción:</strong> Implementa IDeviceCommandService y coordina los casos de uso. Comprueba autorización y alcance, consulta Buildings cuando corresponde, carga el agregado, invoca sus métodos y guarda el resultado junto con los mensajes pendientes de integración en una misma transacción local.
-</p>
+Implementa IDeviceCommandService y coordina los casos de uso que modifican el catálogo. Utiliza Building Management para validar las ubicaciones, DeviceRepository para recuperar y almacenar los agregados y UnitOfWork para confirmar los cambios.
 
-| Método | Descripción |
+| Comando | Responsabilidad |
 |---|---|
-| Handle(RegisterDeviceCommand) | Valida permiso sobre la edificación y zona, comprueba duplicados, verifica la ubicación, crea Device inactivo y persiste DeviceRegistered. |
-| Handle(UpdateDeviceDetailsCommand) | Carga el dispositivo dentro del ámbito autorizado, verifica la versión y modifica sus datos descriptivos. |
-| Handle(ReplaceDeviceCapabilitiesCommand) | Comprueba versión y estado inactivo; valida la colección completa, conserva IDs para códigos existentes y reemplaza las capacidades mediante el agregado. |
-| Handle(AssignDeviceToLocationCommand) | Exige permisos tanto sobre la ubicación actual como sobre la de destino; valida la nueva relación organización–edificación–zona y cambia la asignación del equipo inactivo. |
-| Handle(ChangeDeviceAdministrativeStatusCommand) | Comprueba versión y transición. Al activar, revalida la ubicación; al desactivar o retirar, conserva identidad y referencias históricas. |
+| RegisterDeviceCommand | Verifica la disponibilidad del código y la referencia externa, valida la ubicación y registra el dispositivo con sus capacidades. |
+| UpdateDeviceDetailsCommand | Recupera el dispositivo de la organización y actualiza sus características descriptivas. |
+| ReplaceDeviceCapabilitiesCommand | Aplica las reglas de sustitución de capacidades de un dispositivo inactivo. |
+| AssignDeviceToLocationCommand | Valida la ubicación mediante BuildingsContextFacade y actualiza la asignación. |
+| ChangeDeviceAdministrativeStatusCommand | Aplica las transiciones administrativas permitidas y valida la ubicación cuando corresponde. |
 
-<p align="justify">
-La comprobación previa de duplicados mejora el mensaje al usuario, pero las restricciones únicas de la base de datos resuelven también los registros simultáneos. Una escritura usa comparación de versión; si otro proceso modificó el agregado, se revierte toda la transacción y se responde 412. La versión inicial es 1 y aumenta una vez por cambio efectivo. El estado guardado y la instantánea del evento corresponden a la misma versión.
-</p>
+La verificación de unicidad de la referencia externa se realiza en DeviceCommandService. Las modificaciones respetan las reglas del agregado y se conservan mediante los componentes de persistencia.
 
-`DeviceQueryServiceImpl`
+##### DeviceQueryService
 
-<p align="justify">
-<strong>Descripción:</strong> Implementa IDeviceQueryService sin modificar el agregado.
-</p>
+Implementa IDeviceQueryService y recupera la información del catálogo sin modificar los agregados.
 
-| Método | Descripción |
+| Consulta | Responsabilidad |
 |---|---|
-| Handle(GetDeviceByIdQuery) | Recupera un equipo filtrando por organización y alcance de acceso del solicitante. |
-| Handle(GetDevicesQuery) | Aplica los filtros solicitados y el alcance autorizado antes de paginar y contar los resultados. |
-| Handle(GetDeviceByExternalReferenceQuery) | Resuelve una referencia externa únicamente dentro de la organización y ubicaciones visibles. |
+| GetDeviceByIdQuery | Recupera un dispositivo por identificador y organización. |
+| GetDevicesQuery | Recupera una página de dispositivos mediante filtros de edificación, zona y estado administrativo. |
+| GetDeviceByExternalReferenceQuery | Recupera un dispositivo mediante el sistema de origen y el identificador externo dentro de la organización. |
 
-**Puertos de aplicación e integración**
+##### Integración con Building Management
 
-| Puerto | Métodos principales | Responsabilidad |
-|---|---|---|
-| IBuildingContextGateway | ValidateAssignment(organizationId, buildingId, zoneId?): ValidatedAssignment | Consulta el contrato de Buildings y comprueba existencia, pertenencia y disponibilidad administrativa para la asignación. |
-| IDeviceAccessGateway | RequirePermission(action, organizationId, buildingId, zoneId?); GetReadScope(organizationId): DeviceReadScope | Obtiene de IAM el permiso de operación y las restricciones de visibilidad del solicitante. |
-| IOutboxRepository | Append(message); FindPending(batchSize); MarkPublished(eventId); RecordFailure(eventId, nextAttemptAt) | Almacena y gestiona mensajes de integración pendientes. |
-| IIntegrationEventPublisher | Publish(message) | Entrega un mensaje al transporte de integración elegido. |
+BuildingsContextFacade valida la disponibilidad administrativa de las edificaciones y zonas utilizadas en las asignaciones. Device Management conserva las referencias mediante BuildingId y ZoneId, mientras que Building Management administra las ubicaciones.
 
 #### 4.2.5.4. Infrastructure Layer
 
-**Persistencia del agregado**
-
-`IDeviceRepository` / `RelationalDeviceRepository`
-
 <p align="justify">
-<strong>Descripción:</strong> IDeviceRepository define el contrato del dominio y RelationalDeviceRepository lo implementa mediante el mecanismo de persistencia relacional elegido. La infraestructura mapea los value objects a columnas, carga las capacidades y aplica transacciones, restricciones de unicidad y control de versión.
+La Infrastructure Layer implementa la persistencia del catálogo mediante Entity Framework Core y MySQL.
 </p>
 
-| Método del puerto | Tipo de retorno | Descripción |
-|---|---|---|
-| FindByIdAndOrganizationId(deviceId, organizationId) | Device? | Carga un agregado dentro de una organización; la aplicación verifica además el alcance sobre su ubicación. |
-| FindByExternalReference(organizationId, sourceSystem, externalDeviceId) | Device? | Busca por referencia externa y organización. |
-| FindPage(organizationId, filters, readScope, page, size) | PagedResult\<Device\> | Filtra por organización, ubicación, estado y alcance de acceso antes de paginar. |
-| ExistsByOrganizationIdAndDeviceCode(organizationId, deviceCode) | bool | Detecta un código administrativo ya registrado. |
-| ExistsByExternalReference(organizationId, sourceSystem, externalDeviceId) | bool | Detecta una referencia externa ya registrada. |
-| Save(device, expectedVersion?) | Device | Inserta un nuevo agregado o actualiza uno existente comparando su versión; guarda sus capacidades en la misma transacción. |
+| Componente | Responsabilidad |
+|---|---|
+| DeviceRepository | Implementa IDeviceRepository, recupera dispositivos y capacidades, ejecuta consultas por organización y comprueba la existencia de códigos y referencias externas. |
+| UnitOfWork | Confirma los cambios coordinados por los servicios de aplicación. |
+| AppDbContext | Mapea Device, DeviceCapability y los objetos de valor embebidos a la estructura relacional. |
 
-<p align="justify">
-El repositorio no publica un método de eliminación física del agregado. Las capacidades no tienen repositorio público: se insertan, conservan o eliminan como parte de la actualización de Device. La eliminación de una capacidad del catálogo actual no borra los datos históricos que otros contextos ya registraron con su identidad y significado.
-</p>
-
-**Adaptadores**
-
-| Componente | Puerto implementado | Descripción |
-|---|---|---|
-| BuildingContextAdapter | IBuildingContextGateway | Consume la fachada o API de Buildings y traduce su respuesta a ValidatedAssignment. |
-| IamDeviceAccessAdapter | IDeviceAccessGateway | Adapta el contexto de identidad y las decisiones de autorización de IAM. |
-| RelationalOutboxRepository | IOutboxRepository | Persiste mensajes pendientes en la misma base de datos y transacción del agregado. |
-| IntegrationEventPublisherAdapter | IIntegrationEventPublisher | Publica mensajes mediante el transporte configurado. El diseño no presupone un producto de mensajería. |
-| DevicePersistenceMapper | No aplica | Convierte Device, DeviceCapability y sus value objects hacia y desde los registros relacionales. |
-
+Las especificaciones, asignación y referencia externa se almacenan como columnas del registro del dispositivo. Las capacidades se almacenan como entidades dependientes de Device. La versión del agregado permite identificar sus modificaciones.
 
 #### 4.2.5.5. Bounded Context Software Architecture Component Level Diagrams
+
+<p align="justify">
+El diagrama de componentes presenta Device Management dentro de ResQ Cloud RESTful API. La aplicación web, desarrollada en Angular y TypeScript, utiliza DevicesManagementController para administrar los dispositivos. DevicesContextFacade proporciona información del catálogo a otros Bounded Contexts.
+</p>
+
+<p align="justify">
+DeviceCommandService coordina los cambios y valida las ubicaciones mediante BuildingsContextFacade, mientras que DeviceQueryService recupera dispositivos por identificador, referencia externa y filtros paginados. Device Domain concentra las reglas administrativas y de capacidades. DeviceRepository, UnitOfWork y AppDbContext coordinan la persistencia de los datos en MySQL.
+</p>
 
 ![Diagrama de componentes de Devices](assets/images/chapter-04-solution-software-design/device-management/DevicesComponents.png)
 
 <p align="center">
-  <strong>Figura 76. Diagrama de componentes de Devices.</strong>
+  <strong>Figura 76. Diagrama de componentes de Device Management.</strong>
 </p>
 
 #### 4.2.5.6. Bounded Context Software Architecture Code Level Diagrams
 
 ##### 4.2.5.6.1. Bounded Context Domain Layer Class Diagrams
+
+<p align="justify">
+El diagrama del modelo de dominio representa el agregado Device y su composición con una o más entidades DeviceCapability. Cada dispositivo contiene un DeviceCode, un DeviceSpecifications y un DeviceAssignment, y puede tener un ExternalDeviceReference. CapabilityDefinition proporciona los datos necesarios para registrar y sustituir capacidades. Las enumeraciones ECapabilityKind y EDeviceAdministrativeStatus definen los tipos de capacidad y estados administrativos.
+</p>
 
 ![Diagrama UML del agregado Device](assets/images/chapter-04-solution-software-design/device-management/devices-domain-model.png)
 
@@ -5924,19 +5876,65 @@ El repositorio no publica un método de eliminación física del agregado. Las c
   <strong>Figura 77. Diagrama UML del agregado Device.</strong>
 </p>
 
+<p align="justify">
+El diagrama de contratos representa los cinco comandos y las tres consultas del contexto, las interfaces de servicios y persistencia, y los contratos de eventos de dominio. IDeviceRepository extiende las operaciones del repositorio base y proporciona consultas específicas del catálogo. Las consultas paginadas devuelven PagedResult y los eventos implementan IDeviceDomainEvent.
+</p>
 
 ![Diagrama UML de contratos de Devices](assets/images/chapter-04-solution-software-design/device-management/devices-domain-contracts.png)
 
 <p align="center">
-  <strong>Figura 78. Diagrama UML de contratos de Devices.</strong>
+  <strong>Figura 78. Diagrama UML de contratos de Device Management.</strong>
 </p>
 
 ##### 4.2.5.6.2. Bounded Context Database Design Diagram
 
+<p align="justify">
+El modelo relacional de Device Management comprende dos tablas en MySQL: devices y device_capabilities.
+</p>
+
+###### `devices`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| organization_id | CHAR(36) | NOT NULL |
+| device_code | VARCHAR(64) | NOT NULL |
+| name | VARCHAR(120) | NOT NULL |
+| description | VARCHAR(500) | NULL |
+| manufacturer | VARCHAR(100) | NULL |
+| model | VARCHAR(100) | NULL |
+| serial_number | VARCHAR(100) | NULL |
+| building_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NULL |
+| external_source_system | VARCHAR(80) | NULL |
+| external_device_id | VARCHAR(120) | NULL |
+| administrative_status | VARCHAR(20) | NOT NULL |
+| created_at | DATETIME(6) | NOT NULL |
+| updated_at | DATETIME(6) | NOT NULL |
+| version | BIGINT | NOT NULL |
+
+<p align="justify">
+La tabla posee un índice único compuesto por organization_id y device_code. Los identificadores de organización, edificación y zona son referencias lógicas sin claves foráneas configuradas. La unicidad de la referencia externa se verifica en DeviceCommandService.
+</p>
+
+###### `device_capabilities`
+
+| Columna | Tipo | Restricción |
+|---|---|---|
+| id | CHAR(36) | PRIMARY KEY |
+| device_id | CHAR(36) | FOREIGN KEY, NOT NULL |
+| code | VARCHAR(80) | NOT NULL |
+| kind | VARCHAR(20) | NOT NULL |
+| unit | VARCHAR(30) | NULL |
+
+<p align="justify">
+La tabla se relaciona con devices mediante device_id, con eliminación en cascada. El agregado Device garantiza que cada dispositivo tenga al menos una capacidad y que sus códigos no se repitan. Los valores de kind corresponden a Measurement y Actuation; las capacidades de actuación no admiten unidades de medición.
+</p>
+
 ![Diagrama relacional de Devices](assets/images/chapter-04-solution-software-design/device-management/devices-database.png)
 
 <p align="center">
-  <strong>Figura 79. Diagrama relacional de Devices.</strong>
+  <strong>Figura 79. Diagrama relacional de Device Management.</strong>
 </p>
 
 <div style="page-break-before: always; break-before: page;"></div>
