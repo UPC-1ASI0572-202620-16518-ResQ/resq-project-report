@@ -10473,71 +10473,134 @@ Las tres vistas acreditan el acceso a los productos digitales en sus entornos p�
 
 #### 6.2.3.9. Team Collaboration Insights during Sprint
 
+##### Contribuciones acumuladas del proyecto
+
 <p align="justify">
-El análisis examina los repositorios de la aplicación web, los servicios, el firmware y la Landing Page. Se toma como ventana de observación del 13 al 29 de noviembre de 2026 en la zona horaria de Lima, desde el día posterior al cierre documentado de Sprint 2 hasta la consulta realizada antes de publicar la actualización documental del firmware. El cálculo se hizo sobre las referencias remotas recuperadas para ese corte y las revisiones indicadas a continuación. Se contó cada SHA una vez por repositorio mediante la fecha de registro del commit, separando los merges y los commits alcanzables desde ramas remotas que aún no forman parte de <code>main</code>.
+El historial se auditó al 2 de diciembre de 2026 (Lima), antes de integrar esta revisión. El conteo incluye commits de autoría comprobada que eran alcanzables desde las ramas remotas de trabajo de los cinco repositorios. Se cruzaron los nombres y correos de autor de Git con las cuentas de GitHub y los pull requests. La tabla suma los commits en <code>main</code> y los exclusivos de ramas. El conteo mide cambios registrados y se interpreta junto con las pruebas, las entrevistas, el montaje del prototipo y las actividades de coordinación y documentación.
 </p>
 
-| Repositorio | Corte de `main` | Commits sin merge en `main` | Merges en `main` | Commits solo en otras ramas remotas | Lectura del periodo |
+| Integrante | Backend | Frontend | Landing Page | Firmware | Project Report | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Wilder Gonzalo Aliaga Urbina | 20 | 20 | 2 | 4 | 28 | 74 |
+| Pedro Jesús Nanfuñay Liza | 22 | 0 | 0 | 4 | 26 | 52 |
+| Iván Fernando Sánchez Guevara | 0 | 1 | 0 | 2 | 27 | 30 |
+| Eduardo Fabian Chacaliaza Minaya | 19 | 11 | 4 | 37 | 106 | 177 |
+| Fabricio Fabian Quispe Barzola | 3 | 55 | 0 | 17 | 84 | 159 |
+| **Total** | 64 | 87 | 6 | 64 | 271 | 492 |
+
+| Repositorio | Referencia de main al corte | Ramas auditadas | Integrados | Solo en ramas | Historial y actividad |
 |---|---|---:|---:|---:|---|
-| [`resq-frontend`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend) | [`2240171`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/2240171) | 0 | 0 | 0 | Interfaz Angular y acceso a telemetría persistida como base del Sprint 2. |
-| [`resq-backend`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend) | [`51197dd`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/51197dd) | 0 | 0 | 0 | Servicios REST, Monitoring e importación opcional como base del Sprint 2. |
-| [`resq-firmware`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware) | [`e34f72f`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f) | 1 | 0 | 0 | Ajuste de la temporización del modo de simulación y de la prioridad de las alarmas concurrentes. |
-| [`resq-landing-page`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page) | [`7977f58`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/commit/7977f58) | 0 | 0 | 0 | Sitio informativo de referencia y publicación previa mediante GitHub Pages. |
-
-| Team Member | GitHub Username | Frontend | Backend | Firmware | Landing Page | Total |
-|---|---|---:|---:|---:|---:|---:|
-| Aliaga Urbina, Wilder Gonzalo | `gonzalo1905` | 0 | 0 | 0 | 0 | 0 |
-| Nanfuñay Liza, Pedro Jesús | `PedroJ18` | 0 | 0 | 0 | 0 | 0 |
-| Sánchez Guevara, Iván Fernando | `DonFernando1` | 0 | 0 | 0 | 0 | 0 |
-| Chacaliaza Minaya, Eduardo Fabian | `educmz` | 0 | 0 | 1 | 0 | 1 |
-| Quispe Barzola, Fabricio Fabian | `BrooklynKarmis` | 0 | 0 | 0 | 0 | 0 |
+| Backend | [116fe83](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/116fe83) | [19](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/branches) | 56 | 8 | [Commits](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commits/main/) · [Activity](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/activity) · [PR](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pulls?q=is%3Apr) |
+| Frontend | [ebe8954](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/ebe8954) | [9](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/branches) | 87 | 0 | [Commits](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commits/main/) · [Activity](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/activity) · [PR](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/pulls?q=is%3Apr) |
+| Landing Page | [11959e7](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/commit/11959e7) | [1](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/branches) | 6 | 0 | [Commits](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/commits/main/) · [Activity](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/activity) · [PR](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/pulls?q=is%3Apr) |
+| Firmware | [51d9049](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/51d9049) | [6](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/branches) | 63 | 1 | [Commits](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commits/main/) · [Activity](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/activity) · [PR](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/pulls?q=is%3Apr) |
+| Project Report | [ebf22d9](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/commit/ebf22d9) | [32](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/branches) | 241 | 30 | [Commits](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/commits/main/) · [Activity](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/activity) · [PR](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/pulls?q=is%3Apr) |
 
 <p align="justify">
-En <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/commit/e34f72f"><code>e34f72f</code></a>, Eduardo ajustó el control del modo de simulación y los patrones del buzzer para mantener la duración del escenario de prueba cuando coinciden eventos. El cambio conserva la prioridad de un peligro ambiental real. El resto de repositorios aporta la base para verificar la interfaz, los servicios y la comunicación del producto. Los conteos se limitan a los commits técnicos publicados en la ventana. La participación en entrevistas, coordinación, pruebas manuales o documentación se acredita con las fuentes de cada actividad.
+Se recorrieron las referencias publicadas de GitHub mediante <code>git ls-remote --heads</code>, <code>git rev-list</code> y <code>git log</code>. El alcance incluye <code>main</code>, <code>develop</code> donde existe, ramas de funcionalidades, correcciones, documentación y respaldos. Entre las referencias con trabajo adicional se revisaron <code>feature/tests</code> y <code>feature/subscriptions</code> en Backend, <code>docs/tb2-firmware-telemetry</code> en Firmware y <code>feature/tb2-sprint3-documentation</code> en Project Report. Cada SHA se contó una sola vez por repositorio. Se contrastaron parches mediante <code>git patch-id --stable</code> y los metadatos de los PR para detectar equivalencias por cherry-pick o squash. No se identificaron correcciones de conteo por esos mecanismos entre las referencias vigentes ni trailers <code>Co-authored-by</code> en el historial examinado.
 </p>
 
 <p align="justify">
-Los gráficos de <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/graphs/contributors">Frontend</a>, <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/graphs/contributors">Backend</a>, <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/graphs/contributors">Firmware</a> y <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/graphs/contributors">Landing Page</a> muestran contribuciones semanales a <code>main</code> sin merges durante un periodo más amplio. La visualización permite comparar la actividad de la base de Sprint 2 con la menor actividad técnica posterior. La tabla usa el intervalo y la hora local definidos arriba. La interfaz de historial de GitHub puede mostrar con fecha UTC del 13 de noviembre cambios que se registraron el 12 por la noche en Lima.
+Los 453 commits de los integrantes en <code>main</code> y los 39 exclusivos de ramas suman 492. Las 98 fusiones Git se contabilizaron por separado, así como 26 commits sin fusión de un colaborador de etapas anteriores, <code>Feli386</code>, en el informe. Dos commits automáticos de publicación de <code>gh-pages</code> se excluyeron del conteo del código fuente de la Landing Page. La actualización automatizada de diagramas del informe quedó revertida. Ambos cambios se conservan en el historial bajo el autor registrado por Git. La rama local divergente del informe quedó fuera del universo de ramas publicadas.
+</p>
+
+##### Colaboración y contribuciones del Sprint 3
+
+<p align="justify">
+Para el análisis del Sprint 3 se utilizó la ventana de observación del 13 de noviembre al 1 de diciembre de 2026, inclusive, en horario de Lima. El inicio se ubica después del cierre documental de AV2 del 12 de noviembre. El 1 de diciembre concentra las integraciones finales de la aplicación, el firmware y el video del producto, y coincide con las revisiones de calidad reportadas en la sustentación. El tablero corrobora el cierre de los 49 work-items. Esta ventana describe la actividad observable y el corte acumulado incorpora además los ajustes documentales del 2 de diciembre.
+</p>
+
+| Integrante | Backend | Frontend | Landing Page | Firmware | Project Report | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Wilder Gonzalo Aliaga Urbina | 10 | 20 | 2 | 0 | 2 | 34 |
+| Pedro Jesús Nanfuñay Liza | 0 | 0 | 0 | 0 | 3 | 3 |
+| Iván Fernando Sánchez Guevara | 0 | 0 | 0 | 0 | 2 | 2 |
+| Eduardo Fabian Chacaliaza Minaya | 0 | 1 | 0 | 2 | 59 | 62 |
+| Fabricio Fabian Quispe Barzola | 1 | 29 | 0 | 12 | 23 | 65 |
+| **Total** | 11 | 50 | 2 | 14 | 89 | 166 |
+
+<p align="justify">
+Los 166 commits del periodo comprenden 142 en <code>main</code> y 24 exclusivos de ramas al corte, de los cuales 23 correspondían al informe y uno al README del firmware. Ocho commits de fusión del periodo se registraron por separado.
+</p>
+
+- **Backend Web Services.** Gonzalo incorporó latidos de conectividad derivados de entradas recientes de ThingSpeak ([b9b6b18](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/b9b6b18)). Fabricio diagnosticó la incompatibilidad de persistencia que afectaba la consulta de incidentes y completó la corrección integrada en [Backend #18](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pull/18). La documentación de servicios registra la comprobación posterior de HTTP 200.
+- **Frontend Web Application.** Gonzalo desarrolló ajustes visuales y los indicadores del Dashboard ([b93b01a](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/b93b01a)). Fabricio completó integraciones con la API y revisó el registro de dispositivos, planos, estados de telemetría y formularios operativos ([Frontend #8](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/pull/8) y [Frontend #9](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/pull/9)). Eduardo corrigió la retroalimentación de login y el uso de la severidad devuelta por la API ([ebe8954](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/ebe8954)).
+- **Firmware y pruebas IoT.** Eduardo aportó el firmware, la verificación automatizada y la revisión de la OLED. Fabricio integró el transporte MQTT/TLS hacia ThingSpeak, agregó diagnósticos de Wi-Fi y ajustó la navegación con alertas ([Firmware #4](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware/pull/4)). El equipo documentó el recorrido ESP32–ThingSpeak–Backend–Frontend, identificó los escenarios de simulación y conservó las limitaciones observadas.
+- **Landing Page y comunicación.** Gonzalo incorporó el video About-the-Product mediante [Landing Page #1](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/pull/1). La publicación del producto se puede rastrear desde la configuración de la Landing Page y la sección 6.4.
+- **Validación y cierre.** Iván lideró la consolidación de entrevistas y actualizó requisitos y artefactos de UX ([0b3e075](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/commit/0b3e075)). Pedro documentó el ciclo de vida, las conclusiones, la bibliografía y los anexos mediante [Project Report #35](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/pull/35) y [Project Report #36](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report/pull/36). Eduardo integró las evidencias de pruebas, despliegue y diseño técnico. Fabricio documentó la planificación, la matriz LACX, el tablero, el uso de Swagger y la evaluación heurística.
+
+<p align="justify">
+La matriz LACX y el Sprint Backlog distinguen el liderazgo de cada aspecto y la colaboración entre áreas. El liderazgo de Gonzalo en experiencia web y Landing Page, de Eduardo en IoT y pruebas, de Iván en validación, de Pedro en la comunicación del cierre y de Fabricio en gestión del Sprint y verificación de servicios permitió consolidar un incremento demostrable. La coordinación vinculó las correcciones técnicas con su validación y con las evidencias utilizadas durante la sustentación.
+</p>
+
+##### Evidencias visuales de GitHub
+
+<p align="justify">
+Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en GitHub. Contributors refleja <code>main</code> en el rango visible y puede actualizarse con retraso. El conteo de Git registra además las ramas de colaboración y fija los SHA del corte. Las capturas del Project Report se presentan en el apartado inicial de colaboración documental.
 </p>
 
 <p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/resq-frontend-contributors.png" alt="GitHub Contributors del repositorio resq-frontend con el periodo mostrado en el gráfico" width="80%">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/backend-contributors.jpg" alt="GitHub Insights · Backend · Contributors al corte TB2" width="900">
 </p>
 
 <p align="center">
-  <strong>Figura 304. GitHub Contributors de resq-frontend, con la ventana histórica que muestra la interfaz.</strong>
+  <strong>Figura 801. GitHub Insights · Backend · Contributors al corte TB2.</strong>
 </p>
 
 <p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/resq-backend-contributors.png" alt="GitHub Contributors del repositorio resq-backend con el periodo mostrado en el gráfico" width="80%">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/backend-commit-activity.jpg" alt="GitHub Insights · Backend · Commits al corte TB2" width="900">
 </p>
 
 <p align="center">
-  <strong>Figura 305. GitHub Contributors de resq-backend, con la ventana histórica que muestra la interfaz.</strong>
+  <strong>Figura 802. GitHub Insights · Backend · Commits al corte TB2.</strong>
 </p>
 
 <p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/resq-firmware-contributors.png" alt="GitHub Contributors del repositorio resq-firmware con el periodo mostrado en el gráfico" width="80%">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/frontend-contributors.jpg" alt="GitHub Insights · Frontend · Contributors al corte TB2" width="900">
 </p>
 
 <p align="center">
-  <strong>Figura 306. GitHub Contributors de resq-firmware, con la ventana histórica que muestra la interfaz.</strong>
+  <strong>Figura 803. GitHub Insights · Frontend · Contributors al corte TB2.</strong>
 </p>
 
 <p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/resq-landing-page-contributors.png" alt="GitHub Contributors del repositorio resq-landing-page con el periodo mostrado en el gráfico" width="80%">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/frontend-commit-activity.jpg" alt="GitHub Insights · Frontend · Commits al corte TB2" width="900">
 </p>
 
 <p align="center">
-  <strong>Figura 307. GitHub Contributors de resq-landing-page, con la ventana histórica que muestra la interfaz.</strong>
+  <strong>Figura 804. GitHub Insights · Frontend · Commits al corte TB2.</strong>
 </p>
 
 <p align="center">
-  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/resq-firmware-lima-commits.png" alt="Historial de main del firmware con el commit e34f72f" width="80%">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/landing-page-contributors.jpg" alt="GitHub Insights · Landing Page · Contributors al corte TB2" width="900">
 </p>
 
 <p align="center">
-  <strong>Figura 308. Historial de GitHub del firmware con el cambio de alarmas y temporizado integrado en main.</strong>
+  <strong>Figura 805. GitHub Insights · Landing Page · Contributors al corte TB2.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/landing-page-commit-activity.jpg" alt="GitHub Insights · Landing Page · Commits al corte TB2" width="900">
+</p>
+
+<p align="center">
+  <strong>Figura 806. GitHub Insights · Landing Page · Commits al corte TB2.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/firmware-contributors.jpg" alt="GitHub Insights · Firmware · Contributors al corte TB2" width="900">
+</p>
+
+<p align="center">
+  <strong>Figura 807. GitHub Insights · Firmware · Contributors al corte TB2.</strong>
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/collaboration-sprint3/firmware-commit-activity.jpg" alt="GitHub Insights · Firmware · Commits al corte TB2" width="900">
+</p>
+
+<p align="center">
+  <strong>Figura 808. GitHub Insights · Firmware · Commits al corte TB2.</strong>
 </p>
 
 ## 6.3. Validation Interviews
