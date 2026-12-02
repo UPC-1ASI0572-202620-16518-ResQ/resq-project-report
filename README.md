@@ -6184,203 +6184,93 @@ La Figura 83 presenta las tres tablas y sus restricciones. Los identificadores e
 ### 4.2.7. Bounded Context: User
 
 <p align="justify">
-<strong>Implementación vigente del Sprint 3.</strong> El contexto se implementa en el módulo Profiles mediante el agregado UserProfile, cuyo Id entero coincide con el identificador IAM. FullName, ContactInformation y UserPreferences representan sus valores asociados. UpdateContactInfo admite actualizaciones parciales y valida formato y longitud del correo y longitud del teléfono. UserProfilesController expone el acceso REST al perfil.
-</p>
-
-<p align="justify">
-El Bounded Context User es responsable de gestionar la información del perfil personal, los datos de contacto y las preferencias de las personas que interactúan con la plataforma ResQ, ya sean administradores de edificaciones, responsables de seguridad, facility managers o usuarios integradores.
-</p>
-
-<p align="justify">
-Este Bounded Context atiende las necesidades de personalización y contacto del sistema. Asegura que la plataforma disponga de la información necesaria para identificar humanamente a los usuarios, enviarles notificaciones de emergencia a través de los canales adecuados y adaptar la experiencia del sistema a sus preferencias, sin mezclar estos datos con la lógica estricta de control de acceso.
-</p>
-
-<p align="justify">
-Como se definió en la arquitectura de la solución, este contexto está estrictamente separado del Bounded Context Identity and Access Management (IAM). Mientras IAM se encarga de las credenciales, hashes, roles y tokens de sesión, el contexto User gestiona nombres, números de teléfono y configuraciones personales.
+El Bounded Context User, implementado en el módulo Profiles de ResQ, gestiona la información personal, los datos de contacto y las preferencias del usuario. A diferencia de Identity and Access Management (IAM), encargado de la autenticación y el control de acceso, este contexto administra los datos del perfil. Ambos contextos comparten el identificador entero del usuario como referencia lógica, manteniendo separados sus modelos de dominio.
 </p>
 
 #### Responsabilidades Principales
 
-<p align="justify">
-Las principales responsabilidades de este Bounded Context son:
-</p>
-
-* **Gestión de Identidad Humana:** Almacenar y gestionar la información personal básica del usuario (nombres, apellidos).
-* **Canales de Comunicación:** Mantener actualizados los canales de contacto (correo electrónico, número de teléfono) necesarios para el envío de alertas y notificaciones del sistema.
-* **Personalización del Sistema:** Gestionar las preferencias del usuario (ej. idioma de la interfaz, preferencias de recepción de alertas, zona horaria).
-* **Integración de Datos:** Proveer información de perfil a otros contextos cuando sea necesario (por ejemplo, para que el contexto `Incident` pueda mostrar el nombre real del responsable asignado, referenciando el ID).
-* **Aislamiento de Dominio:** Mantener el modelo de dominio independiente de los mecanismos de autenticación y autorización.
-
-<p align="justify">
-Los principales conceptos identificados para el Bounded Context User son <code>UserProfile</code>, <code>UserId</code>, <code>FullName</code>, <code>ContactInformation</code> y <code>UserPreferences</code>.
-</p>
+* **Gestión del perfil:** Inicializar el perfil durante el registro de una cuenta y permitir su consulta.
+* **Información de contacto:** Mantener actualizados el correo electrónico y el número de teléfono mediante cambios parciales.
+* **Preferencias personales:** Representar la zona horaria y la configuración de recepción de alertas SMS.
+* **Integración con IAM:** Facilitar la creación del perfil mediante ProfilesContextFacade utilizando el identificador asignado por IAM.
 
 #### Diccionario de clases
 
-<p align="justify">
-La siguiente tabla resume las principales clases e interfaces que conforman el Bounded Context User.
-</p>
-
-
 | Clase / Interfaz | Capa | Propósito | Atributos principales | Operaciones principales | Relaciones principales |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **UserProfile** | Domain | Representa el perfil de un usuario en ResQ. Es el Aggregate Root responsable de mantener la coherencia de la información personal y de contacto. | id: UserId, name: FullName, contactInfo: ContactInformation, preferences: UserPreferences | updateContactInfo(info), updatePreferences(prefs), changeName(name) | Compone UserId, FullName, ContactInformation, UserPreferences. |
-| **UserId** | Domain | Value Object que representa el identificador único del usuario. Coincide con el identificador utilizado en IAM para correlacionar la identidad con el perfil. | value: UUID | value() | Compuesto por UserProfile. |
-| **FullName** | Domain | Value Object que encapsula el nombre y apellido del usuario, asegurando que no estén vacíos. | firstName: String, lastName: String | formattedName() | Compuesto por UserProfile. |
-| **ContactInformation** | Domain | Value Object que centraliza los canales de comunicación del usuario para la recepción de alertas. | email: String, phoneNumber: String | hasValidPhone() | Compuesto por UserProfile. |
-| **UserPreferences** | Domain | Value Object que almacena configuraciones específicas del usuario para la plataforma. | language: String, timeZone: String, receiveSMSAlerts: Boolean | isSmsEnabled() | Compuesto por UserProfile. |
-| **UserProfileRepository** | Domain | Abstracción utilizada para recuperar y persistir agregados UserProfile sin acoplarse a una base de datos específica. | — | findById(userId), save(profile) | Persiste y recupera agregados UserProfile. |
-| **CreateUserProfileCommand** | Application | Representa la solicitud para inicializar un perfil de usuario, típicamente invocada tras un registro exitoso en IAM. | userId: UUID, firstName: String, lastName: String, email: String | — | Gestionado por CreateUserProfileCommandHandler. |
-| **CreateUserProfileCommandHandler** | Application | Coordina la creación del perfil inicial y lo persiste en el repositorio. | Dependencia de UserProfileRepository | handle(command) | Utiliza UserProfileRepository. |
-| **UpdateContactInfoCommand** | Application | Representa la solicitud para actualizar el correo o teléfono del usuario. | userId: UUID, newEmail: String, newPhone: String | — | Gestionado por UpdateContactInfoCommandHandler. |
-| **UpdateContactInfoCommandHandler** | Application | Recupera el perfil, aplica los cambios en el dominio y persiste el estado actualizado. | Dependencia de UserProfileRepository | handle(command) | Utiliza UserProfileRepository. |
-| **GetUserProfileQuery** | Application | Representa una solicitud de lectura para obtener los datos del perfil de un usuario. | userId: UUID | — | Gestionada por GetUserProfileQueryHandler. |
-| **GetUserProfileQueryHandler** | Application | Orquesta la lectura de datos del perfil para presentarlos en las interfaces cliente. | Dependencia de UserProfileRepository o DAO | handle(query) | Recupera DTOs para la vista. |
-| **UserProfileController** | Interface | Recibe solicitudes HTTP REST (GET, PUT, PATCH) para la gestión del perfil y las delega a la capa de aplicación. | Dependencias de Command/Query Handlers | getProfile(...), updateContact(...) | Delega a la Application Layer. |
-| **JpaUserProfileRepository** | Infrastructure | Implementa UserProfileRepository utilizando Spring Data JPA para la persistencia en base de datos. | Dependencia de base de datos | findById(), save() | Implementa UserProfileRepository. |
+| **UserProfile** | Domain | Aggregate Root del perfil personal. | Id: int, Name: FullName, ContactInfo: ContactInformation, Preferences: UserPreferences | UserProfile(id, firstName, lastName, email), UpdateContactInfo(email: string?, phoneNumber: string?): void | Compone los tres Value Objects. |
+| **FullName** | Domain | Representa el nombre y apellido. | FirstName: string, LastName: string | GetFullName(): string | Compuesto por UserProfile. |
+| **ContactInformation** | Domain | Representa los datos de contacto. | Email: string, PhoneNumber: string | HasValidPhone(): bool | Compuesto por UserProfile. |
+| **UserPreferences** | Domain | Representa las preferencias personales. | TimeZone: string, ReceiveSmsAlerts: bool | IsSmsEnabled(): bool | Compuesto por UserProfile. |
+| **IUserProfileRepository** | Domain | Contrato de persistencia de perfiles. | — | Recuperación y persistencia de perfiles | Implementado por UserProfileRepository. |
+| **UserProfileCommandService** | Application | Coordina la creación de perfiles y actualización de contacto. | Repositorio y unidad de trabajo | Creación y actualización de contacto | Utiliza UserProfile, IUserProfileRepository y UnitOfWork. |
+| **UserProfileQueryService** | Application | Recupera perfiles por el identificador IAM. | Repositorio de perfiles | Consulta de perfiles | Utiliza IUserProfileRepository. |
+| **ProfilesContextFacade** | Interface | Fachada de integración con IAM. | Servicio de comandos | Solicitud de creación de perfil | Recibe solicitudes de AuthenticationController y delega al servicio de comandos. |
+| **UserProfilesController** | Interface | Expone operaciones REST autenticadas. | Servicios de comandos y consultas | Consulta de perfil y actualización de contacto | Delega a los servicios de aplicación. |
+| **UserProfileRepository** | Infrastructure | Implementa la persistencia mediante EF Core y el repositorio base compartido. | Contexto de base de datos | Consulta y persistencia de perfiles | Implementa IUserProfileRepository y utiliza AppDbContext. |
+| **UnitOfWork** | Infrastructure | Coordina la confirmación de cambios. | Contexto de base de datos | Confirmación de cambios | Utiliza AppDbContext. |
+| **AppDbContext** | Infrastructure | Configura el mapeo relacional de perfiles y Value Objects. | Configuración de EF Core | Lectura y escritura de datos | Se conecta a MySQL. |
 
 ---
 
 #### 4.2.7.1. Domain Layer
 
 <p align="justify">
-La Domain Layer contiene la lógica centrada en la validez de la información personal. Se asegura de que los datos de contacto tengan formatos correctos y que las preferencias se mantengan dentro de los valores soportados por el sistema (ej. zonas horarias válidas). 
-</p>
-
-<p align="justify">
-El agregado principal es <code>UserProfile</code>.
-</p>
-
-<p align="justify">
-Un <code>UserProfile</code> es identificado de manera única por un <code>UserId</code>, el cual hace de puente lógico directo con la identidad gestionada en el Bounded Context de IAM.
+La capa de dominio concentra las reglas de negocio del perfil. UserProfile es el Aggregate Root y posee un Id de tipo int que coincide con el identificador de IAM. Contiene tres Value Objects mediante relaciones de composición uno a uno.
 </p>
 
 ##### UserProfile
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root / Entity.
-</p>
+El agregado dispone de un constructor protegido sin parámetros y un constructor público que recibe el identificador, nombre, apellido y correo electrónico. Durante la creación del perfil, el número de teléfono se inicializa como una cadena vacía, la zona horaria como UTC y la recepción de alertas SMS como desactivada.
 
-<p align="justify">
-<strong>Propósito:</strong> Representar el perfil de un usuario en ResQ, responsabilizándose de mantener la coherencia y consistencia de la información personal, canales de comunicación y preferencias de configuración.
-</p>
+La operación `UpdateContactInfo(email: string?, phoneNumber: string?)` admite cambios parciales. El correo electrónico debe tener un formato válido y una longitud máxima de 150 caracteres; el teléfono no puede superar los 20 caracteres.
 
-**Atributos / Elementos del Dominio:**
+##### Value Objects
 
-* **Value Objects:**
-    * **`id`:** UserId — Identificador único del usuario correlacionado con IAM.
-    * **`name`:** FullName — Objeto de valor que encapsula y valida el nombre y apellido del usuario.
-    * **`contactInfo`:** ContactInformation — Centraliza y valida los canales de comunicación (correo y teléfono).
-    * **`preferences`:** UserPreferences — Almacena las configuraciones de idioma, zona horaria y alertas SMS.
+* **FullName:** Contiene FirstName y LastName. GetFullName() combina ambos valores y elimina los espacios de los extremos del resultado.
+* **ContactInformation:** Contiene Email y PhoneNumber. HasValidPhone() comprueba que el teléfono no esté vacío ni compuesto únicamente por espacios.
+* **UserPreferences:** Contiene TimeZone y ReceiveSmsAlerts. IsSmsEnabled() indica si la recepción de alertas SMS está habilitada.
 
-* **Repositories (Interfaces):**
-    * **`UserProfileRepository`:** Define la abstracción necesaria para recuperar y persistir agregados `UserProfile` sin acoplarse a tecnologías específicas.
+IUserProfileRepository define el contrato para recuperar y persistir perfiles sin introducir dependencias de la tecnología de almacenamiento en el dominio.
 
 #### 4.2.7.2. Interface Layer
 
 <p align="justify">
-La Interface Layer proporciona los endpoints RESTful para que las aplicaciones móviles o web de ResQ consulten y modifiquen la información del usuario logueado.
+UserProfilesController es un controlador ASP.NET Core que expone operaciones REST autenticadas para consultar perfiles y actualizar información de contacto. La aplicación web desarrollada con Angular y TypeScript consume estas operaciones mediante HTTPS, JSON y JWT.
 </p>
 
 <p align="justify">
-El controlador principal es <code>UserProfileController</code>.
+ProfilesContextFacade actúa como capa anticorrupción (ACL) para la integración con IAM. Recibe las solicitudes de creación de perfiles procedentes de AuthenticationController durante el registro y las delega al servicio de comandos.
 </p>
-
-<p align="justify">
-Un <code>UserProfileController</code> recibe las solicitudes HTTP, extrae las identidades del contexto de seguridad y delega las operaciones hacia la Application Layer.
-</p>
-
-##### UserProfileController
-
-<p align="justify">
-<strong>Categoría:</strong> REST Controller / Interface.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Exponer los servicios HTTP para la lectura del perfil propio, actualización de datos de contacto y parametrización de preferencias.
-</p>
-
-**Endpoints Principales:**
-
-* **`GET /api/v1/users/me`:** Recupera el perfil detallado del usuario autenticado.
-* **`PUT /api/v1/users/me/contact`:** Actualiza el número de teléfono y correo electrónico del usuario.
-* **`PATCH /api/v1/users/me/preferences`:** Modifica las preferencias de notificaciones y visualización de la plataforma.
 
 #### 4.2.7.3. Application Layer
 
 <p align="justify">
-La Application Layer aplica el patrón CQRS a nivel lógico para separar de forma clara la lectura del perfil de las operaciones de modificación de datos.
+La capa de aplicación separa las operaciones de escritura de las consultas siguiendo el enfoque CQRS. Los servicios coordinan los casos de uso mediante los contratos del dominio.
 </p>
 
-<p align="justify">
-Los componentes orquestadores se dividen según su responsabilidad de comandos o consultas.
-</p>
-
-##### Application Components
-
-<p align="justify">
-<strong>Categoría:</strong> Application Services / CQRS Handlers.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Coordinar los casos de uso relacionados con el perfil del usuario, gestionando las transacciones y abstrayendo los accesos de lectura.
-</p>
-
-**Componentes Principales:**
-
-* **Command Handlers (Escritura):**
-    * **`CreateUserProfileCommandHandler`:** Coordina la inicialización del perfil base tras un registro exitoso en el sistema.
-    * **`UpdateContactInfoCommandHandler`:** Valida la existencia del perfil, delega la actualización de datos (`updateContactInfo`) al agregado de dominio y persiste el estado modificado.
-
-* **Query Handlers (Lectura):**
-    * **`GetUserProfileQueryHandler`:** Proyecta la información recuperada directamente hacia DTOs limpios para optimizar la velocidad de carga en la interfaz de usuario.
+* **UserProfileCommandService:** Coordina la creación de perfiles, recupera el agregado para actualizar los datos de contacto, aplica las reglas de dominio y confirma los cambios mediante UnitOfWork.
+* **UserProfileQueryService:** Recupera los perfiles mediante el identificador del usuario de IAM utilizando IUserProfileRepository.
 
 #### 4.2.7.4. Infrastructure Layer
 
 <p align="justify">
-La Infrastructure Layer maneja la persistencia de los perfiles utilizando un ORM sobre una base de datos relacional, implementando los contratos definidos por el dominio.
+La capa de infraestructura implementa la persistencia mediante Entity Framework Core y la base de datos MySQL de ResQ.
 </p>
 
-##### Infrastructure Components
-
-<p align="justify">
-<strong>Categoría:</strong> Infrastructure Services / Adapters.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Proveer las herramientas técnicas concretas para el almacenamiento e integración de datos del perfil.
-</p>
-
-**Componentes de Persistencia:**
-
-* **`JpaUserProfileRepository`:** Implementación concreta de `UserProfileRepository` utilizando Spring Data JPA para abstraer las transacciones con la base de datos.
-* **`UserProfileEntity`:** Representación conceptual de persistencia del perfil; la implementación del Sprint 3 utiliza EF Core y MySQL. Mapea los Value Objects del dominio (como `FullName` y `ContactInformation`) a columnas de una misma tabla (patrón *Embedded*) para optimizar el rendimiento de acceso.
+* **UserProfileRepository:** Implementa IUserProfileRepository mediante el repositorio base compartido y utiliza AppDbContext para consultar y actualizar perfiles.
+* **UnitOfWork:** Coordina la confirmación de los cambios realizados por las operaciones de escritura.
+* **AppDbContext:** Configura el mapeo de UserProfile y sus Value Objects a las columnas de la tabla user_profiles y permite leer y escribir información mediante SQL.
 
 #### 4.2.7.5. Bounded Context Software Architecture Component Level Diagrams
 
 <p align="justify">
-El diagrama representa la arquitectura interna del User Bounded Context de ResQ, aplicando una separación por capas basada en Clean Architecture y DDD.
+La arquitectura de componentes del contexto User se organiza en cuatro capas dentro de ResQ Cloud RESTful API. UserProfilesController atiende las solicitudes autenticadas de la aplicación web y ProfilesContextFacade recibe las solicitudes de creación de perfiles desde IAM. Ambos delegan las operaciones a los servicios de aplicación correspondientes.
 </p>
 
-**Interface Layer**
-* User Profile Controller recibe las solicitudes HTTP relacionadas con el perfil y las preferencias del usuario.
-
-**Application Layer**
-* Profile Command Handlers gestiona operaciones de escritura.
-* Profile Query Handlers se encarga de las consultas.
-
-**Domain Layer**
-* User Profile Aggregate concentra los datos y reglas de negocio del perfil.
-* User Profile Repository Interface define el contrato que debe cumplir la persistencia.
-
-**Infrastructure Layer**
-* JPA User Profile Repository implementa el repositorio utilizando Spring Data JPA.
-
-**Base de datos**
-* User Database almacena perfiles, información de contacto y preferencias.
-
-**Flujo principal**
-* Las solicitudes llegan al controlador → pasan a la capa de aplicación → interactúan con el agregado y el repositorio → finalmente se persisten o consultan los datos mediante EF Core y MySQL.
+<p align="justify">
+UserProfileCommandService utiliza el agregado y el contrato de persistencia para crear perfiles y actualizar sus datos de contacto. UserProfileQueryService recupera los perfiles mediante IUserProfileRepository. En infraestructura, UserProfileRepository implementa dicho contrato y trabaja con AppDbContext, al igual que UnitOfWork, para almacenar los cambios en MySQL.
+</p>
 
 ![User Component Level Diagrams](assets/images/chapter-04-solution-software-design/user-management/imagen5-user.png)
 
@@ -6389,20 +6279,15 @@ El diagrama representa la arquitectura interna del User Bounded Context de ResQ,
 </p>
 
 #### 4.2.7.6. Bounded Context Software Architecture Code Level Diagrams
+
 <p align="justify">
-Esta sección detalla la estructura técnica e interna del Bounded Context. Se compone de dos representaciones visuales:
+Los diagramas de código representan la estructura del modelo de dominio y el diseño relacional utilizado para almacenar los perfiles de usuario.
 </p>
-
-- Diagrama de Clases (Domain Layer): Modela la lógica de negocio orientada a objetos, ilustrando las entidades, Value Objects, sus atributos y las relaciones entre ellos.   
-
-- Diagrama de Diseño de Base de Datos: Muestra el esquema de persistencia física, detallando las tablas, columnas y llaves (Entity-Relationship) utilizadas para almacenar la información del dominio.
 
 ##### 4.2.7.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
-El diagrama representa la estructura del perfil de usuario, agrupando su identidad, nombre, información de contacto y preferencias.
-<code>UserProfile</code> actúa como elemento central y contiene los diferentes <code>Value Objects</code> que representan cada aspecto del usuario.
-Esta organización permite encapsular los datos y comportamientos del dominio, manteniendo una estructura modular y coherente.
+El diagrama presenta a UserProfile como Aggregate Root y establece sus relaciones de composición uno a uno con FullName, ContactInformation y UserPreferences. Los Value Objects contienen propiedades de inicialización y operaciones para obtener el nombre completo, comprobar la existencia de un teléfono y consultar la configuración de alertas SMS. El agregado centraliza las actualizaciones parciales de contacto y las restricciones de longitud y formato correspondientes.
 </p>
 
 ![User Domain Layer Diagrams](assets/images/chapter-04-solution-software-design/user-management/imagen6-user.png)
@@ -6414,17 +6299,27 @@ Esta organización permite encapsular los datos y comportamientos del dominio, m
 ##### 4.2.7.6.2. Bounded Context Database Design Diagram
 
 <p align="justify">
-Propósito: Representa el esquema físico de persistencia (modelo relacional) diseñado para almacenar el estado de los agregados del Bounded Context <code>User</code>.
+El diseño de base de datos utiliza una única tabla denominada user_profiles en MySQL. Los atributos de los tres Value Objects se integran como columnas de la misma tabla mediante la configuración de Entity Framework Core.
 </p>
 
-- Estructura Principal: Se centra en una tabla única denominada USER_PROFILES, la cual consolida todos los datos del perfil de un usuario.
-- Estrategia de Mapeo (Embedded Pattern): Los atributos que en el dominio están encapsulados en Value Objects (FullName, ContactInformation, UserPreferences) se "aplanan" y se convierten en columnas directas dentro de la misma tabla (ej. first_name, email, pref_language). Esto optimiza las consultas al evitar joins innecesarios.
-- Punto de Integración: Destaca que la llave primaria (id) corresponde al identificador entero del usuario gestionado en el Bounded Context IAM, estableciendo el puente lógico entre la autenticación y los datos personales sin acoplar las tablas.
+| Columna | Tipo de dato | Descripción |
+| :--- | :--- | :--- |
+| id | INT | Llave primaria; coincide con el identificador IAM y no se genera automáticamente. |
+| first_name | VARCHAR(50) | Nombre del usuario; obligatorio. |
+| last_name | VARCHAR(50) | Apellido del usuario; obligatorio. |
+| email | VARCHAR(150) | Correo electrónico; obligatorio. |
+| phone_number | VARCHAR(20) | Número de teléfono; se inicializa como cadena vacía. |
+| time_zone | VARCHAR(50) | Zona horaria; valor inicial UTC. |
+| receive_sms_alerts | TINYINT(1) | Indicador de recepción de alertas SMS; valor inicial 0. |
 
-![User Database Desing Diagram](assets/images/chapter-04-solution-software-design/user-management/imagen7-user.png)
+<p align="justify">
+La llave primaria id establece una referencia lógica con el usuario de IAM sin una llave foránea física configurada. Esta estructura mantiene la separación entre ambos contextos y permite recuperar los datos del perfil desde una sola tabla.
+</p>
+
+![User Database Design Diagram](assets/images/chapter-04-solution-software-design/user-management/imagen7-user.png)
 
 <p align="center">
-  <strong>Figura 86. User Database Desing Diagram.</strong>
+  <strong>Figura 86. User Database Design Diagram.</strong>
 </p>
 
 ### 4.2.8. Bounded Context: Incident
