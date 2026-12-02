@@ -80,7 +80,7 @@ INGENIERÍA DE SOFTWARE
 | 1.17 | 29/11/2026 | Quispe Barzola, Fabricio Fabian | Documentación del Sprint 3, Sprint Planning, matriz LACX, Sprint Backlog, servicios REST y colaboración técnica. Reevaluación heurística y preparación del guion About-the-Team. |
 | 1.18 | 30/11/2026 | Nanfuñay Liza, Pedro Jesús | Consolidación del ciclo de vida, las conclusiones y recomendaciones, la bibliografía y los anexos de TB2, según los PR #35 y #36 del informe. |
 | 1.19 | 01/12/2026 | Chacaliaza Minaya, Eduardo Fabian | Documentación de arquitectura, diseño táctico y prototipo IoT. Incorporación de las pruebas automatizadas, la ejecución funcional y las evidencias de despliegue de Sprint 3. |
-| 1.20 | 01/12/2026 | Aliaga Urbina, Wilder Gonzalo | Elaboración de la sección 6.4, publicación de About-the-Product en YouTube y Microsoft Stream, e incorporación de su referencia al código de la Landing Page. |
+| 1.20 | 01/12/2026 | Aliaga Urbina, Wilder Gonzalo | Elaboración de la sección 6.4, publicación de About-the-Product en YouTube, registro del enlace de Microsoft Stream e incorporación de la referencia de YouTube al código de la Landing Page. |
 | 1.21 | 02/12/2026 | Chacaliaza Minaya, Eduardo Fabian | Actualización de los diagramas, la descripción de los contextos de negocio y la consistencia editorial del diseño táctico conforme a la arquitectura documentada. |
 | 1.22 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Integración de las secciones del equipo, analíticos de colaboración, cierre del Sprint Backlog y ABET 5. Auditoría de Swagger, heurísticas, evidencias audiovisuales, índice y referencias cruzadas. |
 
@@ -9909,7 +9909,7 @@ La Leadership-and-Collaboration Matrix (LACX) registra el liderazgo y la colabor
 | Quispe Barzola, Fabricio Fabian | `BrooklynKarmis` | C | C | **L** | C | C | C | **L** | C |
 
 <p align="justify">
-<strong>L</strong> indica liderazgo, <strong>C</strong> colaboración y <strong>—</strong> ausencia de una asignación principal en el aspecto. Para los servicios REST, el liderazgo de TB2 se aplica a la verificación del contrato y a la documentación OpenAPI. Eduardo coordina la integración y sus pruebas. Fernando lidera la consolidación de entrevistas y del informe, con Fabricio a cargo de la evaluación heurística y Student Outcome. Pedro coordina la exposición y el cierre, mientras Fabricio coordinó el guion de About-the-Team y Gonzalo publicó e incorporó About-the-Product en el sitio. La asignación individual se registra en los Work-items.
+<strong>L</strong> indica liderazgo, <strong>C</strong> colaboración y <strong>—</strong> ausencia de una asignación principal en el aspecto. Para los servicios REST, el liderazgo de TB2 se aplica a la verificación del contrato y a la documentación OpenAPI. Eduardo coordina la integración y sus pruebas. Fernando lidera la consolidación de entrevistas y del informe, con Fabricio a cargo de la evaluación heurística y Student Outcome. Pedro coordina la exposición y el cierre, mientras Fabricio coordinó el guion de About-the-Team y Gonzalo publicó About-the-Product e incorporó su referencia al código de la Landing Page. La asignación individual se registra en los Work-items.
 </p>
 
 #### 6.2.3.3. Sprint Backlog 3
