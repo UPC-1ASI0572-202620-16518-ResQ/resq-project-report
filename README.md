@@ -4198,29 +4198,17 @@ En la edificación del cliente, el nodo IoT ResQ utiliza un ESP32 DevKit V1 que 
 ## 4.2. Tactical-Level Domain-Driven Design
 
 <p align="justify">
-El Tactical-Level Domain-Driven Design se utilizó para definir con mayor detalle la estructura interna de los Bounded Contexts identificados durante el diseño estratégico.
+Para el diseño táctico de ResQ se definieron los agregados, entidades, objetos de valor, servicios y repositorios de los diez Bounded Contexts identificados en el diseño estratégico. Cada contexto cuenta con sus propias reglas de negocio y utiliza contratos de integración para comunicarse con los demás.
 </p>
 
 <p align="justify">
-Para cada Bounded Context se modelaron los principales elementos del dominio, sus reglas de negocio, las responsabilidades de las capas de aplicación, interfaz e infraestructura, así como las abstracciones necesarias para persistencia e integración.
-</p>
-
-<p align="justify">
-Este nivel de diseño permite representar de manera más precisa cómo se implementan las responsabilidades de cada contexto, manteniendo sus límites y evitando que conceptos pertenecientes a otros Bounded Contexts sean incorporados como parte de su propio modelo.
-</p>
-
-<p align="justify">
-La estructura de cada Bounded Context se documenta mediante sus capas de Domain, Interface, Application e Infrastructure, complementadas con diagramas de componentes, diagramas de clases del dominio y diagramas de diseño de base de datos.
-</p>
-
-<p align="justify">
-La sección presenta el diseño táctico de los Bounded Contexts y su correspondencia con ResQ.API en el Sprint 3. Las vistas conceptuales describen los modelos de dominio y las responsabilidades de las capas; los apartados de implementación identifican los componentes concretos del backend. La arquitectura operativa utiliza MySQL, procesamiento Edge en el ESP32 e integración mediante ThingSpeak.
+La solución organiza sus componentes en las capas Domain, Interface, Application e Infrastructure. El backend utiliza ASP.NET Core, Entity Framework Core y MySQL; el procesamiento local de los dispositivos se realiza en el ESP32 y la telemetría se publica en ThingSpeak. Los diagramas de componentes, de clases y de base de datos muestran la distribución de responsabilidades, las relaciones del dominio y las estructuras de persistencia.
 </p>
 
 ### 4.2.1. Bounded Context: Identity and Access Management (IAM)
 
 <p align="justify">
-El Bounded Context <strong>Identity and Access Management (IAM)</strong> gestiona el registro y la autenticación de los usuarios de ResQ, así como su identificación, rol y ámbito organizacional. Mediante este contexto, las solicitudes a los recursos protegidos de la plataforma se vinculan con una identidad autenticada y con la organización a la que pertenece.
+El Bounded Context <strong>Identity and Access Management (IAM)</strong> se encarga del registro y la autenticación de los usuarios de ResQ. Identifica al usuario, su rol y la organización a la que pertenece para controlar el acceso a los recursos protegidos de la plataforma.
 </p>
 
 <p align="justify">
@@ -4228,7 +4216,7 @@ El modelo de dominio está conformado por los agregados <code>User</code> y <cod
 </p>
 
 <p align="justify">
-IAM contribuye a los requisitos de control de acceso de US26 y US27 y a la protección de los servicios RESTful contemplada en TS06. Sus responsabilidades comprenden el registro de cuentas, la autenticación, la consulta de usuarios y la identificación del contexto organizacional de las solicitudes.
+El registro, la autenticación y la consulta de usuarios responden a las historias US26 y US27. La protección de los servicios RESTful corresponde a TS06.
 </p>
 
 #### Diccionario de clases
@@ -4461,7 +4449,7 @@ La relación entre las tablas es de uno a muchos y se establece lógicamente med
 ### 4.2.2. Bounded Context: Risk Detection
 
 <p align="justify">
-El Bounded Context <strong>Risk Detection</strong> evalúa las mediciones ambientales mediante reglas de detección para identificar condiciones de riesgo, determinar su severidad y conservar la evidencia y ubicación asociadas. Cada regla y detección pertenece a una organización, lo que permite delimitar la evaluación y la consulta de información dentro de ResQ.
+El Bounded Context <strong>Risk Detection</strong> identifica condiciones de riesgo a partir de las mediciones ambientales y las reglas configuradas. Registra la severidad, la evidencia y la ubicación de cada detección. Las reglas y detecciones se gestionan por organización.
 </p>
 
 <p align="justify">
@@ -4573,7 +4561,7 @@ Ambas entidades forman parte del agregado RiskDetection y poseen un identificado
 | DetectionEvidence | Id: Guid, MeasurementId: Guid, DeviceId: Guid, VariableType: string, Value: decimal, MeasuredAt: DateTimeOffset | Create(), MatchesVariable(). |
 | SeverityChange | Id: Guid, PreviousSeverityCode: string, NewSeverityCode: string, ChangedAt: DateTimeOffset | Conservación de la transición de severidad. |
 
-MeasurementId y DeviceId identifican la medición y el dispositivo de origen, sin transferir la propiedad de esos agregados a Risk Detection.
+MeasurementId y DeviceId son referencias a la medición y al dispositivo de origen.
 
 ##### Value Objects
 
@@ -4819,7 +4807,7 @@ Risk Detection proporciona las detecciones que originan las alertas. Monitoring 
 </p>
 
 <p align="justify">
-Las alertas permiten advertir sobre condiciones de riesgo; los incidentes se gestionan de manera independiente en Incident Management. El registro de una solicitud de respuesta o de su autorización no constituye una confirmación de actuación física. Las políticas permiten definir acciones aplicables según la organización, la zona, el tipo de riesgo y la severidad.
+Las alertas advierten sobre condiciones de riesgo e Incident Management gestiona la atención de los incidentes. Las políticas de respuesta definen las acciones según la organización, la zona, el tipo de riesgo y la severidad. La solicitud de una acción, su autorización y su ejecución física corresponden a etapas distintas.
 </p>
 
 #### Diccionario de clases
@@ -5078,7 +5066,7 @@ AlertContext, ResponseActionSnapshot y ResponseAuthorization se representan medi
 </p>
 
 <p align="justify">
-El alcance de la persistencia comprende el registro de intentos de notificación, solicitudes de respuesta y decisiones de autorización. La entrega efectiva de una notificación o la ejecución física de una acción requiere una confirmación del mecanismo encargado de realizarla.
+La base de datos registra los intentos de notificación, las solicitudes de respuesta y las decisiones de autorización. La confirmación de entrega o actuación física corresponde al mecanismo encargado de ejecutarla.
 </p>
 
 #### 4.2.3.5. Bounded Context Software Architecture Component Level Diagrams
@@ -5212,11 +5200,11 @@ Una alerta puede tener cero o más intentos de notificación y cero o más ejecu
 ### 4.2.4. Bounded Context: Building Management
 
 <p align="justify">
-El Bounded Context <strong>Building Management</strong> administra las edificaciones, pisos, zonas y planos de las organizaciones que utilizan ResQ. Su propósito es representar la distribución física de los espacios monitoreados y proporcionar referencias de ubicación para la asignación de dispositivos y la identificación de condiciones de riesgo.
+El Bounded Context <strong>Building Management</strong> administra las edificaciones, pisos, zonas y planos de cada organización. La distribución de estos espacios permite ubicar los dispositivos IoT e identificar el lugar donde se detecta un riesgo.
 </p>
 
 <p align="justify">
-El contexto permite registrar edificaciones, actualizar sus datos, gestionar sus estados administrativos y organizar sus espacios mediante pisos y zonas. Asimismo, permite conservar la distribución gráfica de cada piso mediante planos almacenados en formato JSON. Estas capacidades contribuyen a los requisitos de gestión de edificaciones y zonas definidos en US21 y US22.
+El registro de edificaciones, la gestión de sus estados administrativos y la organización de pisos y zonas corresponden a US21 y US22. Los planos de cada piso se almacenan en formato JSON.
 </p>
 
 #### Diccionario de clases
@@ -5465,7 +5453,7 @@ El servicio coordina las actualizaciones de los planos y las comprobaciones rela
 Implementa IBuildingQueryService y recupera edificaciones y zonas dentro del ámbito organizacional. Utiliza BuildingRepository para ejecutar las consultas por identificador, las consultas paginadas y la recuperación de la edificación asociada a una zona.
 
 <p align="justify">
-La separación entre comandos y consultas permite organizar las operaciones de modificación del dominio y las operaciones de recuperación de información. BuildingsContextFacade y FloorPlansController utilizan los servicios de consulta para verificar las referencias de ubicación y la pertenencia organizacional.
+BuildingsContextFacade y FloorPlansController utilizan los servicios de consulta para verificar las referencias de ubicación y la pertenencia a la organización.
 </p>
 
 #### 4.2.4.4. Infrastructure Layer
@@ -5610,7 +5598,7 @@ Las relaciones físicas permiten que cada edificación contenga múltiples pisos
 ### 4.2.5. Bounded Context: Device Management
 
 <p align="justify">
-El Bounded Context <strong>Device Management</strong> administra el catálogo de dispositivos IoT registrados en ResQ. Gestiona su identificación, características técnicas, capacidades de medición y actuación, asignación a edificaciones y zonas, y estado administrativo. Un dispositivo puede reunir varias capacidades dentro del mismo registro.
+El Bounded Context <strong>Device Management</strong> administra el catálogo de dispositivos IoT de ResQ. Cada registro contiene la identificación del equipo, sus características técnicas, sus capacidades de medición o actuación, su ubicación y su estado administrativo. Un mismo dispositivo puede contar con varias capacidades.
 </p>
 
 <p align="justify">
@@ -5760,7 +5748,7 @@ El contrato base proporciona AddAsync, FindByIdAsync, Update, Remove y ListAsync
 | DeviceAssignedToLocation | DeviceId, PreviousAssignment, NewAssignment, OccurredAt |
 | DeviceAdministrativeStatusChanged | DeviceId, PreviousStatus, NewStatus, OccurredAt |
 
-Los cinco eventos implementan IDeviceDomainEvent, que define OccurredAt de tipo DateTimeOffset. Estos contratos representan los cambios relevantes del dominio; el flujo de registro y actualización del catálogo se coordina mediante los servicios de aplicación y la persistencia del agregado, sin publicación de estos eventos.
+Los cinco eventos implementan IDeviceDomainEvent, que define OccurredAt de tipo DateTimeOffset. Los servicios de aplicación coordinan el registro y la actualización del catálogo mediante la persistencia del agregado. Los contratos de eventos forman parte del modelo de dominio, pero estas operaciones no los publican.
 
 ##### Reglas de negocio
 
@@ -5942,16 +5930,16 @@ La tabla se relaciona con devices mediante device_id, con eliminación en cascad
 ### 4.2.6. Bounded Context: Monitoring
 
 <p align="justify">
-El Bounded Context <strong>Monitoring</strong> registra las mediciones de los dispositivos IoT y proporciona información sobre el estado operacional de las edificaciones, zonas y dispositivos de ResQ. El firmware ESP32 realiza la adquisición local de datos y publica la telemetría en ThingSpeak. En Cloud, Monitoring incorpora las mediciones a MySQL y permite consultar valores actuales, históricos y estados operacionales desde la aplicación web.
+El Bounded Context <strong>Monitoring</strong> registra las mediciones de los dispositivos IoT y permite consultar el estado operacional de las edificaciones, zonas y equipos. El ESP32 adquiere los datos de los sensores y publica la telemetría en ThingSpeak. El backend importa las mediciones a MySQL para su consulta en la aplicación web, tanto en tiempo reciente como en el historial.
 </p>
 
 <p align="justify">
 Monitoring colabora con Device Management para obtener la ubicación y capacidades de los dispositivos, con Building Management para validar las zonas, con Connectivity Management para conocer la disponibilidad y registrar heartbeats, y con Risk Detection para solicitar la evaluación de las mediciones y consultar riesgos activos. La clasificación del riesgo y la ejecución de respuestas pertenecen a sus respectivos Bounded Contexts.
 </p>
 
-Este contexto soporta las historias US01, US02, US03, US04 y US05, relacionadas con la supervisión de edificaciones, zonas, mediciones y dispositivos.
+La supervisión de edificaciones, zonas, mediciones y dispositivos corresponde a las historias US01, US02, US03, US04 y US05.
 
-#### Class Dictionary
+#### Diccionario de clases
 
 | Class / Interface | Layer | Runtime | Purpose | Main attributes | Main operations |
 |---|---|---|---|---|---|
@@ -5982,7 +5970,6 @@ Este contexto soporta las historias US01, US02, US03, US04 y US05, relacionadas 
 | `ZoneMonitoringStateRepository` | Infrastructure | Cloud | Persistencia de estados de zonas. | AppDbContext | Implementación de IZoneMonitoringStateRepository |
 | `UnitOfWork` / `AppDbContext` | Infrastructure | Cloud | Confirmación de cambios y mapeo relacional. | EF Core | Persistencia de cambios |
 
----
 
 #### 4.2.6.1. Domain Layer
 
@@ -6024,13 +6011,13 @@ Define los valores Available, Unavailable y Unknown. El estado ONLINE se represe
 
 `FreshnessPolicy` contiene `MaximumAge: TimeSpan` y la operación `IsFresh(measuredAt, referenceTime)`. La antigüedad máxima es positiva y las mediciones futuras no se consideran vigentes. `MonitoringSettings` establece 300 segundos como valor predeterminado mediante `MeasurementMaxAgeSeconds`. `MonitoringCodes` normaliza el tipo de variable y convierte la disponibilidad a su código correspondiente.
 
-##### Domain Services and Repositories
+##### Servicios y repositorios del dominio
 
 `MonitoringStateService` implementa `IMonitoringStateService` mediante las operaciones `RecordMeasurement`, `RecordObservation` y `MarkRisk`, coordinando la actualización de los estados del dispositivo y la zona.
 
 Los contratos `IMeasurementRepository`, `IDeviceMonitoringStateRepository` e `IZoneMonitoringStateRepository` extienden `IBaseRepository<TEntity>`, que proporciona operaciones de adición, búsqueda, actualización, eliminación y listado. Los contratos especializados permiten recuperar mediciones actuales e históricas y estados por organización, dispositivo, zona o edificación.
 
-##### Business Rules
+##### Reglas de negocio
 
 1. Cada medición conserva su identificador, organización, dispositivo, valor, unidad y momento original.
 2. La ubicación registrada se mantiene como referencia histórica; la zona es opcional.
@@ -6039,7 +6026,6 @@ Los contratos `IMeasurementRepository`, `IDeviceMonitoringStateRepository` e `IZ
 5. El estado de zona puede incluir una referencia opcional a un riesgo activo sin administrar su ciclo de vida.
 6. El registro y las consultas mantienen el alcance de la organización correspondiente.
 
----
 
 #### 4.2.6.2. Interface Layer
 
@@ -6052,7 +6038,6 @@ En Cloud, la capa de interfaz expone las capacidades de Monitoring mediante los 
 
 En Edge, las interfaces del firmware son GasDetector (MQ-2 mediante ADC), TemperatureSensor (DHT22), MotionDetector (PIR HC-SR501) y LocalControls (botones y consola serial).
 
----
 
 #### 4.2.6.3. Application Layer
 
@@ -6062,7 +6047,6 @@ En Edge, las interfaces del firmware son GasDetector (MQ-2 mediante ADC), Temper
 
 En el firmware, `ResQMonitorDevice` coordina el muestreo periódico, la validación de lecturas, la retención del estado de movimiento y la publicación de telemetría. `DemoController` administra escenarios temporales de demostración y `SensorSimulator` proporciona lecturas sintéticas cuando se configuran rutas de sensores simulados. `ResQConfig` define los parámetros de muestreo y `SafetyStatusRecord` representa la instantánea de telemetría con su fuente de medición.
 
----
 
 #### 4.2.6.4. Infrastructure Layer
 
@@ -6083,7 +6067,6 @@ El valor del MQ-2 representa una lectura ADC, no una concentración calibrada en
 
 La persistencia Cloud utiliza MeasurementRepository, DeviceMonitoringStateRepository y ZoneMonitoringStateRepository mediante EF Core y AppDbContext. UnitOfWork coordina la confirmación de los cambios en MySQL.
 
----
 
 #### 4.2.6.5. Bounded Context Software Architecture Component Level Diagrams
 
@@ -6107,7 +6090,6 @@ La Figura 81 representa los controladores REST, servicios de aplicación, domini
   <strong>Figura 81. MonitoringCloudComponentLevelDiagram.</strong>
 </p>
 
----
 
 #### 4.2.6.6. Bounded Context Software Architecture Code Level Diagrams
 
@@ -6121,7 +6103,6 @@ La Figura 82 representa los agregados Measurement, DeviceMonitoringState y ZoneM
   <strong>Figura 82. MonitoringDomainLayerClassDiagram.</strong>
 </p>
 
----
 
 ##### 4.2.6.6.2. Bounded Context Database Design Diagram
 
@@ -6184,10 +6165,10 @@ La Figura 83 presenta las tres tablas y sus restricciones. Los identificadores e
 ### 4.2.7. Bounded Context: User
 
 <p align="justify">
-El Bounded Context User, implementado en el módulo Profiles de ResQ, gestiona la información personal, los datos de contacto y las preferencias del usuario. A diferencia de Identity and Access Management (IAM), encargado de la autenticación y el control de acceso, este contexto administra los datos del perfil. Ambos contextos comparten el identificador entero del usuario como referencia lógica, manteniendo separados sus modelos de dominio.
+El Bounded Context <strong>User</strong>, implementado en el módulo Profiles, administra los datos personales, la información de contacto y las preferencias de los usuarios de ResQ. IAM gestiona la cuenta de acceso y ambos contextos utilizan el mismo identificador entero del usuario para relacionar la cuenta con el perfil.
 </p>
 
-#### Responsabilidades Principales
+#### Responsabilidades principales
 
 * **Gestión del perfil:** Inicializar el perfil durante el registro de una cuenta y permitir su consulta.
 * **Información de contacto:** Mantener actualizados el correo electrónico y el número de teléfono mediante cambios parciales.
@@ -6211,7 +6192,6 @@ El Bounded Context User, implementado en el módulo Profiles de ResQ, gestiona l
 | **UnitOfWork** | Infrastructure | Coordina la confirmación de cambios. | Contexto de base de datos | Confirmación de cambios | Utiliza AppDbContext. |
 | **AppDbContext** | Infrastructure | Configura el mapeo relacional de perfiles y Value Objects. | Configuración de EF Core | Lectura y escritura de datos | Se conecta a MySQL. |
 
----
 
 #### 4.2.7.1. Domain Layer
 
@@ -6325,12 +6305,12 @@ La llave primaria id establece una referencia lógica con el usuario de IAM sin 
 ### 4.2.8. Bounded Context: Incident
 
 <p align="justify">
-El Bounded Context Incident gestiona el ciclo de vida de los incidentes asociados a situaciones de riesgo en las edificaciones monitoreadas por ResQ. Permite registrar incidentes, asignar responsables, documentar intervenciones humanas, verificar las condiciones de seguridad, resolver y cerrar los casos. Mantiene referencias lógicas a organizaciones, zonas, detecciones de riesgo y alertas, sin asumir las responsabilidades de los contextos que administran dicha información.
+El Bounded Context <strong>Incident</strong> gestiona la atención de los incidentes en las edificaciones monitoreadas por ResQ, desde su registro hasta su cierre. Durante la atención se asignan responsables, se registran las intervenciones humanas y se verifican las condiciones de seguridad. Cada incidente mantiene referencias a la organización, la zona y, cuando corresponde, a la detección de riesgo y la alerta asociadas.
 </p>
 
-El contexto da soporte a las historias US14 a US19 y TS09 relacionadas con la atención, consulta histórica y trazabilidad de incidentes.
+La atención, consulta histórica y trazabilidad de incidentes corresponden a las historias US14 a US19 y TS09.
 
-#### Responsabilidades Principales
+#### Responsabilidades principales
 
 * **Gestión de incidentes:** Registrar incidentes y controlar las transiciones de su ciclo de vida.
 * **Asignación de responsables:** Asociar incidentes a responsables y registrar su liberación.
@@ -6476,8 +6456,6 @@ El diagrama C4 presenta las cuatro capas del contexto dentro de ResQ Cloud RESTf
 
 #### 4.2.8.6. Bounded Context Software Architecture Code Level Diagrams
 
-Los diagramas de código representan el modelo de dominio, los contratos de servicios y persistencia y el esquema relacional de Incident.
-
 ##### 4.2.8.6.1. Bounded Context Domain Layer Class Diagrams
 
 <p align="justify">
@@ -6526,10 +6504,10 @@ Las columnas opcionales permiten representar incidentes sin detección o alerta 
 ### 4.2.9. Bounded Context: Connectivity Management
 
 <p align="justify">
-El Bounded Context Connectivity Management supervisa el estado de conectividad de los dispositivos IoT registrados en ResQ. Gestiona los registros de señales de vida (heartbeats), detecta la pérdida de comunicación de acuerdo con el tiempo de espera configurado y proporciona el estado efectivo de conexión a los demás contextos. La identificación de cada dispositivo corresponde a su Guid en Device Management y se encuentra delimitada por la organización propietaria.
+El Bounded Context <strong>Connectivity Management</strong> supervisa la conexión de los dispositivos IoT de ResQ mediante señales de vida (heartbeats). Registra estas señales, evalúa el tiempo transcurrido desde el último registro e informa a los demás contextos cuando un dispositivo pierde la conexión. Cada equipo se identifica mediante su Guid de Device Management y la organización a la que pertenece.
 </p>
 
-#### Responsabilidades Principales
+#### Responsabilidades principales
 
 * Registrar heartbeats y conservar su historial.
 * Evaluar el vencimiento de la última señal de vida y actualizar los estados de conexión.
@@ -6638,7 +6616,7 @@ La <strong>Interface Layer</strong> del Connectivity Management Bounded Context 
    * **Propósito:** Fachada expuesta a otros Bounded Contexts (por ejemplo, Monitoring).
    * **Métodos:** `GetSensorConnectionStatusAsync(organizationId, sensorId)`, `MarkSensorOfflineAsync(organizationId, sensorId)` y `RegisterDeviceHeartbeatAsync(organizationId, sensorId, publishedAt, signalStrengthDbm)`.
 
----
+
 #### 4.2.9.3. Application Layer
 
 <p align="justify">
@@ -6679,7 +6657,6 @@ La <strong>Application Layer</strong> coordina las operaciones de negocio, manej
 2. `IDevicesContextFacade` (Device Management)
    * **Propósito:** Verifica la existencia del sensor y obtiene su ubicación.
 
----
 
 #### 4.2.9.4. Infrastructure Layer
 
@@ -6705,13 +6682,11 @@ La <strong>Infrastructure Layer</strong> proporciona las implementaciones técni
 *   **Persistencia:** El repositorio `SensorConnectionRepository` proporciona acceso a los datos almacenados, permitiendo a las capas superiores interactuar con las entidades del dominio.
 *   **Validación:** Los servicios externos (ACL) son utilizados para validar la existencia de los sensores comunicándose con el contexto correspondiente.
 
----
-
 
 #### 4.2.9.5. Bounded Context Software Architecture Component Level Diagrams
 
 <p align="justify">
-El diagrama presenta los componentes de Connectivity Management dentro de ResQ Cloud RESTful API. El ESP32 publica telemetría en ThingSpeak, desde donde ThingSpeakImportWorker recupera las entradas. ThingSpeakHeartbeatPolicy acepta únicamente publicaciones nuevas y recientes, con una tolerancia de reloj de 30 segundos; el RSSI del campo 3 se utiliza cuando es válido. El importador registra el heartbeat mediante ConnectivityContextFacade antes de procesar las mediciones. Una entrada histórica no demuestra conectividad actual.
+El diagrama presenta los componentes de Connectivity Management dentro de ResQ Cloud RESTful API. El ESP32 publica telemetría en ThingSpeak, desde donde ThingSpeakImportWorker recupera las entradas. ThingSpeakHeartbeatPolicy acepta únicamente publicaciones nuevas y recientes, con una tolerancia de reloj de 30 segundos; el RSSI del campo 3 se utiliza cuando es válido. El importador registra el heartbeat mediante ConnectivityContextFacade antes de procesar las mediciones. Solo las publicaciones recientes aceptadas por la política actualizan la conectividad.
 </p>
 
 <p align="justify">
@@ -6760,14 +6735,14 @@ Los identificadores de organización y sensor constituyen referencias lógicas a
 ### 4.2.10. Bounded Context: Subscriptions
 
 <p align="justify">
-El Bounded Context Subscriptions gestiona el ciclo de vida de las suscripciones asociadas a las organizaciones que utilizan ResQ. Su modelo de dominio controla la creación, vigencia, cancelación, expiración y renovación de las suscripciones. La organización se identifica mediante una referencia externa de tipo Guid, obtenida del contexto de autenticación en las operaciones REST.
+El Bounded Context <strong>Subscriptions</strong> administra las suscripciones de las organizaciones que utilizan ResQ. Controla su creación, vigencia, cancelación, expiración y renovación. Las operaciones REST utilizan el identificador Guid de la organización obtenido del contexto de autenticación.
 </p>
 
 <p align="justify">
-El contexto se concentra en la administración del período de vigencia y del estado de las suscripciones, sin gestionar las credenciales, los perfiles personales ni los datos propios de las organizaciones. Su alcance comprende las operaciones de administración de suscripciones y no incluye el procesamiento de cobros externos.
+El alcance del contexto se limita a la vigencia y el estado de las suscripciones. La autenticación, los perfiles y los datos de las organizaciones pertenecen a otros contextos; el módulo no procesa cobros externos.
 </p>
 
-#### Responsabilidades Principales
+#### Responsabilidades principales
 
 * Crear suscripciones y validar sus fechas de inicio y finalización.
 * Determinar la vigencia de una suscripción a partir de su estado y período.
@@ -6813,7 +6788,7 @@ La capa de dominio contiene el agregado Subscription, el objeto de valor Subscri
 
 El agregado posee un constructor protegido sin parámetros y un constructor privado que inicializa el identificador, la organización, el estado y las fechas. La operación estática Create(organizationId: Guid, startDate: DateTime, endDate: DateTime) valida que el identificador de organización no sea vacío, que la fecha de finalización sea posterior a la de inicio y que se encuentre en el futuro. Una creación válida genera un SubscriptionId y establece el estado Active.
 
-IsActive() evalúa la vigencia utilizando DateTime.UtcNow. Retorna true cuando el estado es Active, la fecha actual es igual o posterior a StartDate y anterior a EndDate. El estado almacenado y la vigencia temporal constituyen condiciones distintas: una suscripción puede conservar el estado Active después de alcanzar EndDate hasta que se ejecute Expire().
+IsActive() evalúa la vigencia utilizando DateTime.UtcNow. Retorna true cuando el estado es Active, la fecha actual es igual o posterior a StartDate y anterior a EndDate. Al alcanzar EndDate, IsActive() devuelve false aunque el estado almacenado siga siendo Active. Expire() realiza el cambio de estado.
 
 | Estado de origen | Estado de destino | Operación | Condición |
 | :--- | :--- | :--- | :--- |
@@ -6885,7 +6860,7 @@ SubscriptionRepository implementa ISubscriptionRepository y extiende BaseReposit
 
 La configuración ApplySubscriptionConfiguration transforma SubscriptionId a Guid para su almacenamiento y establece ValueGeneratedNever(), debido a que el identificador se genera en el dominio. ESubscriptionStatus se convierte a texto y las propiedades OrganizationId, Status, StartDate y EndDate son obligatorias. La convención snake_case establece los nombres físicos de las columnas.
 
-El repositorio comprueba la existencia de una suscripción con estado Active por organización, sin utilizar IsActive() para esa comprobación. El control de duplicidad durante la creación se realiza en la capa de aplicación; el mapeo no configura un índice único adicional sobre organization_id ni una restricción física que garantice esa regla frente a operaciones concurrentes.
+El repositorio comprueba la existencia de una suscripción con estado Active por organización, sin utilizar IsActive() para esa comprobación. La capa de aplicación comprueba la existencia de una suscripción Active antes de crear otra. La columna organization_id admite varios registros y carece de un índice único que impida creaciones concurrentes.
 
 #### 4.2.10.5. Bounded Context Software Architecture Component Level Diagrams
 
@@ -6904,8 +6879,6 @@ El servicio de comandos aplica las reglas del componente Subscription Domain y u
 </p>
 
 #### 4.2.10.6. Bounded Context Software Architecture Code Level Diagrams
-
-Los diagramas de código representan la estructura del modelo de dominio y el esquema relacional utilizado para persistir las suscripciones.
 
 ##### 4.2.10.6.1. Bounded Context Domain Layer Class Diagrams
 
