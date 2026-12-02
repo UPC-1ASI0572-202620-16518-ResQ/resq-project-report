@@ -10,7 +10,7 @@
 INGENIERÍA DE SOFTWARE
 </h3>
  
-<p align="center" class="cover-cycle"><strong>Ciclo académico:</strong> 2026-20 </p>
+<p align="center" class="cover-cycle"><strong>Ciclo académico:</strong> 202620 (2026-20)</p>
 
 <p align="center" class="cover-course">
   1ASI0572 – Desarrollo de Soluciones IoT<br>
@@ -23,7 +23,8 @@ INGENIERÍA DE SOFTWARE
 
 <p align="center" class="cover-product">
   <strong>Startup:</strong> SecurityBear<br>
-  <strong>Producto:</strong> ResQ
+  <strong>Producto:</strong> ResQ<br>
+  <strong>Entrega:</strong> TB2 – Release Review
 </p>
 
 <h3 align="center" class="cover-members-heading">Integrantes</h3>
@@ -76,13 +77,13 @@ INGENIERÍA DE SOFTWARE
 | 1.14 | 12/11/2026 | Sánchez Guevara, Iván Fernando | Elaboración de las secciones 6.2.2. Sprint 2, 6.2.2.1. Sprint Planning 2, 6.2.2.2. Aspect Leaders and Collaborators, 6.2.2.3. Sprint Backlog 2 y 6.3.2. Registro de Entrevistas. |
 | 1.15 | 12/11/2026 | Aliaga Urbina, Wilder Gonzalo | Actualización de las secciones 4.2.2. Bounded Context: Risk Detection y 4.2.9. Bounded Context: Connectivity Management conforme a la implementación del Backend; elaboración de las secciones 6.2.2.4. Development Evidence for Sprint Review, 6.2.2.5. Testing Suite Evidence for Sprint Review y 6.2.2.8. Software Deployment Evidence for Sprint Review; actualización de Student Outcome, Contenido, Conclusiones y recomendaciones y Anexo A para AV2. |
 | 1.16 | 28/11/2026 | Sánchez Guevara, Iván Fernando | Actualización de las secciones 3.1. User Stories, 3.2. Impact Mapping, 3.3. Product Backlog, 5.1.2. Web, Mobile and IoT Style Guidelines, 5.2.1. Organization Systems, 5.2.2. Labeling Systems, 5.2.3. SEO Tags and Meta Tags, 5.2.4. Searching Systems, 5.2.5. Navigation Systems, 6.1.1. Software Development Environment Configuration, 6.1.2. Source Code Management y 6.1.3. Source Code Style Guide & Conventions conforme a las mejoras finales del producto para TB2; actualización del Registro de Versiones del Informe. |
-| 1.17 | 29/11/2026 | Quispe Barzola, Fabricio Fabian | Documentación del Sprint 3, Sprint Planning, matriz LACX, Sprint Backlog, servicios REST y colaboración técnica. Reevaluación heurística de TB2, actualización de Student Outcome 5 y síntesis de la retrospectiva del equipo. Sincronización del índice y la numeración global de figuras. |
+| 1.17 | 29/11/2026 | Quispe Barzola, Fabricio Fabian | Documentación del Sprint 3, Sprint Planning, matriz LACX, Sprint Backlog, servicios REST y colaboración técnica. Reevaluación heurística y preparación del guion About-the-Team. |
+| 1.18 | 30/11/2026 | Nanfuñay Liza, Pedro Jesús | Consolidación del ciclo de vida, las conclusiones y recomendaciones, la bibliografía y los anexos de TB2, según los PR #35 y #36 del informe. |
+| 1.19 | 01/12/2026 | Chacaliaza Minaya, Eduardo Fabian | Documentación de arquitectura, diseño táctico y prototipo IoT. Incorporación de las pruebas automatizadas, la ejecución funcional y las evidencias de despliegue de Sprint 3. |
+| 1.20 | 01/12/2026 | Aliaga Urbina, Wilder Gonzalo | Elaboración de la sección 6.4, publicación de About-the-Product en YouTube y Microsoft Stream, e incorporación de su referencia al código de la Landing Page. |
+| 1.21 | 02/12/2026 | Chacaliaza Minaya, Eduardo Fabian | Actualización de los diagramas, la descripción de los contextos de negocio y la consistencia editorial del diseño táctico conforme a la arquitectura documentada. |
+| 1.22 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Integración de las secciones del equipo, analíticos de colaboración, cierre del Sprint Backlog y ABET 5. Auditoría de Swagger, heurísticas, evidencias audiovisuales, índice y referencias cruzadas. |
 
-| 1.18 | 30/11/2026 | Chacaliaza Minaya, Eduardo Fabian | Elaboración de la sección 6.4. Video About-the-Product; implementación del rediseño integral responsive de la Frontend Web Application (dashboard, indicadores de sensores, analítica, navegación, edificaciones, dispositivos y alertas) y actualización final del Landing Page con los videos About The Product y About The Team. |
-| 1.19 | 30/11/2026 | Quispe Barzola, Fabricio Fabian | Elaboración de la sección 6.2.3.6. Execution Evidence for Sprint Review, documentación de la conclusión del ciclo de vida de ingeniería de software, actualización de Conclusiones y recomendaciones, Bibliografía en formato APA 7 y Anexos para TB2; preparación del material y guiones de exposición final. |
-| 1.20 | 30/11/2026 | Aliaga Urbina, Wilder Gonzalo | Actualización técnica de las secciones 4.1.3.1 a 4.1.3.4 (diagramas C4), 4.2. Tactical-Level DDD, 5.6. IoT Device Design y 6.1.4. Software Deployment Configuration; elaboración de las secciones 6.2.3.5. Testing Suite Evidence for Sprint Review y 6.2.3.8. Software Deployment Evidence for Sprint Review, pruebas funcionales, integración IoT final y actualización del circuito en Cirkit Designer. |
-| 1.21 | 30/11/2026 | Nanfuñay Liza, Pedro Jesús | Elaboración de las secciones 6.2.3. Sprint 3, 6.2.3.1. Sprint Planning 3, 6.2.3.2. Aspect Leaders and Collaborators, 6.2.3.3. Sprint Backlog 3, 6.2.3.7. Services Documentation Evidence, 6.2.3.9. Team Collaboration Insights y 6.3.3. Evaluaciones según heurísticas; documentación del video About The Team, actualización del Student Outcome, carátula, índice, README del firmware y revisión general del informe. |
-| 1.22 | 01/12/2026 | Aliaga Urbina, Wilder Gonzalo | Grabación, edición y publicación del video About The Product en Microsoft Stream y YouTube; elaboración de la sección 6.4. Video About-the-Product e incorporación del video en el Landing Page. |
 
 # Project Report Collaboration Insights
 
@@ -294,7 +295,7 @@ El periodo del Sprint 3 abarca del 13 de noviembre al 1 de diciembre de 2026. El
 </p>
 
 <p align="center">
-  <strong>Figura 809. GitHub Insights · Project Report · Commits al corte TB2.</strong>
+  <strong>Figura 12. GitHub Insights · Project Report · Commits al corte TB2.</strong>
 </p>
 
 # Contenido
@@ -476,6 +477,7 @@ El periodo del Sprint 3 abarca del 13 de noviembre al 1 de diciembre de 2026. El
       - [6.2.3.1. Sprint Planning 3](#6231-sprint-planning-3)
       - [6.2.3.2. Aspect Leaders and Collaborators](#6232-aspect-leaders-and-collaborators)
       - [6.2.3.3. Sprint Backlog 3](#6233-sprint-backlog-3)
+      - [6.2.3.4. Development Evidence for Sprint Review](#6234-development-evidence-for-sprint-review)
       - [6.2.3.5. Testing Suite Evidence for Sprint Review.](#6235-testing-suite-evidence-for-sprint-review)
       - [6.2.3.6. Execution Evidence for Sprint Review](#6236-execution-evidence-for-sprint-review)
       - [6.2.3.7. Services Documentation Evidence for Sprint Review](#6237-services-documentation-evidence-for-sprint-review)
@@ -487,6 +489,7 @@ El periodo del Sprint 3 abarca del 13 de noviembre al 1 de diciembre de 2026. El
     - [6.3.3. Evaluaciones según heurísticas](#633-evaluaciones-según-heurísticas)
       - [UX Heuristics & Principles Evaluation — TB2](#ux-heuristics--principles-evaluation--tb2)
   - [6.4. Video About-the-Product](#64-video-about-the-product)
+- [Conclusión del ciclo de vida del proyecto](#conclusión-del-ciclo-de-vida-del-proyecto)
 - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
 - [Video About-the-Team](#video-about-the-team)
   - [Video About-the-Team — AV2](#video-about-the-team--av2)
@@ -497,6 +500,7 @@ El periodo del Sprint 3 abarca del 13 de noviembre al 1 de diciembre de 2026. El
     - [Anexo A — AV1 — Sprint Review](#anexo-a--av1--sprint-review)
     - [Anexo A — TB1 — Stage Review](#anexo-a--tb1--stage-review)
     - [Anexo A — AV2 — Sprint Review](#anexo-a--av2--sprint-review)
+    - [Anexo A — TB2 — Release Review](#anexo-a--tb2--release-review)
 
 <div style="page-break-before: always; break-before: page;"></div>
 
@@ -950,7 +954,7 @@ El Lean UX Canvas sintetiza los principales elementos identificados durante el L
 ![LeanUXCanvas-ResQ](assets/images/chapter-01-introduction/LeanUXCanvas-ResQ.png)
 
 <p align="center">
-  <strong>Figura 10. LeanUXCanvas-ResQ.</strong>
+  <strong>Figura 13. LeanUXCanvas-ResQ.</strong>
 </p>
 
 **Link del Canvas:** https://miro.com/app/board/uXjVHqdK0Tc=/?share_link_id=104899432918
@@ -1877,7 +1881,7 @@ Preguntas complementarias:
 ![Entrevista 1 - Juan Jose Meza Huanacune](assets/images/chapter-02-requirements-elicitation-analysis/Entrevista1-Juan-Jose-Meza-Huanacune.png)
 
 <p align="center">
-  <strong>Figura 11. Entrevista 1 - Juan Jose Meza Huanacune.</strong>
+  <strong>Figura 14. Entrevista 1 - Juan Jose Meza Huanacune.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -1955,7 +1959,7 @@ Finalmente, identifica como prioridades la localización rápida del problema, l
 ![Entrevista 2 - Camila Torres Vega](assets/images/chapter-02-requirements-elicitation-analysis/Camila-Torres-Vega-Entrevista2-Segmento2.png)
 
 <p align="center">
-  <strong>Figura 12. Entrevista 2 - Camila Torres Vega.</strong>
+  <strong>Figura 15. Entrevista 2 - Camila Torres Vega.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -2037,7 +2041,7 @@ Entre sus principales preocupaciones se encuentran la detección tardía, la fra
 ![Entrevista 3 - Sebastián Abel Cosquillo Yglesias](assets/images/chapter-02-requirements-elicitation-analysis/Entrevista3-Sebastian-Abel-Cosquillo-Yglesias.png)
 
 <p align="center">
-  <strong>Figura 13. Entrevista 3 - Sebastián Abel Cosquillo Yglesias.</strong>
+  <strong>Figura 16. Entrevista 3 - Sebastián Abel Cosquillo Yglesias.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -2130,7 +2134,7 @@ Sus principales dificultades son los sistemas separados, las falsas alarmas y la
 ![Entrevista 4 - Luis Herrera Campos](assets/images/chapter-02-requirements-elicitation-analysis/entrevistaLuisSegmento2.png)
 
 <p align="center">
-  <strong>Figura 14. Entrevista 4 - Luis Herrera Campos.</strong>
+  <strong>Figura 17. Entrevista 4 - Luis Herrera Campos.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -2213,7 +2217,7 @@ Su principal objetivo profesional es implementar sistemas confiables que posteri
 ![Entrevista 5 - Mateo Loechle Arias](assets/images/chapter-02-requirements-elicitation-analysis/MateoEntrevista.png)
 
 <p align="center">
-  <strong>Figura 15. Entrevista 5 - Mateo Loechle Arias.</strong>
+  <strong>Figura 18. Entrevista 5 - Mateo Loechle Arias.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -2312,7 +2316,7 @@ Finalmente, considera que el ecosistema actual debería utilizar estándares rea
 ![Entrevista 6 - Juan Diego Ramírez Torres](assets/images/chapter-02-requirements-elicitation-analysis/interview-06-juan-diego.png)
 
 <p align="center">
-  <strong>Figura 16. Entrevista 6 - Juan Diego Ramírez Torres</strong>
+  <strong>Figura 19. Entrevista 6 - Juan Diego Ramírez Torres</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -2466,13 +2470,13 @@ Para representar visualmente las características objetivas del primer segmento,
 
 <p align="center">
 
-<strong>Figura 17. Cuadro estadístico de características objetivas - Segmento 1.</strong>
+<strong>Figura 20. Cuadro estadístico de características objetivas - Segmento 1.</strong>
 
 </p>
 
 <p align="justify">
 
-Los resultados presentados en la Figura 17 evidencian que las características más comunes del primer segmento son la formación profesional, las responsabilidades de administración y el uso habitual de herramientas digitales. El 100 % utiliza computadoras y smartphones, aunque se observa diversidad en los sistemas operativos y navegadores. Estos hallazgos permiten reconocer la importancia de considerar una experiencia digital adaptable a diferentes dispositivos y entornos tecnológicos. Asimismo, la utilización de múltiples herramientas de comunicación y supervisión refleja la necesidad de acceder a información procedente de distintas fuentes durante las actividades de gestión de edificaciones.
+Los resultados presentados en la Figura 20 evidencian que las características más comunes del primer segmento son la formación profesional, las responsabilidades de administración y el uso habitual de herramientas digitales. El 100 % utiliza computadoras y smartphones, aunque se observa diversidad en los sistemas operativos y navegadores. Estos hallazgos permiten reconocer la importancia de considerar una experiencia digital adaptable a diferentes dispositivos y entornos tecnológicos. Asimismo, la utilización de múltiples herramientas de comunicación y supervisión refleja la necesidad de acceder a información procedente de distintas fuentes durante las actividades de gestión de edificaciones.
 
 </p>
 
@@ -2536,13 +2540,13 @@ Con la finalidad de visualizar las características subjetivas predominantes ent
 
 <p align="center">
 
-<strong>Figura 18. Cuadro estadístico de características subjetivas - Segmento 1.</strong>
+<strong>Figura 21. Cuadro estadístico de características subjetivas - Segmento 1.</strong>
 
 </p>
 
 <p align="justify">
 
-Los resultados de la Figura 18 muestran que la integración tecnológica, la disponibilidad de información confiable, la identificación de zonas afectadas, la continuidad de funciones críticas y la automatización supervisada constituyen necesidades compartidas por el 100 % de los entrevistados. Asimismo, las dificultades para consultar información histórica, documentadas explícitamente en el 66.7 % de los casos, evidencian oportunidades para mejorar los mecanismos de registro y seguimiento de incidentes. Estos hallazgos permiten identificar características relevantes para orientar las funcionalidades de monitoreo, alerta y gestión de información propuestas para ResQ.
+Los resultados de la Figura 21 muestran que la integración tecnológica, la disponibilidad de información confiable, la identificación de zonas afectadas, la continuidad de funciones críticas y la automatización supervisada constituyen necesidades compartidas por el 100 % de los entrevistados. Asimismo, las dificultades para consultar información histórica, documentadas explícitamente en el 66.7 % de los casos, evidencian oportunidades para mejorar los mecanismos de registro y seguimiento de incidentes. Estos hallazgos permiten identificar características relevantes para orientar las funcionalidades de monitoreo, alerta y gestión de información propuestas para ResQ.
 
 </p>
 
@@ -2630,13 +2634,13 @@ Para representar las características objetivas del segundo segmento, se elabor�
 
 <p align="center">
 
-<strong>Figura 19. Cuadro estadístico de características objetivas - Segmento 2.</strong>
+<strong>Figura 22. Cuadro estadístico de características objetivas - Segmento 2.</strong>
 
 </p>
 
 <p align="justify">
 
-Los resultados de la Figura 19 permiten identificar que el segundo segmento está representado por profesionales con formación en ingeniería y experiencia relacionada con automatización e integración tecnológica. Aunque existen diferencias en edad, trayectoria y cargo, el 100 % participa en actividades que requieren conocimientos técnicos o gestión de proyectos tecnológicos. La diversidad de responsabilidades demuestra que la evaluación e incorporación de nuevas soluciones involucra diferentes perfiles dentro de las organizaciones. Asimismo, la información tecnológica documentada destaca la importancia de proporcionar herramientas y recursos técnicos adecuados para los entornos profesionales de estas empresas.
+Los resultados de la Figura 22 permiten identificar que el segundo segmento está representado por profesionales con formación en ingeniería y experiencia relacionada con automatización e integración tecnológica. Aunque existen diferencias en edad, trayectoria y cargo, el 100 % participa en actividades que requieren conocimientos técnicos o gestión de proyectos tecnológicos. La diversidad de responsabilidades demuestra que la evaluación e incorporación de nuevas soluciones involucra diferentes perfiles dentro de las organizaciones. Asimismo, la información tecnológica documentada destaca la importancia de proporcionar herramientas y recursos técnicos adecuados para los entornos profesionales de estas empresas.
 
 </p>
 
@@ -2712,13 +2716,13 @@ Con la finalidad de visualizar las características subjetivas del segundo segme
 
 <p align="center">
 
-<strong>Figura 20. Cuadro estadístico de características subjetivas - Segmento 2.</strong>
+<strong>Figura 23. Cuadro estadístico de características subjetivas - Segmento 2.</strong>
 
 </p>
 
 <p align="justify">
 
-Los resultados presentados en la Figura 20 evidencian que la compatibilidad tecnológica, las pruebas de validación, la disponibilidad de soporte y el mantenimiento posterior constituyen criterios compartidos por el 100 % de los entrevistados. Asimismo, el 66.7 % describe dificultades concretas de interoperabilidad, destaca la importancia de la documentación técnica y considera necesario mantener determinadas funciones críticas localmente. Estos hallazgos permiten reconocer que la incorporación de nuevas soluciones depende de factores técnicos, operativos y comerciales que deben considerarse durante el diseño y posicionamiento de ResQ.
+Los resultados presentados en la Figura 23 evidencian que la compatibilidad tecnológica, las pruebas de validación, la disponibilidad de soporte y el mantenimiento posterior constituyen criterios compartidos por el 100 % de los entrevistados. Asimismo, el 66.7 % describe dificultades concretas de interoperabilidad, destaca la importancia de la documentación técnica y considera necesario mantener determinadas funciones críticas localmente. Estos hallazgos permiten reconocer que la incorporación de nuevas soluciones depende de factores técnicos, operativos y comerciales que deben considerarse durante el diseño y posicionamiento de ResQ.
 
 </p>
 
@@ -2840,7 +2844,7 @@ Su principal objetivo es garantizar la seguridad de los ocupantes mediante la id
 
 <p align="justify">
 
-La Figura 21 presenta el User Persona de Carlos Mendoza, incluyendo sus características profesionales, motivaciones, objetivos, frustraciones y preferencias tecnológicas.
+La Figura 24 presenta el User Persona de Carlos Mendoza, incluyendo sus características profesionales, motivaciones, objetivos, frustraciones y preferencias tecnológicas.
 
 </p>
 
@@ -2848,7 +2852,7 @@ La Figura 21 presenta el User Persona de Carlos Mendoza, incluyendo sus caracter
 
 <p align="center">
 
-<strong>Figura 21. User Persona de Carlos Mendoza.</strong>
+<strong>Figura 24. User Persona de Carlos Mendoza.</strong>
 
 </p>
 
@@ -2868,7 +2872,7 @@ Su principal objetivo es incorporar soluciones tecnológicas compatibles, establ
 
 <p align="justify">
 
-La Figura 22 presenta el User Persona de Alex Rivera, sintetizando sus responsabilidades, habilidades, objetivos, frustraciones y criterios de evaluación tecnológica.
+La Figura 25 presenta el User Persona de Alex Rivera, sintetizando sus responsabilidades, habilidades, objetivos, frustraciones y criterios de evaluación tecnológica.
 
 </p>
 
@@ -2876,7 +2880,7 @@ La Figura 22 presenta el User Persona de Alex Rivera, sintetizando sus responsab
 
 <p align="center">
 
-<strong>Figura 22. User Persona de Alex Rivera, arquetipo del integrador.</strong>
+<strong>Figura 25. User Persona de Alex Rivera, arquetipo del integrador.</strong>
 
 </p>
 
@@ -3044,7 +3048,7 @@ El recorrido presenta a Carlos fuera del edificio cuando recibe una llamada por 
 ![User Journey Map de Carlos Mendoza](assets/images/chapter-02-requirements-elicitation-analysis/Customerjourneymap1.png)
 
 <p align="center">
-  <strong>Figura 23. User Journey Map de Carlos Mendoza.</strong>
+  <strong>Figura 26. User Journey Map de Carlos Mendoza.</strong>
 </p>
 
 **Segmento objetivo #2: Alex Rivera — Evaluación e integración de una solución de automatización**
@@ -3056,7 +3060,7 @@ El Journey combina el levantamiento y modernización relatados por Luis, las pru
 ![User Journey Map As-Is de Alex Rivera](assets/images/chapter-02-requirements-elicitation-analysis/segmento-2-journey-map.png)
 
 <p align="center">
-  <strong>Figura 24. User Journey Map As-Is de Alex Rivera.</strong>
+  <strong>Figura 27. User Journey Map As-Is de Alex Rivera.</strong>
 </p>
 
 ### 2.3.4. Empathy Mapping
@@ -3077,7 +3081,7 @@ El mapa de empatía de Carlos Mendoza refleja a un administrador que necesita su
 
 <p align="justify">
 
-La Figura 25 presenta el mapa de empatía de Carlos Mendoza, sintetizando sus percepciones, preocupaciones y expectativas como representante del primer segmento objetivo.
+La Figura 28 presenta el mapa de empatía de Carlos Mendoza, sintetizando sus percepciones, preocupaciones y expectativas como representante del primer segmento objetivo.
 
 </p>
 
@@ -3085,7 +3089,7 @@ La Figura 25 presenta el mapa de empatía de Carlos Mendoza, sintetizando sus pe
 
 <p align="center">
 
-<strong>Figura 25. Mapa de empatía de Carlos Mendoza.</strong>
+<strong>Figura 28. Mapa de empatía de Carlos Mendoza.</strong>
 
 </p>
 
@@ -3099,7 +3103,7 @@ El mapa de empatía de Alex Rivera representa a un integrador que debe evaluar s
 
 <p align="justify">
 
-La Figura 26 presenta el mapa de empatía de Alex Rivera, reuniendo sus percepciones, criterios técnicos y expectativas como representante del segundo segmento objetivo.
+La Figura 29 presenta el mapa de empatía de Alex Rivera, reuniendo sus percepciones, criterios técnicos y expectativas como representante del segundo segmento objetivo.
 
 </p>
 
@@ -3107,7 +3111,7 @@ La Figura 26 presenta el mapa de empatía de Alex Rivera, reuniendo sus percepci
 
 <p align="center">
 
-<strong>Figura 26. Mapa de empatía de Alex Rivera.</strong>
+<strong>Figura 29. Mapa de empatía de Alex Rivera.</strong>
 
 </p>
 
@@ -3144,7 +3148,7 @@ La integración con infraestructura existente permite que nuevas fuentes o dispo
 ![Vista general de procesos del Big Picture EventStorming](assets/images/chapter-02-requirements-elicitation-analysis/big-picture-eventstorming-process-map.png)
 
 <p align="center">
-  <strong>Figura 27. Vista general de procesos del Big Picture EventStorming.</strong>
+  <strong>Figura 30. Vista general de procesos del Big Picture EventStorming.</strong>
 </p>
 
 <p align="center">
@@ -3176,7 +3180,7 @@ Posteriormente, el riesgo puede ser contextualizado mediante <code>Risk Classifi
 ![Preparación, monitoreo y detección del riesgo](assets/images/chapter-02-requirements-elicitation-analysis/big-picture-eventstorming-processes-a-b-c.png)
 
 <p align="center">
-  <strong>Figura 28. Preparación, monitoreo y detección del riesgo.</strong>
+  <strong>Figura 31. Preparación, monitoreo y detección del riesgo.</strong>
 </p>
 
 <p align="center">
@@ -3212,7 +3216,7 @@ Durante la atención pueden generarse uno o varios <code>Incident Updated</code>
 ![Alertas, respuesta, incidentes y continuidad](assets/images/chapter-02-requirements-elicitation-analysis/big-picture-eventstorming-processes-d-e-f.png)
 
 <p align="center">
-  <strong>Figura 29. Alertas, respuesta, incidentes y continuidad.</strong>
+  <strong>Figura 32. Alertas, respuesta, incidentes y continuidad.</strong>
 </p>
 
 <p align="center">
@@ -3262,7 +3266,7 @@ Una integración activada permite que la fuente externa participe posteriormente
 ![Integración con infraestructura existente](assets/images/chapter-02-requirements-elicitation-analysis/big-picture-eventstorming-process-g-integration.png)
 
 <p align="center">
-  <strong>Figura 30. Integración con infraestructura existente.</strong>
+  <strong>Figura 33. Integración con infraestructura existente.</strong>
 </p>
 
 <p align="center">
@@ -3290,7 +3294,7 @@ Estos Hotspots permanecerán como puntos de discusión que deberán resolverse c
 ![Hotspots del Big Picture EventStorming](assets/images/chapter-02-requirements-elicitation-analysis/big-picture-eventstorming-hotspots.png)
 
 <p align="center">
-  <strong>Figura 31. Hotspots del Big Picture EventStorming.</strong>
+  <strong>Figura 34. Hotspots del Big Picture EventStorming.</strong>
 </p>
 
 <p align="center">
@@ -3314,7 +3318,7 @@ Las definiciones acordadas permiten distinguir, por ejemplo, una condición anó
 ![Definiciones del Big Picture EventStorming](assets/images/chapter-02-requirements-elicitation-analysis/big-picture-eventstorming-definitions.png)
 
 <p align="center">
-  <strong>Figura 32. Definiciones del Big Picture EventStorming.</strong>
+  <strong>Figura 35. Definiciones del Big Picture EventStorming.</strong>
 </p>
 
 <p align="center">
@@ -3497,13 +3501,13 @@ Lograr que al menos el <strong>60 % de las organizaciones participantes que comp
 ### Impact Mapping de ResQ
 
 <p align="justify">
-La Figura 33 representa la relación entre los Business Goals, los User Personas, los Impacts, los Deliverables y las User Stories vigentes del proyecto.
+La Figura 36 representa la relación entre los Business Goals, los User Personas, los Impacts, los Deliverables y las User Stories vigentes del proyecto.
 </p>
 
 ![Impact Mapping - ResQ](assets/images/chapter-03-requirements-specification/Impact-Mapping-ResQ.png)
 
 <p align="center">
-  <strong>Figura 33. Impact Mapping - ResQ.</strong>
+  <strong>Figura 36. Impact Mapping - ResQ.</strong>
 </p>
 
 ### Análisis del Impact Mapping
@@ -3597,13 +3601,13 @@ El Product Backlog se gestiona en Trello. Cada tarjeta refleja el ID, título, E
 </p>
 
 <p align="justify">
-La Figura 34 presenta la evidencia del Product Backlog actualizado en Trello, disponible para consulta pública a través del enlace adjunto.
+La Figura 37 presenta la evidencia del Product Backlog actualizado en Trello, disponible para consulta pública a través del enlace adjunto.
 </p>
 
 ![Product Backlog - ResQ](assets/images/chapter-03-requirements-specification/Product-Backlog-ResQ.png)
 
 <p align="center">
-  <strong>Figura 34. Product Backlog - ResQ.</strong>
+  <strong>Figura 37. Product Backlog - ResQ.</strong>
 </p>
 
 **Link del Product Backlog:** [ResQ - Product Backlog](https://trello.com/invite/b/6aab49b781accd44e61a7276/ATTI008620e96295fff92c9f73aa53404faf8E74AD19/resq-product-backlog)
@@ -3660,7 +3664,7 @@ El flujo principal comienza con la configuración de la infraestructura y contin
 
 <p align="justify">
 
-La Figura 35 presenta el Design-Level EventStorming de ResQ, mostrando los procesos identificados y las relaciones entre actores, comandos, eventos, agregados, políticas, modelos de lectura y sistemas externos.
+La Figura 38 presenta el Design-Level EventStorming de ResQ, mostrando los procesos identificados y las relaciones entre actores, comandos, eventos, agregados, políticas, modelos de lectura y sistemas externos.
 
 </p>
 
@@ -3668,7 +3672,7 @@ La Figura 35 presenta el Design-Level EventStorming de ResQ, mostrando los proce
 
 <p align="center">
 
-<strong>Figura 35. Design-Level EventStorming de ResQ.</strong>
+<strong>Figura 38. Design-Level EventStorming de ResQ.</strong>
 
 </p>
 
@@ -3688,26 +3692,26 @@ A partir del Design-Level EventStorming, se realizó el <strong>Candidate Contex
 
 <p align="justify">
 
-En la primera etapa se agruparon los comandos y eventos relacionados con autenticación, suscripciones, configuración de edificios y dispositivos, monitoreo, detección, alertas e incidentes, sin establecer aún límites entre contextos. La Figura 36 muestra este EventStorm inicial.
+En la primera etapa se agruparon los comandos y eventos relacionados con autenticación, suscripciones, configuración de edificios y dispositivos, monitoreo, detección, alertas e incidentes, sin establecer aún límites entre contextos. La Figura 39 muestra este EventStorm inicial.
 
 </p>
 
 ![Candidate Context Discovery - Initial EventStorm](assets/images/chapter-04-solution-software-design/CandidateContextDiscovery_Initial.png)
 
 <p align="center">
-<strong>Figura 36. Candidate Context Discovery - Initial EventStorm.</strong>
+<strong>Figura 39. Candidate Context Discovery - Initial EventStorm.</strong>
 </p>
 
 <p align="justify">
 
-Mediante <strong>start-with-value</strong> se identificaron <code>Risk Detection</code> y <code>Alert &amp; Response Management</code> como capacidades del <strong>Core Domain</strong>, por su participación directa en la detección de riesgos y la coordinación de respuestas. Con <strong>look-for-pivotal-events</strong> se reconocieron las transiciones marcadas por <code>Measurement Recorded</code>, <code>Risk Classified and Located</code>, <code>Alert Generated</code> e <code>Incident Registered</code>. La Figura 37 presenta estos eventos y las responsabilidades transversales identificadas, incluida la vigencia de suscripciones y la conectividad.
+Mediante <strong>start-with-value</strong> se identificaron <code>Risk Detection</code> y <code>Alert &amp; Response Management</code> como capacidades del <strong>Core Domain</strong>, por su participación directa en la detección de riesgos y la coordinación de respuestas. Con <strong>look-for-pivotal-events</strong> se reconocieron las transiciones marcadas por <code>Measurement Recorded</code>, <code>Risk Classified and Located</code>, <code>Alert Generated</code> e <code>Incident Registered</code>. La Figura 40 presenta estos eventos y las responsabilidades transversales identificadas, incluida la vigencia de suscripciones y la conectividad.
 
 </p>
 
 ![Candidate Context Discovery - Core and Pivotal Events](assets/images/chapter-04-solution-software-design/CandidateContextDiscovery_Core.png)
 
 <p align="center">
-<strong>Figura 37. Candidate Context Discovery - Core and Pivotal Events.</strong>
+<strong>Figura 40. Candidate Context Discovery - Core and Pivotal Events.</strong>
 </p>
 
 <p align="justify">
@@ -3731,14 +3735,14 @@ El refinamiento permitió identificar <strong>diez Candidate Bounded Contexts</s
 
 <p align="justify">
 
-La Figura 38 presenta la delimitación resultante: <strong>Risk Detection</strong> y <strong>Alert &amp; Response Management</strong> como Core Domain; siete contextos de soporte; e <strong>IAM</strong> como contexto genérico. Los sistemas externos se consideran fuentes o destinos de integración y no contextos adicionales.
+La Figura 41 presenta la delimitación resultante: <strong>Risk Detection</strong> y <strong>Alert &amp; Response Management</strong> como Core Domain; siete contextos de soporte; e <strong>IAM</strong> como contexto genérico. Los sistemas externos se consideran fuentes o destinos de integración y no contextos adicionales.
 
 </p>
 
 ![Candidate Context Discovery - Final Bounded Contexts](assets/images/chapter-04-solution-software-design/CandidateContextDiscovery_Final.png)
 
 <p align="center">
-<strong>Figura 38. Candidate Context Discovery - Final Bounded Contexts.</strong>
+<strong>Figura 41. Candidate Context Discovery - Final Bounded Contexts.</strong>
 </p>
 
 <p align="justify">
@@ -3765,7 +3769,7 @@ El administrador se autentica mediante <strong>IAM</strong> y consulta en <stron
 
 <p align="justify">
 
-La Figura 39 representa los mensajes intercambiados entre el administrador, el integrador y los contextos responsables de la configuración de la infraestructura.
+La Figura 42 representa los mensajes intercambiados entre el administrador, el integrador y los contextos responsables de la configuración de la infraestructura.
 
 </p>
 
@@ -3773,7 +3777,7 @@ La Figura 39 representa los mensajes intercambiados entre el administrador, el i
 
 <p align="center">
 
-<strong>Figura 39. Domain Message Flows Modeling - Configuración de una edificación monitoreada.</strong>
+<strong>Figura 42. Domain Message Flows Modeling - Configuración de una edificación monitoreada.</strong>
 
 </p>
 
@@ -3787,7 +3791,7 @@ El proceso comienza cuando un dispositivo IoT genera una medición y la transmit
 
 <p align="justify">
 
-La Figura 40 muestra la colaboración entre los contextos de conectividad, monitoreo, detección, alertas e incidentes. El flujo IoT y la ejecución física corresponden al diseño previsto y requieren validación de integración.
+La Figura 43 muestra la colaboración entre los contextos de conectividad, monitoreo, detección, alertas e incidentes. El flujo IoT y la ejecución física corresponden al diseño previsto y requieren validación de integración.
 
 </p>
 
@@ -3795,7 +3799,7 @@ La Figura 40 muestra la colaboración entre los contextos de conectividad, monit
 
 <p align="center">
 
-<strong>Figura 40. Domain Message Flows Modeling - Detección y respuesta ante un riesgo.</strong>
+<strong>Figura 43. Domain Message Flows Modeling - Detección y respuesta ante un riesgo.</strong>
 
 </p>
 
@@ -3809,7 +3813,7 @@ Cuando <strong>Risk Detection</strong> identifica una situación de riesgo, <str
 
 <p align="justify">
 
-La Figura 41 representa los mensajes de solicitud, validación de identidad y decisión humana asociados con las acciones de alto impacto.
+La Figura 44 representa los mensajes de solicitud, validación de identidad y decisión humana asociados con las acciones de alto impacto.
 
 </p>
 
@@ -3817,7 +3821,7 @@ La Figura 41 representa los mensajes de solicitud, validación de identidad y de
 
 <p align="center">
 
-<strong>Figura 41. Domain Message Flows Modeling - Confirmación de una acción de alto impacto.</strong>
+<strong>Figura 44. Domain Message Flows Modeling - Confirmación de una acción de alto impacto.</strong>
 
 </p>
 
@@ -3831,7 +3835,7 @@ El responsable de seguridad consulta el incidente mediante <strong>Incident Mana
 
 <p align="justify">
 
-La Figura 42 representa las consultas, asignaciones y transiciones del incidente, diferenciando los estados de atención, resolución y cierre.
+La Figura 45 representa las consultas, asignaciones y transiciones del incidente, diferenciando los estados de atención, resolución y cierre.
 
 </p>
 
@@ -3839,7 +3843,7 @@ La Figura 42 representa las consultas, asignaciones y transiciones del incidente
 
 <p align="center">
 
-<strong>Figura 42. Domain Message Flows Modeling - Seguimiento y cierre de un incidente.</strong>
+<strong>Figura 45. Domain Message Flows Modeling - Seguimiento y cierre de un incidente.</strong>
 
 </p>
 
@@ -3881,7 +3885,7 @@ Clasificado como <strong>Core Domain</strong>, se encarga de evaluar mediciones 
 
 <p align="center">
 
-<strong>Figura 43. Bounded Context Canvas de Risk Detection.</strong>
+<strong>Figura 46. Bounded Context Canvas de Risk Detection.</strong>
 
 </p>
 
@@ -3897,7 +3901,7 @@ Clasificado como <strong>Core Domain</strong>, gestiona la generación de alerta
 
 <p align="center">
 
-<strong>Figura 44. Bounded Context Canvas de Alert & Response Management.</strong>
+<strong>Figura 47. Bounded Context Canvas de Alert & Response Management.</strong>
 
 </p>
 
@@ -3913,7 +3917,7 @@ Clasificado como <strong>Supporting Domain</strong>, administra el ciclo de vida
 
 <p align="center">
 
-<strong>Figura 45. Bounded Context Canvas de Incident Management.</strong>
+<strong>Figura 48. Bounded Context Canvas de Incident Management.</strong>
 
 </p>
 
@@ -3929,7 +3933,7 @@ Clasificado como <strong>Supporting Domain</strong>, proporciona información so
 
 <p align="center">
 
-<strong>Figura 46. Bounded Context Canvas de Monitoring.</strong>
+<strong>Figura 49. Bounded Context Canvas de Monitoring.</strong>
 
 </p>
 
@@ -3945,7 +3949,7 @@ Clasificado como <strong>Supporting Domain</strong>, contempla la supervisión d
 
 <p align="center">
 
-<strong>Figura 47. Bounded Context Canvas de Connectivity Management.</strong>
+<strong>Figura 50. Bounded Context Canvas de Connectivity Management.</strong>
 
 </p>
 
@@ -3961,7 +3965,7 @@ Clasificado como <strong>Supporting Domain</strong>, gestiona el inventario de d
 
 <p align="center">
 
-<strong>Figura 48. Bounded Context Canvas de Device Management.</strong>
+<strong>Figura 51. Bounded Context Canvas de Device Management.</strong>
 
 </p>
 
@@ -3977,7 +3981,7 @@ Clasificado como <strong>Supporting Domain</strong>, administra las edificacione
 
 <p align="center">
 
-<strong>Figura 49. Bounded Context Canvas de Building Management.</strong>
+<strong>Figura 52. Bounded Context Canvas de Building Management.</strong>
 
 </p>
 
@@ -3993,7 +3997,7 @@ Clasificado como <strong>Supporting Domain</strong>, administra la información 
 
 <p align="center">
 
-<strong>Figura 50. Bounded Context Canvas de User Management.</strong>
+<strong>Figura 53. Bounded Context Canvas de User Management.</strong>
 
 </p>
 
@@ -4009,7 +4013,7 @@ Clasificado como <strong>Supporting Domain</strong>, gestiona las suscripciones 
 
 <p align="center">
 
-<strong>Figura 51. Bounded Context Canvas de Subscriptions.</strong>
+<strong>Figura 54. Bounded Context Canvas de Subscriptions.</strong>
 
 </p>
 
@@ -4025,7 +4029,7 @@ Clasificado como <strong>Generic Domain</strong>, gestiona la identidad, autenti
 
 <p align="center">
 
-<strong>Figura 52. Bounded Context Canvas de Identity and Access Management.</strong>
+<strong>Figura 55. Bounded Context Canvas de Identity and Access Management.</strong>
 
 </p>
 
@@ -4055,7 +4059,7 @@ Esta alternativa mantiene los diez contextos independientes, con intercambios di
 
 <p align="center">
 
-<strong>Figura 53. Context Mapping - Opción 1: Separación de los Bounded Contexts.</strong>
+<strong>Figura 56. Context Mapping - Opción 1: Separación de los Bounded Contexts.</strong>
 
 </p>
 
@@ -4071,7 +4075,7 @@ Esta alternativa agrupa <strong>Device Management</strong> y <strong>Connectivit
 
 <p align="center">
 
-<strong>Figura 54. Context Mapping - Opción 2: Consolidación de Device y Connectivity Management.</strong>
+<strong>Figura 57. Context Mapping - Opción 2: Consolidación de Device y Connectivity Management.</strong>
 
 </p>
 
@@ -4093,7 +4097,7 @@ Las colaboraciones previstas entre <strong>Connectivity Management</strong>, <st
 
 <p align="center">
 
-<strong>Figura 55. Context Mapping - Opción 3: Bounded Contexts con contratos explícitos.</strong>
+<strong>Figura 58. Context Mapping - Opción 3: Bounded Contexts con contratos explícitos.</strong>
 
 </p>
 
@@ -4123,7 +4127,7 @@ El System Landscape Diagram muestra el ecosistema de software en el que particip
 ![ResQ Software Architecture System Landscape Diagram](assets/images/chapter-04-solution-software-design/resq-software-architecture-system-landscape-diagram.png)
 
 <p align="center">
-  <strong>Figura 56. ResQ Software Architecture System Landscape Diagram.</strong>
+  <strong>Figura 59. ResQ Software Architecture System Landscape Diagram.</strong>
 </p>
 
 #### 4.1.3.2. Software Architecture Context Level Diagrams
@@ -4135,19 +4139,19 @@ El diagrama de contexto representa a ResQ como un único sistema de software y m
 ![ResQ System Context Diagram](assets/images/chapter-04-solution-software-design/c4/resq-system-context-diagram.png)
 
 <p align="center">
-  <strong>Figura 57. ResQ System Context Diagram.</strong>
+  <strong>Figura 60. ResQ System Context Diagram.</strong>
 </p>
 
 #### 4.1.3.3. Software Architecture Container Level Diagrams
 
 <p align="justify">
-El diagrama de contenedores organiza la arquitectura de ResQ en cuatro capas funcionales: Presentación, Servicios Cloud, Edge y Dispositivos. La aplicación web responsive consume los servicios REST de la API desarrollada en ASP.NET Core, que utiliza MySQL para persistir la información operacional y las mediciones históricas. El procesamiento Edge se ejecuta localmente en el firmware del ESP32, que adquiere mediciones, evalúa condiciones ambientales y activa los indicadores y alarmas del prototipo. El diseño de integración del Sprint 3 establece la publicación de telemetría desde el ESP32 mediante Wi-Fi y MQTT sobre TLS hacia el broker administrado por ThingSpeak (mqtt3.thingspeak.com, puerto 8883), utilizando el canal 3577021 y el topic channels/3577021/publish. ThingSpeak es un sistema externo que recibe y almacena las mediciones; el importador integrado en el backend conserva su consulta periódica mediante HTTPS. No se requiere un broker independiente ni una suscripción MQTT directa desde el backend. El transporte implementado en la rama principal del firmware utiliza ThingSpeak.writeFields; MQTT/TLS define el transporte de la arquitectura objetivo. Las capas Edge y Dispositivos comparten el mismo equipo físico; no constituyen dos unidades de software desplegables independientes. El firmware no se conecta directamente a MySQL: el acceso a la base de datos corresponde al backend mediante su proveedor de conexión MySQL.
+El diagrama de contenedores organiza la arquitectura de ResQ en cuatro capas funcionales: Presentación, Servicios Cloud, Edge y Dispositivos. La aplicación web responsive consume los servicios REST de la API desarrollada en ASP.NET Core, que utiliza MySQL para persistir la información operacional y las mediciones históricas. El procesamiento Edge se ejecuta localmente en el firmware del ESP32, que adquiere mediciones, evalúa condiciones ambientales y activa los indicadores y alarmas del prototipo. El diseño de integración del Sprint 3 establece la publicación de telemetría desde el ESP32 mediante Wi-Fi y MQTT sobre TLS hacia el broker administrado por ThingSpeak (mqtt3.thingspeak.com, puerto 8883), utilizando el canal 3577021 y el topic channels/3577021/publish. ThingSpeak es un sistema externo que recibe y almacena las mediciones; el importador integrado en el backend conserva su consulta periódica mediante HTTPS. No se requiere un broker independiente ni una suscripción MQTT directa desde el backend. El firmware de cierre utiliza MQTT/TLS por defecto e incluye ThingSpeak.writeFields como transporte HTTP configurable. Las capas Edge y Dispositivos comparten el mismo equipo físico; no constituyen dos unidades de software desplegables independientes. El firmware no se conecta directamente a MySQL: el acceso a la base de datos corresponde al backend mediante su proveedor de conexión MySQL.
 </p>
 
 ![ResQ Container Diagram por capas](assets/images/chapter-04-solution-software-design/c4/resq-container-diagram.png)
 
 <p align="center">
-  <strong>Figura 58. ResQ Container Diagram organizado por capas.</strong>
+  <strong>Figura 61. ResQ Container Diagram organizado por capas.</strong>
 </p>
 
 | Capa | Contenedor o elemento | Tecnología | Responsabilidad |
@@ -4169,19 +4173,19 @@ La vista dinámica representa el escenario de monitoreo y respuesta del diseño 
 ![ResQ Container Dynamic Diagram](assets/images/chapter-04-solution-software-design/c4/resq-container-dynamic-diagram-alert.png)
 
 <p align="center">
-  <strong>Figura 59. ResQ Container Dynamic Diagram: detección de un riesgo y revisión de alertas.</strong>
+  <strong>Figura 62. ResQ Container Dynamic Diagram: detección de un riesgo y revisión de alertas.</strong>
 </p>
 
 ##### Sequence Diagram: detección de gas, alerta y autorización de la respuesta
 
 <p align="justify">
-El diagrama de secuencia detalla la adquisición de mediciones del MQ-2 y los demás sensores, la evaluación local de riesgos en el firmware del ESP32 y la activación de sus indicadores cuando corresponde. La arquitectura de integración del Sprint 3 contempla la publicación de telemetría mediante MQTT sobre TLS al broker de ThingSpeak, que almacena los datos en el canal 3577021. El importador del backend consulta las mediciones mediante HTTPS y las registra en MySQL mediante EF Core. El diseño de seguridad contempla la validación HMAC, el control de secuencia y la vigencia de las mediciones. Estos mecanismos corresponden a la arquitectura objetivo. Las alertas y respuestas pendientes dependen de las reglas de negocio aplicables; el Responsable de Seguridad puede consultar su detalle y autorizar una respuesta desde la aplicación web. Los endpoints de autorización y consulta de respuestas son <code>GET /api/v1/alerts/{alertId}/response-executions</code> y <code>PUT /api/v1/alerts/{alertId}/response-executions/{id}/authorization</code>. La autorización se registra en el backend y no presupone la ejecución remota de un actuador físico. Ante una pérdida de conectividad, el procesamiento y la alarma local permanecen independientes del servicio cloud; no se presupone almacenamiento persistente ni reenvío garantizado de mediciones pendientes.
+El diagrama de secuencia detalla la adquisición de mediciones del MQ-2 y los demás sensores, la evaluación local de riesgos en el firmware del ESP32 y la activación de sus indicadores cuando corresponde. La arquitectura de integración del Sprint 3 contempla la publicación de telemetría mediante MQTT sobre TLS al broker de ThingSpeak, que almacena los datos en el canal 3577021. El importador del backend consulta las mediciones mediante HTTPS y las registra en MySQL mediante EF Core. El diseño de seguridad contempla validación HMAC y control de secuencia como mecanismos objetivo. La importación y el monitoreo implementados registran la vigencia de las mediciones. Las alertas y respuestas pendientes dependen de las reglas de negocio aplicables; el Responsable de Seguridad puede consultar su detalle y autorizar una respuesta desde la aplicación web. Los endpoints de autorización y consulta de respuestas son <code>GET /api/v1/alerts/{alertId}/response-executions</code> y <code>PUT /api/v1/alerts/{alertId}/response-executions/{id}/authorization</code>. La autorización se registra en el backend y no presupone la ejecución remota de un actuador físico. Ante una pérdida de conectividad, el procesamiento y la alarma local permanecen independientes del servicio cloud; no se presupone almacenamiento persistente ni reenvío garantizado de mediciones pendientes.
 </p>
 
 ![ResQ Sequence Diagram](assets/images/chapter-04-solution-software-design/c4/resq-sequence-gas-alert.png)
 
 <p align="center">
-  <strong>Figura 60. ResQ Sequence Diagram: detección de gas, alerta y autorización de la respuesta.</strong>
+  <strong>Figura 63. ResQ Sequence Diagram: detección de gas, alerta y autorización de la respuesta.</strong>
 </p>
 
 
@@ -4194,7 +4198,7 @@ El diagrama de despliegue identifica los nodos físicos y las plataformas de alo
 ![ResQ Deployment Diagram](assets/images/chapter-04-solution-software-design/c4/resq-deployment-diagram.png)
 
 <p align="center">
-  <strong>Figura 61. ResQ Deployment Diagram.</strong>
+  <strong>Figura 64. ResQ Deployment Diagram.</strong>
 </p>
 
 <p align="justify">
@@ -4392,7 +4396,7 @@ IAM Context Facade facilita la comunicación con otros Bounded Contexts y Profil
 ![Identity and Access Management Component Level Diagram](assets/images/chapter-04-solution-software-design/iam/iam-component-level-diagram.png)
 
 <p align="center">
-  <strong>Figura 62. Identity and Access Management Component Level Diagram.</strong>
+  <strong>Figura 65. Identity and Access Management Component Level Diagram.</strong>
 </p>
 
 #### 4.2.1.6. Bounded Context Software Architecture Code Level Diagrams
@@ -4414,7 +4418,7 @@ IUserCommandService define las operaciones asociadas a SignUpCommand y SignInCom
 ![Identity and Access Management Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/iam/iam-domain-layer-class-diagram.png)
 
 <p align="center">
-  <strong>Figura 63. Identity and Access Management Domain Layer Class Diagram.</strong>
+  <strong>Figura 66. Identity and Access Management Domain Layer Class Diagram.</strong>
 </p>
 
 ##### 4.2.1.6.2. Bounded Context Database Design Diagram
@@ -4448,7 +4452,7 @@ La relación entre las tablas es de uno a muchos y se establece lógicamente med
 ![Identity and Access Management Database Design Diagram](assets/images/chapter-04-solution-software-design/iam/iam-database-design-diagram.png)
 
 <p align="center">
-  <strong>Figura 64. Identity and Access Management Database Design Diagram.</strong>
+  <strong>Figura 67. Identity and Access Management Database Design Diagram.</strong>
 </p>
 
 
@@ -4688,7 +4692,7 @@ El diagrama de componentes Cloud presenta las interfaces REST de detecciones y r
 ![Risk Detection Cloud Component Level Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-cloud-component-level-diagram.png)
 
 <p align="center">
-  <strong>Figura 65. Risk Detection Cloud Component Level Diagram.</strong>
+  <strong>Figura 68. Risk Detection Cloud Component Level Diagram.</strong>
 </p>
 
 ##### Risk Detection — ResQ ESP32 Firmware Component Diagram
@@ -4700,7 +4704,7 @@ El diagrama Edge representa el procesamiento dentro del firmware del ESP32. Meas
 ![Risk Detection Edge Component Level Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-edge-component-level-diagram.png)
 
 <p align="center">
-  <strong>Figura 66. Risk Detection Edge Component Level Diagram.</strong>
+  <strong>Figura 69. Risk Detection Edge Component Level Diagram.</strong>
 </p>
 
 #### 4.2.2.6. Bounded Context Software Architecture Code Level Diagrams
@@ -4722,7 +4726,7 @@ RiskEvaluationService evalúa las reglas y las evidencias, mientras que RiskCode
 ![Risk Detection Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-domain-layer-class-diagram.png)
 
 <p align="center">
-  <strong>Figura 67. Risk Detection Domain Layer Class Diagram.</strong>
+  <strong>Figura 70. Risk Detection Domain Layer Class Diagram.</strong>
 </p>
 
 ##### 4.2.2.6.2. Bounded Context Database Design Diagram
@@ -4798,7 +4802,7 @@ Una regla puede estar referenciada por varias detecciones; cada detección conse
 ![Risk Detection Database Design Diagram](assets/images/chapter-04-solution-software-design/risk-detection/risk-detection-database-design-diagram.png)
 
 <p align="center">
-  <strong>Figura 68. Risk Detection Database Design Diagram.</strong>
+  <strong>Figura 71. Risk Detection Database Design Diagram.</strong>
 </p>
 
 
@@ -5088,7 +5092,7 @@ Los servicios de comandos y consultas coordinan las operaciones del dominio y su
 ![Alert & Response Management Cloud Component Level Diagram](assets/images/chapter-04-solution-software-design/alert-response-management/alert-response-management-cloud-component-level-diagram.png)
 
 <p align="center">
-  <strong>Figura 69. Alert & Response Management Cloud Component Level Diagram.</strong>
+  <strong>Figura 72. Alert & Response Management Cloud Component Level Diagram.</strong>
 </p>
 
 #### 4.2.3.6. Bounded Context Software Architecture Code Level Diagrams
@@ -5110,7 +5114,7 @@ ResponsePolicy define las acciones de respuesta mediante su configuración organ
 ![Alert & Response Management Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/alert-response-management/alert-response-management-domain-layer-class-diagram.png)
 
 <p align="center">
-  <strong>Figura 70. Alert & Response Management Domain Layer Class Diagram.</strong>
+  <strong>Figura 73. Alert & Response Management Domain Layer Class Diagram.</strong>
 </p>
 
 ##### 4.2.3.6.2. Bounded Context Database Design Diagram
@@ -5199,7 +5203,7 @@ Una alerta puede tener cero o más intentos de notificación y cero o más ejecu
 ![Alert & Response Management Database Design Diagram](assets/images/chapter-04-solution-software-design/alert-response-management/alert-response-management-database-design-diagram.png)
 
 <p align="center">
-  <strong>Figura 71. Alert & Response Management Database Design Diagram.</strong>
+  <strong>Figura 74. Alert & Response Management Database Design Diagram.</strong>
 </p>
 
 
@@ -5491,7 +5495,7 @@ BuildingCommandService y BuildingQueryService coordinan las operaciones del domi
 ![Diagrama de componentes de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-components.png)
 
 <p align="center">
-  <strong>Figura 72. Diagrama de componentes de Building Management.</strong>
+  <strong>Figura 75. Diagrama de componentes de Building Management.</strong>
 </p>
 
 #### 4.2.4.6. Bounded Context Software Architecture Code Level Diagrams
@@ -5505,7 +5509,7 @@ El diagrama del modelo de dominio representa los agregados Building y FloorPlanL
 ![Diagrama UML del agregado Building](assets/images/chapter-04-solution-software-design/building-management/buildings-domain-model.png)
 
 <p align="center">
-  <strong>Figura 73. Diagrama UML del modelo de dominio de Building Management.</strong>
+  <strong>Figura 76. Diagrama UML del modelo de dominio de Building Management.</strong>
 </p>
 
 <p align="justify">
@@ -5515,7 +5519,7 @@ El diagrama de contratos representa los nueve comandos de modificación, las cin
 ![Diagrama UML de contratos de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-domain-contracts.png)
 
 <p align="center">
-  <strong>Figura 74. Diagrama UML de contratos de Building Management.</strong>
+  <strong>Figura 77. Diagrama UML de contratos de Building Management.</strong>
 </p>
 
 ##### 4.2.4.6.2. Bounded Context Database Design Diagram
@@ -5597,7 +5601,7 @@ Las relaciones físicas permiten que cada edificación contenga múltiples pisos
 ![Diagrama relacional de Building Management](assets/images/chapter-04-solution-software-design/building-management/buildings-database.png)
 
 <p align="center">
-  <strong>Figura 75. Diagrama relacional de Building Management.</strong>
+  <strong>Figura 78. Diagrama relacional de Building Management.</strong>
 </p>
 
 
@@ -5853,7 +5857,7 @@ DeviceCommandService coordina los cambios y valida las ubicaciones mediante Buil
 ![Diagrama de componentes de Devices](assets/images/chapter-04-solution-software-design/device-management/DevicesComponents.png)
 
 <p align="center">
-  <strong>Figura 76. Diagrama de componentes de Device Management.</strong>
+  <strong>Figura 79. Diagrama de componentes de Device Management.</strong>
 </p>
 
 #### 4.2.5.6. Bounded Context Software Architecture Code Level Diagrams
@@ -5867,7 +5871,7 @@ El diagrama del modelo de dominio representa el agregado Device y su composició
 ![Diagrama UML del agregado Device](assets/images/chapter-04-solution-software-design/device-management/devices-domain-model.png)
 
 <p align="center">
-  <strong>Figura 77. Diagrama UML del agregado Device.</strong>
+  <strong>Figura 80. Diagrama UML del agregado Device.</strong>
 </p>
 
 <p align="justify">
@@ -5877,7 +5881,7 @@ El diagrama de contratos representa los cinco comandos y las tres consultas del 
 ![Diagrama UML de contratos de Devices](assets/images/chapter-04-solution-software-design/device-management/devices-domain-contracts.png)
 
 <p align="center">
-  <strong>Figura 78. Diagrama UML de contratos de Device Management.</strong>
+  <strong>Figura 81. Diagrama UML de contratos de Device Management.</strong>
 </p>
 
 ##### 4.2.5.6.2. Bounded Context Database Design Diagram
@@ -5928,7 +5932,7 @@ La tabla se relaciona con devices mediante device_id, con eliminación en cascad
 ![Diagrama relacional de Devices](assets/images/chapter-04-solution-software-design/device-management/devices-database.png)
 
 <p align="center">
-  <strong>Figura 79. Diagrama relacional de Device Management.</strong>
+  <strong>Figura 82. Diagrama relacional de Device Management.</strong>
 </p>
 
 <div style="page-break-before: always; break-before: page;"></div>
@@ -6078,22 +6082,22 @@ La persistencia Cloud utiliza MeasurementRepository, DeviceMonitoringStateReposi
 
 ##### Monitoring — ResQ Edge Service Component Diagram
 
-La Figura 80 representa las cuatro capas del firmware ESP32. ResQMonitorDevice integra los sensores y controles locales, utiliza ResQConfig y SafetyStatusRecord para construir instantáneas y delega la presentación y publicación a los componentes de infraestructura. ThingSpeak recibe y almacena la telemetría del dispositivo.
+La Figura 83 representa las cuatro capas del firmware ESP32. ResQMonitorDevice integra los sensores y controles locales, utiliza ResQConfig y SafetyStatusRecord para construir instantáneas y delega la presentación y publicación a los componentes de infraestructura. ThingSpeak recibe y almacena la telemetría del dispositivo.
 
 ![MonitoringEdgeComponentLevelDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringEdgeComponentLevelDiagram.png)
 
 <p align="center">
-  <strong>Figura 80. MonitoringEdgeComponentLevelDiagram.</strong>
+  <strong>Figura 83. MonitoringEdgeComponentLevelDiagram.</strong>
 </p>
 
 ##### Monitoring — ResQ Cloud RESTful API Component Diagram
 
-La Figura 81 representa los controladores REST, servicios de aplicación, dominio e infraestructura de Monitoring. La aplicación web consulta mediciones y estados y administra perfiles por zona. El importador obtiene los feeds de ThingSpeak, registra mediciones y heartbeats y utiliza los repositorios de EF Core para acceder a MySQL. Las fachadas de Device Management, Building Management, Risk Detection y Connectivity Management delimitan la colaboración entre contextos.
+La Figura 84 representa los controladores REST, servicios de aplicación, dominio e infraestructura de Monitoring. La aplicación web consulta mediciones y estados y administra perfiles por zona. El importador obtiene los feeds de ThingSpeak, registra mediciones y heartbeats y utiliza los repositorios de EF Core para acceder a MySQL. Las fachadas de Device Management, Building Management, Risk Detection y Connectivity Management delimitan la colaboración entre contextos.
 
 ![MonitoringCloudComponentLevelDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringCloudComponentLevelDiagrampng.png)
 
 <p align="center">
-  <strong>Figura 81. MonitoringCloudComponentLevelDiagram.</strong>
+  <strong>Figura 84. MonitoringCloudComponentLevelDiagram.</strong>
 </p>
 
 
@@ -6101,12 +6105,12 @@ La Figura 81 representa los controladores REST, servicios de aplicación, domini
 
 ##### 4.2.6.6.1. Bounded Context Domain Layer Class Diagrams
 
-La Figura 82 representa los agregados Measurement, DeviceMonitoringState y ZoneMonitoringState, los Value Objects MeasurementValue y FreshnessPolicy, la enumeración EDeviceAvailability, los componentes de configuración y normalización, el servicio de dominio y los contratos de repositorios. Measurement contiene un MeasurementValue mediante composición y utiliza FreshnessPolicy para evaluar la vigencia. Los repositorios especializados extienden IBaseRepository y el servicio de dominio aplica las reglas de actualización de estados.
+La Figura 85 representa los agregados Measurement, DeviceMonitoringState y ZoneMonitoringState, los Value Objects MeasurementValue y FreshnessPolicy, la enumeración EDeviceAvailability, los componentes de configuración y normalización, el servicio de dominio y los contratos de repositorios. Measurement contiene un MeasurementValue mediante composición y utiliza FreshnessPolicy para evaluar la vigencia. Los repositorios especializados extienden IBaseRepository y el servicio de dominio aplica las reglas de actualización de estados.
 
 ![MonitoringDomainLayerClassDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringDomainLayerClassDiagram.png)
 
 <p align="center">
-  <strong>Figura 82. MonitoringDomainLayerClassDiagram.</strong>
+  <strong>Figura 85. MonitoringDomainLayerClassDiagram.</strong>
 </p>
 
 
@@ -6159,12 +6163,12 @@ El índice único (organization_id, device_id) mantiene un estado por dispositiv
 
 El índice único (organization_id, zone_id) mantiene un estado por zona dentro de cada organización. La condición inicial es NORMAL.
 
-La Figura 83 presenta las tres tablas y sus restricciones. Los identificadores externos son referencias lógicas y no se configuran claves foráneas físicas entre estas estructuras.
+La Figura 86 presenta las tres tablas y sus restricciones. Los identificadores externos son referencias lógicas y no se configuran claves foráneas físicas entre estas estructuras.
 
 ![MonitoringDatabaseLayerClassDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringDatabaseDesignDiagram.png)
 
 <p align="center">
-  <strong>Figura 83. MonitoringDatabaseLayerClassDiagram.</strong>
+  <strong>Figura 86. MonitoringDatabaseLayerClassDiagram.</strong>
 </p>
 
 
@@ -6261,7 +6265,7 @@ UserProfileCommandService utiliza el agregado y el contrato de persistencia para
 ![User Component Level Diagrams](assets/images/chapter-04-solution-software-design/user-management/imagen5-user.png)
 
 <p align="center">
-  <strong>Figura 84. User Component Level Diagrams.</strong>
+  <strong>Figura 87. User Component Level Diagrams.</strong>
 </p>
 
 #### 4.2.7.6. Bounded Context Software Architecture Code Level Diagrams
@@ -6279,7 +6283,7 @@ El diagrama presenta a UserProfile como Aggregate Root y establece sus relacione
 ![User Domain Layer Diagrams](assets/images/chapter-04-solution-software-design/user-management/imagen6-user.png)
 
 <p align="center">
-  <strong>Figura 85. User Domain Layer Diagrams.</strong>
+  <strong>Figura 88. User Domain Layer Diagrams.</strong>
 </p>
 
 ##### 4.2.7.6.2. Bounded Context Database Design Diagram
@@ -6305,7 +6309,7 @@ La llave primaria id establece una referencia lógica con el usuario de IAM sin 
 ![User Database Design Diagram](assets/images/chapter-04-solution-software-design/user-management/imagen7-user.png)
 
 <p align="center">
-  <strong>Figura 86. User Database Design Diagram.</strong>
+  <strong>Figura 89. User Database Design Diagram.</strong>
 </p>
 
 ### 4.2.8. Bounded Context: Incident
@@ -6457,7 +6461,7 @@ El diagrama C4 presenta las cuatro capas del contexto dentro de ResQ Cloud RESTf
 ![Incident Component Level Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen1.png)
 
 <p align="center">
-  <strong>Figura 88. Incident Component Level Diagram.</strong>
+  <strong>Figura 90. Incident Component Level Diagram.</strong>
 </p>
 
 #### 4.2.8.6. Bounded Context Software Architecture Code Level Diagrams
@@ -6471,7 +6475,7 @@ El modelo de dominio presenta a Incident como Aggregate Root, con relaciones de 
 ![Incident Domain Model Class Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen3.png)
 
 <p align="center">
-  <strong>Figura 89. Incident Domain Model Class Diagram.</strong>
+  <strong>Figura 91. Incident Domain Model Class Diagram.</strong>
 </p>
 
 <p align="justify">
@@ -6481,7 +6485,7 @@ El diagrama de contratos presenta los diez comandos, las dos consultas, las inte
 ![Incident Domain Contracts Class Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen2.png)
 
 <p align="center">
-  <strong>Figura 87. Incident Domain Contracts Class Diagram.</strong>
+  <strong>Figura 92. Incident Domain Contracts Class Diagram.</strong>
 </p>
 
 ##### 4.2.8.6.2. Bounded Context Database Design Diagram
@@ -6503,7 +6507,7 @@ Las columnas opcionales permiten representar incidentes sin detección o alerta 
 ![Incident Database Design Diagram](assets/images/chapter-04-solution-software-design/incident-management/imagen4.png)
 
 <p align="center">
-  <strong>Figura 90. Incident Database Design Diagram.</strong>
+  <strong>Figura 93. Incident Database Design Diagram.</strong>
 </p>
 
 
@@ -6702,7 +6706,7 @@ ConnectivityController expone adicionalmente operaciones REST autenticadas. Conn
 ![Connectivity Management Component Level Diagram](assets/images/chapter-04-solution-software-design/connectivity/Connectivity1.svg)
 
 <p align="center">
-  <strong>Figura 91. Connectivity Management Component Level Diagram.</strong>
+  <strong>Figura 94. Connectivity Management Component Level Diagram.</strong>
 </p>
 
 #### 4.2.9.6. Bounded Context Software Architecture Code Level Diagrams
@@ -6716,7 +6720,7 @@ El diagrama representa SensorConnection como Aggregate Root y su relación de co
 ![Connectivity Management Domain Layer Class Diagram](assets/images/chapter-04-solution-software-design/connectivity/Connectivity2.svg)
 
 <p align="center">
-  <strong>Figura 92. Connectivity Management Domain Layer Class Diagram.</strong>
+  <strong>Figura 95. Connectivity Management Domain Layer Class Diagram.</strong>
 </p>
 
 ##### 4.2.9.6.2. Bounded Context Database Design Diagram
@@ -6735,7 +6739,7 @@ Los identificadores de organización y sensor constituyen referencias lógicas a
 ![Connectivity Management Database Design Diagram](assets/images/chapter-04-solution-software-design/connectivity/Connectivity3.svg)
 
 <p align="center">
-  <strong>Figura 93. Connectivity Management Database Design Diagram.</strong>
+  <strong>Figura 96. Connectivity Management Database Design Diagram.</strong>
 </p>
 
 ### 4.2.10. Bounded Context: Subscriptions
@@ -6881,7 +6885,7 @@ El servicio de comandos aplica las reglas del componente Subscription Domain y u
 ![SubscriptionsComponentLevelDiagram](./assets/images/chapter-04-solution-software-design/subscriptions/SubscriptionsComponentLevelDiagram.png)
 
 <p align="center">
-  <strong>Figura 94. Subscriptions Component Level Diagram.</strong>
+  <strong>Figura 97. Subscriptions Component Level Diagram.</strong>
 </p>
 
 #### 4.2.10.6. Bounded Context Software Architecture Code Level Diagrams
@@ -6895,7 +6899,7 @@ El diagrama presenta Subscription como Aggregate Root, con una relación de comp
 ![SubscriptionsDomainLayerClassDiagram](./assets/images/chapter-04-solution-software-design/subscriptions/SubscriptionsDomainLayerClassDiagram.png)
 
 <p align="center">
-  <strong>Figura 95. Subscriptions Domain Layer Class Diagram.</strong>
+  <strong>Figura 98. Subscriptions Domain Layer Class Diagram.</strong>
 </p>
 
 ##### 4.2.10.6.2. Bounded Context Database Design Diagram
@@ -6919,7 +6923,7 @@ La regla de evitar una nueva suscripción cuando existe otra con estado Active s
 ![SubscriptionsDatabaseDesignDiagram](./assets/images/chapter-04-solution-software-design/subscriptions/SubscriptionsDatabaseDesignDiagram.png)
 
 <p align="center">
-  <strong>Figura 96. Subscriptions Database Design Diagram.</strong>
+  <strong>Figura 99. Subscriptions Database Design Diagram.</strong>
 </p>
 
 # Capítulo V: Solution UI/UX Design
@@ -6941,7 +6945,7 @@ Los valores documentados provienen de la implementación real. La Web Applicatio
 ![Mapa del sistema de diseño de ResQ](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-01-mapa-del-sistema.png)
 
 <p align="center">
-  <strong>Figura 97. Mapa del sistema de diseño de ResQ.</strong>
+  <strong>Figura 100. Mapa del sistema de diseño de ResQ.</strong>
 </p>
 
 ### 5.1.1. General Style Guidelines.
@@ -6992,7 +6996,7 @@ El logo combina un <strong>escudo</strong>, que representa protección, con tres
 ![Logo de ResQ: versiones, zona de protección y tamaños](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-02-logo.png)
 
 <p align="center">
-  <strong>Figura 98. Logo de ResQ: versiones, zona de protección y tamaños mínimos.</strong>
+  <strong>Figura 101. Logo de ResQ: versiones, zona de protección y tamaños mínimos.</strong>
 </p>
 
 | Versión | Composición | Uso |
@@ -7008,7 +7012,7 @@ La <strong>zona de protección</strong> equivale a la altura de la letra «Q» e
 ![Usos incorrectos del logo de ResQ](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-03-logo-usos-incorrectos.png)
 
 <p align="center">
-  <strong>Figura 99. Usos incorrectos del logo.</strong>
+  <strong>Figura 102. Usos incorrectos del logo.</strong>
 </p>
 
 <p align="justify">
@@ -7024,7 +7028,7 @@ La paleta tiene tres grupos con funciones distintas: los <strong>colores de marc
 ![Color de marca y neutros de ResQ](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-04-color.png)
 
 <p align="center">
-  <strong>Figura 100. Color de marca y neutros.</strong>
+  <strong>Figura 103. Color de marca y neutros.</strong>
 </p>
 
 | Token | Hex | Rol |
@@ -7068,7 +7072,7 @@ El lenguaje de severidad es la pieza que conecta todas las superficies. Cada niv
 ![Lenguaje de severidad de ResQ](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-05-lenguaje-de-severidad.png)
 
 <p align="center">
-  <strong>Figura 101. Lenguaje de severidad.</strong>
+  <strong>Figura 104. Lenguaje de severidad.</strong>
 </p>
 
 | Nivel | Sólido | Fondo | Texto | Ícono | Cuándo se usa |
@@ -7088,7 +7092,7 @@ ResQ usa una sola familia, <strong>Inter</strong>, en la Landing Page y en la We
 ![Tipografía de ResQ](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-06-tipografia.png)
 
 <p align="center">
-  <strong>Figura 102. Tipografía y escala tipográfica.</strong>
+  <strong>Figura 105. Tipografía y escala tipográfica.</strong>
 </p>
 
 | Estilo | Tamaño / interlínea | Peso | Uso |
@@ -7112,7 +7116,7 @@ La interfaz operativa es densa porque un responsable de seguridad necesita ver m
 ![Espacio, forma y elevación](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-07-espacio-forma-elevacion.png)
 
 <p align="center">
-  <strong>Figura 103. Espacio, forma y elevación.</strong>
+  <strong>Figura 106. Espacio, forma y elevación.</strong>
 </p>
 
 <p align="justify">
@@ -7135,7 +7139,7 @@ El espaciado parte de una <strong>base de 4 px</strong> (4, 8, 10, 12, 16, 20, 2
 ![Iconografía de ResQ](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-08-iconografia.png)
 
 <p align="center">
-  <strong>Figura 104. Iconografía.</strong>
+  <strong>Figura 107. Iconografía.</strong>
 </p>
 
 <p align="justify">
@@ -7178,7 +7182,7 @@ Esta sección corresponde a la capa de Superficies. Para mostrar cómo se conect
 ![Una alerta en el dispositivo, el SMS, la aplicación móvil y la aplicación web](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-09-una-alerta-cuatro-superficies.png)
 
 <p align="center">
-  <strong>Figura 105. Una alerta crítica en las cuatro superficies de ResQ.</strong>
+  <strong>Figura 108. Una alerta crítica en las cuatro superficies de ResQ.</strong>
 </p>
 
 <p align="justify">
@@ -7190,7 +7194,7 @@ Escenario: el sensor MQ-2 del Laboratorio 2 mide 1250 ppm de gas con un umbral d
 ![Estructura y comportamiento responsive de la Web Application](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-10-web-layout-responsive.png)
 
 <p align="center">
-  <strong>Figura 106. Web: estructura y puntos de quiebre.</strong>
+  <strong>Figura 109. Web: estructura y puntos de quiebre.</strong>
 </p>
 
 <p align="justify">
@@ -7207,7 +7211,7 @@ La Web Application se organiza en un <strong>shell</strong> fijo: barra lateral 
 ![Componentes y estados de la Web Application](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-11-web-componentes.png)
 
 <p align="center">
-  <strong>Figura 107. Web: componentes y estados.</strong>
+  <strong>Figura 110. Web: componentes y estados.</strong>
 </p>
 
 <p align="justify">
@@ -7219,7 +7223,7 @@ Los componentes comparten estados explícitos. El botón principal es azul `#157
 ![Disposición e interacción en Mobile](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-12-mobile.png)
 
 <p align="center">
-  <strong>Figura 108. Mobile: disposición e interacción.</strong>
+  <strong>Figura 111. Mobile: disposición e interacción.</strong>
 </p>
 
 <p align="justify">
@@ -7241,7 +7245,7 @@ La Mobile Application conserva la identidad, los tokens y el lenguaje de severid
 ![Interfaz OLED del dispositivo ResQ](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-13-iot-pantalla-oled.png)
 
 <p align="center">
-  <strong>Figura 109. IoT: interfaz de la pantalla OLED.</strong>
+  <strong>Figura 112. IoT: interfaz de la pantalla OLED.</strong>
 </p>
 
 <p align="justify">
@@ -7253,7 +7257,7 @@ El nodo del MVP usa una pantalla OLED SSD1306 de 0.96" (128 × 64 px, monocroma)
 ![Interfaz física del dispositivo ResQ](assets/images/chapter-05-solution-ui-ux-design/style-guidelines/sg-14-iot-interfaz-fisica.png)
 
 <p align="center">
-  <strong>Figura 110. IoT: patrones de luz y sonido y panel frontal.</strong>
+  <strong>Figura 113. IoT: patrones de luz y sonido y panel frontal.</strong>
 </p>
 
 <p align="justify">
@@ -7437,45 +7441,45 @@ El sistema de navegación de <strong>ResQ</strong> está diseñado para ofrecer 
 
 En esta sección representamos una estructura funcional preliminar que organiza los principales bloques de contenido sin detalles visuales para la plataforma ResQ. Su objetivo es definir la jerarquía informativa y el flujo de navegación del visitante, estructurando la propuesta de valor, beneficios, funcionamiento y opciones de contacto sin aplicar aún la línea gráfica final.
 
-![LandingWireframe1](/assets/styles/LandingPage/LandingWireframe1.png)
+![LandingWireframe1](assets/styles/LandingPage/LandingWireframe1.png)
 
 <p align="center">
-  <strong>Figura 111. LandingWireframe1.</strong>
+  <strong>Figura 114. LandingWireframe1.</strong>
 </p>
-![LandingWireframe2](/assets/styles/LandingPage/LandingWireframe2.png)
+![LandingWireframe2](assets/styles/LandingPage/LandingWireframe2.png)
 
 <p align="center">
-  <strong>Figura 112. LandingWireframe2.</strong>
+  <strong>Figura 115. LandingWireframe2.</strong>
 </p>
-![LandingWireframe3](/assets/styles/LandingPage/LandingWireframe3.png)
+![LandingWireframe3](assets/styles/LandingPage/LandingWireframe3.png)
 
 <p align="center">
-  <strong>Figura 113. LandingWireframe3.</strong>
+  <strong>Figura 116. LandingWireframe3.</strong>
 </p>
-![LandingWireframe4](/assets/styles/LandingPage/LandingWireframe4.png)
+![LandingWireframe4](assets/styles/LandingPage/LandingWireframe4.png)
 
 <p align="center">
-  <strong>Figura 114. LandingWireframe4.</strong>
+  <strong>Figura 117. LandingWireframe4.</strong>
 </p>
-![LandingWireframe5](/assets/styles/LandingPage/LandingWireframe5.png)
+![LandingWireframe5](assets/styles/LandingPage/LandingWireframe5.png)
 
 <p align="center">
-  <strong>Figura 115. LandingWireframe5.</strong>
+  <strong>Figura 118. LandingWireframe5.</strong>
 </p>
-![LandingWireframe6](/assets/styles/LandingPage/LandingWireframe6.png)
+![LandingWireframe6](assets/styles/LandingPage/LandingWireframe6.png)
 
 <p align="center">
-  <strong>Figura 116. LandingWireframe6.</strong>
+  <strong>Figura 119. LandingWireframe6.</strong>
 </p>
-![LandingWireframe7](/assets/styles/LandingPage/LandingWireframe7.png)
+![LandingWireframe7](assets/styles/LandingPage/LandingWireframe7.png)
 
 <p align="center">
-  <strong>Figura 117. LandingWireframe7.</strong>
+  <strong>Figura 120. LandingWireframe7.</strong>
 </p>
-![LandingWireframe8](/assets/styles/LandingPage/LandingWireframe8.png)
+![LandingWireframe8](assets/styles/LandingPage/LandingWireframe8.png)
 
 <p align="center">
-  <strong>Figura 118. LandingWireframe8.</strong>
+  <strong>Figura 121. LandingWireframe8.</strong>
 </p>
 
 
@@ -7483,45 +7487,45 @@ En esta sección representamos una estructura funcional preliminar que organiza 
 
 El mockup de la landing page de ResQ muestra la versión visual refinada y final del diseño. El contenido está organizado de manera clara y profesional, destacando el valor principal de ResQ: permitir a los usuarios gestionar infraestructuras, detectar riesgos con sensores IoT y responder con confianza. Las secciones detallan el funcionamiento de la plataforma en la detección y respuesta, los beneficios centrados en la seguridad y el control, las características para edificios inteligentes, y los planes adaptados para administradores o empresas integradoras. Este mockup transmite una experiencia tecnológica, segura y confiable.
 
-![LandingMockup1](/assets/styles/LandingPage/LandingMockup1.png)
+![LandingMockup1](assets/styles/LandingPage/LandingMockup1.png)
 
 <p align="center">
-  <strong>Figura 119. LandingMockup1.</strong>
+  <strong>Figura 122. LandingMockup1.</strong>
 </p>
-![LandingMockup2](/assets/styles/LandingPage/LandingMockup2.png)
+![LandingMockup2](assets/styles/LandingPage/LandingMockup2.png)
 
 <p align="center">
-  <strong>Figura 120. LandingMockup2.</strong>
+  <strong>Figura 123. LandingMockup2.</strong>
 </p>
-![LandingMockup3](/assets/styles/LandingPage/LandingMockup3.png)
+![LandingMockup3](assets/styles/LandingPage/LandingMockup3.png)
 
 <p align="center">
-  <strong>Figura 121. LandingMockup3.</strong>
+  <strong>Figura 124. LandingMockup3.</strong>
 </p>
-![LandingMockup4](/assets/styles/LandingPage/LandingMockup4.png)
+![LandingMockup4](assets/styles/LandingPage/LandingMockup4.png)
 
 <p align="center">
-  <strong>Figura 122. LandingMockup4.</strong>
+  <strong>Figura 125. LandingMockup4.</strong>
 </p>
-![LandingMockup5](/assets/styles/LandingPage/LandingMockup5.png)
+![LandingMockup5](assets/styles/LandingPage/LandingMockup5.png)
 
 <p align="center">
-  <strong>Figura 123. LandingMockup5.</strong>
+  <strong>Figura 126. LandingMockup5.</strong>
 </p>
-![LandingMockup6](/assets/styles/LandingPage/LandingMockup6.png)
+![LandingMockup6](assets/styles/LandingPage/LandingMockup6.png)
 
 <p align="center">
-  <strong>Figura 124. LandingMockup6.</strong>
+  <strong>Figura 127. LandingMockup6.</strong>
 </p>
-![LandingMockup7](/assets/styles/LandingPage/LandingMockup7.png)
+![LandingMockup7](assets/styles/LandingPage/LandingMockup7.png)
 
 <p align="center">
-  <strong>Figura 125. LandingMockup7.</strong>
+  <strong>Figura 128. LandingMockup7.</strong>
 </p>
-![LandingMockup8](/assets/styles/LandingPage/LandingMockup8.png)
+![LandingMockup8](assets/styles/LandingPage/LandingMockup8.png)
 
 <p align="center">
-  <strong>Figura 126. LandingMockup8.</strong>
+  <strong>Figura 129. LandingMockup8.</strong>
 </p>
 
 
@@ -7534,321 +7538,321 @@ Esta sección presenta los wireframes de la aplicación web y móvil de ResQ, or
 **Versión Web**
 
 * **Iniciar Sesión**
-![WireframeWeb1](/assets/styles/Web/WireframeWeb1.png)
+![WireframeWeb1](assets/styles/Web/WireframeWeb1.png)
 
 <p align="center">
-  <strong>Figura 127. WireframeWeb1.</strong>
+  <strong>Figura 130. WireframeWeb1.</strong>
 </p>
 
 * **Panel Principal**
-![WireframeWeb21](/assets/styles/Web/WireframeWeb21.png)
+![WireframeWeb21](assets/styles/Web/WireframeWeb21.png)
 
 <p align="center">
-  <strong>Figura 128. WireframeWeb21.</strong>
+  <strong>Figura 131. WireframeWeb21.</strong>
 </p>
-![WireframeWeb22](/assets/styles/Web/WireframeWeb22.png)
+![WireframeWeb22](assets/styles/Web/WireframeWeb22.png)
 
 <p align="center">
-  <strong>Figura 129. WireframeWeb22.</strong>
+  <strong>Figura 132. WireframeWeb22.</strong>
 </p>
 
 * **Edificios**
-![WireframeWeb31](/assets/styles/Web/WireframeWeb31.png)
+![WireframeWeb31](assets/styles/Web/WireframeWeb31.png)
 
 <p align="center">
-  <strong>Figura 130. WireframeWeb31.</strong>
+  <strong>Figura 133. WireframeWeb31.</strong>
 </p>
-![WireframeWeb32](/assets/styles/Web/WireframeWeb32.png)
+![WireframeWeb32](assets/styles/Web/WireframeWeb32.png)
 
 <p align="center">
-  <strong>Figura 131. WireframeWeb32.</strong>
+  <strong>Figura 134. WireframeWeb32.</strong>
 </p>
-![WireframeWeb33](/assets/styles/Web/WireframeWeb33.png)
+![WireframeWeb33](assets/styles/Web/WireframeWeb33.png)
 
 <p align="center">
-  <strong>Figura 132. WireframeWeb33.</strong>
+  <strong>Figura 135. WireframeWeb33.</strong>
 </p>
-![WireframeWeb34](/assets/styles/Web/WireframeWeb34.png)
+![WireframeWeb34](assets/styles/Web/WireframeWeb34.png)
 
 <p align="center">
-  <strong>Figura 133. WireframeWeb34.</strong>
+  <strong>Figura 136. WireframeWeb34.</strong>
 </p>
-![WireframeWeb35](/assets/styles/Web/WireframeWeb35.png)
+![WireframeWeb35](assets/styles/Web/WireframeWeb35.png)
 
 <p align="center">
-  <strong>Figura 134. WireframeWeb35.</strong>
+  <strong>Figura 137. WireframeWeb35.</strong>
 </p>
-![WireframeWeb36](/assets/styles/Web/WireframeWeb36.png)
+![WireframeWeb36](assets/styles/Web/WireframeWeb36.png)
 
 <p align="center">
-  <strong>Figura 135. WireframeWeb36.</strong>
+  <strong>Figura 138. WireframeWeb36.</strong>
 </p>
-![WireframeWeb37](/assets/styles/Web/WireframeWeb37.png)
+![WireframeWeb37](assets/styles/Web/WireframeWeb37.png)
 
 <p align="center">
-  <strong>Figura 136. WireframeWeb37.</strong>
+  <strong>Figura 139. WireframeWeb37.</strong>
 </p>
-![WireframeWeb38](/assets/styles/Web/WireframeWeb38.png)
+![WireframeWeb38](assets/styles/Web/WireframeWeb38.png)
 
 <p align="center">
-  <strong>Figura 137. WireframeWeb38.</strong>
+  <strong>Figura 140. WireframeWeb38.</strong>
 </p>
-![WireframeWeb39](/assets/styles/Web/WireframeWeb39.png)
+![WireframeWeb39](assets/styles/Web/WireframeWeb39.png)
 
 <p align="center">
-  <strong>Figura 138. WireframeWeb39.</strong>
+  <strong>Figura 141. WireframeWeb39.</strong>
 </p>
 
 * **Monitoreo de Pisos**
-![WireframeWeb41](/assets/styles/Web/WireframeWeb41.png)
+![WireframeWeb41](assets/styles/Web/WireframeWeb41.png)
 
 <p align="center">
-  <strong>Figura 139. WireframeWeb41.</strong>
+  <strong>Figura 142. WireframeWeb41.</strong>
 </p>
-![WireframeWeb42](/assets/styles/Web/WireframeWeb42.png)
+![WireframeWeb42](assets/styles/Web/WireframeWeb42.png)
 
 <p align="center">
-  <strong>Figura 140. WireframeWeb42.</strong>
+  <strong>Figura 143. WireframeWeb42.</strong>
 </p>
 
 * **Espacios**
-![WireframeWeb51](/assets/styles/Web/WireframeWeb51.png)
+![WireframeWeb51](assets/styles/Web/WireframeWeb51.png)
 
 <p align="center">
-  <strong>Figura 141. WireframeWeb51.</strong>
+  <strong>Figura 144. WireframeWeb51.</strong>
 </p>
-![WireframeWeb52](/assets/styles/Web/WireframeWeb52.png)
+![WireframeWeb52](assets/styles/Web/WireframeWeb52.png)
 
 <p align="center">
-  <strong>Figura 142. WireframeWeb52.</strong>
+  <strong>Figura 145. WireframeWeb52.</strong>
 </p>
-![WireframeWeb53](/assets/styles/Web/WireframeWeb53.png)
+![WireframeWeb53](assets/styles/Web/WireframeWeb53.png)
 
 <p align="center">
-  <strong>Figura 143. WireframeWeb53.</strong>
+  <strong>Figura 146. WireframeWeb53.</strong>
 </p>
-![WireframeWeb54](/assets/styles/Web/WireframeWeb54.png)
+![WireframeWeb54](assets/styles/Web/WireframeWeb54.png)
 
 <p align="center">
-  <strong>Figura 144. WireframeWeb54.</strong>
+  <strong>Figura 147. WireframeWeb54.</strong>
 </p>
-![WireframeWeb55](/assets/styles/Web/WireframeWeb55.png)
+![WireframeWeb55](assets/styles/Web/WireframeWeb55.png)
 
 <p align="center">
-  <strong>Figura 145. WireframeWeb55.</strong>
+  <strong>Figura 148. WireframeWeb55.</strong>
 </p>
-![WireframeWeb56](/assets/styles/Web/WireframeWeb56.png)
+![WireframeWeb56](assets/styles/Web/WireframeWeb56.png)
 
 <p align="center">
-  <strong>Figura 146. WireframeWeb56.</strong>
+  <strong>Figura 149. WireframeWeb56.</strong>
 </p>
-![WireframeWeb57](/assets/styles/Web/WireframeWeb57.png)
+![WireframeWeb57](assets/styles/Web/WireframeWeb57.png)
 
 <p align="center">
-  <strong>Figura 147. WireframeWeb57.</strong>
+  <strong>Figura 150. WireframeWeb57.</strong>
 </p>
 
 * **Dispositivos**
-![WireframeWeb61](/assets/styles/Web/WireframeWeb61.png)
+![WireframeWeb61](assets/styles/Web/WireframeWeb61.png)
 
 <p align="center">
-  <strong>Figura 148. WireframeWeb61.</strong>
+  <strong>Figura 151. WireframeWeb61.</strong>
 </p>
-![WireframeWeb62](/assets/styles/Web/WireframeWeb62.png)
+![WireframeWeb62](assets/styles/Web/WireframeWeb62.png)
 
 <p align="center">
-  <strong>Figura 149. WireframeWeb62.</strong>
+  <strong>Figura 152. WireframeWeb62.</strong>
 </p>
-![WireframeWeb63](/assets/styles/Web/WireframeWeb63.png)
+![WireframeWeb63](assets/styles/Web/WireframeWeb63.png)
 
 <p align="center">
-  <strong>Figura 150. WireframeWeb63.</strong>
+  <strong>Figura 153. WireframeWeb63.</strong>
 </p>
-![WireframeWeb64](/assets/styles/Web/WireframeWeb64.png)
+![WireframeWeb64](assets/styles/Web/WireframeWeb64.png)
 
 <p align="center">
-  <strong>Figura 151. WireframeWeb64.</strong>
+  <strong>Figura 154. WireframeWeb64.</strong>
 </p>
-![WireframeWeb65](/assets/styles/Web/WireframeWeb65.png)
+![WireframeWeb65](assets/styles/Web/WireframeWeb65.png)
 
 <p align="center">
-  <strong>Figura 152. WireframeWeb65.</strong>
+  <strong>Figura 155. WireframeWeb65.</strong>
 </p>
-![WireframeWeb66](/assets/styles/Web/WireframeWeb66.png)
+![WireframeWeb66](assets/styles/Web/WireframeWeb66.png)
 
 <p align="center">
-  <strong>Figura 153. WireframeWeb66.</strong>
+  <strong>Figura 156. WireframeWeb66.</strong>
 </p>
 
 * **Alertas**
-![WireframeWeb71](/assets/styles/Web/WireframeWeb71.png)
+![WireframeWeb71](assets/styles/Web/WireframeWeb71.png)
 
 <p align="center">
-  <strong>Figura 154. WireframeWeb71.</strong>
+  <strong>Figura 157. WireframeWeb71.</strong>
 </p>
-![WireframeWeb72](/assets/styles/Web/WireframeWeb72.png)
+![WireframeWeb72](assets/styles/Web/WireframeWeb72.png)
 
 <p align="center">
-  <strong>Figura 155. WireframeWeb72.</strong>
+  <strong>Figura 158. WireframeWeb72.</strong>
 </p>
 
 * **Incidentes**
-![WireframeWeb81](/assets/styles/Web/WireframeWeb81.png)
+![WireframeWeb81](assets/styles/Web/WireframeWeb81.png)
 
 <p align="center">
-  <strong>Figura 156. WireframeWeb81.</strong>
+  <strong>Figura 159. WireframeWeb81.</strong>
 </p>
-![WireframeWeb82](/assets/styles/Web/WireframeWeb82.png)
+![WireframeWeb82](assets/styles/Web/WireframeWeb82.png)
 
 <p align="center">
-  <strong>Figura 157. WireframeWeb82.</strong>
+  <strong>Figura 160. WireframeWeb82.</strong>
 </p>
-![WireframeWeb83](/assets/styles/Web/WireframeWeb83.png)
+![WireframeWeb83](assets/styles/Web/WireframeWeb83.png)
 
 <p align="center">
-  <strong>Figura 158. WireframeWeb83.</strong>
+  <strong>Figura 161. WireframeWeb83.</strong>
 </p>
-![WireframeWeb84](/assets/styles/Web/WireframeWeb84.png)
+![WireframeWeb84](assets/styles/Web/WireframeWeb84.png)
 
 <p align="center">
-  <strong>Figura 159. WireframeWeb84.</strong>
+  <strong>Figura 162. WireframeWeb84.</strong>
 </p>
-![WireframeWeb85](/assets/styles/Web/WireframeWeb85.png)
+![WireframeWeb85](assets/styles/Web/WireframeWeb85.png)
 
 <p align="center">
-  <strong>Figura 160. WireframeWeb85.</strong>
+  <strong>Figura 163. WireframeWeb85.</strong>
 </p>
-![WireframeWeb86](/assets/styles/Web/WireframeWeb86.png)
+![WireframeWeb86](assets/styles/Web/WireframeWeb86.png)
 
 <p align="center">
-  <strong>Figura 161. WireframeWeb86.</strong>
+  <strong>Figura 164. WireframeWeb86.</strong>
 </p>
 
 * **Configuración y Perfil**
-![WireframeWeb91](/assets/styles/Web/WireframeWeb91.png)
+![WireframeWeb91](assets/styles/Web/WireframeWeb91.png)
 
 <p align="center">
-  <strong>Figura 162. WireframeWeb91.</strong>
+  <strong>Figura 165. WireframeWeb91.</strong>
 </p>
-![WireframeWeb92](/assets/styles/Web/WireframeWeb92.png)
+![WireframeWeb92](assets/styles/Web/WireframeWeb92.png)
 
 <p align="center">
-  <strong>Figura 163. WireframeWeb92.</strong>
+  <strong>Figura 166. WireframeWeb92.</strong>
 </p>
-![WireframeWeb93](/assets/styles/Web/WireframeWeb93.png)
+![WireframeWeb93](assets/styles/Web/WireframeWeb93.png)
 
 <p align="center">
-  <strong>Figura 164. WireframeWeb93.</strong>
+  <strong>Figura 167. WireframeWeb93.</strong>
 </p>
 
 * **Notificaciones**
-![WireframeWebNotificaciones](/assets/styles/Web/WireframeWebNotificaciones.png)
+![WireframeWebNotificaciones](assets/styles/Web/WireframeWebNotificaciones.png)
 
 <p align="center">
-  <strong>Figura 165. WireframeWebNotificaciones.</strong>
+  <strong>Figura 168. WireframeWebNotificaciones.</strong>
 </p>
 
 
 **Versión Móvil**
 
 * **Iniciar Sesión**
-![WireframeMobiel1](/assets/styles/Mobiel/WireframeMobiel1.png)
+![WireframeMobiel1](assets/styles/Mobiel/WireframeMobiel1.png)
 
 <p align="center">
-  <strong>Figura 166. WireframeMobiel1.</strong>
+  <strong>Figura 169. WireframeMobiel1.</strong>
 </p>
 
 * **Panel Principal**
-![WireframeMobiel2](/assets/styles/Mobiel/WireframeMobiel2.png)
+![WireframeMobiel2](assets/styles/Mobiel/WireframeMobiel2.png)
 
 <p align="center">
-  <strong>Figura 167. WireframeMobiel2.</strong>
+  <strong>Figura 170. WireframeMobiel2.</strong>
 </p>
 
 * **Edificios**
-![WireframeMobiel31](/assets/styles/Mobiel/WireframeMobiel31.png)
+![WireframeMobiel31](assets/styles/Mobiel/WireframeMobiel31.png)
 
 <p align="center">
-  <strong>Figura 168. WireframeMobiel31.</strong>
+  <strong>Figura 171. WireframeMobiel31.</strong>
 </p>
-![WireframeMobiel32](/assets/styles/Mobiel/WireframeMobiel32.png)
+![WireframeMobiel32](assets/styles/Mobiel/WireframeMobiel32.png)
 
 <p align="center">
-  <strong>Figura 169. WireframeMobiel32.</strong>
+  <strong>Figura 172. WireframeMobiel32.</strong>
 </p>
-![WireframeMobiel33](/assets/styles/Mobiel/WireframeMobiel33.png)
+![WireframeMobiel33](assets/styles/Mobiel/WireframeMobiel33.png)
 
 <p align="center">
-  <strong>Figura 170. WireframeMobiel33.</strong>
+  <strong>Figura 173. WireframeMobiel33.</strong>
 </p>
 
 * **Monitoreo de Pisos**
-![WireframeMobiel4](/assets/styles/Mobiel/WireframeMobiel4.png)
+![WireframeMobiel4](assets/styles/Mobiel/WireframeMobiel4.png)
 
 <p align="center">
-  <strong>Figura 171. WireframeMobiel4.</strong>
+  <strong>Figura 174. WireframeMobiel4.</strong>
 </p>
 
 * **Espacios**
-![WireframeMobiel51](/assets/styles/Mobiel/WireframeMobiel51.png)
+![WireframeMobiel51](assets/styles/Mobiel/WireframeMobiel51.png)
 
 <p align="center">
-  <strong>Figura 172. WireframeMobiel51.</strong>
+  <strong>Figura 175. WireframeMobiel51.</strong>
 </p>
-![WireframeMobiel52](/assets/styles/Mobiel/WireframeMobiel52.png)
+![WireframeMobiel52](assets/styles/Mobiel/WireframeMobiel52.png)
 
 <p align="center">
-  <strong>Figura 173. WireframeMobiel52.</strong>
+  <strong>Figura 176. WireframeMobiel52.</strong>
 </p>
 
 * **Dispositivos**
-![WireframeMobiel61](/assets/styles/Mobiel/WireframeMobiel61.png)
+![WireframeMobiel61](assets/styles/Mobiel/WireframeMobiel61.png)
 
 <p align="center">
-  <strong>Figura 174. WireframeMobiel61.</strong>
+  <strong>Figura 177. WireframeMobiel61.</strong>
 </p>
-![WireframeMobiel62](/assets/styles/Mobiel/WireframeMobiel62.png)
+![WireframeMobiel62](assets/styles/Mobiel/WireframeMobiel62.png)
 
 <p align="center">
-  <strong>Figura 175. WireframeMobiel62.</strong>
+  <strong>Figura 178. WireframeMobiel62.</strong>
 </p>
-![WireframeMobiel63](/assets/styles/Mobiel/WireframeMobiel63.png)
+![WireframeMobiel63](assets/styles/Mobiel/WireframeMobiel63.png)
 
 <p align="center">
-  <strong>Figura 176. WireframeMobiel63.</strong>
+  <strong>Figura 179. WireframeMobiel63.</strong>
 </p>
 
 * **Alertas**
-![WireframeMobiel7](/assets/styles/Mobiel/WireframeMobiel7.png)
+![WireframeMobiel7](assets/styles/Mobiel/WireframeMobiel7.png)
 
 <p align="center">
-  <strong>Figura 177. WireframeMobiel7.</strong>
+  <strong>Figura 180. WireframeMobiel7.</strong>
 </p>
 
 * **Incidentes**
-![WireframeMobiel81](/assets/styles/Mobiel/WireframeMobiel81.png)
+![WireframeMobiel81](assets/styles/Mobiel/WireframeMobiel81.png)
 
 <p align="center">
-  <strong>Figura 178. WireframeMobiel81.</strong>
+  <strong>Figura 181. WireframeMobiel81.</strong>
 </p>
-![WireframeMobiel82](/assets/styles/Mobiel/WireframeMobiel82.png)
+![WireframeMobiel82](assets/styles/Mobiel/WireframeMobiel82.png)
 
 <p align="center">
-  <strong>Figura 179. WireframeMobiel82.</strong>
+  <strong>Figura 182. WireframeMobiel82.</strong>
 </p>
 
 * **Configuración y Perfil**
-![WireframeMobiel9](/assets/styles/Mobiel/WireframeMobiel9.png)
+![WireframeMobiel9](assets/styles/Mobiel/WireframeMobiel9.png)
 
 <p align="center">
-  <strong>Figura 180. WireframeMobiel9.</strong>
+  <strong>Figura 183. WireframeMobiel9.</strong>
 </p>
 
 * **Notificaciones**
-![WireframeMobielNotificaciones](/assets/styles/Mobiel/WireframeMobielNotificaciones.png)
+![WireframeMobielNotificaciones](assets/styles/Mobiel/WireframeMobielNotificaciones.png)
 
 <p align="center">
-  <strong>Figura 181. WireframeMobielNotificaciones.</strong>
+  <strong>Figura 184. WireframeMobielNotificaciones.</strong>
 </p>
 
 
@@ -7858,28 +7862,28 @@ Los diagramas de Wireflow desarrollados para ResQ permiten visualizar de manera 
 
 **Wireflows Web**
 
-![WebbWireFlow1](/assets/styles/Flow/WebbWireFlow1.png)
+![WebbWireFlow1](assets/styles/Flow/WebbWireFlow1.png)
 
 <p align="center">
-  <strong>Figura 182. WebbWireFlow1.</strong>
+  <strong>Figura 185. WebbWireFlow1.</strong>
 </p>
-![WebbWireFlow2](/assets/styles/Flow/WebbWireFlow2.png)
+![WebbWireFlow2](assets/styles/Flow/WebbWireFlow2.png)
 
 <p align="center">
-  <strong>Figura 183. WebbWireFlow2.</strong>
+  <strong>Figura 186. WebbWireFlow2.</strong>
 </p>
 
 **Wireflows Móvil**
 
-![MobielWireFlow1](/assets/styles/Flow/MobielWireFlow1.png)
+![MobielWireFlow1](assets/styles/Flow/MobielWireFlow1.png)
 
 <p align="center">
-  <strong>Figura 184. MobielWireFlow1.</strong>
+  <strong>Figura 187. MobielWireFlow1.</strong>
 </p>
-![MobielWireFlow2](/assets/styles/Flow/MobielWireFlow2.png)
+![MobielWireFlow2](assets/styles/Flow/MobielWireFlow2.png)
 
 <p align="center">
-  <strong>Figura 185. MobielWireFlow2.</strong>
+  <strong>Figura 188. MobielWireFlow2.</strong>
 </p>
 
 
@@ -7890,356 +7894,356 @@ Esta subsección presenta las pantallas a todo color y con alto nivel de fidelid
 **Versión Web**
 
 * **Iniciar Sesión**
-![MockupWeb1](/assets/styles/Web/MockupWeb1.png)
+![MockupWeb1](assets/styles/Web/MockupWeb1.png)
 
 <p align="center">
-  <strong>Figura 186. MockupWeb1.</strong>
+  <strong>Figura 189. MockupWeb1.</strong>
 </p>
 
 * **Panel Principal**
-![MockupWeb21](/assets/styles/Web/MockupWeb21.png)
+![MockupWeb21](assets/styles/Web/MockupWeb21.png)
 
 <p align="center">
-  <strong>Figura 187. MockupWeb21.</strong>
+  <strong>Figura 190. MockupWeb21.</strong>
 </p>
-![MockupWeb22](/assets/styles/Web/MockupWeb22.png)
+![MockupWeb22](assets/styles/Web/MockupWeb22.png)
 
 <p align="center">
-  <strong>Figura 188. MockupWeb22.</strong>
+  <strong>Figura 191. MockupWeb22.</strong>
 </p>
 
 * **Edificios**
-![MockupWeb31](/assets/styles/Web/MockupWeb31.png)
+![MockupWeb31](assets/styles/Web/MockupWeb31.png)
 
 <p align="center">
-  <strong>Figura 189. MockupWeb31.</strong>
+  <strong>Figura 192. MockupWeb31.</strong>
 </p>
-![MockupWeb32](/assets/styles/Web/MockupWeb32.png)
+![MockupWeb32](assets/styles/Web/MockupWeb32.png)
 
 <p align="center">
-  <strong>Figura 190. MockupWeb32.</strong>
+  <strong>Figura 193. MockupWeb32.</strong>
 </p>
-![MockupWeb33](/assets/styles/Web/MockupWeb33.png)
+![MockupWeb33](assets/styles/Web/MockupWeb33.png)
 
 <p align="center">
-  <strong>Figura 191. MockupWeb33.</strong>
+  <strong>Figura 194. MockupWeb33.</strong>
 </p>
-![MockupWeb34](/assets/styles/Web/MockupWeb34.png)
+![MockupWeb34](assets/styles/Web/MockupWeb34.png)
 
 <p align="center">
-  <strong>Figura 192. MockupWeb34.</strong>
+  <strong>Figura 195. MockupWeb34.</strong>
 </p>
-![MockupWeb35](/assets/styles/Web/MockupWeb35.png)
+![MockupWeb35](assets/styles/Web/MockupWeb35.png)
 
 <p align="center">
-  <strong>Figura 193. MockupWeb35.</strong>
+  <strong>Figura 196. MockupWeb35.</strong>
 </p>
-![MockupWeb36](/assets/styles/Web/MockupWeb36.png)
+![MockupWeb36](assets/styles/Web/MockupWeb36.png)
 
 <p align="center">
-  <strong>Figura 194. MockupWeb36.</strong>
+  <strong>Figura 197. MockupWeb36.</strong>
 </p>
-![MockupWeb37](/assets/styles/Web/MockupWeb37.png)
+![MockupWeb37](assets/styles/Web/MockupWeb37.png)
 
 <p align="center">
-  <strong>Figura 195. MockupWeb37.</strong>
+  <strong>Figura 198. MockupWeb37.</strong>
 </p>
-![MockupWeb38](/assets/styles/Web/MockupWeb38.png)
+![MockupWeb38](assets/styles/Web/MockupWeb38.png)
 
 <p align="center">
-  <strong>Figura 196. MockupWeb38.</strong>
+  <strong>Figura 199. MockupWeb38.</strong>
 </p>
-![MockupWeb39](/assets/styles/Web/MockupWeb39.png)
+![MockupWeb39](assets/styles/Web/MockupWeb39.png)
 
 <p align="center">
-  <strong>Figura 197. MockupWeb39.</strong>
+  <strong>Figura 200. MockupWeb39.</strong>
 </p>
-![MockupWeb310](/assets/styles/Web/MockupWeb310.png)
+![MockupWeb310](assets/styles/Web/MockupWeb310.png)
 
 <p align="center">
-  <strong>Figura 198. MockupWeb310.</strong>
+  <strong>Figura 201. MockupWeb310.</strong>
 </p>
 
 * **Monitoreo de Pisos**
-![MockupWeb41](/assets/styles/Web/MockupWeb41.png)
+![MockupWeb41](assets/styles/Web/MockupWeb41.png)
 
 <p align="center">
-  <strong>Figura 199. MockupWeb41.</strong>
+  <strong>Figura 202. MockupWeb41.</strong>
 </p>
-![MockupWeb42](/assets/styles/Web/MockupWeb42.png)
+![MockupWeb42](assets/styles/Web/MockupWeb42.png)
 
 <p align="center">
-  <strong>Figura 200. MockupWeb42.</strong>
+  <strong>Figura 203. MockupWeb42.</strong>
 </p>
 
 * **Espacios**
-![MockupWeb51](/assets/styles/Web/MockupWeb51.png)
+![MockupWeb51](assets/styles/Web/MockupWeb51.png)
 
 <p align="center">
-  <strong>Figura 201. MockupWeb51.</strong>
+  <strong>Figura 204. MockupWeb51.</strong>
 </p>
-![MockupWeb52](/assets/styles/Web/MockupWeb52.png)
+![MockupWeb52](assets/styles/Web/MockupWeb52.png)
 
 <p align="center">
-  <strong>Figura 202. MockupWeb52.</strong>
+  <strong>Figura 205. MockupWeb52.</strong>
 </p>
-![MockupWeb53](/assets/styles/Web/MockupWeb53.png)
+![MockupWeb53](assets/styles/Web/MockupWeb53.png)
 
 <p align="center">
-  <strong>Figura 203. MockupWeb53.</strong>
+  <strong>Figura 206. MockupWeb53.</strong>
 </p>
-![MockupWeb54](/assets/styles/Web/MockupWeb54.png)
+![MockupWeb54](assets/styles/Web/MockupWeb54.png)
 
 <p align="center">
-  <strong>Figura 204. MockupWeb54.</strong>
+  <strong>Figura 207. MockupWeb54.</strong>
 </p>
-![MockupWeb55](/assets/styles/Web/MockupWeb55.png)
+![MockupWeb55](assets/styles/Web/MockupWeb55.png)
 
 <p align="center">
-  <strong>Figura 205. MockupWeb55.</strong>
+  <strong>Figura 208. MockupWeb55.</strong>
 </p>
-![MockupWeb56](/assets/styles/Web/MockupWeb56.png)
+![MockupWeb56](assets/styles/Web/MockupWeb56.png)
 
 <p align="center">
-  <strong>Figura 206. MockupWeb56.</strong>
+  <strong>Figura 209. MockupWeb56.</strong>
 </p>
-![MockupWeb57](/assets/styles/Web/MockupWeb57.png)
+![MockupWeb57](assets/styles/Web/MockupWeb57.png)
 
 <p align="center">
-  <strong>Figura 207. MockupWeb57.</strong>
+  <strong>Figura 210. MockupWeb57.</strong>
 </p>
 
 * **Dispositivos**
-![MockupWeb61](/assets/styles/Web/MockupWeb61.png)
+![MockupWeb61](assets/styles/Web/MockupWeb61.png)
 
 <p align="center">
-  <strong>Figura 208. MockupWeb61.</strong>
+  <strong>Figura 211. MockupWeb61.</strong>
 </p>
-![MockupWeb62](/assets/styles/Web/MockupWeb62.png)
+![MockupWeb62](assets/styles/Web/MockupWeb62.png)
 
 <p align="center">
-  <strong>Figura 209. MockupWeb62.</strong>
+  <strong>Figura 212. MockupWeb62.</strong>
 </p>
-![MockupWeb63](/assets/styles/Web/MockupWeb63.png)
+![MockupWeb63](assets/styles/Web/MockupWeb63.png)
 
 <p align="center">
-  <strong>Figura 210. MockupWeb63.</strong>
+  <strong>Figura 213. MockupWeb63.</strong>
 </p>
-![MockupWeb64](/assets/styles/Web/MockupWeb64.png)
+![MockupWeb64](assets/styles/Web/MockupWeb64.png)
 
 <p align="center">
-  <strong>Figura 211. MockupWeb64.</strong>
+  <strong>Figura 214. MockupWeb64.</strong>
 </p>
-![MockupWeb65](/assets/styles/Web/MockupWeb65.png)
+![MockupWeb65](assets/styles/Web/MockupWeb65.png)
 
 <p align="center">
-  <strong>Figura 212. MockupWeb65.</strong>
+  <strong>Figura 215. MockupWeb65.</strong>
 </p>
-![MockupWeb66](/assets/styles/Web/MockupWeb66.png)
+![MockupWeb66](assets/styles/Web/MockupWeb66.png)
 
 <p align="center">
-  <strong>Figura 213. MockupWeb66.</strong>
+  <strong>Figura 216. MockupWeb66.</strong>
 </p>
-![MockupWeb67](/assets/styles/Web/MockupWeb67.png)
+![MockupWeb67](assets/styles/Web/MockupWeb67.png)
 
 <p align="center">
-  <strong>Figura 214. MockupWeb67.</strong>
+  <strong>Figura 217. MockupWeb67.</strong>
 </p>
-![MockupWeb68](/assets/styles/Web/MockupWeb68.png)
+![MockupWeb68](assets/styles/Web/MockupWeb68.png)
 
 <p align="center">
-  <strong>Figura 215. MockupWeb68.</strong>
+  <strong>Figura 218. MockupWeb68.</strong>
 </p>
-![MockupWeb69](/assets/styles/Web/MockupWeb69.png)
+![MockupWeb69](assets/styles/Web/MockupWeb69.png)
 
 <p align="center">
-  <strong>Figura 216. MockupWeb69.</strong>
+  <strong>Figura 219. MockupWeb69.</strong>
 </p>
 
 * **Alertas**
-![MockupWeb71](/assets/styles/Web/MockupWeb71.png)
+![MockupWeb71](assets/styles/Web/MockupWeb71.png)
 
 <p align="center">
-  <strong>Figura 217. MockupWeb71.</strong>
+  <strong>Figura 220. MockupWeb71.</strong>
 </p>
-![MockupWeb72](/assets/styles/Web/MockupWeb72.png)
+![MockupWeb72](assets/styles/Web/MockupWeb72.png)
 
 <p align="center">
-  <strong>Figura 218. MockupWeb72.</strong>
+  <strong>Figura 221. MockupWeb72.</strong>
 </p>
-![MockupWeb73](/assets/styles/Web/MockupWeb73.png)
+![MockupWeb73](assets/styles/Web/MockupWeb73.png)
 
 <p align="center">
-  <strong>Figura 219. MockupWeb73.</strong>
+  <strong>Figura 222. MockupWeb73.</strong>
 </p>
 
 * **Incidentes**
-![MockupWeb81](/assets/styles/Web/MockupWeb81.png)
+![MockupWeb81](assets/styles/Web/MockupWeb81.png)
 
 <p align="center">
-  <strong>Figura 220. MockupWeb81.</strong>
+  <strong>Figura 223. MockupWeb81.</strong>
 </p>
-![MockupWeb82](/assets/styles/Web/MockupWeb82.png)
+![MockupWeb82](assets/styles/Web/MockupWeb82.png)
 
 <p align="center">
-  <strong>Figura 221. MockupWeb82.</strong>
+  <strong>Figura 224. MockupWeb82.</strong>
 </p>
-![MockupWeb83](/assets/styles/Web/MockupWeb83.png)
+![MockupWeb83](assets/styles/Web/MockupWeb83.png)
 
 <p align="center">
-  <strong>Figura 222. MockupWeb83.</strong>
+  <strong>Figura 225. MockupWeb83.</strong>
 </p>
-![MockupWeb84](/assets/styles/Web/MockupWeb84.png)
+![MockupWeb84](assets/styles/Web/MockupWeb84.png)
 
 <p align="center">
-  <strong>Figura 223. MockupWeb84.</strong>
+  <strong>Figura 226. MockupWeb84.</strong>
 </p>
-![MockupWeb85](/assets/styles/Web/MockupWeb85.png)
+![MockupWeb85](assets/styles/Web/MockupWeb85.png)
 
 <p align="center">
-  <strong>Figura 224. MockupWeb85.</strong>
+  <strong>Figura 227. MockupWeb85.</strong>
 </p>
-![MockupWeb86](/assets/styles/Web/MockupWeb86.png)
+![MockupWeb86](assets/styles/Web/MockupWeb86.png)
 
 <p align="center">
-  <strong>Figura 225. MockupWeb86.</strong>
+  <strong>Figura 228. MockupWeb86.</strong>
 </p>
 
 * **Configuración y Perfil**
-![MockupWeb91](/assets/styles/Web/MockupWeb91.png)
+![MockupWeb91](assets/styles/Web/MockupWeb91.png)
 
 <p align="center">
-  <strong>Figura 226. MockupWeb91.</strong>
+  <strong>Figura 229. MockupWeb91.</strong>
 </p>
-![MockupWeb92](/assets/styles/Web/MockupWeb92.png)
+![MockupWeb92](assets/styles/Web/MockupWeb92.png)
 
 <p align="center">
-  <strong>Figura 227. MockupWeb92.</strong>
+  <strong>Figura 230. MockupWeb92.</strong>
 </p>
-![MockupWeb93](/assets/styles/Web/MockupWeb93.png)
+![MockupWeb93](assets/styles/Web/MockupWeb93.png)
 
 <p align="center">
-  <strong>Figura 228. MockupWeb93.</strong>
+  <strong>Figura 231. MockupWeb93.</strong>
 </p>
 
 * **Notificaciones**
-![MockupWebNotificaciones](/assets/styles/Web/MockupWebNotificaciones.png)
+![MockupWebNotificaciones](assets/styles/Web/MockupWebNotificaciones.png)
 
 <p align="center">
-  <strong>Figura 229. MockupWebNotificaciones.</strong>
+  <strong>Figura 232. MockupWebNotificaciones.</strong>
 </p>
 
 
 **Versión Móvil**
 
 * **Iniciar Sesión**
-![MockupMobiel1](/assets/styles/Mobiel/MockupMobiel1.png)
+![MockupMobiel1](assets/styles/Mobiel/MockupMobiel1.png)
 
 <p align="center">
-  <strong>Figura 230. MockupMobiel1.</strong>
+  <strong>Figura 233. MockupMobiel1.</strong>
 </p>
 
 * **Panel Principal**
-![MockupMobiel2](/assets/styles/Mobiel/MockupMobiel2.png)
+![MockupMobiel2](assets/styles/Mobiel/MockupMobiel2.png)
 
 <p align="center">
-  <strong>Figura 231. MockupMobiel2.</strong>
+  <strong>Figura 234. MockupMobiel2.</strong>
 </p>
 
 * **Edificios**
-![MockupMobiel31](/assets/styles/Mobiel/MockupMobiel31.png)
+![MockupMobiel31](assets/styles/Mobiel/MockupMobiel31.png)
 
 <p align="center">
-  <strong>Figura 232. MockupMobiel31.</strong>
+  <strong>Figura 235. MockupMobiel31.</strong>
 </p>
-![MockupMobiel32](/assets/styles/Mobiel/MockupMobiel32.png)
+![MockupMobiel32](assets/styles/Mobiel/MockupMobiel32.png)
 
 <p align="center">
-  <strong>Figura 233. MockupMobiel32.</strong>
+  <strong>Figura 236. MockupMobiel32.</strong>
 </p>
-![MockupMobiel33](/assets/styles/Mobiel/MockupMobiel33.png)
+![MockupMobiel33](assets/styles/Mobiel/MockupMobiel33.png)
 
 <p align="center">
-  <strong>Figura 234. MockupMobiel33.</strong>
+  <strong>Figura 237. MockupMobiel33.</strong>
 </p>
-![MockupMobiel34](/assets/styles/Mobiel/MockupMobiel34.png)
+![MockupMobiel34](assets/styles/Mobiel/MockupMobiel34.png)
 
 <p align="center">
-  <strong>Figura 235. MockupMobiel34.</strong>
+  <strong>Figura 238. MockupMobiel34.</strong>
 </p>
 
 * **Monitoreo de Pisos**
-![MockupMobiel41](/assets/styles/Mobiel/MockupMobiel41.png)
+![MockupMobiel41](assets/styles/Mobiel/MockupMobiel41.png)
 
 <p align="center">
-  <strong>Figura 236. MockupMobiel41.</strong>
+  <strong>Figura 239. MockupMobiel41.</strong>
 </p>
-![MockupMobiel42](/assets/styles/Mobiel/MockupMobiel42.png)
+![MockupMobiel42](assets/styles/Mobiel/MockupMobiel42.png)
 
 <p align="center">
-  <strong>Figura 237. MockupMobiel42.</strong>
+  <strong>Figura 240. MockupMobiel42.</strong>
 </p>
 
 * **Espacios**
-![MockupMobiel51](/assets/styles/Mobiel/MockupMobiel51.png)
+![MockupMobiel51](assets/styles/Mobiel/MockupMobiel51.png)
 
 <p align="center">
-  <strong>Figura 238. MockupMobiel51.</strong>
+  <strong>Figura 241. MockupMobiel51.</strong>
 </p>
-![MockupMobiel52](/assets/styles/Mobiel/MockupMobiel52.png)
+![MockupMobiel52](assets/styles/Mobiel/MockupMobiel52.png)
 
 <p align="center">
-  <strong>Figura 239. MockupMobiel52.</strong>
+  <strong>Figura 242. MockupMobiel52.</strong>
 </p>
 
 * **Dispositivos**
-![MockupMobiel61](/assets/styles/Mobiel/MockupMobiel61.png)
+![MockupMobiel61](assets/styles/Mobiel/MockupMobiel61.png)
 
 <p align="center">
-  <strong>Figura 240. MockupMobiel61.</strong>
+  <strong>Figura 243. MockupMobiel61.</strong>
 </p>
-![MockupMobiel62](/assets/styles/Mobiel/MockupMobiel62.png)
+![MockupMobiel62](assets/styles/Mobiel/MockupMobiel62.png)
 
 <p align="center">
-  <strong>Figura 241. MockupMobiel62.</strong>
+  <strong>Figura 244. MockupMobiel62.</strong>
 </p>
-![MockupMobiel63](/assets/styles/Mobiel/MockupMobiel63.png)
+![MockupMobiel63](assets/styles/Mobiel/MockupMobiel63.png)
 
 <p align="center">
-  <strong>Figura 242. MockupMobiel63.</strong>
+  <strong>Figura 245. MockupMobiel63.</strong>
 </p>
 
 * **Alertas**
-![MockupMobiel7](/assets/styles/Mobiel/MockupMobiel7.png)
+![MockupMobiel7](assets/styles/Mobiel/MockupMobiel7.png)
 
 <p align="center">
-  <strong>Figura 243. MockupMobiel7.</strong>
+  <strong>Figura 246. MockupMobiel7.</strong>
 </p>
 
 * **Incidentes**
-![MockupMobiel81](/assets/styles/Mobiel/MockupMobiel81.png)
+![MockupMobiel81](assets/styles/Mobiel/MockupMobiel81.png)
 
 <p align="center">
-  <strong>Figura 244. MockupMobiel81.</strong>
+  <strong>Figura 247. MockupMobiel81.</strong>
 </p>
-![MockupMobiel82](/assets/styles/Mobiel/MockupMobiel82.png)
+![MockupMobiel82](assets/styles/Mobiel/MockupMobiel82.png)
 
 <p align="center">
-  <strong>Figura 245. MockupMobiel82.</strong>
+  <strong>Figura 248. MockupMobiel82.</strong>
 </p>
 
 * **Configuración y Perfil**
-![MockupMobiel9](/assets/styles/Mobiel/MockupMobiel9.png)
+![MockupMobiel9](assets/styles/Mobiel/MockupMobiel9.png)
 
 <p align="center">
-  <strong>Figura 246. MockupMobiel9.</strong>
+  <strong>Figura 249. MockupMobiel9.</strong>
 </p>
 
 * **Notificaciones**
-![MockupMobielNotificaciones](/assets/styles/Mobiel/MockupMobielNotificaciones.png)
+![MockupMobielNotificaciones](assets/styles/Mobiel/MockupMobielNotificaciones.png)
 
 <p align="center">
-  <strong>Figura 247. MockupMobielNotificaciones.</strong>
+  <strong>Figura 250. MockupMobielNotificaciones.</strong>
 </p>
 
 
@@ -8249,28 +8253,28 @@ Los diagramas de flujo de usuario (implementados con mockups de alta fidelidad) 
 
 **User Flows Web**
 
-![WebbMockup1](/assets/styles/Flow/WebbMockup1.png)
+![WebbMockup1](assets/styles/Flow/WebbMockup1.png)
 
 <p align="center">
-  <strong>Figura 248. WebbMockup1.</strong>
+  <strong>Figura 251. WebbMockup1.</strong>
 </p>
-![WebbMockup2](/assets/styles/Flow/WebbMockup2.png)
+![WebbMockup2](assets/styles/Flow/WebbMockup2.png)
 
 <p align="center">
-  <strong>Figura 249. WebbMockup2.</strong>
+  <strong>Figura 252. WebbMockup2.</strong>
 </p>
 
 **User Flows Móvil**
 
-![MobielMockup1](/assets/styles/Flow/MobielMockup1.png)
+![MobielMockup1](assets/styles/Flow/MobielMockup1.png)
 
 <p align="center">
-  <strong>Figura 250. MobielMockup1.</strong>
+  <strong>Figura 253. MobielMockup1.</strong>
 </p>
-![MobielMockup2](/assets/styles/Flow/MobielMockup2.png)
+![MobielMockup2](assets/styles/Flow/MobielMockup2.png)
 
 <p align="center">
-  <strong>Figura 251. MobielMockup2.</strong>
+  <strong>Figura 254. MobielMockup2.</strong>
 </p>
 
 
@@ -8355,7 +8359,7 @@ ResQConfig establece lectura cada 2 s, actualización de salidas cada 20 ms, int
 | 6 | Humedad relativa (%) |
 
 <p align="justify">
-SafetyStatusRecord agrupa las mediciones y ThingSpeakPublisher omite muestras con temperatura o humedad inválidas. La versión de la rama principal publica mediante ThingSpeak.writeFields con la clave de escritura y el backend consulta el canal 3577021 por HTTPS. La arquitectura objetivo mantiene los seis campos e incorpora MQTT/TLS y validación HMAC como mecanismos de comunicación y seguridad. Los motores y la etapa MOSFET del esquema inicial no forman parte del mapa de pines de este firmware.
+SafetyStatusRecord agrupa las mediciones y ThingSpeakPublisher omite muestras con temperatura o humedad inválidas. La rama principal publica por defecto mediante MQTT/TLS y conserva la opción ThingSpeak.writeFields. El backend consulta el canal 3577021 por HTTPS. Ambos transportes conservan los seis campos del canal. La validación HMAC de las mediciones corresponde a la arquitectura objetivo. Los motores y la etapa MOSFET del esquema inicial no forman parte del mapa de pines de este firmware.
 </p>
 
 ### MVP Device Prototype
@@ -8378,13 +8382,13 @@ El prototipo se organiza en tres grupos funcionales: adquisición de mediciones,
 #### Physical Design
 
 <p align="justify">
-El diseño físico del MVP de Sprint 3 utiliza una placa de pruebas y una base de cartón para alojar el ESP32, los sensores y los elementos de señalización local. La distribución prioriza la visibilidad de la pantalla OLED y los indicadores luminosos, la exposición de los sensores al ambiente y el acceso al botón BOOT y a las conexiones del microcontrolador. La Figura 252 presenta el montaje del prototipo físico, destinado al monitoreo ambiental y a la demostración de alertas locales.
+El diseño físico del MVP de Sprint 3 utiliza una placa de pruebas y una base de cartón para alojar el ESP32, los sensores y los elementos de señalización local. La distribución prioriza la visibilidad de la pantalla OLED y los indicadores luminosos, la exposición de los sensores al ambiente y el acceso al botón BOOT y a las conexiones del microcontrolador. La Figura 255 presenta el montaje del prototipo físico, destinado al monitoreo ambiental y a la demostración de alertas locales.
 </p>
 
 ![ResQ IoT Device Physical Design](assets/images/chapter-05-solution-ui-ux-design/resq-iot-device-physical-design.png)
 
 <p align="center">
-  <strong>Figura 252. Prototipo físico del dispositivo IoT ResQ — Sprint 3.</strong>
+  <strong>Figura 255. Prototipo físico del dispositivo IoT ResQ — Sprint 3.</strong>
 </p>
 
 #### Circuit Design
@@ -8396,7 +8400,7 @@ El circuito actualizado en Cirkit Designer representa el diseño electrónico de
 ![ResQ IoT Circuit Design](assets/images/chapter-05-solution-ui-ux-design/resq-iot-circuit-design.png)
 
 <p align="center">
-  <strong>Figura 253. Diseño electrónico del dispositivo IoT ResQ en Cirkit Designer — Sprint 3.</strong>
+  <strong>Figura 256. Diseño electrónico del dispositivo IoT ResQ en Cirkit Designer — Sprint 3.</strong>
 </p>
 
 Proyecto de diseño electrónico: [ResQ - Circuit Design en Cirkit Designer](https://app.cirkitdesigner.com/project/3e0f76cd-08f5-4b6b-ac4b-5b528297da13).
@@ -8565,7 +8569,7 @@ La persistencia del Backend se mantiene separada del contenedor de la aplicació
 | <code>ThingSpeak__PublicDemoEnabled</code> | Exposición pública de demostración deshabilitada por defecto. |
 
 <p align="justify">
-El importador requiere identificadores de organización y dispositivo válidos y una configuración de acceso al canal. En el ESP32, la configuración de Arduino IDE selecciona DOIT ESP32 DEVKIT V1; las credenciales Wi-Fi y de escritura se mantienen en <code>secrets.h</code> a partir de <code>secrets.example.h</code>. La rama principal utiliza <code>ThingSpeak.writeFields</code> para publicar telemetría. El diseño de integración MQTT/TLS utiliza el broker <code>mqtt3.thingspeak.com:8883</code> y el mismo canal de mediciones.
+El importador requiere identificadores de organización y dispositivo válidos y una configuración de acceso al canal. En el ESP32, la configuración de Arduino IDE selecciona DOIT ESP32 DEVKIT V1; las credenciales Wi-Fi y de escritura se mantienen en <code>secrets.h</code> a partir de <code>secrets.example.h</code>. La rama principal emplea MQTT/TLS por defecto mediante el broker <code>mqtt3.thingspeak.com:8883</code>. <code>ThingSpeak.writeFields</code> se conserva como opción HTTP explícita. Ambos transportes usan el mismo canal de mediciones.
 </p>
 
 **Deployment Diagram — C4 Model:**
@@ -8573,11 +8577,11 @@ El importador requiere identificadores de organización y dispositivo válidos y
 ![DeploymentDiagramC4](./assets/images/chapter-06-product-implementation-validation-deployment/DeploymentDiagramC4.png)
 
 <p align="center">
-  <strong>Figura 254. Deployment Diagram de los productos de ResQ.</strong>
+  <strong>Figura 257. Deployment Diagram de los productos de ResQ.</strong>
 </p>
 
 <p align="justify">
-El diagrama representa a GitHub como origen del código, GitHub Pages y Cloudflare como plataformas de publicación de los productos web, Render como entorno del contenedor del Backend y Aiven como servicio de persistencia. La figura conserva la representación de alojamiento de los productos web y backend. La configuración vigente utiliza HTTPS entre la aplicación web y los Web Services y añade la integración externa ThingSpeak descrita en esta sección y en la Figura 61. Esta vista documenta la configuración de alojamiento y las relaciones entre los productos de ResQ.
+El diagrama representa a GitHub como origen del código, GitHub Pages y Cloudflare como plataformas de publicación de los productos web, Render como entorno del contenedor del Backend y Aiven como servicio de persistencia. La figura conserva la representación de alojamiento de los productos web y backend. La configuración vigente utiliza HTTPS entre la aplicación web y los Web Services y añade la integración externa ThingSpeak descrita en esta sección y en la Figura 64. Esta vista documenta la configuración de alojamiento y las relaciones entre los productos de ResQ.
 </p>
 
 ## 6.2. Landing Page, Services & Applications Implementation
@@ -8650,7 +8654,7 @@ Para gestionar el avance del Sprint se utiliza Trello, mediante las listas Produ
 <strong>Sprint 1 - Trello Board:</strong> <a href="https://trello.com/b/BYxUsTcA/resq-product-backlog">ResQ - Product Backlog</a>
 </p>
 
-**Figura 255. Sprint Backlog 1 de ResQ en Trello**
+**Figura 258. Sprint Backlog 1 de ResQ en Trello**
 
 ![Sprint Backlog 1](assets/images/chapter-06-product-implementation-validation-deployment/sprint-backlog-1.png)
 
@@ -8947,11 +8951,11 @@ La implementación también considera una experiencia visual consistente con la 
 <strong>Landing Page desplegado:</strong> <a href="https://upc-1asi0572-202620-16518-resq.github.io/resq-landing-page/">ResQ - Landing Page</a>
 </p>
 
-**Figura 256. Vista principal del Landing Page de ResQ**
+**Figura 259. Vista principal del Landing Page de ResQ**
 
 ![Landing Page - Main View](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/landing-main.png)
 
-**Figura 257. Sección de beneficios del Landing Page**
+**Figura 260. Sección de beneficios del Landing Page**
 
 ![Landing Page - Benefits](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/landing-benefits.png)
 
@@ -8992,7 +8996,7 @@ Por ello, las evidencias de visualización representan las capacidades implement
 <strong>Frontend Web Application desplegada:</strong> <a href="https://resq-frontend.ffaaliceht2003.workers.dev/login">ResQ - Web Application</a>
 </p>
 
-**Figura 258. Vista de inicio de sesión de ResQ**
+**Figura 261. Vista de inicio de sesión de ResQ**
 
 ![Frontend - Login](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/frontend-login.png)
 
@@ -9000,7 +9004,7 @@ Por ello, las evidencias de visualización representan las capacidades implement
 La interfaz de autenticación permite presentar el punto de acceso a las funcionalidades de la aplicación y forma parte de las capacidades relacionadas con Identity and Access Management.
 </p>
 
-**Figura 259. Dashboard principal de monitoreo**
+**Figura 262. Dashboard principal de monitoreo**
 
 ![Frontend - Dashboard](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/frontend-dashboard.png)
 
@@ -9008,7 +9012,7 @@ La interfaz de autenticación permite presentar el punto de acceso a las funcion
 El Dashboard permite visualizar información general relacionada con las edificaciones y sus condiciones de supervisión, proporcionando una vista centralizada de los datos presentados por el sistema.
 </p>
 
-**Figura 260. Administración de edificaciones**
+**Figura 263. Administración de edificaciones**
 
 ![Frontend - Buildings](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/frontend-buildings.png)
 
@@ -9016,7 +9020,7 @@ El Dashboard permite visualizar información general relacionada con las edifica
 Las interfaces de Building Management permiten representar las funcionalidades relacionadas con la consulta y administración de edificaciones, así como la organización de sus zonas.
 </p>
 
-**Figura 261. Administración de dispositivos**
+**Figura 264. Administración de dispositivos**
 
 ![Frontend - Devices](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/frontend-devices.png)
 
@@ -9024,7 +9028,7 @@ Las interfaces de Building Management permiten representar las funcionalidades r
 La sección de Device Management proporciona una interfaz para consultar y administrar los dispositivos considerados dentro de la solución, incluyendo su relación con las edificaciones y zonas correspondientes.
 </p>
 
-**Figura 262. Centro de alertas de ResQ**
+**Figura 265. Centro de alertas de ResQ**
 
 ![Frontend - Alerts](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/frontend-alerts.png)
 
@@ -9064,7 +9068,7 @@ Los servicios desarrollados utilizan endpoints RESTful y mecanismos de documenta
 <strong>Backend Web Services:</strong> <a href="https://resq-api-79xy.onrender.com/swagger/index.html">ResQ - Swagger UI</a>
 </p>
 
-**Figura 263. Documentación de servicios RESTful mediante Swagger**
+**Figura 266. Documentación de servicios RESTful mediante Swagger**
 
 ![Backend - Swagger](assets/images/chapter-06-product-implementation-validation-deployment/services-sprint1/resq1.png)
 
@@ -9100,7 +9104,7 @@ El prototipo considera los siguientes componentes:
 Para representar la integración de estos componentes, se utiliza la herramienta Cirkit Designer, que permite elaborar el esquema electrónico del prototipo y visualizar las conexiones entre el ESP32, el sensor MQ-2 y los dispositivos de salida.
 </p>
 
-**Figura 264. Diseño del circuito electrónico del prototipo IoT de ResQ en Cirkit Designer**
+**Figura 267. Diseño del circuito electrónico del prototipo IoT de ResQ en Cirkit Designer**
 
 ![Diseño del circuito IoT de ResQ](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/iot-circuit.png)
 
@@ -9138,7 +9142,7 @@ La demostración comprende los siguientes aspectos:
 6. Revisión de los endpoints disponibles mediante Swagger/OpenAPI.
 7. Presentación del diseño y avance del prototipo IoT, diferenciando los componentes diseñados de aquellos cuya ejecución física ha sido verificada.
 
-**Figura 265. Vista de presentación del video de ejecución del Sprint 1**
+**Figura 268. Vista de presentación del video de ejecución del Sprint 1**
 
 ![Video de ejecución del Sprint 1 de ResQ](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint1/sprint1-video.png)
 
@@ -9212,22 +9216,22 @@ Backend repository: [https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-back
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint1/resq1.png" alt="Swagger ResQ API - evidencia 1" width="70%">
   <br>
-  <strong>Figura 266. Swagger ResQ API - evidencia 1.</strong>
+  <strong>Figura 269. Swagger ResQ API - evidencia 1.</strong>
   <br>
   <br><br>
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint1/resq2.png" alt="Swagger ResQ API - evidencia 2" width="70%">
   <br>
-  <strong>Figura 267. Swagger ResQ API - evidencia 2.</strong>
+  <strong>Figura 270. Swagger ResQ API - evidencia 2.</strong>
   <br>
   <br><br>
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint1/resq3.png" alt="Swagger ResQ API - evidencia 3" width="70%">
   <br>
-  <strong>Figura 268. Swagger ResQ API - evidencia 3.</strong>
+  <strong>Figura 271. Swagger ResQ API - evidencia 3.</strong>
   <br>
   <br><br>
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint1/resq4.png" alt="Swagger ResQ API - evidencia 4" width="70%">
   <br>
-  <strong>Figura 269. Swagger ResQ API - evidencia 4.</strong>
+  <strong>Figura 272. Swagger ResQ API - evidencia 4.</strong>
   <br>
 </p>
 
@@ -9274,7 +9278,7 @@ En el repositorio correspondiente al Landing Page, la información registrada en
 </p>
 
 <p align="center">
-  <em>Figura 270. Analítica de contribuciones de los integrantes en el repositorio del Landing Page durante el Sprint 1.</em>
+  <em>Figura 273. Analítica de contribuciones de los integrantes en el repositorio del Landing Page durante el Sprint 1.</em>
 </p>
 
 <p align="center">
@@ -9282,7 +9286,7 @@ En el repositorio correspondiente al Landing Page, la información registrada en
 </p>
 
 <p align="center">
-  <em>Figura 271. Historial de commits realizados en el repositorio del Landing Page durante el Sprint 1.</em>
+  <em>Figura 274. Historial de commits realizados en el repositorio del Landing Page durante el Sprint 1.</em>
 </p>
 
 En el repositorio de la aplicación Frontend también se registran las contribuciones realizadas por los integrantes y la evolución de los cambios incorporados durante el Sprint.
@@ -9292,7 +9296,7 @@ En el repositorio de la aplicación Frontend también se registran las contribuc
 </p>
 
 <p align="center">
-  <em>Figura 272. Analítica de contribuciones de los integrantes en el repositorio de la aplicación Frontend durante el Sprint 1.</em>
+  <em>Figura 275. Analítica de contribuciones de los integrantes en el repositorio de la aplicación Frontend durante el Sprint 1.</em>
 </p>
 
 <p align="center">
@@ -9300,7 +9304,7 @@ En el repositorio de la aplicación Frontend también se registran las contribuc
 </p>
 
 <p align="center">
-  <em>Figura 273. Historial de commits realizados en el repositorio de la aplicación Frontend durante el Sprint 1.</em>
+  <em>Figura 276. Historial de commits realizados en el repositorio de la aplicación Frontend durante el Sprint 1.</em>
 </p>
 
 De manera similar, el repositorio correspondiente a los Web Services registra la actividad de los integrantes mediante sus contribuciones y commits, permitiendo realizar seguimiento al desarrollo realizado durante el Sprint.
@@ -9310,7 +9314,7 @@ De manera similar, el repositorio correspondiente a los Web Services registra la
 </p>
 
 <p align="center">
-  <em>Figura 274. Analítica de contribuciones de los integrantes en el repositorio de Web Services durante el Sprint 1.</em>
+  <em>Figura 277. Analítica de contribuciones de los integrantes en el repositorio de Web Services durante el Sprint 1.</em>
 </p>
 
 <p align="center">
@@ -9318,7 +9322,7 @@ De manera similar, el repositorio correspondiente a los Web Services registra la
 </p>
 
 <p align="center">
-  <em>Figura 275. Historial de commits realizados en el repositorio de Web Services durante el Sprint 1.</em>
+  <em>Figura 278. Historial de commits realizados en el repositorio de Web Services durante el Sprint 1.</em>
 </p>
 
 Adicionalmente, el repositorio utilizado para la elaboración del informe mantiene su propio historial de colaboración, permitiendo observar la participación de los integrantes en la construcción y actualización de la documentación del proyecto.
@@ -9328,7 +9332,7 @@ Adicionalmente, el repositorio utilizado para la elaboración del informe mantie
 </p>
 
 <p align="center">
-  <em>Figura 276. Analítica de contribuciones de los integrantes en el repositorio del Report.</em>
+  <em>Figura 279. Analítica de contribuciones de los integrantes en el repositorio del Report.</em>
 </p>
 
 <p align="center">
@@ -9336,7 +9340,7 @@ Adicionalmente, el repositorio utilizado para la elaboración del informe mantie
 </p>
 
 <p align="center">
-  <em>Figura 277. Historial de commits realizados en el repositorio del Report.</em>
+  <em>Figura 280. Historial de commits realizados en el repositorio del Report.</em>
 </p>
 
 A partir de los analíticos de colaboración y del historial de commits, se evidencia la participación de los integrantes del equipo en las actividades desarrolladas durante el Sprint 1. Los registros de GitHub permiten realizar seguimiento a las contribuciones realizadas sobre los diferentes repositorios y observar la evolución incremental de los cambios incorporados durante el desarrollo.
@@ -9510,15 +9514,15 @@ Adicionalmente, la rama `main` conserva los scripts `test_building_management.ps
 
 Las siguientes figuras muestran la ejecución de los tres scripts contra la API de ResQ en un entorno local, con la rama `main` actualizada. En cada caso se observan las verificaciones aprobadas (`[PASS]`) y el mensaje final que confirma que todas las pruebas del bounded context fueron superadas.
 
-**Figura 278. Ejecución de las pruebas de Connectivity Management (`test_connectivity.ps1`).**
+**Figura 281. Ejecución de las pruebas de Connectivity Management (`test_connectivity.ps1`).**
 
 ![Resultado de test_connectivity.ps1 con todas las verificaciones aprobadas](assets/images/chapter-06-product-implementation-validation-deployment/testing-sprint2/test-connectivity.png)
 
-**Figura 279. Ejecución de las pruebas de Risk Detection (`test_risk_detection.ps1`).**
+**Figura 282. Ejecución de las pruebas de Risk Detection (`test_risk_detection.ps1`).**
 
 ![Resultado de test_risk_detection.ps1 con todas las verificaciones aprobadas](assets/images/chapter-06-product-implementation-validation-deployment/testing-sprint2/test-risk-detection.png)
 
-**Figura 280. Ejecución de las pruebas de Monitoring (`test_monitoring.ps1`).**
+**Figura 283. Ejecución de las pruebas de Monitoring (`test_monitoring.ps1`).**
 
 ![Resultado de test_monitoring.ps1 con todas las verificaciones aprobadas](assets/images/chapter-06-product-implementation-validation-deployment/testing-sprint2/test-monitoring.png)
 
@@ -9565,12 +9569,12 @@ El firmware del nodo ResQ dispone de lógica para adquirir y evaluar mediciones 
 El procesamiento se ejecuta localmente y constituye el sustento de la historia técnica TS03. La visualización en la pantalla OLED permite inspeccionar simultáneamente las mediciones y el estado operativo del nodo, facilitando la interpretación de las condiciones ambientales sin requerir una consulta previa a la aplicación web.
 </p>
 
-**Figura 281. Visualización de lecturas y estado normal del nodo IoT ResQ.**
+**Figura 284. Visualización de lecturas y estado normal del nodo IoT ResQ.**
 
 ![Estado normal del ESP32 y visualización de mediciones en la pantalla OLED](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint2/iot-estado-normal.png)
 
 <p align="justify">
-La Figura 281 muestra el prototipo físico en estado normal, con el LED verde activo y la pantalla OLED en modo REAL.
+La Figura 284 muestra el prototipo físico en estado normal, con el LED verde activo y la pantalla OLED en modo REAL.
 </p>
 
 ##### Ejecución local de alertas y actuadores
@@ -9583,12 +9587,12 @@ El control de actuadores se relaciona con la historia técnica TS04 y con el pro
 La prueba controlada simula una condición de peligro para observar la respuesta visual del prototipo.
 </p>
 
-**Figura 282. Alerta local de gas durante una prueba simulada.**
+**Figura 285. Alerta local de gas durante una prueba simulada.**
 
 ![Prototipo con LED rojo y alerta de gas en la pantalla OLED durante una prueba simulada](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint2/iot-alarma-local.png)
 
 <p align="justify">
-La Figura 282 muestra el LED rojo activo y la alerta de gas en la pantalla OLED ante una condición simulada.
+La Figura 285 muestra el LED rojo activo y la alerta de gas en la pantalla OLED ante una condición simulada.
 </p>
 
 ##### Continuidad de las funciones críticas ante pérdida de conectividad
@@ -9601,12 +9605,12 @@ La historia US28 plantea que las funciones esenciales de ResQ no dependan exclus
 La prueba de pérdida de conectividad permite observar los mensajes de diagnóstico del nodo. Comprobar la continuidad de la lectura y de la respuesta local durante toda la interrupción requiere un registro del comportamiento del dispositivo a lo largo del ensayo.
 </p>
 
-**Figura 283. Estado del nodo ResQ durante una interrupción de la conexión Wi-Fi.**
+**Figura 286. Estado del nodo ResQ durante una interrupción de la conexión Wi-Fi.**
 
 ![Pantalla OLED con avisos de pérdida de Wi-Fi y error de comunicación con ThingSpeak](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint2/iot-sin-conectividad.png)
 
 <p align="justify">
-La Figura 283 muestra en la pantalla OLED los mensajes «WiFi: SIN RED» y «ThingSpeak: ERROR». El LED verde permanece encendido en el instante de la captura.
+La Figura 286 muestra en la pantalla OLED los mensajes «WiFi: SIN RED» y «ThingSpeak: ERROR». El LED verde permanece encendido en el instante de la captura.
 </p>
 
 ##### Visualización y transmisión de información IoT mediante ThingSpeak
@@ -9616,10 +9620,10 @@ El nodo incorpora una ruta de publicación de información hacia ThingSpeak para
 </p>
 
 <p align="justify">
-La Figura 284 muestra seis gráficas con datos registrados del prototipo en ThingSpeak. Los canales incluyen lecturas de gas, temperatura, humedad e intensidad de señal Wi-Fi, además del estado de alarma y el movimiento, que puede simularse. La captura documenta los registros visibles en ThingSpeak. Para verificar el origen de cada muestra o su correspondencia con un envío concreto se requiere un registro de la prueba.
+La Figura 287 muestra seis gráficas con datos registrados del prototipo en ThingSpeak. Los canales incluyen lecturas de gas, temperatura, humedad e intensidad de señal Wi-Fi, además del estado de alarma y el movimiento, que puede simularse. La captura documenta los registros visibles en ThingSpeak. Para verificar el origen de cada muestra o su correspondencia con un envío concreto se requiere un registro de la prueba.
 </p>
 
-**Figura 284. Visualización de los campos de telemetría del prototipo ResQ en ThingSpeak.**
+**Figura 287. Visualización de los campos de telemetría del prototipo ResQ en ThingSpeak.**
 
 ![Gráficos y mediciones registradas en el canal ThingSpeak de ResQ](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint2/iot-thingspeak-graficos.png)
 
@@ -9633,12 +9637,12 @@ La aplicación web de ResQ proporciona un recorrido de consulta de alertas que p
 Es importante precisar el alcance de la ejecución: la aplicación conserva adaptadores de datos simulados para varios contextos y dispone de adaptadores HTTP preparados para determinados servicios. Por tanto, la evidencia de navegación permite mostrar los controles y estados de la interfaz, pero no acredita por sí sola el envío de una orden a un actuador físico ni la confirmación de una respuesta automática por parte de los servicios Backend.
 </p>
 
-**Figura 285. Detalle de una alerta de advertencia en la aplicación web de ResQ.**
+**Figura 288. Detalle de una alerta de advertencia en la aplicación web de ResQ.**
 
 ![Pantalla de detalle de una alerta de advertencia en la aplicación web](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint2/frontend-alerta-autorizacion.png)
 
 <p align="justify">
-La Figura 285 muestra el detalle de una advertencia de incendio activa, con el valor de humo y los umbrales que presenta la interfaz. La ejecución de una autorización y su efecto sobre un actuador físico requieren una prueba específica.
+La Figura 288 muestra el detalle de una advertencia de incendio activa, con el valor de humo y los umbrales que presenta la interfaz. La ejecución de una autorización y su efecto sobre un actuador físico requieren una prueba específica.
 </p>
 
 ##### Consulta, asignación y resolución de incidentes
@@ -9651,11 +9655,11 @@ Las historias US14, US15 y US16 abordan tres actividades complementarias del cic
 Las Figuras 286 y 287 muestran el listado con incidentes activos, en atención y resueltos, y el detalle de un incidente crítico de fuga de gas, respectivamente. Los datos visibles corresponden a registros presentados por la interfaz durante la demostración.
 </p>
 
-**Figura 286. Listado de incidentes en la aplicación web de ResQ.**
+**Figura 289. Listado de incidentes en la aplicación web de ResQ.**
 
 ![Listado de incidentes con estados e información contextual en la aplicación web](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint2/frontend-incidentes-listado.png)
 
-**Figura 287. Detalle de un incidente crítico en la aplicación web de ResQ.**
+**Figura 290. Detalle de un incidente crítico en la aplicación web de ResQ.**
 
 ![Pantalla de detalle de un incidente crítico](assets/images/chapter-06-product-implementation-validation-deployment/execution-sprint2/frontend-incidentes-gestion.png)
 
@@ -9712,17 +9716,17 @@ Todos los endpoints protegidos requieren autenticación mediante un token JWT en
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint2/servicesdoc1-sprint2-resq.png" alt="Swagger ResQ API - endpoints Risk Detection" width="70%">
   <br>
-  <strong>Figura 288. Swagger ResQ API - endpoints de Risk Detection.</strong>
+  <strong>Figura 291. Swagger ResQ API - endpoints de Risk Detection.</strong>
   <br>
   <br><br>
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint2/servicesdoc2-sprint2-resq.png" alt="Swagger ResQ API - endpoints Monitoring" width="70%">
   <br>
-  <strong>Figura 289. Swagger ResQ API - endpoints de Monitoring.</strong>
+  <strong>Figura 292. Swagger ResQ API - endpoints de Monitoring.</strong>
   <br>
   <br><br>
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/services-sprint2/servicesdoc3-sprint2-resq.png" alt="Swagger ResQ API - endpoints Connectivity Management" width="70%">
   <br>
-  <strong>Figura 290. Swagger ResQ API - endpoints de Connectivity Management.</strong>
+  <strong>Figura 293. Swagger ResQ API - endpoints de Connectivity Management.</strong>
   <br><br>
 </p>
 
@@ -9740,7 +9744,7 @@ https://upc-1asi0572-202620-16518-resq.github.io/resq-landing-page/
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint2/deploy-sprint2-landing-page.png" alt="Landing Page de ResQ publicada en GitHub Pages" width="85%">
   <br>
-  <strong>Figura 291. Landing Page de ResQ desplegada en GitHub Pages.</strong>
+  <strong>Figura 294. Landing Page de ResQ desplegada en GitHub Pages.</strong>
 </p>
 
 **Web Application**
@@ -9754,7 +9758,7 @@ https://resq-frontend.ffaaliceht2003.workers.dev/login
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint2/deploy-sprint2-web-app.png" alt="Vista de alertas de la aplicación web de ResQ desplegada en Cloudflare Workers" width="85%">
   <br>
-  <strong>Figura 292. Vista de alertas de la Web Application desplegada en Cloudflare Workers, con datos obtenidos de la API.</strong>
+  <strong>Figura 295. Vista de alertas de la Web Application desplegada en Cloudflare Workers, con datos obtenidos de la API.</strong>
 </p>
 
 **Backend**
@@ -9770,7 +9774,7 @@ https://resq-api-79xy.onrender.com/swagger/index.html
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint2/deploy-sprint2-swagger-render.png" alt="Swagger UI de ResQ.API desplegado en Render" width="85%">
   <br>
-  <strong>Figura 293. Documentación Swagger UI de ResQ.API desplegada en Render.</strong>
+  <strong>Figura 296. Documentación Swagger UI de ResQ.API desplegada en Render.</strong>
 </p>
 
 #### 6.2.2.9. Team Collaboration Insights during Sprint
@@ -9915,7 +9919,7 @@ El Sprint Backlog organiza el trabajo para que administradores e integradores pu
 </p>
 
 <p align="justify">
-La actividad de Trello registra el cierre del tablero el 29 de noviembre de 2026. La figura 294 muestra el estado verificado el 2 de diciembre, con 49 tareas en <em>Done</em> y ninguna en <em>To-do</em>, <em>In-Process</em> o <em>To-Review</em>. La tabla consigna el estado de cierre de cada tarea. <a href="https://trello.com/b/Y3yYHeL3/resq-sprint-3-tb2">Tablero público ResQ – Sprint 3 | TB2</a>.
+La actividad de Trello registra el cierre del tablero el 29 de noviembre de 2026. La figura 297 muestra el estado verificado el 2 de diciembre, con 49 tareas en <em>Done</em> y ninguna en <em>To-do</em>, <em>In-Process</em> o <em>To-Review</em>. La tabla consigna el estado de cierre de cada tarea. La disponibilidad de los entregables audiovisuales se documenta en sus secciones correspondientes. <a href="https://trello.com/b/Y3yYHeL3/resq-sprint-3-tb2">Tablero público ResQ – Sprint 3 | TB2</a>.
 </p>
 
 <p align="center">
@@ -9923,7 +9927,7 @@ La actividad de Trello registra el cierre del tablero el 29 de noviembre de 2026
 </p>
 
 <p align="center">
-  <strong>Figura 294. Estado de cierre de los Work-items del Sprint 3 en Trello.</strong>
+  <strong>Figura 297. Estado de cierre de los Work-items del Sprint 3 en Trello.</strong>
 </p>
 
 | Story ID | Story Title | Task ID | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
@@ -10359,7 +10363,7 @@ La interacción de solo lectura en el Swagger desplegado devolvió 401 para <cod
 </p>
 
 <p align="center">
-  <strong>Figura 810. Operación GET de Incidents y parámetro zoneId en Swagger al cierre de TB2.</strong>
+  <strong>Figura 298. Operación GET de Incidents y parámetro zoneId en Swagger al cierre de TB2.</strong>
 </p>
 
 <p align="justify">
@@ -10371,7 +10375,7 @@ Se contrastaron las operaciones con el <a href="https://resq-api-79xy.onrender.c
 </p>
 
 <p align="center">
-  <strong>Figura 295. Solicitud de consulta de edificaciones en Swagger y respuesta 401 al omitir la autenticación.</strong>
+  <strong>Figura 299. Solicitud de consulta de edificaciones en Swagger y respuesta 401 al omitir la autenticación.</strong>
 </p>
 
 <p align="center">
@@ -10379,11 +10383,11 @@ Se contrastaron las operaciones con el <a href="https://resq-api-79xy.onrender.c
 </p>
 
 <p align="center">
-  <strong>Figura 296. Consulta pública del prototipo en Swagger y respuesta 404 del despliegue de referencia.</strong>
+  <strong>Figura 300. Consulta pública del prototipo en Swagger y respuesta 404 del despliegue de referencia.</strong>
 </p>
 
 <p align="justify">
-El 29 de noviembre de 2026 se ejecutó en Swagger la consulta autenticada <code>GET /api/v1/monitoring/devices/{deviceId}/measurements/history?limit=5</code> para el dispositivo ESP32 del inventario. Monitoring devolvió HTTP 200 con cinco mediciones almacenadas. La figura 297 muestra el registro <code>ALERT_FLAG</code> con <code>value=1</code>, <code>unit=BOOLEAN</code> y <code>measuredAt=2026-11-24T19:58:06+00:00</code>. La marca temporal corresponde a la medición registrada.
+El 29 de noviembre de 2026 se ejecutó en Swagger la consulta autenticada <code>GET /api/v1/monitoring/devices/{deviceId}/measurements/history?limit=5</code> para el dispositivo ESP32 del inventario. Monitoring devolvió HTTP 200 con cinco mediciones almacenadas. La figura 301 muestra el registro <code>ALERT_FLAG</code> con <code>value=1</code>, <code>unit=BOOLEAN</code> y <code>measuredAt=2026-11-24T19:58:06+00:00</code>. La marca temporal corresponde a la medición registrada.
 </p>
 
 <p align="center">
@@ -10391,11 +10395,11 @@ El 29 de noviembre de 2026 se ejecutó en Swagger la consulta autenticada <code>
 </p>
 
 <p align="center">
-  <strong>Figura 297. Consulta autenticada de historial del ESP32 en Swagger con HTTP 200 y mediciones almacenadas en Monitoring.</strong>
+  <strong>Figura 301. Consulta autenticada de historial del ESP32 en Swagger con HTTP 200 y mediciones almacenadas en Monitoring.</strong>
 </p>
 
 <p align="justify">
-Las capturas desde la figura 298 hasta la figura 302 reúnen ejecuciones recuperadas de Swagger en Render y en el entorno local. Su procedencia es histórica y las consultas de TB2 registradas arriba corresponden a la revisión de solo lectura. En Building Management, el GET consulta las zonas de una edificación con <code>administrativeStatus=active</code>, <code>page=0</code> y <code>size=20</code>. El POST registra una zona con código, nombre, descripción y piso. Su respuesta muestra la edificación con la zona incorporada.
+Las capturas desde la figura 302 hasta la figura 306 reúnen ejecuciones recuperadas de Swagger en Render y en el entorno local. Su procedencia es histórica y las consultas de TB2 registradas arriba corresponden a la revisión de solo lectura. En Building Management, el GET consulta las zonas de una edificación con <code>administrativeStatus=active</code>, <code>page=0</code> y <code>size=20</code>. El POST registra una zona con código, nombre, descripción y piso. Su respuesta muestra la edificación con la zona incorporada.
 </p>
 
 <p align="justify">
@@ -10407,7 +10411,7 @@ En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <co
 </p>
 
 <p align="center">
-  <strong>Figura 298. Ejecución histórica de GET de zonas en Render con HTTP 200 y una zona activa en la primera página.</strong>
+  <strong>Figura 302. Ejecución histórica de GET de zonas en Render con HTTP 200 y una zona activa en la primera página.</strong>
 </p>
 
 <p align="center">
@@ -10415,7 +10419,7 @@ En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <co
 </p>
 
 <p align="center">
-  <strong>Figura 299. Ejecución histórica de POST de registro de zona en Render con HTTP 201 y la zona creada dentro de la edificación.</strong>
+  <strong>Figura 303. Ejecución histórica de POST de registro de zona en Render con HTTP 201 y la zona creada dentro de la edificación.</strong>
 </p>
 
 <p align="center">
@@ -10423,7 +10427,7 @@ En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <co
 </p>
 
 <p align="center">
-  <strong>Figura 300. Ejecución histórica de PUT de perfil de Monitoring en Swagger local con HTTP 200 y reglas específicas de zona.</strong>
+  <strong>Figura 304. Ejecución histórica de PUT de perfil de Monitoring en Swagger local con HTTP 200 y reglas específicas de zona.</strong>
 </p>
 
 <p align="center">
@@ -10431,7 +10435,7 @@ En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <co
 </p>
 
 <p align="center">
-  <strong>Figura 301. Ejecución histórica de GET de alertas en Swagger local con HTTP 200 y una lista vacía para la consulta.</strong>
+  <strong>Figura 305. Ejecución histórica de GET de alertas en Swagger local con HTTP 200 y una lista vacía para la consulta.</strong>
 </p>
 
 <p align="center">
@@ -10439,15 +10443,15 @@ En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <co
 </p>
 
 <p align="center">
-  <strong>Figura 302. Ejecución histórica de GET de inventario en Render con HTTP 200 y un dispositivo en estado administrativo inactivo.</strong>
+  <strong>Figura 306. Ejecución histórica de GET de inventario en Render con HTTP 200 y un dispositivo en estado administrativo inactivo.</strong>
 </p>
 
 <p align="justify">
-La figura 303, recuperada del chat grupal de SecurityBear, muestra la pestaña <em>Monitoring Configuration</em> de LAB4 en la aplicación desplegada. El perfil indica <code>ZONE_OVERRIDE</code> y presenta dos reglas <code>TEMP_DEMO_LAB4</code> para <code>TEMPERATURE_C</code>. La regla de advertencia usa un umbral de 27 °C y la crítica de 28,5 °C, ambas con el operador mayor o igual. En el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/spaces/spaces.pages.ts">flujo de la interfaz</a>, el PUT guarda la configuración y el GET del mismo recurso carga las reglas efectivas que se muestran en pantalla.
+La figura 307, recuperada del chat grupal de SecurityBear, muestra la pestaña <em>Monitoring Configuration</em> de LAB4 en la aplicación desplegada. El perfil indica <code>ZONE_OVERRIDE</code> y presenta dos reglas <code>TEMP_DEMO_LAB4</code> para <code>TEMPERATURE_C</code>. La regla de advertencia usa un umbral de 27 °C y la crítica de 28,5 °C, ambas con el operador mayor o igual. En el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/spaces/spaces.pages.ts">flujo de la interfaz</a>, el PUT guarda la configuración y el GET del mismo recurso carga las reglas efectivas que se muestran en pantalla.
 </p>
 
 <p align="justify">
-La figura 300 documenta un PUT en Swagger local para otro identificador de zona, con reglas <code>HIGH_TEMPERATURE</code> y umbrales de 30 °C y 35 °C. La coincidencia de <code>ZONE_OVERRIDE</code> y de la estructura del perfil permite relacionar la operación de escritura con la representación del recurso en el frontend. Cada captura corresponde a un perfil distinto.
+La figura 304 documenta un PUT en Swagger local para otro identificador de zona, con reglas <code>HIGH_TEMPERATURE</code> y umbrales de 30 °C y 35 °C. La coincidencia de <code>ZONE_OVERRIDE</code> y de la estructura del perfil permite relacionar la operación de escritura con la representación del recurso en el frontend. Cada captura corresponde a un perfil distinto.
 </p>
 
 <p align="center">
@@ -10455,7 +10459,7 @@ La figura 300 documenta un PUT en Swagger local para otro identificador de zona,
 </p>
 
 <p align="center">
-  <strong>Figura 303. Evidencia histórica del perfil específico de Monitoring para LAB4 en la aplicación desplegada.</strong>
+  <strong>Figura 307. Evidencia histórica del perfil específico de Monitoring para LAB4 en la aplicación desplegada.</strong>
 </p>
 
 #### 6.2.3.8. Software Deployment Evidence for Sprint Review.
@@ -10467,7 +10471,7 @@ Durante el Sprint 3 se documentó la disponibilidad de los tres productos digita
 **Landing Page**
 
 <p align="justify">
-La Landing Page presenta la propuesta de valor de ResQ, sus beneficios y el acceso a la aplicación. La Figura 324 muestra la página publicada bajo el dominio de GitHub Pages utilizado en esta entrega.
+La Landing Page presenta la propuesta de valor de ResQ, sus beneficios y el acceso a la aplicación. La Figura 308 muestra la página publicada bajo el dominio de GitHub Pages utilizado en esta entrega.
 </p>
 
 **Enlace vigente:** [Landing Page de ResQ](https://upc-1asi0572-202620-16518-resq.github.io/resq-landing-page/)
@@ -10475,13 +10479,13 @@ La Landing Page presenta la propuesta de valor de ResQ, sus beneficios y el acce
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/landing-page-deployment.png" alt="Landing Page de ResQ en GitHub Pages" width="85%">
   <br>
-  <strong>Figura 324. Landing Page de ResQ desplegada en GitHub Pages durante el Sprint 3.</strong>
+  <strong>Figura 308. Landing Page de ResQ desplegada en GitHub Pages durante el Sprint 3.</strong>
 </p>
 
 **Web Application**
 
 <p align="justify">
-La aplicación web responsive se encuentra publicada en Cloudflare Workers. La Figura 325 muestra el dashboard en una sesión autenticada, con las mediciones de temperatura, humedad, gas en unidades ADC y movimiento asociadas al dispositivo ESP32 ResQ. La interfaz presenta los estados de monitoreo y conectividad reportados por la aplicación.
+La aplicación web responsive se encuentra publicada en Cloudflare Workers. La Figura 309 muestra el dashboard en una sesión autenticada, con las mediciones de temperatura, humedad, gas en unidades ADC y movimiento asociadas al dispositivo ESP32 ResQ. La interfaz presenta los estados de monitoreo y conectividad reportados por la aplicación.
 </p>
 
 **Enlace:** https://resq-frontend.ffaaliceht2003.workers.dev/login
@@ -10489,13 +10493,13 @@ La aplicación web responsive se encuentra publicada en Cloudflare Workers. La F
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/web-application-deployment.png" alt="Dashboard de ResQ desplegado en Cloudflare Workers" width="85%">
   <br>
-  <strong>Figura 325. Dashboard de monitoreo de ResQ desplegado en Cloudflare Workers.</strong>
+  <strong>Figura 309. Dashboard de monitoreo de ResQ desplegado en Cloudflare Workers.</strong>
 </p>
 
 **Backend Web Services**
 
 <p align="justify">
-Los servicios REST de ResQ se alojan en Render mediante la configuración Docker del backend ASP.NET Core. La Figura 326 muestra la documentación Swagger UI de ResQ.API v1, incluidos los recursos de autenticación y usuarios disponibles para consulta.
+Los servicios REST de ResQ se alojan en Render mediante la configuración Docker del backend ASP.NET Core. La Figura 310 muestra la documentación Swagger UI de ResQ.API v1, incluidos los recursos de autenticación y usuarios disponibles para consulta.
 </p>
 
 **Enlace:** https://resq-api-79xy.onrender.com/swagger/index.html
@@ -10503,7 +10507,7 @@ Los servicios REST de ResQ se alojan en Render mediante la configuración Docker
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/backend-api-deployment.png" alt="Swagger UI de ResQ.API desplegado en Render" width="85%">
   <br>
-  <strong>Figura 326. Documentación Swagger UI de ResQ.API desplegada en Render.</strong>
+  <strong>Figura 310. Documentación Swagger UI de ResQ.API desplegada en Render.</strong>
 </p>
 
 <p align="justify">
@@ -10583,7 +10587,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 801. GitHub Insights · Backend · Contributors al corte TB2.</strong>
+  <strong>Figura 311. GitHub Insights · Backend · Contributors al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10591,7 +10595,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 802. GitHub Insights · Backend · Commits al corte TB2.</strong>
+  <strong>Figura 312. GitHub Insights · Backend · Commits al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10599,7 +10603,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 803. GitHub Insights · Frontend · Contributors al corte TB2.</strong>
+  <strong>Figura 313. GitHub Insights · Frontend · Contributors al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10607,7 +10611,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 804. GitHub Insights · Frontend · Commits al corte TB2.</strong>
+  <strong>Figura 314. GitHub Insights · Frontend · Commits al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10615,7 +10619,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 805. GitHub Insights · Landing Page · Contributors al corte TB2.</strong>
+  <strong>Figura 315. GitHub Insights · Landing Page · Contributors al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10623,7 +10627,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 806. GitHub Insights · Landing Page · Commits al corte TB2.</strong>
+  <strong>Figura 316. GitHub Insights · Landing Page · Commits al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10631,7 +10635,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 807. GitHub Insights · Firmware · Contributors al corte TB2.</strong>
+  <strong>Figura 317. GitHub Insights · Firmware · Contributors al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10639,7 +10643,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 808. GitHub Insights · Firmware · Commits al corte TB2.</strong>
+  <strong>Figura 318. GitHub Insights · Firmware · Commits al corte TB2.</strong>
 </p>
 
 ## 6.3. Validation Interviews
@@ -10749,7 +10753,7 @@ Las preguntas se formularon durante y después de la interacción con ResQ, con 
 ![Entrevista Andrea Roncal Vargas](assets/Validation/S1E1.png)
 
 <p align="center">
-  <strong>Figura 309. Entrevista 1 - Andrea Roncal Vargas.</strong>
+  <strong>Figura 319. Entrevista 1 - Andrea Roncal Vargas.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -10777,7 +10781,7 @@ Andrea Roncal Vargas, de 32 años, es copropietaria y administradora de un edifi
 ![Entrevista Christian Dayer Vargas](assets/Validation/S1E2.png)
 
 <p align="center">
-  <strong>Figura 310. Entrevista 2 - Christian Dayer Vargas.</strong>
+  <strong>Figura 320. Entrevista 2 - Christian Dayer Vargas.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -10805,7 +10809,7 @@ Christian Dayer Vargas es un administrador de edificio residencial de 37 años. 
 ![Entrevista Andrés Coca Lavado](assets/Validation/S1E3.png)
 
 <p align="center">
-  <strong>Figura 311. Entrevista 3 - Andrés Coca Lavado.</strong>
+  <strong>Figura 321. Entrevista 3 - Andrés Coca Lavado.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -10835,7 +10839,7 @@ Andrés Coca Lavado, Facility Manager corporativo de 30 años, destacó la gesti
 ![Entrevista Cesar Vargas Ascue](assets/Validation/S2E1.png)
 
 <p align="center">
-  <strong>Figura 312. Entrevista 4 - Cesar Vargas Ascue.</strong>
+  <strong>Figura 322. Entrevista 4 - Cesar Vargas Ascue.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -10863,7 +10867,7 @@ Cesar Vargas Ascue es un Gerente Técnico de 42 años. Al revisar ResQ (tareas C
 ![Entrevista Juan Jose Meza Huanacune](assets/Validation/S2E2.png)
 
 <p align="center">
-  <strong>Figura 313. Entrevista 5 - Juan Jose Meza Huanacune.</strong>
+  <strong>Figura 323. Entrevista 5 - Juan Jose Meza Huanacune.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -10891,7 +10895,7 @@ Juan Jose Meza Huanacune, Ingeniero de Proyectos IoT de 26 años, destacó la op
 ![Entrevista Alvaro Cristian Gonzales Yupanqui](assets/Validation/S2E3.png)
 
 <p align="center">
-  <strong>Figura 314. Entrevista 6 - Alvaro Cristian Gonzales Yupanqui.</strong>
+  <strong>Figura 324. Entrevista 6 - Alvaro Cristian Gonzales Yupanqui.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -10987,7 +10991,7 @@ En el listado de alertas, el acceso al detalle se realiza mediante la selección
 ![Listado de alertas de ResQ con su última columna de flecha sin etiqueta de acción](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h01-alerta-acceso-detalle.png)
 
 <p align="center">
-  <strong>Figura 315. Tabla de alertas con acceso al detalle representado por una flecha sin etiqueta textual.</strong>
+  <strong>Figura 325. Tabla de alertas con acceso al detalle representado por una flecha sin etiqueta textual.</strong>
 </p>
 
 **Recomendación:** Incorporar una columna con el encabezado *Actions* y un enlace o botón visible *View details* para cada fila. Conservar la posibilidad de seleccionar la fila completa como mecanismo complementario, procurando que el control principal comunique inequívocamente su propósito.
@@ -11007,7 +11011,7 @@ El Dashboard utiliza expresiones como <em>“Live space status”</em> para pres
 ![Dashboard de ResQ con el estado Live y los indicadores de monitoreo](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h02-dashboard-datos-simulados.png)
 
 <p align="center">
-  <strong>Figura 316. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.</strong>
+  <strong>Figura 326. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.</strong>
 </p>
 
 **Recomendación:** Identificar de forma persistente el modo de operación, indicar si la fuente contiene datos simulados o lecturas actualizadas y mostrar la última fecha de actualización. Reservar la denominación <em>Live</em> para flujos conectados a fuentes efectivamente actualizadas y diferenciarlos de los ejemplos estáticos o simulados.
@@ -11027,7 +11031,7 @@ En el listado de incidentes, el campo de búsqueda está contenido dentro de una
 ![Listado de incidentes cargado con icono y texto de ayuda en el campo de búsqueda](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h03-busqueda-incidentes-accesibilidad.png)
 
 <p align="center">
-  <strong>Figura 317. Captura histórica del listado de incidentes cargado, con el campo de búsqueda visible.</strong>
+  <strong>Figura 327. Captura histórica del listado de incidentes cargado, con el campo de búsqueda visible.</strong>
 </p>
 
 **Recomendación:** Agregar un nombre programático explícito mediante una etiqueta textual asociada al campo o un atributo <code>aria-label</code> adecuado, y conservar la descripción del tipo de información admitida como ayuda adicional. Comprobar su lectura con navegación por teclado y lector de pantalla.
@@ -11047,7 +11051,7 @@ La implementación de autenticación mediante el adaptador simulado verifica el 
 ![Pantalla de Login de ResQ tras introducir credenciales incorrectas sin presentar un aviso de error](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h04-login-mensaje-error.png)
 
 <p align="center">
-  <strong>Figura 318. Pantalla de acceso después de un intento fallido, sin retroalimentación visible de autenticación.</strong>
+  <strong>Figura 328. Pantalla de acceso después de un intento fallido, sin retroalimentación visible de autenticación.</strong>
 </p>
 
 **Recomendación:** Conservar el error de autenticación hasta que la interfaz lo presente o el usuario inicie una nueva operación, desacoplando la limpieza de sesión del borrado del estado de error. Mostrar un mensaje genérico que no revele si el identificador o la contraseña fueron incorrectos y acompañarlo de un anuncio accesible mediante <code>role="alert"</code> o una región <code>aria-live</code>. Comprobar el resultado con credenciales válidas, inválidas y campos incompletos.
@@ -11067,7 +11071,7 @@ El servicio de idiomas del Landing Page inicia en español cuando no existe una 
 ![Comparación de la interfaz inicial del Landing Page en español y la aplicación en inglés](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h05-idiomas-landing-aplicacion.png)
 
 <p align="center">
-  <strong>Figura 319. Diferencia entre el idioma inicial del Landing Page y el de la Web Application.</strong>
+  <strong>Figura 329. Diferencia entre el idioma inicial del Landing Page y el de la Web Application.</strong>
 </p>
 
 **Recomendación:** Unificar el idioma inicial conforme a las convenciones del proyecto, hacer visible la selección de idioma y conservar la preferencia al continuar desde el Landing Page hacia la aplicación. Probar expresamente los recorridos con las configuraciones <code>en_US</code> y <code>es_419</code>.
@@ -11087,7 +11091,7 @@ Los controles de selección de métricas ambientales y períodos de análisis de
 ![Controles del Dashboard con estado activo visible y atributos de accesibilidad inspeccionados](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h06-dashboard-estado-filtros.png)
 
 <p align="center">
-  <strong>Figura 320. Selección de métricas y períodos en el Dashboard.</strong>
+  <strong>Figura 330. Selección de métricas y períodos en el Dashboard.</strong>
 </p>
 
 **Recomendación:** Añadir un estado programático coherente con el patrón de interacción seleccionado, mantener una indicación visual del control activo y verificar que el resultado del cambio de métrica o período sea comprensible por teclado y lector de pantalla.
@@ -11107,7 +11111,7 @@ La vista de incidentes presenta el mismo estado vacío cuando el listado filtrad
 ![Búsqueda XYZ999 sin coincidencias, con contadores de incidentes visibles](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h07-incidentes-estado-vacio.png)
 
 <p align="center">
-  <strong>Figura 321. Captura histórica de una búsqueda de incidentes sin coincidencias para XYZ999.</strong>
+  <strong>Figura 331. Captura histórica de una búsqueda de incidentes sin coincidencias para XYZ999.</strong>
 </p>
 
 **Recomendación:** Distinguir los estados <em>sin incidentes registrados</em>, <em>sin coincidencias para los filtros</em> y <em>error de carga</em>. Ofrecer una acción contextual para restablecer filtros únicamente cuando exista una selección activa y conservar un mensaje específico para la ausencia de datos.
@@ -11127,7 +11131,7 @@ La pantalla de autenticación presenta valores numéricos fijos relacionados con
 ![Pantalla de Login de ResQ con indicadores numéricos de dispositivos y disponibilidad](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h08-login-indicadores-estaticos.png)
 
 <p align="center">
-  <strong>Figura 322. Indicadores operativos presentados en la pantalla de autenticación.</strong>
+  <strong>Figura 332. Indicadores operativos presentados en la pantalla de autenticación.</strong>
 </p>
 
 **Recomendación:** Identificar explícitamente las cifras como demostrativas, sustituirlas por métricas obtenidas de una fuente verificable cuando exista integración o prescindir de valores numéricos que no cuenten con sustento. Mantener la diferenciación entre contenido promocional, datos de ejemplo e indicadores operativos.
@@ -11212,7 +11216,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="justify">
-La figura 323 documenta la acción en el entorno local con una alerta de desconexión. La figura 324, recuperada del chat grupal de SecurityBear, muestra el mismo indicador visual en la aplicación desplegada, en dos filas de LAB4 con severidad <em>Warning</em> y estado <em>Active</em>. El panel abierto presenta dos notificaciones dentro de la aplicación y las filas muestran <em>No Deliveries</em> en la columna de entrega. En la parte superior se observan mediciones almacenadas con fecha del 12 de noviembre de 2026.
+La figura 333 documenta la acción en el entorno local con una alerta de desconexión. La figura 334, recuperada del chat grupal de SecurityBear, muestra el mismo indicador visual en la aplicación desplegada, en dos filas de LAB4 con severidad <em>Warning</em> y estado <em>Active</em>. El panel abierto presenta dos notificaciones dentro de la aplicación y las filas muestran <em>No Deliveries</em> en la columna de entrega. En la parte superior se observan mediciones almacenadas con fecha del 12 de noviembre de 2026.
 </p>
 
 <p align="center">
@@ -11220,7 +11224,7 @@ La figura 323 documenta la acción en el entorno local con una alerta de descone
 </p>
 
 <p align="center">
-  <strong>Figura 323. Captura histórica de Alerts en el entorno local, con una alerta de desconexión y una flecha sin texto al final de la fila.</strong>
+  <strong>Figura 333. Captura histórica de Alerts en el entorno local, con una alerta de desconexión y una flecha sin texto al final de la fila.</strong>
 </p>
 
 <p align="center">
@@ -11228,11 +11232,11 @@ La figura 323 documenta la acción en el entorno local con una alerta de descone
 </p>
 
 <p align="center">
-  <strong>Figura 324. Evidencia histórica de Alerts en la aplicación desplegada con mediciones almacenadas y dos alertas activas de LAB4 visibles en el listado y en el panel de notificaciones.</strong>
+  <strong>Figura 334. Evidencia histórica de Alerts en la aplicación desplegada con mediciones almacenadas y dos alertas activas de LAB4 visibles en el listado y en el panel de notificaciones.</strong>
 </p>
 
 <p align="justify">
-En la prueba autenticada de la figura 333, las pulsaciones de Tab llevaron el foco a una fila de LAB4. El elemento activo fue la fila y Chromium informó el rol <code>row</code>, el foco y el nombre «Open TEMP DEMO LAB4 critical alert». Se observó un fondo diferenciado y el estilo calculado de la fila incluyó una sombra interna de 3 px.
+En la prueba autenticada de la figura 343, las pulsaciones de Tab llevaron el foco a una fila de LAB4. El elemento activo fue la fila y Chromium informó el rol <code>row</code>, el foco y el nombre «Open TEMP DEMO LAB4 critical alert». Se observó un fondo diferenciado y el estilo calculado de la fila incluyó una sombra interna de 3 px.
 </p>
 
 ##### H02. Procedencia sintética de lecturas sin identificación en el Dashboard
@@ -11246,7 +11250,7 @@ En la prueba autenticada de la figura 333, las pulsaciones de Tab llevaron el fo
 </p>
 
 <p align="justify">
-La figura 325 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. En la prueba autenticada de la figura 334 se contrastaron diez entradas del Dashboard con Monitoring por dispositivo, variable, valor, unidad y hora visible. Para el ESP32 <code>b4dbe062-1236-4ff9-9ce4-eddd0e244f4d</code>, Monitoring devolvió <strong>26,2 °C</strong> a las <code>2026-11-24T19:58:06+00:00</code> y el panel mostró esa temperatura a las 14:58, hora de Lima. La atribución a una prueba controlada o a un sensor físico requiere un registro independiente de la muestra.
+La figura 335 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. En la prueba autenticada de la figura 344 se contrastaron diez entradas del Dashboard con Monitoring por dispositivo, variable, valor, unidad y hora visible. Para el ESP32 <code>b4dbe062-1236-4ff9-9ce4-eddd0e244f4d</code>, Monitoring devolvió <strong>26,2 °C</strong> a las <code>2026-11-24T19:58:06+00:00</code> y el panel mostró esa temperatura a las 14:58, hora de Lima. La atribución a una prueba controlada o a un sensor físico requiere un registro independiente de la muestra.
 </p>
 
 <p align="center">
@@ -11254,7 +11258,7 @@ La figura 325 muestra las leyendas de Monitoring, las unidades, las marcas tempo
 </p>
 
 <p align="center">
-  <strong>Figura 325. Captura histórica del Dashboard local con actividad de respuesta y un resumen ambiental identificado como historial de Monitoring.</strong>
+  <strong>Figura 335. Captura histórica del Dashboard local con actividad de respuesta y un resumen ambiental identificado como historial de Monitoring.</strong>
 </p>
 
 ##### H03. Buscador de incidentes con nombre accesible dependiente del marcado
@@ -11268,7 +11272,7 @@ La figura 325 muestra las leyendas de Monitoring, las unidades, las marcas tempo
 </p>
 
 <p align="justify">
-La figura 317, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. En la sesión autenticada de la figura 326, el protocolo de herramientas de desarrollo de Chromium informó el rol <code>textbox</code> con nombre accesible calculado vacío. El campo presenta el placeholder «Search incidents, type or zone...» y una etiqueta HTML envolvente con un icono. Los atributos <code>aria-label</code> y <code>aria-labelledby</code> están ausentes.
+La figura 356, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. En la sesión autenticada de la figura 336, el protocolo de herramientas de desarrollo de Chromium informó el rol <code>textbox</code> con nombre accesible calculado vacío. El campo presenta el placeholder «Search incidents, type or zone...» y una etiqueta HTML envolvente con un icono. Los atributos <code>aria-label</code> y <code>aria-labelledby</code> están ausentes.
 </p>
 
 <p align="center">
@@ -11276,7 +11280,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 326. Campo de búsqueda de incidentes en una sesión autenticada e inspeccionado mediante el árbol de accesibilidad de Chromium.</strong>
+  <strong>Figura 336. Campo de búsqueda de incidentes en una sesión autenticada e inspeccionado mediante el árbol de accesibilidad de Chromium.</strong>
 </p>
 
 ##### H04. Formulario de acceso sin mensaje tras la respuesta 401
@@ -11294,7 +11298,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 327. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
+  <strong>Figura 337. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
 </p>
 
 ##### H05. Cambio de idioma entre la Landing Page y el acceso
@@ -11312,7 +11316,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 328. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
+  <strong>Figura 338. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
 </p>
 
 <p align="center">
@@ -11320,7 +11324,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 329. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
+  <strong>Figura 339. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
 </p>
 
 ##### H06. Métricas y periodos sin estado seleccionado accesible
@@ -11334,7 +11338,7 @@ La figura 317, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="justify">
-La figura 330 documenta la selección visual de Temperatura. En la prueba autenticada se seleccionó Humedad con un clic y se observó su gráfico histórico en la figura 335. Chromium indicó el rol <code>button</code>, el nombre «Humedad» y el foco. La selección visual se aplicó mediante la clase <code>active</code>. El árbol carecía de estado de selección o pulsación y los atributos <code>aria-selected</code> y <code>aria-pressed</code> estaban ausentes.
+La figura 340 documenta la selección visual de Temperatura. En la prueba autenticada se seleccionó Humedad con un clic y se observó su gráfico histórico en la figura 345. Chromium indicó el rol <code>button</code>, el nombre «Humedad» y el foco. La selección visual se aplicó mediante la clase <code>active</code>. El árbol carecía de estado de selección o pulsación y los atributos <code>aria-selected</code> y <code>aria-pressed</code> estaban ausentes.
 </p>
 
 <p align="center">
@@ -11342,7 +11346,7 @@ La figura 330 documenta la selección visual de Temperatura. En la prueba autent
 </p>
 
 <p align="center">
-  <strong>Figura 330. Captura histórica del Dashboard desplegado con la métrica Temperatura resaltada en el resumen ambiental.</strong>
+  <strong>Figura 340. Captura histórica del Dashboard desplegado con la métrica Temperatura resaltada en el resumen ambiental.</strong>
 </p>
 
 ##### H07. El estado vacío atribuye siempre la falta de incidentes a los filtros
@@ -11356,11 +11360,11 @@ La figura 330 documenta la selección visual de Temperatura. En la prueba autent
 </p>
 
 <p align="justify">
-La figura 321 documenta la búsqueda histórica de <code>XYZ999</code>. El listado muestra «No incidents found» mientras los contadores mantienen registros. La figura 331 documenta una prueba autenticada con ResQ ejecutado localmente y una organización de prueba aislada. <code>GET /api/v1/incidents</code> devolvió HTTP 200 con <code>[]</code>. La vista muestra los contadores en cero, el buscador en blanco y los selectores en «All statuses» y «All types». En ambos casos, el mensaje sugiere cambiar los filtros, incluso cuando el inventario está vacío.
+La figura 360 documenta la búsqueda histórica de <code>XYZ999</code>. El listado muestra «No incidents found» mientras los contadores mantienen registros. La figura 341 documenta una prueba autenticada con ResQ ejecutado localmente y una organización de prueba aislada. <code>GET /api/v1/incidents</code> devolvió HTTP 200 con <code>[]</code>. La vista muestra los contadores en cero, el buscador en blanco y los selectores en «All statuses» y «All types». En ambos casos, el mensaje sugiere cambiar los filtros, incluso cuando el inventario está vacío.
 </p>
 
 <p align="justify">
-En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026 devolvió HTTP 500. La figura 326 conserva la evidencia visual del error de carga. En un esquema MySQL aislado se reprodujo un fallo de consulta porque Entity Framework solicitaba <code>IncidentId</code> en dos tablas relacionadas que definen <code>incident_id</code>. La corrección del mapeo permitió recuperar la lista vacía en la prueba local. Tras integrar la corrección, el equipo comprobó la consulta autenticada con HTTP 200 en Render. El mensaje del estado vacío conserva su limitación de usabilidad. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pull/18">Corrección del backend y verificación</a>.
+En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026 devolvió HTTP 500. La figura 336 conserva la evidencia visual del error de carga. En un esquema MySQL aislado se reprodujo un fallo de consulta porque Entity Framework solicitaba <code>IncidentId</code> en dos tablas relacionadas que definen <code>incident_id</code>. La corrección del mapeo permitió recuperar la lista vacía en la prueba local. Tras integrar la corrección, el equipo comprobó la consulta autenticada con HTTP 200 en Render. El mensaje del estado vacío conserva su limitación de usabilidad. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pull/18">Corrección del backend y verificación</a>.
 </p>
 
 <p align="center">
@@ -11368,7 +11372,7 @@ En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026
 </p>
 
 <p align="center">
-  <strong>Figura 331. Estado vacío de Incidents en una organización de prueba aislada con ResQ en ejecución local.</strong>
+  <strong>Figura 341. Estado vacío de Incidents en una organización de prueba aislada con ResQ en ejecución local.</strong>
 </p>
 
 ##### H08. Cifras estáticas en el acceso que parecen métricas operativas
@@ -11396,7 +11400,7 @@ En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026
 </p>
 
 <p align="center">
-  <strong>Figura 332. Vista del prototipo con la consulta pública de telemetría deshabilitada en el backend.</strong>
+  <strong>Figura 342. Vista del prototipo con la consulta pública de telemetría deshabilitada en el backend.</strong>
 </p>
 
 <p align="justify">
@@ -11408,7 +11412,7 @@ La línea base agrupó cuatro hallazgos de severidad 3 y cinco de severidad 2. L
 </p>
 
 <p align="center">
-  <strong>Figura 333. Fila de una alerta de LAB4 enfocada con Tab en la aplicación desplegada.</strong>
+  <strong>Figura 343. Fila de una alerta de LAB4 enfocada con Tab en la aplicación desplegada.</strong>
 </p>
 
 <p align="center">
@@ -11416,7 +11420,7 @@ La línea base agrupó cuatro hallazgos de severidad 3 y cinco de severidad 2. L
 </p>
 
 <p align="center">
-  <strong>Figura 334. Correspondencia entre las lecturas de Monitoring y el historial mostrado en el Dashboard autenticado.</strong>
+  <strong>Figura 344. Correspondencia entre las lecturas de Monitoring y el historial mostrado en el Dashboard autenticado.</strong>
 </p>
 
 <p align="center">
@@ -11424,7 +11428,7 @@ La línea base agrupó cuatro hallazgos de severidad 3 y cinco de severidad 2. L
 </p>
 
 <p align="center">
-  <strong>Figura 335. Selección de Humedad junto con su gráfico histórico tras una interacción real en el Dashboard.</strong>
+  <strong>Figura 345. Selección de Humedad junto con su gráfico histórico tras una interacción real en el Dashboard.</strong>
 </p>
 
 
@@ -11450,7 +11454,7 @@ El video está disponible en YouTube. El <a href="https://github.com/UPC-1ASI057
 </p>
 
 <p align="center">
-  <strong>Figura 327. Video About-the-Product de ResQ.</strong>
+  <strong>Figura 346. Video About-the-Product de ResQ.</strong>
 </p>
 
 | Información | Detalle |
@@ -11478,7 +11482,7 @@ Mediante el enfoque Lean UX, se elaboraron los Problem Statements, Assumptions, 
 ![LeanUXCanvas-ResQ](./assets/images/chapter-01-introduction/LeanUXCanvas-ResQ.png)
 
 <p align="center">
-  <strong>Figura 308. Lean UX Canvas de ResQ.</strong>
+  <strong>Figura 347. Lean UX Canvas de ResQ.</strong>
 </p>
 
 ## Etapa 2. Elicitación, análisis y especificación de requisitos
@@ -11492,7 +11496,7 @@ Esta información permitió elaborar las User Stories, el Impact Mapping y el Pr
 ![Entrevistas-ResQ](./assets/images/conclusions/Entrevistas-ResQ.png)
 
 <p align="center">
-  <strong>Figura 309. Entrevistas a usuarios objetivos.</strong>
+  <strong>Figura 348. Entrevistas a usuarios objetivos.</strong>
 </p>
 
 ## Etapa 3. Diseño de la arquitectura y modelado del dominio
@@ -11506,7 +11510,7 @@ Asimismo, se elaboraron diagramas de arquitectura siguiendo el modelo C4, comple
 ![Entrevistas-ResQ](./assets/images/conclusions/BigPictureEventStorming-ResQ.png)
 
 <p align="center">
-  <strong>Figura 310. Big Picture EventStorming de ResQ.</strong>
+  <strong>Figura 349. Big Picture EventStorming de ResQ.</strong>
 </p>
 
 ## Etapa 4. Diseño de la experiencia de usuario y del dispositivo IoT
@@ -11520,7 +11524,7 @@ En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, consideran
 ![Mockups-ResQ](./assets/images/conclusions/Mockups-ResQ.png)
 
 <p align="center">
-  <strong>Figura 311. Diseño de las interfaces digitales de ResQ.</strong>
+  <strong>Figura 350. Diseño de las interfaces digitales de ResQ.</strong>
 </p>
 
 <br>
@@ -11528,7 +11532,7 @@ En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, consideran
 ![Cirkit-ResQ](./assets/images/conclusions/Cirkit-ResQ.png)
 
 <p align="center">
-  <strong>Figura 312. Diseño electrónico del dispositivo IoT en Cirkit Designer.</strong>
+  <strong>Figura 351. Diseño electrónico del dispositivo IoT en Cirkit Designer.</strong>
 </p>
 
 <br>
@@ -11536,7 +11540,7 @@ En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, consideran
 ![ComponentesSeleccionados-ResQ](./assets/images/conclusions/ComponentesSeleccionados-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 313. Componentes electrónicos seleccionados para la construcción del prototipo.</strong>
+  <strong>Figura 352. Componentes electrónicos seleccionados para la construcción del prototipo.</strong>
 </p>
 
 ## Etapa 5. Implementación incremental de la solución
@@ -11550,7 +11554,7 @@ Durante el Sprint 1 (TB1), se desarrollaron las primeras versiones de la Landing
 ![PrimeraVersion-ResQ](./assets/images/conclusions/PrimeraVersion-ResQ.png)
 
 <p align="center">
-  <strong>Figura 314. Primeras versiones de los productos digitales de ResQ.</strong>
+  <strong>Figura 353. Primeras versiones de los productos digitales de ResQ.</strong>
 </p>
 
 <p align="justify">
@@ -11562,7 +11566,7 @@ La construcción del prototipo comenzó con el montaje de los componentes sobre 
 ![MontajeInicial-ResQ](./assets/images/conclusions/MontajeInicial-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 315. Montaje inicial del circuito electrónico.</strong>
+  <strong>Figura 354. Montaje inicial del circuito electrónico.</strong>
 </p>
 
 <br>
@@ -11570,7 +11574,7 @@ La construcción del prototipo comenzó con el montaje de los componentes sobre 
 ![PrototipoEnsamblado-ResQ](./assets/images/conclusions/PrototipoEnsamblado-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 316. Integración de los componentes del prototipo IoT.</strong>
+  <strong>Figura 355. Integración de los componentes del prototipo IoT.</strong>
 </p>
 
 <p align="justify">
@@ -11590,7 +11594,7 @@ Durante las pruebas en modo de simulación, se verificó la presentación de las
 ![PantallaOled-ResQ](./assets/images/conclusions/PantallaOled-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 317. Pantalla OLED del dispositivo.</strong>
+  <strong>Figura 356. Pantalla OLED del dispositivo.</strong>
 </p>
 
 <br>
@@ -11598,7 +11602,7 @@ Durante las pruebas en modo de simulación, se verificó la presentación de las
 ![iot-thingspeak-graficos](./assets/images/conclusions/iot-thingspeak-graficos.png)
 
 <p align="center">
-  <strong>Figura 318. Registro y visualización de telemetría mediante ThingSpeak.</strong>
+  <strong>Figura 357. Registro y visualización de telemetría mediante ThingSpeak.</strong>
 </p>
 
 <p align="justify">
@@ -11618,7 +11622,7 @@ Los resultados obtenidos sirvieron como retroalimentación para la evolución de
 ![TestsBackend-ResQ](./assets/images/conclusions/TestsBackend-ResQ.png)
 
 <p align="center">
-  <strong>Figura 319. Ejecución de las pruebas automatizadas del backend.</strong>
+  <strong>Figura 358. Ejecución de las pruebas automatizadas del backend.</strong>
 </p>
 
 <br>
@@ -11626,7 +11630,7 @@ Los resultados obtenidos sirvieron como retroalimentación para la evolución de
 ![iot-alarma-local](./assets/images/conclusions/iot-alarma-local.png)
 
 <p align="center">
-  <strong>Figura 320. Prueba de señalización local ante una condición de riesgo simulada.</strong>
+  <strong>Figura 359. Prueba de señalización local ante una condición de riesgo simulada.</strong>
 </p>
 
 ## Etapa 8. Despliegue de los productos digitales
@@ -11642,7 +11646,7 @@ Estas actividades permitieron disponer de productos digitales accesibles desde I
 ![Deployments-ResQ](./assets/images/conclusions/Deployments-ResQ.png)
 
 <p align="center">
-  <strong>Figura 321. Evidencias de despliegue de los productos digitales de ResQ.</strong>
+  <strong>Figura 360. Evidencias de despliegue de los productos digitales de ResQ.</strong>
 </p>
 
 
@@ -11659,7 +11663,7 @@ Esta experiencia fortaleció las capacidades de comunicación, liderazgo compart
 ![Contributors-ResQ](./assets/images/conclusions/Contributors-ResQ.png)
 
 <p align="center">
-  <strong>Figura 321. Evidencias de colaboración y contribuciones del equipo en GitHub.</strong>
+  <strong>Figura 361. Evidencias de colaboración y contribuciones del equipo en GitHub.</strong>
 </p>
 
 ## Conclusión general del ciclo de vida
@@ -11672,6 +11676,7 @@ Uno de los principales aprendizajes fue comprender la importancia de coordinar e
 Los resultados obtenidos establecen una base tecnológica para continuar mejorando ResQ. Entre los aspectos que deberán fortalecerse se encuentran la confiabilidad de los dispositivos, la precisión de las mediciones, la seguridad de las comunicaciones y la validación integral en condiciones reales.
 
 Finalmente, el proyecto permitió consolidar los conocimientos técnicos y las habilidades de trabajo colaborativo del equipo, estableciendo las bases para la mejora continua y futura evolución de ResQ.
+</p>
 
 <p align="justify">
 El equipo completó la sustentación del proyecto. Las evidencias técnicas, de validación y de colaboración fundamentan los resultados presentados en la sesión.
@@ -11930,7 +11935,7 @@ Shi, W., Cao, J., Zhang, Q., Li, Y., & Xu, L. (2016). Edge computing: Vision and
 ![Video de exposición AV1](assets/images/general/collaboration/av1-sprint-review.png)
 
 <p align="center">
-  <strong>Figura 337. Video de exposición correspondiente a la entrega AV1.</strong>
+  <strong>Figura 362. Video de exposición correspondiente a la entrega AV1.</strong>
 </p>
 
 **URL:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
@@ -11948,7 +11953,7 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 ![Video Exposicion TB1](assets/images/annexes/tb1-video-exposicion.png)
 
 <p align="center">
-  <strong>Figura 338. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
+  <strong>Figura 363. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
 </p>
 
 <p align="justify">
