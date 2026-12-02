@@ -84,6 +84,7 @@ INGENIERÍA DE SOFTWARE
 | 1.21 | 02/12/2026 | Chacaliaza Minaya, Eduardo Fabian | Actualización de los diagramas, la descripción de los contextos de negocio y la consistencia editorial del diseño táctico conforme a la arquitectura documentada. |
 | 1.22 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Integración de las secciones del equipo, analíticos de colaboración, cierre del Sprint Backlog y ABET 5. Auditoría de Swagger, heurísticas, evidencias audiovisuales, índice y referencias cruzadas. |
 | 1.23 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Integración del informe TB2 con los aportes de la rama principal y la documentación histórica de Sprint 1 y ABET 5, con verificación de figuras, enlaces y archivos. |
+| 1.24 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Actualización de la sección 6.4 y de la numeración de figuras tras verificar la reproducción del video definitivo About-the-Product en la Landing Page publicada. |
 
 
 # Project Report Collaboration Insights
@@ -11368,7 +11369,7 @@ La figura 335 muestra las leyendas de Monitoring, las unidades, las marcas tempo
 </p>
 
 <p align="justify">
-La figura 356, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. En la sesión autenticada de la figura 336, el protocolo de herramientas de desarrollo de Chromium informó el rol <code>textbox</code> con nombre accesible calculado vacío. El campo presenta el placeholder «Search incidents, type or zone...» y una etiqueta HTML envolvente con un icono. Los atributos <code>aria-label</code> y <code>aria-labelledby</code> están ausentes.
+La figura 357, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. En la sesión autenticada de la figura 336, el protocolo de herramientas de desarrollo de Chromium informó el rol <code>textbox</code> con nombre accesible calculado vacío. El campo presenta el placeholder «Search incidents, type or zone...» y una etiqueta HTML envolvente con un icono. Los atributos <code>aria-label</code> y <code>aria-labelledby</code> están ausentes.
 </p>
 
 <p align="center">
@@ -11456,7 +11457,7 @@ La figura 340 documenta la selección visual de Temperatura. En la prueba autent
 </p>
 
 <p align="justify">
-La figura 360 documenta la búsqueda histórica de <code>XYZ999</code>. El listado muestra «No incidents found» mientras los contadores mantienen registros. La figura 341 documenta una prueba autenticada con ResQ ejecutado localmente y una organización de prueba aislada. <code>GET /api/v1/incidents</code> devolvió HTTP 200 con <code>[]</code>. La vista muestra los contadores en cero, el buscador en blanco y los selectores en «All statuses» y «All types». En ambos casos, el mensaje sugiere cambiar los filtros, incluso cuando el inventario está vacío.
+La figura 361 documenta la búsqueda histórica de <code>XYZ999</code>. El listado muestra «No incidents found» mientras los contadores mantienen registros. La figura 341 documenta una prueba autenticada con ResQ ejecutado localmente y una organización de prueba aislada. <code>GET /api/v1/incidents</code> devolvió HTTP 200 con <code>[]</code>. La vista muestra los contadores en cero, el buscador en blanco y los selectores en «All statuses» y «All types». En ambos casos, el mensaje sugiere cambiar los filtros, incluso cuando el inventario está vacío.
 </p>
 
 <p align="justify">
@@ -11545,12 +11546,20 @@ A lo largo del video se recorre el Landing Page y la Frontend Web Application en
 
 ![AboutTheProduct-ResQ](assets/images/chapter-06-product-implementation-validation-deployment/AboutTheProduct_ResQ.png)
 
+<p align="center">
+  <strong>Figura 346. Video About-the-Product de ResQ.</strong>
+</p>
+
 <p align="justify">
-El video está disponible en YouTube. El <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/pull/1">PR #1 del sitio</a> incorporó su referencia en el código fuente. El sitio de GitHub Pages consultado al cierre reproducía un archivo local y no utilizaba la referencia de YouTube incorporada por ese PR. Los enlaces de esta sección permiten consultar el video directamente.
+El <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/pull/1">PR #1</a> registró el enlace al video y el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/pull/2">PR #2</a> incorporó el reproductor definitivo a la Landing Page publicada en GitHub Pages. El video se reproduce dentro de la sección <a href="https://upc-1asi0572-202620-16518-resq.github.io/resq-landing-page/#producto">Sobre el producto</a> mediante un iframe de YouTube a 16:9, con navegación por teclado y opción de pantalla completa. La reproducción se verificó en el sitio público el 2 de diciembre de 2026.
 </p>
 
 <p align="center">
-  <strong>Figura 346. Video About-the-Product de ResQ.</strong>
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/about-the-product-landing-tb2.jpg" alt="Reproductor de YouTube de About-the-Product en la sección Sobre el producto de la Landing Page pública de ResQ" width="900">
+</p>
+
+<p align="center">
+  <strong>Figura 347. Reproductor de About-the-Product integrado en la Landing Page pública de ResQ.</strong>
 </p>
 
 | Información | Detalle |
@@ -11578,7 +11587,7 @@ Mediante el enfoque Lean UX, se elaboraron los Problem Statements, Assumptions, 
 ![LeanUXCanvas-ResQ](./assets/images/chapter-01-introduction/LeanUXCanvas-ResQ.png)
 
 <p align="center">
-  <strong>Figura 347. Lean UX Canvas de ResQ.</strong>
+  <strong>Figura 348. Lean UX Canvas de ResQ.</strong>
 </p>
 
 ## Etapa 2. Elicitación, análisis y especificación de requisitos
@@ -11592,7 +11601,7 @@ Esta información permitió elaborar las User Stories, el Impact Mapping y el Pr
 ![Entrevistas-ResQ](./assets/images/conclusions/Entrevistas-ResQ.png)
 
 <p align="center">
-  <strong>Figura 348. Entrevistas a usuarios objetivos.</strong>
+  <strong>Figura 349. Entrevistas a usuarios objetivos.</strong>
 </p>
 
 ## Etapa 3. Diseño de la arquitectura y modelado del dominio
@@ -11606,7 +11615,7 @@ Asimismo, se elaboraron diagramas de arquitectura siguiendo el modelo C4, comple
 ![Entrevistas-ResQ](./assets/images/conclusions/BigPictureEventStorming-ResQ.png)
 
 <p align="center">
-  <strong>Figura 349. Big Picture EventStorming de ResQ.</strong>
+  <strong>Figura 350. Big Picture EventStorming de ResQ.</strong>
 </p>
 
 ## Etapa 4. Diseño de la experiencia de usuario y del dispositivo IoT
@@ -11620,7 +11629,7 @@ En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, consideran
 ![Mockups-ResQ](./assets/images/conclusions/Mockups-ResQ.png)
 
 <p align="center">
-  <strong>Figura 350. Diseño de las interfaces digitales de ResQ.</strong>
+  <strong>Figura 351. Diseño de las interfaces digitales de ResQ.</strong>
 </p>
 
 <br>
@@ -11628,7 +11637,7 @@ En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, consideran
 ![Cirkit-ResQ](./assets/images/conclusions/Cirkit-ResQ.png)
 
 <p align="center">
-  <strong>Figura 351. Diseño electrónico del dispositivo IoT en Cirkit Designer.</strong>
+  <strong>Figura 352. Diseño electrónico del dispositivo IoT en Cirkit Designer.</strong>
 </p>
 
 <br>
@@ -11636,7 +11645,7 @@ En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, consideran
 ![ComponentesSeleccionados-ResQ](./assets/images/conclusions/ComponentesSeleccionados-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 352. Componentes electrónicos seleccionados para la construcción del prototipo.</strong>
+  <strong>Figura 353. Componentes electrónicos seleccionados para la construcción del prototipo.</strong>
 </p>
 
 ## Etapa 5. Implementación incremental de la solución
@@ -11650,7 +11659,7 @@ Durante el Sprint 1 (TB1), se desarrollaron las primeras versiones de la Landing
 ![PrimeraVersion-ResQ](./assets/images/conclusions/PrimeraVersion-ResQ.png)
 
 <p align="center">
-  <strong>Figura 353. Primeras versiones de los productos digitales de ResQ.</strong>
+  <strong>Figura 354. Primeras versiones de los productos digitales de ResQ.</strong>
 </p>
 
 <p align="justify">
@@ -11662,7 +11671,7 @@ La construcción del prototipo comenzó con el montaje de los componentes sobre 
 ![MontajeInicial-ResQ](./assets/images/conclusions/MontajeInicial-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 354. Montaje inicial del circuito electrónico.</strong>
+  <strong>Figura 355. Montaje inicial del circuito electrónico.</strong>
 </p>
 
 <br>
@@ -11670,7 +11679,7 @@ La construcción del prototipo comenzó con el montaje de los componentes sobre 
 ![PrototipoEnsamblado-ResQ](./assets/images/conclusions/PrototipoEnsamblado-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 355. Integración de los componentes del prototipo IoT.</strong>
+  <strong>Figura 356. Integración de los componentes del prototipo IoT.</strong>
 </p>
 
 <p align="justify">
@@ -11690,7 +11699,7 @@ Durante las pruebas en modo de simulación, se verificó la presentación de las
 ![PantallaOled-ResQ](./assets/images/conclusions/PantallaOled-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 356. Pantalla OLED del dispositivo.</strong>
+  <strong>Figura 357. Pantalla OLED del dispositivo.</strong>
 </p>
 
 <br>
@@ -11698,7 +11707,7 @@ Durante las pruebas en modo de simulación, se verificó la presentación de las
 ![iot-thingspeak-graficos](./assets/images/conclusions/iot-thingspeak-graficos.png)
 
 <p align="center">
-  <strong>Figura 357. Registro y visualización de telemetría mediante ThingSpeak.</strong>
+  <strong>Figura 358. Registro y visualización de telemetría mediante ThingSpeak.</strong>
 </p>
 
 <p align="justify">
@@ -11718,7 +11727,7 @@ Los resultados obtenidos sirvieron como retroalimentación para la evolución de
 ![TestsBackend-ResQ](./assets/images/conclusions/TestsBackend-ResQ.png)
 
 <p align="center">
-  <strong>Figura 358. Ejecución de las pruebas automatizadas del backend.</strong>
+  <strong>Figura 359. Ejecución de las pruebas automatizadas del backend.</strong>
 </p>
 
 <br>
@@ -11726,7 +11735,7 @@ Los resultados obtenidos sirvieron como retroalimentación para la evolución de
 ![iot-alarma-local](./assets/images/conclusions/iot-alarma-local.png)
 
 <p align="center">
-  <strong>Figura 359. Prueba de señalización local ante una condición de riesgo simulada.</strong>
+  <strong>Figura 360. Prueba de señalización local ante una condición de riesgo simulada.</strong>
 </p>
 
 ## Etapa 8. Despliegue de los productos digitales
@@ -11742,7 +11751,7 @@ Estas actividades permitieron disponer de productos digitales accesibles desde I
 ![Deployments-ResQ](./assets/images/conclusions/Deployments-ResQ.png)
 
 <p align="center">
-  <strong>Figura 360. Evidencias de despliegue de los productos digitales de ResQ.</strong>
+  <strong>Figura 361. Evidencias de despliegue de los productos digitales de ResQ.</strong>
 </p>
 
 
@@ -11759,7 +11768,7 @@ Esta experiencia fortaleció las capacidades de comunicación, liderazgo compart
 ![Contributors-ResQ](./assets/images/conclusions/Contributors-ResQ.png)
 
 <p align="center">
-  <strong>Figura 361. Evidencias de colaboración y contribuciones del equipo en GitHub.</strong>
+  <strong>Figura 362. Evidencias de colaboración y contribuciones del equipo en GitHub.</strong>
 </p>
 
 ## Conclusión general del ciclo de vida
@@ -12031,7 +12040,7 @@ Shi, W., Cao, J., Zhang, Q., Li, Y., & Xu, L. (2016). Edge computing: Vision and
 ![Video de exposición AV1](assets/images/general/collaboration/av1-sprint-review.png)
 
 <p align="center">
-  <strong>Figura 362. Video de exposición correspondiente a la entrega AV1.</strong>
+  <strong>Figura 363. Video de exposición correspondiente a la entrega AV1.</strong>
 </p>
 
 **URL:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
@@ -12049,7 +12058,7 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 ![Video Exposicion TB1](assets/images/annexes/tb1-video-exposicion.png)
 
 <p align="center">
-  <strong>Figura 363. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
+  <strong>Figura 364. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
 </p>
 
 <p align="justify">
