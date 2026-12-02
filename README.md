@@ -5942,882 +5942,154 @@ La tabla se relaciona con devices mediante device_id, con eliminación en cascad
 ### 4.2.6. Bounded Context: Monitoring
 
 <p align="justify">
-<strong>Implementación vigente del Sprint 3.</strong> Monitoring incorpora ThingSpeakFeedClient, ThingSpeakImportWorker, ThingSpeakOptions, ThingSpeakMeasurementMapper y ThingSpeakHeartbeatPolicy en Infrastructure. El importador opcional consulta por HTTPS el canal de ThingSpeak, transforma las seis variables (GAS_ADC/ADC, TEMPERATURE_C/C, WIFI_RSSI/DBM, ALERT_FLAG/BOOLEAN, MOTION/BOOLEAN y HUMIDITY/PERCENT) y utiliza RecordMeasurementCommand para registrar las mediciones mediante EF Core y MySQL. El valor MQ-2 no se interpreta como ppm calibradas. Las publicaciones nuevas y recientes pueden registrar heartbeats mediante la fachada de Connectivity. ZoneMonitoringProfilesController permite consultar y sustituir las reglas por zona después de validar todas las reglas entrantes. El flujo implementado en main utiliza el ESP32 y el canal ThingSpeak mediante ThingSpeak.writeFields; el broker MQTT administrado por ThingSpeak corresponde al diseño de integración. El importador requiere habilitación explícita y asociación de organización y dispositivo; evita duplicados por organización, dispositivo, variable y fecha de medición. InfluxDB, PostgreSQL y el buffer SQLite del diseño inicial no corresponden a la persistencia implementada en este flujo.
+El Bounded Context <strong>Monitoring</strong> registra las mediciones de los dispositivos IoT y proporciona información sobre el estado operacional de las edificaciones, zonas y dispositivos de ResQ. El firmware ESP32 realiza la adquisición local de datos y publica la telemetría en ThingSpeak. En Cloud, Monitoring incorpora las mediciones a MySQL y permite consultar valores actuales, históricos y estados operacionales desde la aplicación web.
 </p>
 
 <p align="justify">
-El Bounded Context <strong>Monitoring</strong> es responsable de gestionar las mediciones obtenidas desde los dispositivos IoT y mantener una representación actualizada del estado observado de las edificaciones, zonas y dispositivos monitoreados por ResQ.
+Monitoring colabora con Device Management para obtener la ubicación y capacidades de los dispositivos, con Building Management para validar las zonas, con Connectivity Management para conocer la disponibilidad y registrar heartbeats, y con Risk Detection para solicitar la evaluación de las mediciones y consultar riesgos activos. La clasificación del riesgo y la ejecución de respuestas pertenecen a sus respectivos Bounded Contexts.
 </p>
 
-<p align="justify">
-Su principal propósito es proporcionar visibilidad operacional sobre la infraestructura sin asumir responsabilidades que corresponden a otros Bounded Contexts. Monitoring registra y consulta las condiciones observadas, mientras que <strong>Risk Detection</strong> interpreta estas mediciones para determinar si representan una situación de riesgo.
-</p>
-
-<p align="justify">
-Este Bounded Context soporta principalmente:
-</p>
-
-- **US01 — Consultar el estado general de una edificación.**
-- **US02 — Consultar el estado de una zona.**
-- **US03 — Consultar mediciones actuales.**
-- **US04 — Conocer el estado operativo de un dispositivo.**
-- **US05 — Supervisar remotamente una edificación.**
-
-<p align="justify">
-Monitoring recibe las mediciones del nodo IoT mediante el importador ThingSpeak en Cloud, conserva la información histórica en MySQL y expone los estados operacionales a la aplicación web responsive. El procesamiento local reside en el firmware ESP32.
-</p>
-
-<p align="justify">
-Monitoring no administra la configuración de los dispositivos, la estructura de las edificaciones, las reglas de detección, las políticas de respuesta ni el ciclo de vida de los incidentes. Para ello colabora respectivamente con <strong>Device Management</strong>, <strong>Building Management</strong>, <strong>Risk Detection</strong>, <strong>Alert & Response Management</strong> e <strong>Incident Management</strong>.
-</p>
-
-<p align="justify">
-Los principales conceptos identificados para este Bounded Context son <strong>Measurement</strong>, <strong>Measurement Value</strong>, <strong>Device Monitoring State</strong>, <strong>Zone Monitoring State</strong>, <strong>Device Availability</strong>, <strong>Freshness Policy</strong> y <strong>Monitored Condition</strong>.
-</p>
-
-<p align="justify">
-Las principales responsabilidades del Bounded Context <strong>Monitoring</strong> son:
-</p>
-
-- Recibir y registrar las mediciones generadas por los dispositivos IoT.
-- Mantener actualizado el estado operativo de los dispositivos monitoreados.
-- Mantener actualizado el estado operativo de las zonas monitoreadas.
-- Asociar cada medición con el dispositivo, zona y edificación correspondientes.
-- Conservar la fecha y hora original en la que se generó cada medición.
-- Determinar si una medición continúa siendo vigente de acuerdo con la política de actualidad definida.
-- Proporcionar el estado actual de edificaciones, zonas y dispositivos a las aplicaciones de ResQ.
-- Proporcionar mediciones válidas al Bounded Context **Risk Detection** para su posterior evaluación.
-- Proporcionar a **Incident Management** información actualizada sobre las condiciones de una zona cuando sea requerida para el seguimiento de un incidente.
-- Actualizar las representaciones de monitoreo cuando se reciben cambios relevantes relacionados con el estado de un riesgo.
-- Mantener el historial de mediciones de los sensores para su posterior consulta y análisis.
-- Conservar temporalmente las mediciones en el entorno Edge cuando la comunicación con Cloud no se encuentre disponible.
-- Permitir la sincronización posterior de las mediciones pendientes sin modificar el momento original en que fueron obtenidas.
-- Mantener las responsabilidades de Monitoring separadas de la clasificación de riesgos, ejecución de respuestas, gestión de incidentes y administración de dispositivos o edificaciones.
+Este contexto soporta las historias US01, US02, US03, US04 y US05, relacionadas con la supervisión de edificaciones, zonas, mediciones y dispositivos.
 
 #### Class Dictionary
 
 | Class / Interface | Layer | Runtime | Purpose | Main attributes | Main operations |
 |---|---|---|---|---|---|
-| `Measurement` | Domain | Edge / Cloud | Representa una medición obtenida desde un dispositivo IoT. | `measurementId`, `deviceId`, `buildingId`, `zoneId`, `variableType`, `value`, `unit`, `measuredAt` | `isCurrent(referenceTime, freshnessPolicy)` |
-| `MeasurementValue` | Domain | Edge / Cloud | Value Object que representa el valor cuantitativo y su unidad. | `value`, `unit` | `value()`, `unit()` |
-| `DeviceMonitoringState` | Domain | Cloud | Representa el estado operacional observado de un dispositivo. | `deviceId`, `zoneId`, `availability`, `lastMeasurementAt`, `updatedAt` | `recordCommunication()`, `markUnavailable()`, `isAvailable()` |
-| `ZoneMonitoringState` | Domain | Cloud | Representa el estado operacional observado de una zona. | `zoneId`, `buildingId`, `lastUpdatedAt`, `activeRiskId`, `conditionCode` | `updateObservation()`, `markRiskActive()`, `clearRisk()` |
-| `DeviceAvailability` | Domain | Cloud | Enumeración del estado de disponibilidad observado. | `AVAILABLE`, `UNAVAILABLE`, `UNKNOWN` | — |
-| `FreshnessPolicy` | Domain | Cloud | Value Object que determina cuándo una medición puede considerarse vigente. | `maximumAge` | `isCurrent(measuredAt, referenceTime)` |
-| `MeasurementRepository` | Domain | Cloud / Edge | Abstracción para almacenar y consultar mediciones. | — | `save()`, `findLatestByDevice()`, `findLatestByZone()` |
-| `DeviceMonitoringStateRepository` | Domain | Cloud | Abstracción de persistencia de estados operacionales de dispositivos. | — | `findByDeviceId()`, `save()` |
-| `ZoneMonitoringStateRepository` | Domain | Cloud | Abstracción de persistencia de estados observados de zonas. | — | `findByZoneId()`, `findByBuildingId()`, `save()` |
-| `MonitoringStateService` | Domain | Cloud | Coordina la actualización de estados a partir de nuevas observaciones. | — | `updateDeviceState()`, `updateZoneState()` |
-| `RecordMeasurementCommand` | Application | Edge | Representa el ingreso de una nueva medición. | `deviceId`, `variableType`, `value`, `unit`, `measuredAt` | — |
-| `RecordMeasurementCommandHandler` | Application | Edge | Coordina el registro local y publicación de una medición. | Dependencies | `handle()` |
-| `MeasurementRecordedEvent` | Domain | Edge / Cloud | Representa el hecho de que una medición válida fue registrada. | Measurement data | — |
-| `MeasurementReceivedEventHandler` | Application | Cloud | Procesa una medición proveniente del flujo Edge. | Dependencies | `handle()` |
-| `RiskStateChangedEventHandler` | Application | Cloud | Actualiza la proyección de estado de una zona cuando cambia un riesgo. | Dependencies | `handle()` |
-| `GetBuildingStatusQuery` | Application | Cloud | Solicita el estado actual de una edificación. | `buildingId` | — |
-| `GetBuildingStatusQueryHandler` | Application | Cloud | Construye la vista operacional de una edificación. | Dependencies | `handle()` |
-| `GetZoneStatusQuery` | Application | Cloud | Solicita el estado actual de una zona. | `zoneId` | — |
-| `GetZoneStatusQueryHandler` | Application | Cloud | Recupera el estado observado de una zona. | Dependencies | `handle()` |
-| `GetCurrentMeasurementsQuery` | Application | Cloud | Solicita las mediciones vigentes de un dispositivo o zona. | `deviceId` / `zoneId` | — |
-| `GetCurrentMeasurementsQueryHandler` | Application | Cloud | Recupera mediciones y aplica la política de vigencia. | Dependencies | `handle()` |
-| `GetDeviceStatusQuery` | Application | Cloud | Solicita el estado operacional de un dispositivo. | `deviceId` | — |
-| `GetDeviceStatusQueryHandler` | Application | Cloud | Determina la disponibilidad observada del dispositivo. | Dependencies | `handle()` |
-| `MeasurementEventPublisher` | Application | Edge | Abstracción para publicar mediciones hacia Cloud. | — | `publish()` |
-| `DeviceContextResolver` | Application | Edge / Cloud | Obtiene el contexto mínimo de un dispositivo desde Device Management. | — | `resolve(deviceId)` |
-| `MeasurementIngestionController` | Interface | Edge | Recibe mediciones provenientes del Embedded System. | Handler dependency | `recordMeasurement()` |
-| `MonitoringQueryController` | Interface | Cloud | Expone consultas de monitoreo mediante REST. | Query handlers | `getBuildingStatus()`, `getZoneStatus()`, `getMeasurements()`, `getDeviceStatus()` |
-| `MeasurementEventConsumer` | Interface | Cloud | Consume mediciones publicadas desde Edge. | Handler dependency | `consume()` |
-| `RiskStateEventConsumer` | Interface | Cloud | Consume cambios relevantes provenientes de Risk Detection. | Handler dependency | `consume()` |
-| `EdgeMeasurementRepositoryAdapter` | Infrastructure | Edge | Implementa almacenamiento local temporal mediante SQLite/Peewee. | SQLite / Peewee | `save()`, `findPending()` |
-| `MeasurementEventPublisherAdapter` | Infrastructure | Edge | Publica mediciones hacia el flujo distribuido. | Communication dependency | `publish()` |
-| `MeasurementTimeSeriesRepositoryAdapter` | Infrastructure | Cloud | Persiste mediciones longitudinales en InfluxDB. | InfluxDB | `save()`, `findLatestByDevice()`, `findLatestByZone()` |
-| `MonitoringStateRepositoryAdapter` | Infrastructure | Cloud | Persiste estados operacionales en PostgreSQL. | PostgreSQL | `find()`, `save()` |
-| `DeviceContextIntegrationAdapter` | Infrastructure | Edge / Cloud | Traduce información proveniente de Device Management. | Integration dependency | `resolve()` |
-| `BuildingContextIntegrationAdapter` | Infrastructure | Cloud | Obtiene el contexto mínimo de edificaciones y zonas. | Integration dependency | `resolveZone()`, `resolveBuilding()` |
-
-<p align="justify">
-Monitoring conserva únicamente las referencias externas necesarias para asociar una medición con el dispositivo, zona y edificación correspondientes.
-</p>
-
-<p align="justify">
-El ciclo de vida de <code>IoT Device</code>, <code>Building</code> y <code>Zone</code> continúa perteneciendo a sus respectivos Bounded Contexts.
-</p>
+| `Measurement` | Domain | Cloud | Medición histórica inmutable. | Id, OrganizationId, DeviceId, BuildingId, ZoneId, VariableType, MeasurementValue, MeasuredAt, RecordedAt | Create, IsCurrent, BelongsToDevice, BelongsToZone |
+| `MeasurementValue` | Domain | Cloud | Valor y unidad de medición. | Value, Unit | Constructor |
+| `DeviceMonitoringState` | Domain | Cloud | Estado operacional del dispositivo. | Id, OrganizationId, DeviceId, ZoneId, Availability, LastMeasurementAt, UpdatedAt | Create, RecordCommunication, UpdateZone, MarkUnavailable, MarkAvailable, MarkUnknown, IsAvailable |
+| `ZoneMonitoringState` | Domain | Cloud | Estado observado de la zona. | Id, OrganizationId, ZoneId, BuildingId, LastUpdatedAt, ActiveRiskId, ConditionCode | Create, UpdateObservation, MarkRiskActive, ClearRisk |
+| `EDeviceAvailability` | Domain | Cloud | Disponibilidad observada. | Available, Unavailable, Unknown | — |
+| `FreshnessPolicy` | Domain | Cloud | Política de vigencia. | MaximumAge | IsFresh |
+| `MonitoringSettings` | Domain | Cloud | Configuración de vigencia. | SectionName, MeasurementMaxAgeSeconds, FreshnessPolicy | — |
+| `MonitoringCodes` | Domain | Cloud | Normalización de códigos. | — | NormalizeVariableType, ToCode |
+| `IMonitoringStateService` / `MonitoringStateService` | Domain | Cloud | Actualización de estados. | — | RecordMeasurement, RecordObservation, MarkRisk |
+| `IMeasurementRepository` | Domain | Cloud | Consultas de mediciones. | — | FindCurrentByDeviceIdAsync, FindCurrentByZoneIdAsync, FindHistoryByDeviceIdAsync, FindHistoryByZoneIdAsync |
+| `IDeviceMonitoringStateRepository` | Domain | Cloud | Consultas de estados de dispositivos. | — | FindByDeviceIdAsync, FindAllAsync |
+| `IZoneMonitoringStateRepository` | Domain | Cloud | Consultas de estados de zonas. | — | FindByZoneIdAsync, FindByBuildingIdAsync |
+| `MonitoringCommandService` | Application | Cloud | Registro y actualización de estados; evaluación de riesgos. | Dependencias de dominio e integración | Procesamiento de RecordMeasurementCommand |
+| `MonitoringQueryService` | Application | Cloud | Consulta de estados y mediciones. | Repositorios y fachadas | Consultas actuales e históricas |
+| `MonitoringController` | Interface | Cloud | API de registro y consulta. | Servicios de aplicación | Registro, consultas actuales, históricas y estados |
+| `ZoneMonitoringProfilesController` | Interface | Cloud | Consulta y actualización de reglas por zona. | Fachadas y servicios de reglas | Consulta y sustitución de reglas |
+| `ThingSpeakPrototypeController` | Interface | Cloud | Consulta de telemetría reciente de ThingSpeak. | ThingSpeakFeedClient | Consulta de telemetría |
+| `MonitoringContextFacade` | Interface | Cloud | Contrato de integración para otros contextos. | Servicio de consultas | Consulta de estado de zona |
+| `ThingSpeakImportWorker` | Infrastructure | Cloud | Importación periódica de telemetría. | Cliente, mapper, política de heartbeat | Importación y registro |
+| `ThingSpeakFeedClient` | Infrastructure | Cloud | Cliente REST de ThingSpeak. | ThingSpeakOptions | Consulta de feeds |
+| `ThingSpeakMeasurementMapper` | Infrastructure | Cloud | Conversión de campos de telemetría. | — | Mapeo de mediciones |
+| `ThingSpeakHeartbeatPolicy` | Infrastructure | Cloud | Determina la actualidad de publicaciones para heartbeat. | — | Evaluación de vigencia |
+| `MeasurementRepository` | Infrastructure | Cloud | Persistencia de mediciones. | AppDbContext | Implementación de IMeasurementRepository |
+| `DeviceMonitoringStateRepository` | Infrastructure | Cloud | Persistencia de estados de dispositivos. | AppDbContext | Implementación de IDeviceMonitoringStateRepository |
+| `ZoneMonitoringStateRepository` | Infrastructure | Cloud | Persistencia de estados de zonas. | AppDbContext | Implementación de IZoneMonitoringStateRepository |
+| `UnitOfWork` / `AppDbContext` | Infrastructure | Cloud | Confirmación de cambios y mapeo relacional. | EF Core | Persistencia de cambios |
 
 ---
 
 #### 4.2.6.1. Domain Layer
 
-<p align="justify">
-La <strong>Domain Layer</strong> contiene los conceptos y reglas que permiten representar las mediciones y el estado operacional observado de la infraestructura.
-</p>
-
-<p align="justify">
-Esta capa es independiente de HTTP, Flask, bases de datos, frameworks Cloud y mecanismos de comunicación.
-</p>
-
-<p align="justify">
-Los principales Aggregate Roots son <code>Measurement</code>, <code>DeviceMonitoringState</code> y <code>ZoneMonitoringState</code>.
-</p>
+El dominio contiene tres Aggregate Roots, dos Value Objects, una enumeración, servicios de dominio y contratos de persistencia.
 
 ##### Measurement
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root / Entity.
-</p>
+Representa una observación inmutable y conserva el momento original de la medición y su ubicación al registrarse.
 
-<p align="justify">
-<strong>Propósito:</strong> Representar una observación cuantitativa producida por un dispositivo IoT en un momento determinado.
-</p>
+- `Id`, `OrganizationId`, `DeviceId`, `BuildingId`: Guid.
+- `ZoneId`: Guid opcional.
+- `VariableType`: string.
+- `MeasurementValue`: MeasurementValue.
+- `MeasuredAt`, `RecordedAt`: DateTimeOffset.
 
-**Atributos:**
-
-- `measurementId: UUID`
-- `deviceId: UUID`
-- `buildingId: UUID`
-- `zoneId: UUID`
-- `variableType: String`
-- `measurementValue: MeasurementValue`
-- `measuredAt: Instant`
-- `recordedAt: Instant`
-
-<p align="justify">
-<code>deviceId</code>, <code>buildingId</code> y <code>zoneId</code> representan referencias externas hacia otros Bounded Contexts.
-</p>
-
-**Operaciones:**
-
-- `isCurrent(referenceTime, freshnessPolicy)`
-- `belongsToDevice(deviceId)`
-- `belongsToZone(zoneId)`
-
-<p align="justify">
-Una medición representa un hecho ocurrido y, por lo tanto, no debe ser modificada posteriormente para reflejar nuevos valores.
-</p>
+Sus operaciones son `Create`, `IsCurrent`, `BelongsToDevice` y `BelongsToZone`. Los identificadores externos permiten relacionar la medición con otros contextos sin incorporar sus agregados.
 
 ##### MeasurementValue
 
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Representar el valor cuantitativo de una medición junto con su unidad.
-</p>
-
-**Atributos:**
-
-- `value: Decimal`
-- `unit: String`
+Value Object compuesto por `Value: decimal` y `Unit: string`. La unidad es obligatoria, tiene una longitud máxima de 30 caracteres y se normaliza a mayúsculas.
 
 ##### DeviceMonitoringState
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root.
-</p>
+Mantiene el estado observado de un dispositivo. Contiene `Id`, `OrganizationId`, `DeviceId`, `ZoneId` opcional, `Availability: EDeviceAvailability`, `LastMeasurementAt: DateTimeOffset?` y `UpdatedAt: DateTimeOffset`.
 
-<p align="justify">
-<strong>Propósito:</strong> Mantener la representación operacional de un dispositivo sin apropiarse de su configuración administrativa.
-</p>
-
-**Atributos:**
-
-- `deviceId: UUID`
-- `zoneId: UUID`
-- `availability: DeviceAvailability`
-- `lastMeasurementAt: Instant?`
-- `updatedAt: Instant`
-
-**Operaciones:**
-
-- `recordCommunication(measuredAt)`
-- `markUnavailable()`
-- `markAvailable()`
-- `isAvailable()`
+Sus operaciones son `Create`, `RecordCommunication`, `UpdateZone`, `MarkUnavailable`, `MarkAvailable`, `MarkUnknown` e `IsAvailable`. La disponibilidad inicial es Unknown y se actualiza utilizando la información de Connectivity Management.
 
 ##### ZoneMonitoringState
 
-<p align="justify">
-<strong>Categoría:</strong> Aggregate Root.
-</p>
+Representa la condición observada de una zona. Contiene `Id`, `OrganizationId`, `ZoneId`, `BuildingId`, `LastUpdatedAt`, `ActiveRiskId` opcional y `ConditionCode`. La condición inicial es NORMAL.
 
-<p align="justify">
-<strong>Propósito:</strong> Mantener una representación resumida de las condiciones observadas en una zona.
-</p>
+Sus operaciones son `Create`, `UpdateObservation`, `MarkRiskActive` y `ClearRisk`. El identificador del riesgo constituye una referencia lógica hacia Risk Detection.
 
-**Atributos:**
+##### EDeviceAvailability
 
-- `zoneId: UUID`
-- `buildingId: UUID`
-- `lastUpdatedAt: Instant`
-- `activeRiskId: UUID?`
-- `conditionCode: String`
+Define los valores Available, Unavailable y Unknown. El estado ONLINE se representa como Available; OFFLINE o TIMEOUT como Unavailable; y los estados restantes o ausentes como Unknown.
 
-**Operaciones:**
+##### FreshnessPolicy, MonitoringSettings y MonitoringCodes
 
-- `updateObservation(at)`
-- `markRiskActive(riskDetectionId, conditionCode)`
-- `clearRisk()`
+`FreshnessPolicy` contiene `MaximumAge: TimeSpan` y la operación `IsFresh(measuredAt, referenceTime)`. La antigüedad máxima es positiva y las mediciones futuras no se consideran vigentes. `MonitoringSettings` establece 300 segundos como valor predeterminado mediante `MeasurementMaxAgeSeconds`. `MonitoringCodes` normaliza el tipo de variable y convierte la disponibilidad a su código correspondiente.
 
-<p align="justify">
-<code>activeRiskId</code> constituye una referencia externa hacia Risk Detection. Monitoring no administra el riesgo.
-</p>
+##### Domain Services and Repositories
 
-##### DeviceAvailability
+`MonitoringStateService` implementa `IMonitoringStateService` mediante las operaciones `RecordMeasurement`, `RecordObservation` y `MarkRisk`, coordinando la actualización de los estados del dispositivo y la zona.
 
-<p align="justify">
-<strong>Categoría:</strong> Enumeration.
-</p>
-
-**Valores:**
-
-- `AVAILABLE`
-- `UNAVAILABLE`
-- `UNKNOWN`
-
-<p align="justify">
-La disponibilidad representa el estado observado del dispositivo y no su estado administrativo dentro de Device Management.
-</p>
-
-##### FreshnessPolicy
-
-<p align="justify">
-<strong>Categoría:</strong> Value Object.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Determinar si una medición puede presentarse como información actual.
-</p>
-
-**Atributo:**
-
-- `maximumAge: Duration`
-
-**Operación:**
-
-- `isCurrent(measuredAt, referenceTime)`
-
-<p align="justify">
-Esto permite satisfacer el requerimiento de no presentar una medición antigua como si fuera vigente.
-</p>
-
-##### MeasurementRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-**Operaciones:**
-
-- `save(measurement)`
-- `findLatestByDevice(deviceId)`
-- `findLatestByZone(zoneId)`
-- `findByTimeRange(deviceId, from, to)`
-
-##### DeviceMonitoringStateRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-**Operaciones:**
-
-- `findByDeviceId(deviceId)`
-- `save(deviceMonitoringState)`
-
-##### ZoneMonitoringStateRepository
-
-<p align="justify">
-<strong>Categoría:</strong> Repository Interface.
-</p>
-
-**Operaciones:**
-
-- `findByZoneId(zoneId)`
-- `findByBuildingId(buildingId)`
-- `save(zoneMonitoringState)`
-
-##### MonitoringStateService
-
-<p align="justify">
-<strong>Categoría:</strong> Domain Service.
-</p>
-
-<p align="justify">
-<strong>Propósito:</strong> Coordinar actualizaciones del estado operacional cuando estas requieren combinar una nueva observación con el estado previamente conocido.
-</p>
-
-**Operaciones:**
-
-- `updateDeviceState(state, measurement)`
-- `updateZoneState(state, measurement)`
-- `evaluateAvailability(state, referenceTime, expectedCommunicationPeriod)`
+Los contratos `IMeasurementRepository`, `IDeviceMonitoringStateRepository` e `IZoneMonitoringStateRepository` extienden `IBaseRepository<TEntity>`, que proporciona operaciones de adición, búsqueda, actualización, eliminación y listado. Los contratos especializados permiten recuperar mediciones actuales e históricas y estados por organización, dispositivo, zona o edificación.
 
 ##### Business Rules
 
-<p align="justify">
-El dominio Monitoring aplica las siguientes reglas:
-</p>
-
-1. Toda medición registrada debe mantener un identificador único.
-
-2. Toda medición debe estar asociada con el dispositivo que la originó.
-
-3. Cuando el contexto de ubicación se encuentra disponible, la medición debe conservar las referencias de la zona y edificación correspondientes.
-
-4. Una medición conserva permanentemente el momento original en el que fue obtenida.
-
-5. Las mediciones históricas no deben modificarse cuando un dispositivo sea posteriormente trasladado a otra zona.
-
-6. Una medición solo puede presentarse como vigente cuando cumple la política de frescura configurada.
-
-7. Cuando no exista una medición vigente, ResQ debe indicar que no dispone de información actual en lugar de presentar información histórica como si fuera reciente.
-
-8. Un dispositivo se considera disponible cuando mantiene comunicación dentro del periodo esperado.
-
-9. Cuando un dispositivo deja de comunicar información durante el periodo establecido, su estado observado debe reflejar indisponibilidad.
-
-10. Monitoring no determina si una medición representa un riesgo.
-
-11. La clasificación del tipo y nivel del riesgo pertenece a Risk Detection.
-
-12. Monitoring puede conservar una referencia a un riesgo activo para construir sus vistas operacionales, pero no administra su ciclo de vida.
-
-13. El estado de una zona debe actualizarse cuando exista nueva información operacional relevante.
-
-14. El estado general de una edificación debe construirse a partir de la información disponible de sus zonas sin apropiarse del modelo de Building Management.
-
-15. Solo mediciones consideradas válidas por el flujo de ingreso pueden ser incorporadas al estado operacional.
+1. Cada medición conserva su identificador, organización, dispositivo, valor, unidad y momento original.
+2. La ubicación registrada se mantiene como referencia histórica; la zona es opcional.
+3. La vigencia se evalúa mediante FreshnessPolicy y no se presentan mediciones futuras como actuales.
+4. La disponibilidad operacional se obtiene de Connectivity Management y es independiente del estado administrativo del dispositivo.
+5. El estado de zona puede incluir una referencia opcional a un riesgo activo sin administrar su ciclo de vida.
+6. El registro y las consultas mantienen el alcance de la organización correspondiente.
 
 ---
 
 #### 4.2.6.2. Interface Layer
 
-<p align="justify">
-La <strong>Interface Layer</strong> permite que las aplicaciones, dispositivos y otros Bounded Contexts interactúen con las capacidades de Monitoring. Su responsabilidad es recibir solicitudes o eventos externos, transformar la información recibida al formato requerido por la Application Layer y devolver las respuestas correspondientes.
-</p>
+En Cloud, la capa de interfaz expone las capacidades de Monitoring mediante los siguientes componentes:
 
-<p align="justify">
-Monitoring cuenta con interfaces tanto en el entorno <strong>Edge</strong> como en <strong>Cloud</strong>, debido a que las mediciones son recibidas inicialmente cerca del dispositivo y posteriormente son almacenadas y consultadas desde los servicios centrales de ResQ.
-</p>
+- **MonitoringController:** registro de mediciones, consulta de valores actuales, históricos y estados operacionales.
+- **ZoneMonitoringProfilesController:** consulta y sustitución de reglas de monitoreo por zona; valida la existencia de la zona y las reglas entrantes antes de actualizar el perfil mediante Detection Rule Services de Risk Detection.
+- **ThingSpeakPrototypeController:** consulta de la telemetría más reciente a través de ThingSpeakFeedClient.
+- **MonitoringContextFacade:** proporciona información del estado de las zonas a otros Bounded Contexts.
 
-##### MeasurementIngestionController
-
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-<code>MeasurementIngestionController</code> recibe las mediciones enviadas por los dispositivos IoT hacia el Edge Service.
-</p>
-
-Ejemplo conceptual:
-
-```text
-POST /edge/v1/measurements
-```
-
-<p align="justify">
-La solicitud contiene información como:
-</p>
-
-- Identificador del dispositivo.
-- Tipo de variable medida.
-- Valor obtenido.
-- Unidad de medida.
-- Fecha y hora original de la medición.
-
-<p align="justify">
-El controlador transforma la información recibida en un <code>RecordMeasurementCommand</code> y delega su procesamiento a <code>RecordMeasurementCommandHandler</code>.
-</p>
-
-<p align="justify">
-Este componente no determina si una medición representa una situación de riesgo, ya que dicha responsabilidad corresponde a <strong>Risk Detection</strong>.
-</p>
-
-##### MonitoringQueryController
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>MonitoringQueryController</code> expone las operaciones que permiten a las aplicación web responsive consultar el estado actual de la infraestructura monitoreada.
-</p>
-
-Ejemplos conceptuales:
-
-```text
-GET /api/v1/monitoring/buildings/{buildingId}/status
-GET /api/v1/monitoring/zones/{zoneId}/status
-GET /api/v1/monitoring/devices/{deviceId}/status
-GET /api/v1/monitoring/devices/{deviceId}/measurements/current
-```
-
-<p align="justify">
-Estas operaciones permiten consultar:
-</p>
-
-- Estado general de una edificación.
-- Estado actual de una zona.
-- Disponibilidad de un dispositivo.
-- Mediciones actuales.
-
-<p align="justify">
-Cada solicitud es delegada al Query Handler correspondiente dentro de la Application Layer.
-</p>
-
-##### MeasurementEventConsumer
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>MeasurementEventConsumer</code> recibe las mediciones publicadas desde el entorno Edge y las entrega a <code>MeasurementReceivedEventHandler</code>.
-</p>
-
-<p align="justify">
-Su función consiste en adaptar el mensaje recibido al modelo utilizado por la Application Layer, sin implementar reglas del dominio.
-</p>
-
-##### RiskStateEventConsumer
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-<code>RiskStateEventConsumer</code> recibe eventos relevantes provenientes de <strong>Risk Detection</strong>, como la detección o finalización de una situación de riesgo.
-</p>
-
-<p align="justify">
-Estos eventos permiten actualizar la representación operacional de las zonas mostradas por Monitoring.
-</p>
-
-<p align="justify">
-Monitoring únicamente conserva la información necesaria para representar el estado actual; la lógica utilizada para determinar el riesgo continúa perteneciendo a Risk Detection.
-</p>
+En Edge, las interfaces del firmware son GasDetector (MQ-2 mediante ADC), TemperatureSensor (DHT22), MotionDetector (PIR HC-SR501) y LocalControls (botones y consola serial).
 
 ---
 
 #### 4.2.6.3. Application Layer
 
-<p align="justify">
-La <strong>Application Layer</strong> coordina los casos de uso del Bounded Context Monitoring y conecta las interfaces externas con las reglas definidas en la Domain Layer.
-</p>
+`MonitoringCommandService` coordina el registro de mediciones mediante `RecordMeasurementCommand`, obtiene el contexto del dispositivo, consulta su conectividad, actualiza los estados mediante MonitoringStateService y solicita la evaluación a RiskDetectionContextFacade. Los cambios de persistencia se coordinan mediante UnitOfWork.
 
-<p align="justify">
-Esta capa organiza principalmente los procesos de:
-</p>
+`MonitoringQueryService` recupera mediciones actuales, registros históricos y estados operacionales utilizando los repositorios de Monitoring y la información de ubicación y conectividad de las fachadas correspondientes.
 
-- Registro de mediciones.
-- Publicación de mediciones desde Edge.
-- Almacenamiento de mediciones en Cloud.
-- Actualización del estado de dispositivos y zonas.
-- Consulta del estado de edificaciones.
-- Consulta del estado de zonas.
-- Consulta de mediciones actuales.
-- Consulta de disponibilidad de dispositivos.
-
-##### RecordMeasurementCommand
-
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-Representa la solicitud de registrar una nueva medición obtenida desde un dispositivo IoT.
-</p>
-
-**Atributos:**
-
-- `deviceId: UUID`
-- `variableType: String`
-- `value: Decimal`
-- `unit: String`
-- `measuredAt: Instant`
-
-##### RecordMeasurementCommandHandler
-
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-Coordina el ingreso de una nueva medición al sistema.
-</p>
-
-<p align="justify">
-El flujo principal es:
-</p>
-
-1. Recibir el `RecordMeasurementCommand`.
-2. Obtener el contexto mínimo del dispositivo mediante `DeviceContextResolver`.
-3. Construir el objeto `Measurement`.
-4. Conservar temporalmente la medición en el entorno Edge cuando sea necesario.
-5. Crear un `MeasurementRecordedEvent`.
-6. Publicar el evento mediante `MeasurementEventPublisher`.
-
-<p align="justify">
-La fecha y hora original de la medición se conserva durante todo el proceso.
-</p>
-
-##### MeasurementReceivedEventHandler
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-Procesa las mediciones provenientes del entorno Edge.
-</p>
-
-<p align="justify">
-Su flujo principal es:
-</p>
-
-1. Recibir un `MeasurementRecordedEvent`.
-2. Reconstruir la medición.
-3. Almacenar la medición en la base de datos longitudinal.
-4. Recuperar el estado operacional del dispositivo.
-5. Actualizar la última comunicación del dispositivo.
-6. Recuperar el estado operacional de la zona.
-7. Actualizar la última observación de la zona.
-8. Persistir los estados actualizados.
-
-<p align="justify">
-Una vez registrada, la medición puede ser utilizada por <strong>Risk Detection</strong> para evaluar posibles situaciones de riesgo.
-</p>
-
-##### RiskStateChangedEventHandler
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-Procesa eventos provenientes de Risk Detection cuando cambia el estado de riesgo asociado a una zona.
-</p>
-
-<p align="justify">
-Permite:
-</p>
-
-- Asociar un riesgo activo con una zona.
-- Actualizar la condición mostrada en Monitoring.
-- Eliminar la referencia cuando el riesgo deja de estar activo.
-
-<p align="justify">
-Este handler no determina la existencia ni severidad del riesgo.
-</p>
-
-##### GetBuildingStatusQuery
-
-<p align="justify">
-Representa una solicitud para consultar el estado actual de una edificación.
-</p>
-
-**Atributo:**
-
-- `buildingId: UUID`
-
-##### GetBuildingStatusQueryHandler
-
-<p align="justify">
-Construye la vista actual de una edificación utilizando los estados disponibles de sus diferentes zonas.
-</p>
-
-<p align="justify">
-La respuesta puede contener:
-</p>
-
-- Última actualización.
-- Zonas monitoreadas.
-- Estado operacional de cada zona.
-- Disponibilidad de dispositivos.
-- Referencia a riesgos activos, cuando corresponda.
-
-##### GetZoneStatusQuery
-
-<p align="justify">
-Representa una solicitud para consultar el estado de una zona.
-</p>
-
-**Atributo:**
-
-- `zoneId: UUID`
-
-##### GetZoneStatusQueryHandler
-
-<p align="justify">
-Recupera la información operacional disponible para la zona indicada, incluyendo su condición actual y la fecha de última actualización.
-</p>
-
-##### GetCurrentMeasurementsQuery
-
-<p align="justify">
-Permite solicitar las mediciones actuales asociadas con un dispositivo o zona.
-</p>
-
-<p align="justify">
-Puede contener:
-</p>
-
-- `deviceId: UUID`, o
-- `zoneId: UUID`.
-
-##### GetCurrentMeasurementsQueryHandler
-
-<p align="justify">
-Obtiene las mediciones más recientes y utiliza <code>FreshnessPolicy</code> para determinar si pueden considerarse actuales.
-</p>
-
-<p align="justify">
-Cuando la última medición supera el periodo permitido, el sistema debe indicar que no existe información vigente en lugar de presentar una medición antigua como actual.
-</p>
-
-##### GetDeviceStatusQuery
-
-<p align="justify">
-Representa una solicitud para consultar el estado operacional de un dispositivo.
-</p>
-
-**Atributo:**
-
-- `deviceId: UUID`
-
-##### GetDeviceStatusQueryHandler
-
-<p align="justify">
-Obtiene <code>DeviceMonitoringState</code> y devuelve información como:
-</p>
-
-- Disponibilidad.
-- Última comunicación.
-- Zona asociada.
-- Fecha de última actualización.
-
-##### MeasurementEventPublisher
-
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-Abstracción utilizada para publicar las nuevas mediciones hacia el flujo distribuido de ResQ.
-</p>
-
-**Operación:**
-
-```text
-publish(event)
-```
-
-<p align="justify">
-La Application Layer no depende directamente del mecanismo de comunicación utilizado.
-</p>
-
-##### DeviceContextResolver
-
-<p align="justify">
-Permite obtener el contexto mínimo necesario del dispositivo que originó una medición.
-</p>
-
-**Operación:**
-
-```text
-resolve(deviceId)
-```
-
-<p align="justify">
-La información obtenida puede incluir:
-</p>
-
-- `deviceId`.
-- `buildingId`.
-- `zoneId`.
-
-<p align="justify">
-Monitoring no copia ni administra el modelo completo de Device Management.
-</p>
+En el firmware, `ResQMonitorDevice` coordina el muestreo periódico, la validación de lecturas, la retención del estado de movimiento y la publicación de telemetría. `DemoController` administra escenarios temporales de demostración y `SensorSimulator` proporciona lecturas sintéticas cuando se configuran rutas de sensores simulados. `ResQConfig` define los parámetros de muestreo y `SafetyStatusRecord` representa la instantánea de telemetría con su fuente de medición.
 
 ---
 
 #### 4.2.6.4. Infrastructure Layer
 
-<p align="justify">
-La infraestructura de Monitoring se implementa mediante ThingSpeakImportWorker, ThingSpeakFeedClient y EF Core con MySQL. Los adaptadores de almacenamiento distribuidos que se describen a continuación pertenecen al diseño conceptual inicial y no representan servicios del despliegue del Sprint 3.
-</p>
+La infraestructura Edge utiliza `WiFiConnection` para gestionar conectividad y RSSI, `OledStatusDisplay` para mostrar las mediciones y `ThingSpeakPublisher` para encolar instantáneas y publicarlas mediante una tarea independiente. El diseño contempla MQTT/TLS a través de `ThingSpeakMqtt` y publicación HTTP mediante la biblioteca ThingSpeak; `ThingSpeakTelemetry` prepara los tópicos, payloads y metadatos correspondientes.
 
-<p align="justify">
-La <strong>Infrastructure Layer</strong> implementa los mecanismos técnicos necesarios para almacenar, transmitir y recuperar la información utilizada por Monitoring.
-</p>
+En Cloud, `ThingSpeakImportWorker` consulta periódicamente los feeds mediante `ThingSpeakFeedClient` por HTTPS. Su habilitación requiere la configuración de organización y dispositivo mediante ThingSpeakOptions. `ThingSpeakMeasurementMapper` convierte los campos a mediciones y `ThingSpeakHeartbeatPolicy` determina si una publicación reciente permite registrar un heartbeat mediante ConnectivityContextFacade. El importador evita duplicados por organización, dispositivo, variable y fecha de medición.
 
-<p align="justify">
-Debido a que el Bounded Context maneja distintos tipos de información, se utiliza una estrategia de persistencia diferenciada:
-</p>
+| Variable | Unidad |
+|---|---|
+| GAS_ADC | ADC |
+| TEMPERATURE_C | C |
+| WIFI_RSSI | DBM |
+| ALERT_FLAG | BOOLEAN |
+| MOTION | BOOLEAN |
+| HUMIDITY | PERCENT |
 
-- **InfluxDB** para las mediciones longitudinales o series temporales.
-- **PostgreSQL** para los estados operacionales actuales.
-- **SQLite**, mediante **Peewee ORM**, para el almacenamiento temporal utilizado por el Edge Service.
+El valor del MQ-2 representa una lectura ADC, no una concentración calibrada en ppm.
 
-##### EdgeMeasurementRepositoryAdapter
-
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-Implementa el almacenamiento temporal de mediciones mediante <strong>SQLite y Peewee ORM</strong>.
-</p>
-
-<p align="justify">
-Sus principales responsabilidades son:
-</p>
-
-- Almacenar mediciones pendientes.
-- Conservar el timestamp original.
-- Recuperar registros pendientes.
-- Actualizar el estado de sincronización cuando la información haya sido enviada correctamente.
-
-<p align="justify">
-Este almacenamiento soporta el patrón <strong>store-and-forward</strong> utilizado cuando existe una interrupción temporal de la conectividad.
-</p>
-
-##### MeasurementEventPublisherAdapter
-
-<p align="justify">
-<strong>Runtime:</strong> Edge.
-</p>
-
-<p align="justify">
-Implementa <code>MeasurementEventPublisher</code>.
-</p>
-
-<p align="justify">
-Se encarga de transmitir las mediciones registradas hacia los servicios Cloud mediante el mecanismo de comunicación definido por la arquitectura general de ResQ.
-</p>
-
-##### MeasurementTimeSeriesRepositoryAdapter
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-Implementa la persistencia de mediciones utilizando <strong>InfluxDB</strong>.
-</p>
-
-<p align="justify">
-InfluxDB resulta apropiado para esta información debido a que las mediciones se generan continuamente y se encuentran asociadas a un instante de tiempo.
-</p>
-
-<p align="justify">
-Permite realizar operaciones como:
-</p>
-
-- Registrar una medición.
-- Obtener la medición más reciente de un dispositivo.
-- Consultar mediciones de una zona.
-- Recuperar series de mediciones dentro de un intervalo temporal.
-
-##### MonitoringStateRepositoryAdapter
-
-<p align="justify">
-<strong>Runtime:</strong> Cloud.
-</p>
-
-<p align="justify">
-Implementa la persistencia de <code>DeviceMonitoringState</code> y <code>ZoneMonitoringState</code> utilizando <strong>PostgreSQL</strong>.
-</p>
-
-<p align="justify">
-PostgreSQL almacena los estados operacionales actuales que requieren consistencia y consultas frecuentes desde la aplicación.
-</p>
-
-##### DeviceContextIntegrationAdapter
-
-<p align="justify">
-Permite obtener la información necesaria desde <strong>Device Management</strong>.
-</p>
-
-<p align="justify">
-Este adapter traduce el contrato externo hacia la representación que Monitoring necesita, evitando depender directamente del modelo interno de Device Management.
-</p>
-
-##### BuildingContextIntegrationAdapter
-
-<p align="justify">
-Permite obtener el contexto mínimo necesario desde <strong>Building Management</strong>, principalmente la relación entre edificaciones y zonas.
-</p>
-
-<p align="justify">
-Monitoring utiliza esta información como referencia, pero no modifica ni administra estos elementos.
-</p>
-
-##### Consideraciones de persistencia
-
-<p align="justify">
-Monitoring utiliza una estrategia de persistencia políglota:
-</p>
-
-- Las **mediciones históricas** se almacenan en InfluxDB debido a su naturaleza temporal.
-- Los **estados actuales de dispositivos y zonas** se almacenan en PostgreSQL.
-- Las **mediciones pendientes del Edge Service** se conservan temporalmente en SQLite.
-
-<p align="justify">
-Esta separación permite utilizar el almacenamiento más adecuado según las características de cada tipo de dato.
-</p>
+La persistencia Cloud utiliza MeasurementRepository, DeviceMonitoringStateRepository y ZoneMonitoringStateRepository mediante EF Core y AppDbContext. UnitOfWork coordina la confirmación de los cambios en MySQL.
 
 ---
 
 #### 4.2.6.5. Bounded Context Software Architecture Component Level Diagrams
 
-<p align="justify">
-Monitoring participa tanto en el <strong>ResQ Edge Service</strong> como en el <strong>ResQ Cloud RESTful API</strong>. Por esta razón, se representan dos Component Level Diagrams.
-</p>
-
 ##### Monitoring — ResQ Edge Service Component Diagram
 
-<p align="justify">
-Los principales componentes del entorno Edge son:
-</p>
-
-- **Measurement Ingestion Interface**, encargado de recibir mediciones del Embedded Application.
-- **Edge Monitoring Application**, responsable de coordinar el registro y publicación de las mediciones.
-- **Monitoring Domain**, que contiene los conceptos y reglas relacionados con las mediciones.
-- **Local Measurement Buffer**, encargado de conservar temporalmente las mediciones utilizando SQLite y Peewee.
-- **Device Context Integration**, utilizado para obtener información mínima sobre el dispositivo y su ubicación.
-- **Measurement Event Publisher**, encargado de transmitir las mediciones hacia Cloud.
-
-<p align="justify">
-El flujo principal puede representarse de la siguiente manera:
-</p>
-
-```text
-ESP32 / Embedded Application
-            |
-            v
-Measurement Ingestion Interface
-            |
-            v
-Edge Monitoring Application
-            |
-            v
-Monitoring Domain
-       /           \
-      v             v
-Device Context   Local SQLite Buffer
- Integration
-      \             /
-       \           /
-            v
-Measurement Event Publisher
-            |
-            v
-ResQ Cloud
-```
-
-**DIAGRAM — Monitoring Edge Component Level Diagram**
+La Figura 80 representa las cuatro capas del firmware ESP32. ResQMonitorDevice integra los sensores y controles locales, utiliza ResQConfig y SafetyStatusRecord para construir instantáneas y delega la presentación y publicación a los componentes de infraestructura. ThingSpeak recibe y almacena la telemetría del dispositivo.
 
 ![MonitoringEdgeComponentLevelDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringEdgeComponentLevelDiagram.png)
 
@@ -6827,56 +6099,7 @@ ResQ Cloud
 
 ##### Monitoring — ResQ Cloud RESTful API Component Diagram
 
-<p align="justify">
-Los principales componentes del entorno Cloud son:
-</p>
-
-- **Monitoring Query API**
-- **Measurement Event Consumer**
-- **Risk State Event Consumer**
-- **Monitoring Application**
-- **Monitoring Domain**
-- **Time-Series Persistence**
-- **Operational State Persistence**
-- **Device Management Integration**
-- **Building Management Integration**
-
-<p align="justify">
-El flujo principal puede representarse como:
-</p>
-
-```text
-                   Web Application
-                             |
-                             v
-                    Monitoring Query API
-                             |
-                             v
-                   Monitoring Application
-                             |
-                             v
-                     Monitoring Domain
-                      /             \
-                     v               v
-         Operational State       Time-Series
-           Persistence           Persistence
-           PostgreSQL             InfluxDB
-
-
-Edge Measurement Flow
-        |
-        v
-Measurement Event Consumer
-        |
-        v
-Monitoring Application
-```
-
-<p align="justify">
-Los eventos relevantes provenientes de Risk Detection ingresan mediante <code>Risk State Event Consumer</code> para actualizar las representaciones operacionales utilizadas por Monitoring.
-</p>
-
-**DIAGRAM — Monitoring Cloud Component Level Diagram**
+La Figura 81 representa los controladores REST, servicios de aplicación, dominio e infraestructura de Monitoring. La aplicación web consulta mediciones y estados y administra perfiles por zona. El importador obtiene los feeds de ThingSpeak, registra mediciones y heartbeats y utiliza los repositorios de EF Core para acceder a MySQL. Las fachadas de Device Management, Building Management, Risk Detection y Connectivity Management delimitan la colaboración entre contextos.
 
 ![MonitoringCloudComponentLevelDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringCloudComponentLevelDiagrampng.png)
 
@@ -6888,112 +6111,9 @@ Los eventos relevantes provenientes de Risk Detection ingresan mediante <code>Ri
 
 #### 4.2.6.6. Bounded Context Software Architecture Code Level Diagrams
 
-<p align="justify">
-Los <strong>Code Level Diagrams</strong> representan la estructura interna del Bounded Context Monitoring con un mayor nivel de detalle.
-</p>
-
-<p align="justify">
-Para Monitoring se elaboran dos diagramas principales:
-</p>
-
-- **Domain Layer Class Diagram**, que representa las clases, Value Objects, enumeraciones, repositorios y servicios del dominio.
-- **Database Design Diagram**, que representa las estructuras de persistencia utilizadas en Cloud y Edge.
-
----
-
 ##### 4.2.6.6.1. Bounded Context Domain Layer Class Diagrams
 
-<p align="justify">
-El Domain Layer Class Diagram debe representar los siguientes elementos.
-</p>
-
-**Aggregate Roots / Entities**
-
-- `Measurement`
-- `DeviceMonitoringState`
-- `ZoneMonitoringState`
-
-**Value Objects**
-
-- `MeasurementValue`
-- `FreshnessPolicy`
-
-**Enumeration**
-
-- `DeviceAvailability`
-
-**Repository Interfaces**
-
-- `MeasurementRepository`
-- `DeviceMonitoringStateRepository`
-- `ZoneMonitoringStateRepository`
-
-**Domain Service**
-
-- `MonitoringStateService`
-
-<p align="justify">
-Las principales relaciones son:
-</p>
-
-```text
-Measurement "1" *-- "1" MeasurementValue
-
-DeviceMonitoringState "1" --> "1" DeviceAvailability
-
-ZoneMonitoringState "1" ..> Measurement : updated from
-
-MeasurementRepository ..> Measurement : persists
-
-DeviceMonitoringStateRepository ..> DeviceMonitoringState : persists
-
-ZoneMonitoringStateRepository ..> ZoneMonitoringState : persists
-
-MonitoringStateService ..> Measurement
-MonitoringStateService ..> DeviceMonitoringState
-MonitoringStateService ..> ZoneMonitoringState
-
-FreshnessPolicy ..> Measurement : evaluates freshness
-```
-
-<p align="justify">
-<code>Measurement</code> conserva como referencias externas:
-</p>
-
-```text
-deviceId
-buildingId
-zoneId
-```
-
-<p align="justify">
-Por esta razón, los siguientes conceptos no deben modelarse como Aggregates pertenecientes a Monitoring:
-</p>
-
-- `IoT Device`
-- `Building`
-- `Zone`
-- `Risk`
-- `Incident`
-- `Alert`
-
-<p align="justify">
-Estos conceptos pertenecen a otros Bounded Contexts.
-</p>
-
-<p align="justify">
-El diagrama debe mostrar:
-</p>
-
-- Atributos.
-- Métodos.
-- Visibilidad UML.
-- Relaciones.
-- Multiplicidades.
-- Composiciones.
-- Dependencias.
-
-**DIAGRAM — Monitoring Domain Layer Class Diagram**
+La Figura 82 representa los agregados Measurement, DeviceMonitoringState y ZoneMonitoringState, los Value Objects MeasurementValue y FreshnessPolicy, la enumeración EDeviceAvailability, los componentes de configuración y normalización, el servicio de dominio y los contratos de repositorios. Measurement contiene un MeasurementValue mediante composición y utiliza FreshnessPolicy para evaluar la vigencia. Los repositorios especializados extienden IBaseRepository y el servicio de dominio aplica las reglas de actualización de estados.
 
 ![MonitoringDomainLayerClassDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringDomainLayerClassDiagram.png)
 
@@ -7005,153 +6125,60 @@ El diagrama debe mostrar:
 
 ##### 4.2.6.6.2. Bounded Context Database Design Diagram
 
-<p align="justify">
-La vista siguiente representa la distribución conceptual inicial de persistencia. En el Sprint 3, las mediciones y estados operacionales se mantienen en MySQL y el canal ThingSpeak actúa como fuente externa de telemetría.
-</p>
+La persistencia de Monitoring utiliza MySQL con el motor InnoDB. Las tres tablas separan las mediciones históricas de los estados actuales.
 
-<p align="justify">
-El diseño de persistencia de Monitoring se divide en tres componentes:
-</p>
+###### measurements
 
-1. **InfluxDB**, para almacenar las mediciones longitudinales.
-2. **PostgreSQL**, para almacenar los estados operacionales actuales.
-3. **SQLite**, para mantener el buffer temporal utilizado en Edge.
-
-###### Cloud — InfluxDB
-
-<p align="justify">
-Las mediciones se almacenan conceptualmente en:
-</p>
-
-`monitoring_measurements`
-
-| Elemento | Tipo | Descripción |
+| Column | Type | Constraint |
 |---|---|---|
-| `time` | Timestamp | Momento original de la medición. |
-| `measurement_id` | UUID | Identificador único de la medición. |
-| `device_id` | UUID | Referencia al dispositivo de origen. |
-| `building_id` | UUID | Referencia externa a la edificación. |
-| `zone_id` | UUID | Referencia externa a la zona. |
-| `variable_type` | String | Variable observada. |
-| `value` | Decimal | Valor medido. |
-| `unit` | String | Unidad de medida. |
+| id | CHAR(36) | PK |
+| organization_id | CHAR(36) | NOT NULL |
+| device_id | CHAR(36) | NOT NULL |
+| building_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NULL |
+| variable_type | VARCHAR(50) | NOT NULL |
+| value | DECIMAL(18,4) | NOT NULL |
+| unit | VARCHAR(30) | NOT NULL |
+| measured_at | DATETIME(6) | NOT NULL |
+| recorded_at | DATETIME(6) | NOT NULL |
 
-<p align="justify">
-Los identificadores de dispositivo, edificación y zona se utilizan como referencias y no implican que Monitoring sea propietario de estos conceptos.
-</p>
+Los índices (organization_id, device_id, measured_at) y (organization_id, zone_id, measured_at) facilitan las consultas temporales. Value y Unit se almacenan como columnas del Value Object MeasurementValue.
 
-###### Cloud — PostgreSQL
+###### device_monitoring_states
 
-###### `monitoring_device_states`
+| Column | Type | Constraint |
+|---|---|---|
+| id | CHAR(36) | PK |
+| organization_id | CHAR(36) | NOT NULL |
+| device_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NULL |
+| availability | VARCHAR(20) | NOT NULL |
+| last_measurement_at | DATETIME(6) | NULL |
+| updated_at | DATETIME(6) | NOT NULL |
 
-<p align="justify">
-Almacena el estado operacional actual de cada dispositivo.
-</p>
+El índice único (organization_id, device_id) mantiene un estado por dispositivo dentro de cada organización.
 
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| `device_id` | UUID | PRIMARY KEY | Referencia externa al dispositivo. |
-| `zone_id` | UUID | NOT NULL | Zona asociada. |
-| `availability_status` | VARCHAR(20) | NOT NULL | Disponibilidad observada. |
-| `last_measurement_at` | TIMESTAMP | NULL | Última medición recibida. |
-| `updated_at` | TIMESTAMP | NOT NULL | Última actualización del estado. |
+###### zone_monitoring_states
 
-###### `monitoring_zone_states`
+| Column | Type | Constraint |
+|---|---|---|
+| id | CHAR(36) | PK |
+| organization_id | CHAR(36) | NOT NULL |
+| zone_id | CHAR(36) | NOT NULL |
+| building_id | CHAR(36) | NOT NULL |
+| last_updated_at | DATETIME(6) | NOT NULL |
+| active_risk_id | CHAR(36) | NULL |
+| condition_code | VARCHAR(50) | NOT NULL |
 
-<p align="justify">
-Almacena el estado operacional actual de cada zona.
-</p>
+El índice único (organization_id, zone_id) mantiene un estado por zona dentro de cada organización. La condición inicial es NORMAL.
 
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| `zone_id` | UUID | PRIMARY KEY | Referencia externa a la zona. |
-| `building_id` | UUID | NOT NULL | Referencia externa a la edificación. |
-| `active_risk_id` | UUID | NULL | Referencia externa al riesgo activo. |
-| `condition_code` | VARCHAR(50) | NOT NULL | Condición operacional actual. |
-| `last_updated_at` | TIMESTAMP | NOT NULL | Última actualización disponible. |
-
-<p align="justify">
-<code>active_risk_id</code> no constituye una clave foránea hacia la persistencia interna de Risk Detection, evitando acoplamiento directo entre bases de datos pertenecientes a distintos Bounded Contexts.
-</p>
-
-###### Edge — SQLite
-
-###### `edge_measurement_buffer`
-
-<p align="justify">
-Mantiene temporalmente las mediciones pendientes de envío hacia Cloud.
-</p>
-
-| Column | Type | Constraint | Description |
-|---|---|---|---|
-| `measurement_id` | UUID | PRIMARY KEY | Identificador de la medición. |
-| `device_id` | UUID | NOT NULL | Dispositivo de origen. |
-| `building_id` | UUID | NULL | Edificación asociada. |
-| `zone_id` | UUID | NULL | Zona asociada. |
-| `variable_type` | VARCHAR(100) | NOT NULL | Variable observada. |
-| `measured_value` | DECIMAL | NOT NULL | Valor registrado. |
-| `unit` | VARCHAR(50) | NOT NULL | Unidad de medida. |
-| `measured_at` | DATETIME | NOT NULL | Fecha y hora original. |
-| `sync_status` | VARCHAR(20) | NOT NULL | Estado de sincronización. |
-| `retry_count` | INTEGER | NOT NULL | Número de intentos realizados. |
-
-<p align="justify">
-Esta tabla permite soportar el patrón <strong>store-and-forward</strong>, conservando la información cuando la comunicación con Cloud se encuentra temporalmente interrumpida.
-</p>
-
-<p align="justify">
-Conceptualmente, la persistencia queda organizada de la siguiente manera:
-</p>
-
-```text
-                    MONITORING
-
-          ┌──────────── CLOUD ────────────┐
-          │                               │
-          │          InfluxDB             │
-          │  monitoring_measurements      │
-          │                               │
-          │         PostgreSQL            │
-          │ ┌───────────────────────────┐ │
-          │ │ monitoring_device_states │ │
-          │ │ monitoring_zone_states   │ │
-          │ └───────────────────────────┘ │
-          └───────────────────────────────┘
-                          ▲
-                          │
-                    sincronización
-                          │
-          ┌──────────── EDGE ─────────────┐
-          │                               │
-          │       SQLite + Peewee         │
-          │ edge_measurement_buffer       │
-          │                               │
-          └───────────────────────────────┘
-```
-
-<p align="justify">
-Monitoring no debe crear tablas propias para:
-</p>
-
-- Devices.
-- Buildings.
-- Zones.
-- Risks.
-- Alerts.
-- Incidents.
-
-<p align="justify">
-Estos conceptos continúan perteneciendo a sus respectivos Bounded Contexts.
-</p>
-
-**DIAGRAM — Monitoring Database Design Diagram**
+La Figura 83 presenta las tres tablas y sus restricciones. Los identificadores externos son referencias lógicas y no se configuran claves foráneas físicas entre estas estructuras.
 
 ![MonitoringDatabaseLayerClassDiagram](assets/images/chapter-04-solution-software-design/monitoring/MonitoringDatabaseDesignDiagram.png)
 
 <p align="center">
   <strong>Figura 83. MonitoringDatabaseLayerClassDiagram.</strong>
 </p>
-
 
 
 ### 4.2.7. Bounded Context: User
