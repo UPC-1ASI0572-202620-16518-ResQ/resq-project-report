@@ -246,22 +246,20 @@ Los analíticos de contribuciones de GitHub del repositorio del Project Report m
 
 <div style="page-break-before: always; break-before: page;"></div>
 
-## TB2 — Stage Review
+## TB2 — Release Review
 
 <p align="justify">
-Durante TB2, el equipo de cinco integrantes consolidó la versión final del Project Report enfocándose en la documentación del Sprint 3 (sección 6.2.3), el cierre de las validaciones, la corrección de errores identificados en entregas previas y la actualización de los artefactos técnicos y documentales afectados por las mejoras finales de ResQ. El trabajo se organizó en paralelo para integrar el rediseño responsive del Frontend, la verificación del prototipo IoT, la documentación de servicios, los videos finales y las secciones de cierre académico del informe.
+La consolidación del informe para TB2 reunió los requisitos actualizados, la arquitectura y el diseño táctico, la planificación y las pruebas del Sprint 3, la validación con los segmentos objetivo y las conclusiones de cierre. El Registro de Versiones identifica cambios documentales verificables. La matriz LACX y el Sprint Backlog registran las responsabilidades que orientaron esa distribución.
 </p>
 
 ### Organización de actividades de TB2
 
 <p align="justify">
-Para el cierre del proyecto en TB2, el seguimiento de actividades mantuvo la estructura de tareas definida en Jira, priorizando las mejoras finales, la validación y la corrección de observaciones pendientes. Eduardo Chacaliaza asumió el rediseño integral del Frontend, la actualización del Landing Page y la sección 6.4; Fabricio Quispe se encargó de Execution Evidence del Sprint 3, la conclusión del ciclo de vida, Conclusiones y recomendaciones, Bibliografía y Anexos; Iván Sánchez actualizó los requisitos, la arquitectura de información, la configuración de desarrollo, Development Evidence, Validation Interviews y Collaboration Insights; Wilder Aliaga actualizó los diagramas de arquitectura, DDD táctico, diseño IoT, Testing Suite Evidence y Software Deployment Evidence; y Pedro Nanfuñay documentó la gestión del Sprint 3, Services Documentation Evidence, Team Collaboration Insights, la evaluación heurística final, el Student Outcome y la revisión general del informe.
+Iván Sánchez revisó los requisitos, la arquitectura de información y el registro de entrevistas. Eduardo Chacaliaza actualizó la arquitectura, el modelado táctico, el diseño IoT y las evidencias de pruebas y despliegue. Gonzalo Aliaga documentó el video About-the-Product y su recorrido. Pedro Nanfuñay consolidó el ciclo de vida, las conclusiones, la bibliografía y los anexos. Fabricio Quispe documentó la planificación, el backlog, los servicios REST, la evaluación heurística y los aportes a ABET 5. El seguimiento en Jira y Trello complementó el historial de versiones.
 </p>
 
 <p align="center">
-  <img src="assets/images/general/student-outcome/Jira.png"
-       alt="Organización y seguimiento de actividades del Project Report para TB2"
-       width="900">
+  <img src="assets/images/general/student-outcome/Jira.png" alt="Organización y seguimiento de actividades del Project Report durante TB2" width="900">
 </p>
 
 <p align="center">
@@ -270,19 +268,35 @@ Para el cierre del proyecto en TB2, el seguimiento de actividades mantuvo la est
 
 ### Evidencias de colaboración del Project Report durante TB2
 
+| Integrante | En main al corte | Solo en ramas al corte | Durante Sprint 3 |
+|---|---:|---:|---:|
+| Wilder Gonzalo Aliaga Urbina | 28 | 0 | 2 |
+| Pedro Jesús Nanfuñay Liza | 22 | 4 | 3 |
+| Iván Fernando Sánchez Guevara | 25 | 2 | 2 |
+| Eduardo Fabian Chacaliaza Minaya | 105 | 1 | 59 |
+| Fabricio Fabian Quispe Barzola | 61 | 23 | 23 |
+| **Total** | 241 | 30 | 89 |
+
 <p align="justify">
-Los analíticos acumulados del repositorio del Project Report en GitHub reflejan la continuidad de las contribuciones de los cinco integrantes del equipo vigente hasta el cierre de TB2, incorporando las actualizaciones documentales, correcciones y evidencias finales del Sprint 3. El detalle específico de los cambios integrados por cada integrante en esta etapa se encuentra registrado en las versiones 1.16 a 1.20 del Registro de Versiones del Informe.
+El periodo del Sprint 3 abarca del 13 de noviembre al 1 de diciembre de 2026. El corte acumulado del 2 de diciembre incluyó los 16 ajustes de arquitectura y diseño táctico registrados ese día. Las cifras se basan en el mismo corte y criterio descritos en la sección 6.2.3.9. El historial del repositorio distingue la documentación integrada y el trabajo que todavía se encontraba en la rama de colaboración.
 </p>
 
 <p align="center">
-  <img src="assets/images/general/collaboration/av2-project-report-contributions.png"
-       alt="Analíticas de contribuciones del Project Report en GitHub hasta TB2"
-       width="800">
+  <img src="assets/images/general/collaboration/tb2-project-report-contributors.jpg" alt="GitHub Insights · Project Report · Contributors al corte TB2" width="900">
 </p>
 
 <p align="center">
-  <strong>Figura 11. Analíticas de contribuciones de los integrantes en el Project Report hasta TB2.</strong>
+  <strong>Figura 11. GitHub Insights · Project Report · Contributors al corte TB2.</strong>
 </p>
+
+<p align="center">
+  <img src="assets/images/general/collaboration/tb2-project-report-commit-activity.jpg" alt="GitHub Insights · Project Report · Commits al corte TB2" width="900">
+</p>
+
+<p align="center">
+  <strong>Figura 809. GitHub Insights · Project Report · Commits al corte TB2.</strong>
+</p>
+
 # Contenido
 
 - [Registro de Versiones del Informe](#registro-de-versiones-del-informe)
