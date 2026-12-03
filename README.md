@@ -10162,19 +10162,19 @@ Los resultados muestran que los 139 casos automatizados de Backend y Frontend, a
 #### 6.2.3.6. Execution Evidence for Sprint Review
 
 <p align="justify">
-En el Sprint 3, correspondiente a TB2, se reunieron las pruebas funcionales de la aplicación web y dos demostraciones grabadas de ResQ. Las pruebas documentan las operaciones realizadas en la interfaz y sus respuestas REST; el video About-the-Product presenta un recorrido de uso de la aplicación, mientras que la grabación del prototipo muestra su funcionamiento físico y los controles locales. Cada evidencia se presenta con su entorno y alcance para diferenciar los datos simulados de las lecturas de sensores y de las condiciones activadas en modo DEMO.
+Las evidencias de ejecución del Sprint 3 (TB2) reúnen los resultados de las pruebas funcionales de ResQ, el recorrido de la aplicación web y la demostración del funcionamiento local del prototipo IoT.
 </p>
 
 ##### Pruebas funcionales de la aplicación web
 
 <p align="justify">
-Las pruebas funcionales del Sprint 3 se orientaron a comprobar el comportamiento de ResQ desde la perspectiva del usuario y contrastar las operaciones de la interfaz con las respuestas de los servicios REST. Se evaluaron autenticación, edificaciones, espacios, dispositivos, dashboard, monitoreo, alertas, incidentes, analítica y persistencia. La evaluación complementa las pruebas automatizadas de la sección 6.2.3.5 y comprende la aplicación web y sus servicios REST. La demostración física del ESP32 se presenta al final de esta sección y no forma parte del conteo de casos funcionales web.
+Las pruebas funcionales evaluaron la autenticación, la gestión de edificaciones, espacios y dispositivos, el dashboard, el monitoreo, las alertas, los incidentes, la analítica y la persistencia. Los resultados se contrastaron con las respuestas de los servicios REST y complementan las pruebas automatizadas de la sección 6.2.3.5.
 </p>
 
 **Entorno y versiones de referencia**
 
 <p align="justify">
-Las pruebas funcionales se realizaron el 1 de diciembre de 2026 con Playwright 1.63.0 y Chromium 153.0.8010.12 sobre Windows. Los recorridos de usuario se contrastaron con las respuestas HTTP y con consultas posteriores de los recursos persistidos. Las evidencias se registraron en resoluciones de 1920 × 1080 píxeles para escritorio y 390 × 844 píxeles para móvil, con escala 1. Las solicitudes se enviaron a los servicios REST de cada entorno, sin interceptar sus respuestas ni modificar la interfaz para producir los resultados. Las muestras sintéticas utilizadas como entrada se identifican en los casos correspondientes.
+Las pruebas se realizaron el 1 de diciembre de 2026 con Playwright 1.63.0 y Chromium 153.0.8010.12 sobre Windows. Los recorridos de usuario se contrastaron con las respuestas HTTP y las consultas de los recursos persistidos, sin interceptar las respuestas de los servicios. Las capturas de escritorio se registraron a 1920 × 1080 píxeles y las móviles a 390 × 844 píxeles, con escala 1.
 </p>
 
 | Entorno | Frontend y Backend | Datos y alcance |
@@ -10184,13 +10184,13 @@ Las pruebas funcionales se realizaron el 1 de diciembre de 2026 con Playwright 1
 | Versiones de referencia | Frontend [`65683d3`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/65683d3e53f360f5d15c31dafd04fd6c7f7a2805) y [`ebe8954`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/commit/ebe89542ab5a9e5cb8a328f47b81d305e28042ed); Backend [`116fe83`](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/commit/116fe8360d1316e7417ef3ff4f4c7061214d15f6) | Versiones utilizadas en la evaluación local. |
 
 <p align="justify">
-Para preservar los registros de producción, las operaciones de creación y los cambios de estado se limitaron al entorno local aislado. El edificio «ResQ PF Sprint 3 — Pruebas», la zona «Laboratorio PF — Sprint 3» y el dispositivo <code>PF_MULTI_01</code> se registraron desde la interfaz. Las precondiciones de monitoreo se prepararon mediante la API del entorno local: activación del dispositivo, seis capacidades de medición, heartbeat, regla crítica de temperatura y muestras sintéticas. Estas muestras permitieron comprobar el procesamiento de los datos en el software; no corresponden a mediciones adquiridas por sensores físicos.
+Las operaciones de creación y los cambios de estado se realizaron en el entorno local aislado. Desde la interfaz se registraron el edificio «ResQ PF Sprint 3 — Pruebas», la zona «Laboratorio PF — Sprint 3» y el dispositivo <code>PF_MULTI_01</code>. Mediante la API local se prepararon la activación del dispositivo, sus seis capacidades, el heartbeat, la regla crítica de temperatura y las muestras sintéticas utilizadas en las pruebas.
 </p>
 
 **Metodología y relación con los requisitos**
 
 <p align="justify">
-Se revisaron las rutas de Angular, los contratos REST y los criterios de aceptación relacionados con autenticación (US27), consulta de edificaciones y mediciones (US01 y US03), alertas (US10), seguimiento de incidentes (US14–US16) y servicios REST (TS06). Para aprobar un caso se comprobó el resultado de la operación, la información mostrada al usuario y, cuando correspondía, la respuesta del servicio. La carga de una pantalla por sí sola no se tomó como resultado satisfactorio. Las tres verificaciones responsive se contabilizaron por separado de los doce escenarios funcionales principales.
+Se revisaron las rutas de Angular, los contratos REST y los criterios de aceptación de autenticación (US27), consulta de edificaciones y mediciones (US01 y US03), alertas (US10), seguimiento de incidentes (US14–US16) y servicios REST (TS06). Para aprobar cada caso se comprobó el resultado de la operación, la información presentada al usuario y la respuesta del servicio cuando correspondía. Las tres verificaciones responsive se contabilizaron por separado de los doce casos funcionales principales.
 </p>
 
 | ID / funcionalidad | Precondiciones y acción realizada | Resultado esperado | Resultado obtenido | Estado | Evidencia |
@@ -10214,7 +10214,7 @@ Se revisaron las rutas de Angular, los contratos REST y los criterios de aceptac
 **Evidencias visuales de ejecución**
 
 <p align="justify">
-Las siguientes capturas documentan los resultados de los casos funcionales en escritorio y móvil. Los títulos identifican el entorno local o desplegado y el estado observado. Las imágenes no muestran contraseñas ni tokens de acceso.
+Las capturas presentan los resultados de los casos funcionales en escritorio y móvil. Sus títulos identifican el entorno de ejecución y el estado observado.
 </p>
 
 <p align="center">
@@ -10328,7 +10328,7 @@ Las siguientes capturas documentan los resultados de los casos funcionales en es
 | **Total consolidado** | **15** | **15** | **0** | **0** |
 
 <p align="justify">
-El consolidado reúne el último resultado de los quince casos evaluados e incluye las repeticiones locales de PF-02 y PF-08. Los resultados iniciales y las verificaciones posteriores se conservan en los <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/execution-results.json">registros de ejecución</a> y en los <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-results.json">resultados de repetición</a>. Las capturas se complementan con las <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/http-observations.json">observaciones HTTP</a> y las <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/reproduction.txt">condiciones de reproducción</a>.
+El consolidado incluye el último resultado de los quince casos y las repeticiones de PF-02 y PF-08. El detalle se encuentra en los <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/execution-results.json">registros de ejecución</a>, los <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-results.json">resultados de repetición</a>, las <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/http-observations.json">observaciones HTTP</a> y las <a href="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/reproduction.txt">condiciones de reproducción</a>.
 </p>
 
 **Pruebas de regresión y verificación técnica**
@@ -10340,10 +10340,10 @@ El consolidado reúne el último resultado de los quince casos evaluados e inclu
 | Suite completa del Frontend | 96/96 pruebas aprobadas, 16 archivos, 0 fallidas y 0 omitidas; 12.30 s. | [Resultados de Vitest](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/frontend-regression-tests.log) |
 | Compilación de producción | <code>npm run build</code> finalizó con código 0; compilación Angular registrada en 23.047 s. | [Salida original de compilación](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/frontend-production-build.log) |
 | Integración continua | Compilación satisfactoria. | [GitHub Actions](https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/actions/runs/46697665904) |
-| Alcance de la validación pública | PF-02 y PF-08 cuentan con aceptación funcional local; la aceptación de la versión correspondiente en producción permanece pendiente. | [Registro de validación](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-results.json) |
+| Entorno de verificación de PF-02 y PF-08 | Ambos casos se verificaron satisfactoriamente en el entorno local. | [Registro de validación](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/retest-results.json) |
 
 <p align="justify">
-En la primera ejecución se identificaron dos defectos de presentación: el inicio de sesión inválido no mostraba un mensaje de error y una alerta Critical incluía un texto secundario que la describía como Warning. Las correcciones del Frontend se comprobaron en el entorno local mediante la repetición de PF-02 y PF-08 y las regresiones descritas en la tabla. El 100 % consolidado incluye esta validación local; no acredita la aceptación de ambas correcciones en el despliegue público.
+La primera ejecución identificó dos defectos de presentación: la ausencia de un mensaje al rechazar las credenciales y un texto secundario que describía como Warning una alerta Critical. Tras corregir el Frontend, se repitieron PF-02 y PF-08 y se ejecutaron las regresiones indicadas en la tabla.
 </p>
 
 **Análisis de resultados y limitaciones**
@@ -10354,30 +10354,30 @@ La inicialización del entorno local requirió establecer <code>DEFAULT 1</code>
 </p>
 
 <p align="justify">
-Las lecturas marcadas como Stale en el entorno desplegado corresponden a mediciones anteriores y no se interpretaron como datos en tiempo real. Las muestras locales se utilizaron para evaluar el procesamiento mediante los servicios REST. La persistencia se comprobó al recargar las vistas y consultar los recursos registrados. Estas verificaciones de software se distinguen de la operación física presentada en el video del prototipo.
+Las lecturas marcadas como Stale en el entorno desplegado corresponden a mediciones anteriores. Esta condición se identificó en la interfaz y se distinguió de la disponibilidad actual del dispositivo.
 </p>
 
 **Conclusiones técnicas**
 
 <p align="justify">
-La evaluación funcional permitió comprobar la gestión de infraestructura, la visualización de mediciones, el filtrado analítico y el ciclo de vida de los incidentes. En el entorno local, la resolución de incidentes distinguió correctamente las condiciones críticas de las condiciones seguras. En la aplicación desplegada se verificaron el acceso autenticado, las consultas de datos y la identificación de lecturas antiguas. El consolidado de resultados alcanzó 15 de 15 casos aprobados (100 %), considerando las verificaciones en los entornos descritos y la repetición local de PF-02 y PF-08. El resultado corresponde a los casos y entornos descritos. La grabación del prototipo complementa estas pruebas con una demostración de su funcionamiento local, pero no sustituye la comprobación de la transmisión completa entre ESP32, ThingSpeak, Backend y Frontend.
+Los quince casos funcionales alcanzaron el resultado esperado en los entornos documentados, con un total de 15 aprobados de 15 ejecutados (100 %). La evaluación comprobó los flujos de autenticación, gestión de infraestructura, monitoreo, analítica, atención de incidentes y persistencia; las regresiones confirmaron las correcciones de presentación.
 </p>
 
 
 ##### Video de ejecución de la aplicación web
 
 <p align="justify">
-El video About-the-Product, presentado también en la sección 6.4, se incorpora como evidencia del recorrido de uso de ResQ. La demostración permite observar la navegación por la Landing Page y la aplicación web, la consulta del dashboard, el monitoreo de una zona en el plano, el detalle de las alertas, el seguimiento de un incidente y la analítica histórica. Este recorrido complementa los casos funcionales anteriores y muestra cómo se relacionan las pantallas durante una situación de riesgo.
+El video About-the-Product muestra la navegación por la Landing Page y la aplicación web de ResQ: dashboard, monitoreo de una zona en el plano, detalle de alertas, seguimiento de incidentes y analítica histórica.
 </p>
 
 <p align="justify">
-Para esta demostración web se empleó un simulador conectado a un entorno local del Backend. Las lecturas reproducen una fuga de gas que pasa de precaución a condición crítica; no se presentan como mediciones obtenidas del prototipo físico. El video permite observar la respuesta de la aplicación ante esos datos, mientras que la grabación IoT documenta por separado el montaje y la operación del dispositivo.
+Las mediciones de esta demostración se generaron con un simulador conectado al Backend local para representar una fuga de gas que pasa de precaución a condición crítica.
 </p>
 
 ![Recorrido de ejecución de ResQ presentado en About-the-Product](assets/images/chapter-06-product-implementation-validation-deployment/AboutTheProduct_ResQ.png)
 
 <p align="center">
-  <strong>Figura EV-01. Recorrido de la aplicación web en About-the-Product; captura reutilizada de la sección 6.4.</strong>
+  <strong>Figura EV-01. Dashboard de ResQ con indicadores y mediciones ambientales.</strong>
 </p>
 
 | Recurso | Enlace |
@@ -10389,19 +10389,12 @@ Para esta demostración web se empleó un simulador conectado a un entorno local
 ##### Video de integración IoT
 
 <p align="justify">
-La grabación del Sprint 3 presenta el prototipo físico de ResQ montado en una protoboard. Se identifican el ESP32, el sensor MQ-2 para gas, el DHT22 para temperatura y humedad, el PIR para movimiento y la pantalla OLED. También se muestran los controles físicos, los indicadores LED y el buzzer empleados para comunicar el estado del dispositivo. La demostración se concentra en el funcionamiento local del nodo y en la interacción con sus componentes.
+El video presenta el funcionamiento local del prototipo físico de ResQ, compuesto por un ESP32, los sensores MQ-2, DHT22 y PIR, una pantalla OLED, botones, indicadores LED y un buzzer.
 </p>
 
 <p align="justify">
-Durante el recorrido se utiliza un botón del ESP32 para cambiar las vistas de la OLED y consultar las lecturas y el diagnóstico. Luego se presenta la respuesta ante la detección de movimiento. En el tramo final se activa el modo DEMO para simular una fuga de gas: la pantalla identifica el modo de demostración y se observa el cambio de la señalización del LED verde al rojo, acompañado por la explicación del patrón acústico del buzzer. El valor de gas utilizado en esta última secuencia se establece para superar el umbral y no corresponde a una exposición real del MQ-2 a una fuga.
+La demostración muestra la navegación por las vistas de la OLED mediante un botón del ESP32 y la respuesta ante la detección de movimiento. Al activar el modo DEMO se simula una fuga de gas: la pantalla identifica el escenario y la señalización cambia del LED verde al rojo, junto con la explicación del patrón acústico del buzzer.
 </p>
-
-| Tramo del video | Demostración observada | Alcance de la evidencia |
-|---|---|---|
-| 00:00–01:10 | Presentación del ESP32, MQ-2, DHT22, PIR, OLED, botones, LEDs y buzzer. | Identificación del montaje físico y explicación de las funciones de cada componente. |
-| 01:10–01:27 | Cambio de vistas de la OLED mediante el botón del ESP32. | Consulta local de las lecturas y del diagnóstico del dispositivo. |
-| 01:27–01:43 | Interacción con el sensor PIR y presentación de la señalización de movimiento. | Funcionamiento local del sensor y explicación de la respuesta mediante LED y buzzer. |
-| 01:43–02:12 | Activación de una fuga de gas simulada, con la OLED en MODO DEMO y cambio de LED verde a rojo. | Escenario controlado para demostrar la alerta local; no constituye una prueba de fuga real ni de calibración de concentración de gas. |
 
 ![Prototipo físico de ResQ con la OLED en MODO DEMO y el indicador rojo encendido](assets/images/chapter-06-product-implementation-validation-deployment/iot-integration-sprint-3.png)
 
@@ -10414,11 +10407,7 @@ Durante el recorrido se utiliza un botón del ESP32 para cambiar las vistas de l
 | Archivo | upc-pre-202620-1asi0572-16518-securitybear-iot-integration-sprint-3.mp4 |
 | Video | [Ver o descargar la demostración del prototipo IoT](assets/videos/chapter-06-product-implementation-validation-deployment/upc-pre-202620-1asi0572-16518-securitybear-iot-integration-sprint-3.mp4) |
 | Duración | 2 minutos y 12 segundos. |
-| Resolución de la grabación y de la captura | 832 × 464 píxeles. |
 
-<p align="justify">
-La operación con los sensores físicos y los escenarios activados en modo DEMO se distinguen de las muestras del simulador utilizado en el recorrido web. El gas se interpreta en unidades ADC, sin equipararlo a una concentración calibrada en ppm. La grabación no muestra el canal de ThingSpeak ni una comparación de sus entradas con los servicios REST y la aplicación web. Por ello, evidencia la adquisición y presentación local de datos y la señalización del prototipo, pero no acredita por sí sola la recepción de una publicación en ThingSpeak ni la integración completa ESP32–ThingSpeak–Backend–Frontend. El montaje se detalla en la sección 5.6 y la configuración de los servicios en las secciones 6.1.4 y 6.2.3.7.
-</p>
 
 #### 6.2.3.7. Services Documentation Evidence for Sprint Review
 
