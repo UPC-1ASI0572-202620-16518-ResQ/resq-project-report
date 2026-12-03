@@ -87,6 +87,7 @@ INGENIERÍA DE SOFTWARE
 | 1.24 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Actualización de la sección 6.4 y de la numeración de figuras tras verificar la reproducción del video definitivo About-the-Product en la Landing Page publicada. |
 | 1.25 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Cierre de About-the-Team para TB2 con enlaces publicados, secuencias verificadas y evidencias del video y de su reproducción en la Landing Page. |
 | 1.26 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Registro de la fecha, hora y plataforma reconstruidas de la reunión de planificación del Sprint 3 y del estado de verificación de la asistencia. |
+| 1.27 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Incorporación en el Anexo A del video de la sustentación final de TB2, su captura original, enlace de Microsoft Stream y duración verificada. |
 
 
 # Project Report Collaboration Insights
@@ -12167,5 +12168,22 @@ En este apartado se presenta el video de exposición correspondiente a la entreg
 ### Anexo A — TB2 — Release Review
 
 <p align="justify">
-La sustentación final de SecurityBear presentó la evolución del producto ResQ, el diseño y montaje del prototipo ESP32, la integración con ThingSpeak y los servicios web, las pruebas del Sprint 3 y los resultados de colaboración vinculados con ABET 5. La presentación elaborada para la sustentación se titula <em>ResQ_SustentacionFinal_v2</em>.
+En el video de la entrega TB2 – Release Review del curso Desarrollo de Soluciones IoT, el equipo SecurityBear sustentó la evolución de ResQ, una solución de monitoreo y respuesta coordinada ante riesgos en edificaciones. La presentación utilizada en la sustentación se titula <em>ResQ_SustentacionFinal_v2</em>.
+</p>
+
+<p align="justify">
+La exposición abordó la aplicación web y su panel principal, el diseño y montaje del prototipo ESP32, la integración con ThingSpeak y los servicios web, y las pruebas realizadas durante el Sprint 3. El equipo también explicó la distribución de responsabilidades y los resultados de colaboración vinculados con ABET 5.
+</p>
+
+![Video de exposición TB2](assets/images/annexes/tb2-video-exposicion.png)
+
+<p align="center">
+  <strong>Figura 367. Video de exposición correspondiente a la entrega TB2 – Release Review.</strong>
+</p>
+
+**URL:** [Video de exposición TB2 en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQDA6FX-jsEOQZAZ7cN6vanKAQZoayiMkVDaqYZxD5xLF_4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=nIYnQ4)
+
+<p align="justify">
+<strong>Duración:</strong> 28:08, verificada en Microsoft Stream.<br>
+<strong>Nombre académico del archivo:</strong> <code>upc-pre-202620-1asi0572-16518-securitybear-expo-tb2.mp4</code>
 </p>
