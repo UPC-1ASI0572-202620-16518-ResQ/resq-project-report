@@ -86,6 +86,7 @@ INGENIERÍA DE SOFTWARE
 | 1.23 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Integración del informe TB2 con los aportes de la rama principal y la documentación histórica de Sprint 1 y ABET 5, con verificación de figuras, enlaces y archivos. |
 | 1.24 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Actualización de la sección 6.4 y de la numeración de figuras tras verificar la reproducción del video definitivo About-the-Product en la Landing Page publicada. |
 | 1.25 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Cierre de About-the-Team para TB2 con enlaces publicados, secuencias verificadas y evidencias del video y de su reproducción en la Landing Page. |
+| 1.26 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Registro de la fecha, hora y plataforma reconstruidas de la reunión de planificación del Sprint 3 y del estado de verificación de la asistencia. |
 
 
 # Project Report Collaboration Insights
@@ -9966,17 +9967,21 @@ El equipo completó las 49 actividades del Sprint Backlog, finalizó la aplicaci
 El equipo realizó las reuniones de planificación y coordinación del Sprint 3. Definió la meta de TB2 a partir del incremento del Sprint 2 y de las historias priorizadas en la sección 3.3. El tablero, la matriz LACX y la presentación de sustentación registran el alcance, las responsabilidades y la capacidad planificada.
 </p>
 
+<p align="justify">
+La fecha, la hora y la plataforma corresponden a una reconstrucción aproximada realizada por el equipo después de la reunión. Las fuentes consultadas carecen de un registro contemporáneo de estos datos.
+</p>
+
 | Campo | Detalle |
 |---|---|
 | Sprint # | Sprint 3 |
 | **Sprint Planning Background** | Continuidad del incremento de AV2 y preparación del cierre TB2. |
 | Sprint Start Date | 13/11/2026, inicio de la ventana documentada de actividad. |
 | Sprint End Date | 01/12/2026, cierre de la ventana documentada de actividad. |
-| Date | La reunión se realizó. Su fecha exacta carece de registro verificable en las evidencias de cierre. |
-| Time | Sin hora registrada en las evidencias de cierre. |
-| Location | Sin ubicación o plataforma registrada para esta reunión. |
+| Date | 2026-11-18 (miércoles). |
+| Time | 03:00 PM, hora de Lima. |
+| Location | Google Meet. |
 | Prepared By | Quispe Barzola, Fabricio Fabian |
-| Attendees | El equipo coordinó el Sprint. Las fuentes consultadas carecen de un registro nominal de asistencia a la reunión. |
+| Attendees | La asistencia individual a esta reunión quedó sin confirmar en las fuentes consultadas. |
 | Sprint 2 Review Summary | Se documentaron funciones de detección y respuesta local, servicios de incidentes y consultas de Monitoring, Risk Detection y Connectivity Management. Se integraron la lectura del prototipo y la telemetría persistida en las vistas operativas. La revisión identificó configuración y procedencia de las lecturas como condiciones para verificar cada entorno. |
 | Sprint 2 Retrospective Summary | La revisión documental identifica tres oportunidades para el cierre: verificar la cadena con un dispositivo y horario de referencia, hacer visible la procedencia de las lecturas y asignar responsables para pruebas, experiencia de usuario y publicación de evidencias. |
 | **Sprint Goal & User Stories** | Selección de ocho User Stories y dos Technical Stories. |
