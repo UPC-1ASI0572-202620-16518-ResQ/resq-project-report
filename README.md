@@ -88,6 +88,7 @@ INGENIERÍA DE SOFTWARE
 | 1.25 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Cierre de About-the-Team para TB2 con enlaces publicados, secuencias verificadas y evidencias del video y de su reproducción en la Landing Page. |
 | 1.26 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Registro de la fecha, hora y plataforma reconstruidas de la reunión de planificación del Sprint 3 y del estado de verificación de la asistencia. |
 | 1.27 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Incorporación en el Anexo A del video de la sustentación final de TB2, su captura original, enlace de Microsoft Stream y duración verificada. |
+| 1.28 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Registro de los cinco asistentes a la reunión de planificación del Sprint 3 según la confirmación del equipo. |
 
 
 # Project Report Collaboration Insights
@@ -9982,7 +9983,7 @@ La fecha, la hora y la plataforma corresponden a una reconstrucción aproximada 
 | Time | 03:00 PM, hora de Lima. |
 | Location | Google Meet. |
 | Prepared By | Quispe Barzola, Fabricio Fabian |
-| Attendees | La asistencia individual a esta reunión quedó sin confirmar en las fuentes consultadas. |
+| Attendees | Sánchez Guevara, Iván Fernando<br>Nanfuñay Liza, Pedro Jesús<br>Chacaliaza Minaya, Eduardo Fabian<br>Quispe Barzola, Fabricio Fabian<br>Aliaga Urbina, Wilder Gonzalo<br><em>Asistencia confirmada por el equipo.</em> |
 | Sprint 2 Review Summary | Se documentaron funciones de detección y respuesta local, servicios de incidentes y consultas de Monitoring, Risk Detection y Connectivity Management. Se integraron la lectura del prototipo y la telemetría persistida en las vistas operativas. La revisión identificó configuración y procedencia de las lecturas como condiciones para verificar cada entorno. |
 | Sprint 2 Retrospective Summary | La revisión documental identifica tres oportunidades para el cierre: verificar la cadena con un dispositivo y horario de referencia, hacer visible la procedencia de las lecturas y asignar responsables para pruebas, experiencia de usuario y publicación de evidencias. |
 | **Sprint Goal & User Stories** | Selección de ocho User Stories y dos Technical Stories. |
