@@ -85,6 +85,7 @@ INGENIERÍA DE SOFTWARE
 | 1.22 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Integración de las secciones del equipo, analíticos de colaboración, cierre del Sprint Backlog y ABET 5. Auditoría de Swagger, heurísticas, evidencias audiovisuales, índice y referencias cruzadas. |
 | 1.23 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Integración del informe TB2 con los aportes de la rama principal y la documentación histórica de Sprint 1 y ABET 5, con verificación de figuras, enlaces y archivos. |
 | 1.24 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Actualización de la sección 6.4 y de la numeración de figuras tras verificar la reproducción del video definitivo About-the-Product en la Landing Page publicada. |
+| 1.25 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Cierre de About-the-Team para TB2 con enlaces publicados, secuencias verificadas y evidencias del video y de su reproducción en la Landing Page. |
 
 
 # Project Report Collaboration Insights
@@ -12009,15 +12010,66 @@ Enlace: [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215462_upc_edu_pe
 ## Video About-the-Team — TB2
 
 <p align="justify">
-El guion preparado para la retrospectiva de SecurityBear recorre la evolución de ResQ desde el descubrimiento de necesidades y el diseño de la solución hasta la implementación y revisión del prototipo. El Sprint 1 consolidó la propuesta digital, las vistas iniciales y los primeros servicios. En el Sprint 2, el equipo relacionó el procesamiento local del ESP32 con la consulta en la aplicación y documentó los flujos de alertas, incidentes y monitoreo. En el Sprint 3, la organización del trabajo se orientó a verificar condiciones de uso, integración de telemetría y comunicación del producto.
+SecurityBear presentó el video <em>About-the-Team</em> de ResQ como evidencia de la entrega TB2 del curso Desarrollo de Soluciones IoT (1ASI0572, NRC 16518, ciclo 202620). La edición final combinó una presentación con narración, una retrospectiva grupal y los testimonios de los cinco integrantes. El equipo explicó cómo pasó de la investigación sobre riesgos en edificaciones al desarrollo de los servicios web y de la aplicación, al montaje del prototipo ESP32 y a su integración con ThingSpeak.
 </p>
 
 <p align="justify">
-La distribución de responsabilidades muestra cómo los integrantes se complementan en interfaz, servicios, firmware y validación. Los artefactos de Scrum y las revisiones técnicas permiten explicar las decisiones sobre la integración, la accesibilidad y la representación de los datos. El guion vincula esta retrospectiva con Student Outcome 5 mediante los aportes individuales y la coordinación que sustenta el objetivo común de TB2.
+En la retrospectiva, el equipo recorrió los tres sprints y explicó cómo organizó el trabajo en GitHub y en el Sprint Backlog, verificó los servicios con Swagger, probó la integración IoT y aplicó evaluaciones heurísticas. También describió el diagnóstico de problemas de consulta de incidentes y de continuidad de la telemetría, así como el respaldo empleado para preservar los registros durante la revisión. Al evaluar su trabajo, identificó la distribución de responsabilidades como un acierto y señaló la comunicación, la planificación de la integración y la ejecución más temprana de las pruebas como oportunidades de mejora.
 </p>
 
 <p align="justify">
-El material de preparación comprendió la retrospectiva grupal, la voz en off y los testimonios previstos de los cinco integrantes. La referencia audiovisual disponible en esta sección corresponde a AV2.
+Los testimonios permitieron identificar competencias complementarias. Gonzalo Aliaga explicó el desarrollo de interfaces y la presentación de datos IoT en la aplicación. Pedro Nanfuñay describió el desarrollo y la depuración de servicios REST y la persistencia de información. Fernando Sánchez destacó la investigación, la validación con usuarios y el seguimiento de evidencias. Eduardo Chacaliaza explicó el diseño de arquitectura, el montaje y la integración del prototipo. Fabricio Quispe describió la planificación, el seguimiento de tareas, la documentación y las pruebas entre el dispositivo, ThingSpeak y la plataforma web.
+</p>
+
+<p align="justify">
+La retrospectiva se relacionó con el <a href="#student-outcome">ABET – EAC Student Outcome 5</a>. El liderazgo conjunto (criterio 5.c.1) se reflejó en la coordinación de decisiones y en el apoyo entre responsables al integrar sus componentes. La colaboración, la planificación y el cumplimiento de objetivos (criterio 5.c.2) se reflejaron en la priorización del Sprint Backlog, el seguimiento de tareas y las revisiones compartidas. Los cinco testimonios mostraron cómo las distintas especialidades contribuyeron a un objetivo común y cómo el equipo fortaleció sus capacidades de comunicación, organización y resolución de problemas.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/team-sprint3/about-the-team-tb2.png" alt="Portada del video About-the-Team de ResQ con el NRC 16518, el ciclo 202620 y los cinco integrantes de SecurityBear" width="900">
+</p>
+
+<p align="center">
+  <strong>Figura 363. Portada del video final About-the-Team de SecurityBear para TB2.</strong>
+</p>
+
+| Información | Detalle |
+|---|---|
+| **Nombre del archivo** | upc-pre-202620-1asi0572-16518-securitybear-about-the-team-sprint-3.mp4 |
+| **Duración** | 00:10:59 |
+| **Enlace (Microsoft Stream)** | [Ver video en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQBaHemoBzbLQZp2mYDsS8pYAfItpuCgkXk5bjdFTbjioco?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=SMd2qq) |
+| **Enlace (YouTube)** | [Ver video en YouTube](https://youtu.be/kc_seP1KXJw) |
+| **Enlace (Landing Page)** | [Ver video en Sobre nosotros](https://upc-1asi0572-202620-16518-resq.github.io/resq-landing-page/#nosotros) |
+
+<p align="justify">
+La tabla recoge el orden de la edición publicada. Los inicios se verificaron al segundo con las marcas de los subtítulos de YouTube y los rótulos del video. El fin de cada tramo coincide con el inicio del siguiente o con el final del video.
+</p>
+
+| Secuencia | Participante | Tiempo de inicio | Tiempo de fin | Descripción |
+|---|---|---|---|---|
+| Presentación de SecurityBear | Fabricio Quispe | 00:00:00 | 00:00:41 | Presentó al equipo, el propósito de ResQ y el trabajo desarrollado a lo largo de los tres sprints. |
+| Investigación y primeras etapas | Fernando Sánchez | 00:00:41 | 00:01:38 | Explicó la identificación de segmentos y necesidades, la formulación de hipótesis con Lean UX y la definición de historias de usuario. |
+| Desarrollo e implementación | Pedro Nanfuñay | 00:01:38 | 00:02:56 | Describió el desarrollo de servicios web y de la aplicación, la colaboración en GitHub y la verificación de la API con Swagger. |
+| Integración del dispositivo IoT | Eduardo Chacaliaza | 00:02:56 | 00:03:45 | Expuso el montaje del prototipo ESP32, la integración de sensores, las pruebas del firmware y el envío de mediciones a ThingSpeak. |
+| Sprint 3, validación y cierre | Fabricio Quispe | 00:03:45 | 00:04:53 | Explicó la organización del Sprint Backlog, las pruebas y evaluaciones heurísticas, el diagnóstico de incidentes y telemetría y la consolidación de las evidencias. |
+| Retrospectiva y aprendizaje grupal | Gonzalo Aliaga | 00:04:53 | 00:05:44 | Resumió la distribución de responsabilidades y las oportunidades de mejora en comunicación, planificación de la integración y anticipación de las pruebas. |
+| Testimonio individual | Gonzalo Aliaga | 00:05:44 | 00:06:39 | Describió su aporte al frontend, el diseño de interfaces y la presentación comprensible de datos IoT, así como la coordinación para integrar componentes. |
+| Testimonio individual | Pedro Nanfuñay | 00:06:39 | 00:07:52 | Reflexionó sobre el desarrollo de servicios, la persistencia de datos, las API REST y la depuración de problemas de integración. |
+| Testimonio individual | Fernando Sánchez | 00:07:52 | 00:08:59 | Explicó su participación en investigación, validación, documentación y seguimiento de evidencias, y el valor de incorporar retroalimentación. |
+| Testimonio individual | Eduardo Chacaliaza | 00:08:59 | 00:09:53 | Describió su aporte a la arquitectura, los diagramas de diseño y dominio, el prototipo IoT y la coordinación de las actividades de integración. |
+| Testimonio individual | Fabricio Quispe | 00:09:53 | 00:10:43 | Describió el planeamiento, la organización del Sprint Backlog, las evaluaciones, la documentación de servicios y firmware y las pruebas entre el prototipo, ThingSpeak y la aplicación. |
+| Cierre | Fabricio Quispe | 00:10:43 | 00:10:59 | Recapituló los aprendizajes del equipo sobre el desarrollo de soluciones IoT y presentó el agradecimiento final. |
+
+<p align="justify">
+El video se integró debajo de las fotografías del equipo, junto a las tarjetas Misión y Visión de la sección Sobre nosotros. El 2 de diciembre de 2026 se verificó su reproducción en la Landing Page pública de ResQ.
+</p>
+
+<p align="center">
+  <img src="assets/images/chapter-06-product-implementation-validation-deployment/team-sprint3/about-the-team-landing-tb2.png" alt="Reproducción del video About-the-Team en Sobre nosotros, debajo de las fotografías y junto a Misión y Visión" width="900">
+</p>
+
+<p align="center">
+  <strong>Figura 364. Reproducción de About-the-Team en la sección Sobre nosotros de la Landing Page pública de ResQ.</strong>
 </p>
 
 # Bibliografía
@@ -12065,7 +12117,7 @@ Shi, W., Cao, J., Zhang, Q., Li, Y., & Xu, L. (2016). Edge computing: Vision and
 ![Video de exposición AV1](assets/images/general/collaboration/av1-sprint-review.png)
 
 <p align="center">
-  <strong>Figura 363. Video de exposición correspondiente a la entrega AV1.</strong>
+  <strong>Figura 365. Video de exposición correspondiente a la entrega AV1.</strong>
 </p>
 
 **URL:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
@@ -12083,7 +12135,7 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 ![Video Exposicion TB1](assets/images/annexes/tb1-video-exposicion.png)
 
 <p align="center">
-  <strong>Figura 364. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
+  <strong>Figura 366. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
 </p>
 
 <p align="justify">
