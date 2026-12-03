@@ -90,6 +90,7 @@ INGENIERÍA DE SOFTWARE
 | 1.27 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Incorporación en el Anexo A del video de la sustentación final de TB2, su captura original, enlace de Microsoft Stream y duración verificada. |
 | 1.28 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Registro de los cinco asistentes a la reunión de planificación del Sprint 3 según la confirmación del equipo. |
 | 1.29 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Refinamiento de la redacción de los aportes individuales y las conclusiones de TB2 para ambos criterios del Student Outcome ABET 5. |
+| 1.30 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Auditoría editorial de TB2, numeración global de las figuras y corrección de referencias cruzadas, bibliografía, distinción entre escenarios de diseño y alcance de las pruebas. |
 
 
 # Project Report Collaboration Insights
@@ -4118,7 +4119,7 @@ Se seleccionó la <strong>opción 3</strong> porque mantiene separados los conte
 
 ### 4.1.3. Software Architecture
 <p align="justify">
-La arquitectura de software de ResQ se representa con el modelo C4, que describe la solución en niveles de abstracción sucesivos: el ecosistema en el que participa (System Landscape), sus límites con personas y sistemas externos (Context), los contenedores desplegables que la componen (Container) y la infraestructura sobre la que se ejecutan (Deployment). Los diagramas de contexto, contenedores, la vista dinámica y el despliegue se generan desde un único modelo en Structurizr DSL (<code>assets/diagram-sources/chapter-04-solution-software-design/c4/resq-c4-model.dsl</code>), de modo que los nombres, tecnologías y relaciones son consistentes entre vistas. El diagrama de secuencia se mantiene en PlantUML en la misma carpeta.
+La arquitectura de software de ResQ se representa con el modelo C4, que describe la solución en niveles de abstracción sucesivos: el ecosistema en el que participa (System Landscape), sus límites con personas y sistemas externos (Context), los contenedores desplegables que la componen (Container) y la infraestructura sobre la que se ejecutan (Deployment). El informe presenta las vistas exportadas de contexto, contenedores, interacción dinámica y despliegue, junto con el diagrama de secuencia. Las vistas utilizan una nomenclatura común para los componentes, las tecnologías y sus relaciones.
 </p>
 
 <p align="justify">
@@ -7166,6 +7167,10 @@ El tono de ResQ se define en las cuatro dimensiones propuestas por Nielsen Norma
 | Respetuoso / Irreverente | **Respetuoso** | Nunca se culpa al usuario; los errores explican cómo corregir. |
 | Entusiasta / Sereno | **Sereno** | Una alerta crítica informa y orienta; no transmite pánico. |
 
+<p align="justify">
+Los ejemplos de mensajes corresponden a la guía de diseño. Aluden a la concentración de gas en ppm, al reenvío de lecturas y al cierre de válvulas como funciones proyectadas. El prototipo TB2 reportó el gas en valores ADC y mantuvo la señalización local durante la pérdida de conectividad.
+</p>
+
 | Nivel | Tono | Estructura | Ejemplo |
 |---|---|---|---|
 | Normal | Informativo | Estado + dato | «Todo en orden. 166 dispositivos reportando.» |
@@ -7193,7 +7198,7 @@ Esta sección corresponde a la capa de Superficies. Para mostrar cómo se conect
 </p>
 
 <p align="justify">
-Escenario: el sensor MQ-2 del Laboratorio 2 mide 1250 ppm de gas con un umbral de 1000 ppm. En el <strong>segundo 0</strong>, el Edge Service evalúa la regla y el nodo responde de forma local: OLED con «PELIGRO», LED rojo a 4 Hz y buzzer intermitente. Hacia el <strong>segundo 3</strong>, la Cloud RESTful API registra la alerta y la notifica: el responsable recibe un SMS, la Mobile Application muestra la notificación y el detalle con la acción fija al pie, y la Web Application presenta un banner crítico sobre la lista de alertas activas. En las cuatro superficies se mantiene el mismo orden de lectura: <strong>nivel → qué pasó → dónde → qué decidir</strong>. Este recorrido es el mismo que modelan el diagrama dinámico y el diagrama de secuencia de la sección 4.1.3.3.
+La figura 108 ilustra una alerta crítica en cuatro superficies. La concentración, el umbral y los tiempos de respuesta del escenario son valores de la maqueta. El SMS y la aplicación móvil corresponden al diseño proyectado. En el Sprint 3 se probó la señalización local con la pantalla OLED, los LED y el buzzer. Los diagramas de las figuras 62 y 63 documentan el flujo entre el prototipo, ThingSpeak, los servicios web y la aplicación web, que registra la autorización de respuesta. El criterio de diseño común a las cuatro superficies fue presentar el nivel, explicar qué pasó y dónde, y orientar la decisión del usuario.
 </p>
 
 #### Web Application
@@ -9754,7 +9759,7 @@ Las historias US14, US15 y US16 abordan tres actividades complementarias del cic
 </p>
 
 <p align="justify">
-Las Figuras 286 y 287 muestran el listado con incidentes activos, en atención y resueltos, y el detalle de un incidente crítico de fuga de gas, respectivamente. Los datos visibles corresponden a registros presentados por la interfaz durante la demostración.
+Las Figuras 289 y 290 muestran el listado con incidentes activos, en atención y resueltos, y el detalle de un incidente crítico de fuga de gas, respectivamente. Los datos visibles corresponden a registros presentados por la interfaz durante la demostración.
 </p>
 
 **Figura 289. Listado de incidentes en la aplicación web de ResQ.**
@@ -10166,7 +10171,7 @@ Ambas suites finalizaron con el resultado `PASS`, sin advertencias ni errores de
 | Frontend | Angular / Vitest 4.1.12 | 86 casos | 86 | 0 | 0 | 8.56 s |
 | Firmware | GCC 14.4.0 / C++17 | 2 suites | 2 | 0 | 0 | No registrada |
 
-Los resultados muestran que los 139 casos automatizados de Backend y Frontend, así como las dos suites del firmware, finalizaron satisfactoriamente. La aprobación corresponde a los escenarios evaluados y no representa una medición de cobertura de código. Las pruebas del firmware mediante componentes simulados validan la lógica de software, mientras que la validación eléctrica del prototipo y la comunicación extremo a extremo con los servicios desplegados corresponden a las pruebas funcionales y de integración del dispositivo IoT.
+En las ejecuciones resumidas en esta tabla se aprobaron 139 casos automatizados de Backend y Frontend y las dos suites del firmware. La sección 6.2.3.6 registra por separado una ejecución de regresión del Frontend con 96 de 96 pruebas aprobadas en 16 archivos. La aprobación corresponde a los escenarios evaluados y no representa una medición de cobertura de código. Las pruebas del firmware mediante componentes simulados validan la lógica de software, mientras que la validación eléctrica del prototipo y la comunicación extremo a extremo con los servicios desplegados corresponden a las pruebas funcionales y de integración del dispositivo IoT.
 
 #### 6.2.3.6. Execution Evidence for Sprint Review
 
@@ -10204,21 +10209,21 @@ Se revisaron las rutas de Angular, los contratos REST y los criterios de aceptac
 
 | ID / funcionalidad | Precondiciones y acción realizada | Resultado esperado | Resultado obtenido | Estado | Evidencia |
 |---|---|---|---|---|---|
-| PF-01. Inicio de sesión válido | Cuenta autorizada; completar el formulario de la aplicación desplegada e iniciar sesión. | Acceso autenticado al dashboard y recuperación del perfil. | `POST authentication/sign-in` devolvió 200; `GET profiles/me` devolvió 200; la aplicación abrió `/dashboard` y recuperó datos operativos. | **Aprobado** | [PF-01](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-01-login-success.png) |
-| PF-02. Inicio de sesión inválido | Sesión local independiente; enviar credenciales incorrectas y, después, credenciales locales válidas. | Rechazo de acceso y mensaje visible; recuperación mediante una autenticación válida posterior. | La API real local devolvió 401 y el formulario mostró `Invalid username or password`; en español, «Usuario o contraseña incorrectos». El acceso válido posterior abrió el dashboard sin conservar el error. | **Aprobado (local)** | [PF-02](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-02-login-validation.png) |
-| PF-03. Edificaciones | Cuenta y base locales; completar el asistente con nombre, dirección sintética y dos pisos; crear y consultar. | Alta persistida y detalle consistente con los datos registrados. | `POST /api/v1/buildings` devolvió 201. Se abrió el detalle del edificio y se mostraron sus dos pisos. | **Aprobado** | [PF-03](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-03-buildings-management.png) |
-| PF-04. Espacios | Edificio local existente; registrar la zona `PF_ZONE_01` mediante Add Zone y consultar Spaces. | Zona asociada al edificio y al piso, visible en el listado. | La API devolvió 201 y Spaces mostró «Laboratorio PF — Sprint 3», asociada a Floor 1. | **Aprobado** | [PF-04](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-04-spaces-management.png) |
-| PF-05. Dispositivos | Edificio y zona locales; registrar `PF_MULTI_01`, seleccionar ambos destinos y definir seis capacidades. | Alta, consulta y asignación correctas. | La API devolvió 201; la interfaz presentó el dispositivo y su ubicación. La consulta REST confirmó edificio, zona y seis capacidades. El alta inicial quedó INACTIVE, conforme al ciclo administrativo; la activación posterior se preparó mediante la API local. | **Aprobado** | [PF-05](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-05-devices-management.png) |
-| PF-06. Dashboard | Sesión desplegada; esperar la sincronización y contrastar indicadores con servicios de catálogo y monitoreo. | Indicadores y mediciones disponibles, con antigüedad y conectividad identificadas. | Se mostraron 4 edificios, 2 dispositivos, 9 alertas activas y 2 incidentes abiertos. Las mediciones antiguas conservaron la etiqueta Stale y el dispositivo mostró Timeout; las consultas REST devolvieron datos existentes. | **Aprobado** | [PF-06](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-06-dashboard.png) |
-| PF-07. Monitoreo | Dispositivo local ACTIVE con heartbeat y capacidades; registrar muestras sintéticas mediante Monitoring y abrir el detalle. | Visualización de temperatura, humedad, gas y movimiento con sus unidades y origen persistido. | Se visualizaron 26.5 °C, 55 %, 600 ADC y ausencia de movimiento. La vista mostró las seis capacidades, la ubicación y el estado de conexión disponible al ejecutar el caso. | **Aprobado** | [PF-07](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-07-monitoring.png) |
-| PF-08. Alertas | Organización local de prueba, regla FIRE crítica `TEMPERATURE_C ≥ 50` y muestra de 55 °C; consultar primero la respuesta REST y luego abrir el detalle de la alerta. Preparar también alertas locales Warning e Info. | Detalle coherente con la severidad real de cada alerta, con textos descriptivos consistentes. | El Backend devolvió `context.severityCode=Critical` y Alert Context presentó Critical; Warning e Info también coincidieron con sus respuestas REST. El texto lateral describe el contexto sin presuponer un nivel de severidad. Se verificó asimismo la traducción Crítico. | **Aprobado (local)** | [PF-08](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-08-alerts.png) |
-| PF-09. Incidentes | Incidente local correlacionado con el riesgo crítico; asignar, registrar acción sintética, verificar condición insegura, enviar 25 °C y heartbeat, verificar condición segura, resolver y cerrar. | Transiciones controladas, resolución condicionada a evidencia segura y conservación del historial. | El servidor registró una verificación `safe=false` a 55 °C y otra `safe=true` a 25 °C. La interfaz permitió resolver y, tras confirmación, cerrar. Después de recargar, la API devolvió Closed, una acción y ambas verificaciones. | **Aprobado** | [PF-09a](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents-unsafe.png), [PF-09b](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png) |
-| PF-10. Analítica | Históricos disponibles en la aplicación desplegada; cambiar de Temperature a Humidity. | Actualización del gráfico, tabla, cantidad de lecturas y unidades según el filtro. | La serie de temperatura presentó 34 lecturas; al seleccionar humedad se mostraron 33 lecturas, último valor 77.2 % y rango 76.9–77.3 %. Se conservaron las dos vistas para documentar el cambio. | **Aprobado** | [PF-10a](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics-temperature.png), [PF-10b](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics.png) |
-| PF-11. Persistencia | Registros locales creados y caso de incidente cerrado; recargar las páginas y consultar nuevamente los recursos REST. | Conservación de identificadores, relaciones y estado después de recargar. | Se conservaron el edificio, sus dos pisos, la zona, la asignación del dispositivo y el incidente Closed. El historial local devolvió ocho mediciones persistidas. | **Aprobado** | [PF-11](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-11-data-persistence.png), [PF-09b](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png) |
-| PF-12. API REST | Recursos locales persistidos y consultas desplegadas autorizadas; ejecutar GET en Swagger y comprobar acceso sin token en una solicitud independiente. | Respuestas HTTP y datos consistentes; rechazo de acceso no autenticado. | Swagger local devolvió 200 para el dispositivo, con código, asignación y capacidades correctas; el historial devolvió ocho registros. `GET /api/v1/devices` sin token devolvió 401. Las consultas desplegadas confirmaron cuatro edificios, quince alertas totales y un lote de doscientas mediciones con las seis variables. | **Aprobado** | [PF-12](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-12-api-validation.png) |
-| PF-13. Dashboard responsive | Sesión desplegada; viewport de 390 × 844; esperar datos y revisar disposición. | Indicadores accesibles y ausencia de desbordamiento horizontal de la página. | El dashboard mostró los indicadores en disposición móvil; el ancho del documento y del viewport fue de 390 px. | **Aprobado** | [PF-13](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-13-dashboard-responsive.png) |
-| PF-14. Dispositivos responsive | Catálogo local con dispositivo registrado; consultar desde viewport móvil y desplazar hasta el registro. | Registro y filtros accesibles sin desbordamiento global de la página. | Se localizó el dispositivo en la vista móvil; documento y viewport midieron 390 px. La comprobación no equivale a una auditoría completa de accesibilidad. | **Aprobado** | [PF-14](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-14-devices-responsive.png) |
-| PF-15. Incidentes responsive | Incidente local cerrado; abrir detalle a 390 × 844. | Estado y guía del ciclo de vida consultables en móvil. | Se mostró el estado Closed y la confirmación de pasos completados; documento y viewport midieron 390 px. | **Aprobado** | [PF-15](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-15-incidents-responsive.png) |
+| PF-01. Inicio de sesión válido | Cuenta autorizada; completar el formulario de la aplicación desplegada e iniciar sesión. | Acceso autenticado al dashboard y recuperación del perfil. | `POST authentication/sign-in` devolvió 200; `GET profiles/me` devolvió 200; la aplicación abrió `/dashboard` y recuperó datos operativos. | **Aprobado** | [Figura 298 (PF-01)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-01-login-success.png) |
+| PF-02. Inicio de sesión inválido | Sesión local independiente; enviar credenciales incorrectas y, después, credenciales locales válidas. | Rechazo de acceso y mensaje visible; recuperación mediante una autenticación válida posterior. | La API real local devolvió 401 y el formulario mostró `Invalid username or password`; en español, «Usuario o contraseña incorrectos». El acceso válido posterior abrió el dashboard sin conservar el error. | **Aprobado (local)** | [Figura 299 (PF-02)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-02-login-validation.png) |
+| PF-03. Edificaciones | Cuenta y base locales; completar el asistente con nombre, dirección sintética y dos pisos; crear y consultar. | Alta persistida y detalle consistente con los datos registrados. | `POST /api/v1/buildings` devolvió 201. Se abrió el detalle del edificio y se mostraron sus dos pisos. | **Aprobado** | [Figura 300 (PF-03)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-03-buildings-management.png) |
+| PF-04. Espacios | Edificio local existente; registrar la zona `PF_ZONE_01` mediante Add Zone y consultar Spaces. | Zona asociada al edificio y al piso, visible en el listado. | La API devolvió 201 y Spaces mostró «Laboratorio PF — Sprint 3», asociada a Floor 1. | **Aprobado** | [Figura 301 (PF-04)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-04-spaces-management.png) |
+| PF-05. Dispositivos | Edificio y zona locales; registrar `PF_MULTI_01`, seleccionar ambos destinos y definir seis capacidades. | Alta, consulta y asignación correctas. | La API devolvió 201; la interfaz presentó el dispositivo y su ubicación. La consulta REST confirmó edificio, zona y seis capacidades. El alta inicial quedó INACTIVE, conforme al ciclo administrativo; la activación posterior se preparó mediante la API local. | **Aprobado** | [Figura 302 (PF-05)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-05-devices-management.png) |
+| PF-06. Dashboard | Sesión desplegada; esperar la sincronización y contrastar indicadores con servicios de catálogo y monitoreo. | Indicadores y mediciones disponibles, con antigüedad y conectividad identificadas. | Se mostraron 4 edificios, 2 dispositivos, 9 alertas activas y 2 incidentes abiertos. Las mediciones antiguas conservaron la etiqueta Stale y el dispositivo mostró Timeout; las consultas REST devolvieron datos existentes. | **Aprobado** | [Figura 303 (PF-06)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-06-dashboard.png) |
+| PF-07. Monitoreo | Dispositivo local ACTIVE con heartbeat y capacidades; registrar muestras sintéticas mediante Monitoring y abrir el detalle. | Visualización de temperatura, humedad, gas y movimiento con sus unidades y origen persistido. | Se visualizaron 26.5 °C, 55 %, 600 ADC y ausencia de movimiento. La vista mostró las seis capacidades, la ubicación y el estado de conexión disponible al ejecutar el caso. | **Aprobado** | [Figura 304 (PF-07)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-07-monitoring.png) |
+| PF-08. Alertas | Organización local de prueba, regla FIRE crítica `TEMPERATURE_C ≥ 50` y muestra de 55 °C; consultar primero la respuesta REST y luego abrir el detalle de la alerta. Preparar también alertas locales Warning e Info. | Detalle coherente con la severidad real de cada alerta, con textos descriptivos consistentes. | El Backend devolvió `context.severityCode=Critical` y Alert Context presentó Critical; Warning e Info también coincidieron con sus respuestas REST. El texto lateral describe el contexto sin presuponer un nivel de severidad. Se verificó asimismo la traducción Crítico. | **Aprobado (local)** | [Figura 305 (PF-08)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-08-alerts.png) |
+| PF-09. Incidentes | Incidente local correlacionado con el riesgo crítico; asignar, registrar acción sintética, verificar condición insegura, enviar 25 °C y heartbeat, verificar condición segura, resolver y cerrar. | Transiciones controladas, resolución condicionada a evidencia segura y conservación del historial. | El servidor registró una verificación `safe=false` a 55 °C y otra `safe=true` a 25 °C. La interfaz permitió resolver y, tras confirmación, cerrar. Después de recargar, la API devolvió Closed, una acción y ambas verificaciones. | **Aprobado** | [Figura 306 (PF-09a)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents-unsafe.png), [Figura 307 (PF-09b)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png) |
+| PF-10. Analítica | Históricos disponibles en la aplicación desplegada; cambiar de Temperature a Humidity. | Actualización del gráfico, tabla, cantidad de lecturas y unidades según el filtro. | La serie de temperatura presentó 34 lecturas; al seleccionar humedad se mostraron 33 lecturas, último valor 77.2 % y rango 76.9–77.3 %. Se conservaron las dos vistas para documentar el cambio. | **Aprobado** | [Figura 308 (PF-10a)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics-temperature.png), [Figura 309 (PF-10b)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics.png) |
+| PF-11. Persistencia | Registros locales creados y caso de incidente cerrado; recargar las páginas y consultar nuevamente los recursos REST. | Conservación de identificadores, relaciones y estado después de recargar. | Se conservaron el edificio, sus dos pisos, la zona, la asignación del dispositivo y el incidente Closed. El historial local devolvió ocho mediciones persistidas. | **Aprobado** | [Figura 310 (PF-11)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-11-data-persistence.png), [Figura 307 (PF-09b)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png) |
+| PF-12. API REST | Recursos locales persistidos y consultas desplegadas autorizadas; ejecutar GET en Swagger y comprobar acceso sin token en una solicitud independiente. | Respuestas HTTP y datos consistentes; rechazo de acceso no autenticado. | Swagger local devolvió 200 para el dispositivo, con código, asignación y capacidades correctas; el historial devolvió ocho registros. `GET /api/v1/devices` sin token devolvió 401. Las consultas desplegadas confirmaron cuatro edificios, quince alertas totales y un lote de doscientas mediciones con las seis variables. | **Aprobado** | [Figura 311 (PF-12)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-12-api-validation.png) |
+| PF-13. Dashboard responsive | Sesión desplegada; viewport de 390 × 844; esperar datos y revisar disposición. | Indicadores accesibles y ausencia de desbordamiento horizontal de la página. | El dashboard mostró los indicadores en disposición móvil; el ancho del documento y del viewport fue de 390 px. | **Aprobado** | [Figura 312 (PF-13)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-13-dashboard-responsive.png) |
+| PF-14. Dispositivos responsive | Catálogo local con dispositivo registrado; consultar desde viewport móvil y desplazar hasta el registro. | Registro y filtros accesibles sin desbordamiento global de la página. | Se localizó el dispositivo en la vista móvil; documento y viewport midieron 390 px. La comprobación no equivale a una auditoría completa de accesibilidad. | **Aprobado** | [Figura 313 (PF-14)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-14-devices-responsive.png) |
+| PF-15. Incidentes responsive | Incidente local cerrado; abrir detalle a 390 × 844. | Estado y guía del ciclo de vida consultables en móvil. | Se mostró el estado Closed y la confirmación de pasos completados; documento y viewport midieron 390 px. | **Aprobado** | [Figura 314 (PF-15)](assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-15-incidents-responsive.png) |
 
 **Evidencias visuales de ejecución**
 
@@ -10229,103 +10234,103 @@ Las capturas presentan los resultados de los casos funcionales en escritorio y m
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-01-login-success.png" alt="PF-01. Acceso autenticado al dashboard del producto desplegado." width="85%">
   <br>
-  <strong>Figura PF-01. Acceso autenticado al dashboard del producto desplegado.</strong>
+  <strong>Figura 298. PF-01 — Acceso autenticado al dashboard del producto desplegado.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-02-login-validation.png" alt="PF-02. Mensaje visible de credenciales incorrectas en el Frontend local." width="85%">
   <br>
-  <strong>Figura PF-02. Validación local: mensaje visible después del rechazo HTTP 401, con contraseña enmascarada.</strong>
+  <strong>Figura 299. PF-02 — Validación local: mensaje visible después del rechazo HTTP 401, con contraseña enmascarada.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-03-buildings-management.png" alt="PF-03. Edificio creado mediante la interfaz en el entorno local aislado." width="85%">
   <br>
-  <strong>Figura PF-03. Edificio creado mediante la interfaz en el entorno local aislado.</strong>
+  <strong>Figura 300. PF-03 — Edificio creado mediante la interfaz en el entorno local aislado.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-04-spaces-management.png" alt="PF-04. Zona de prueba persistida y presentada en Spaces." width="85%">
   <br>
-  <strong>Figura PF-04. Zona de prueba persistida y presentada en Spaces.</strong>
+  <strong>Figura 301. PF-04 — Zona de prueba persistida y presentada en Spaces.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-05-devices-management.png" alt="PF-05. Registro del multisensor y asignación a edificio y zona." width="85%">
   <br>
-  <strong>Figura PF-05. Registro del multisensor y asignación a edificio y zona.</strong>
+  <strong>Figura 302. PF-05 — Registro del multisensor y asignación a edificio y zona.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-06-dashboard.png" alt="PF-06. Indicadores y lecturas desplegadas, con antigüedad y Timeout explícitos." width="85%">
   <br>
-  <strong>Figura PF-06. Indicadores y lecturas desplegadas, con antigüedad y Timeout explícitos.</strong>
+  <strong>Figura 303. PF-06 — Indicadores y lecturas desplegadas, con antigüedad y Timeout explícitos.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-07-monitoring.png" alt="PF-07. Mediciones sintéticas persistidas y consultadas en el entorno local." width="85%">
   <br>
-  <strong>Figura PF-07. Mediciones sintéticas persistidas y consultadas en el entorno local.</strong>
+  <strong>Figura 304. PF-07 — Mediciones sintéticas persistidas y consultadas en el entorno local.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-08-alerts.png" alt="PF-08. Alerta Critical y contexto coherente en el Frontend local." width="85%">
   <br>
-  <strong>Figura PF-08. Validación local: severidad Critical recibida de la API y presentada coherentemente en el contexto.</strong>
+  <strong>Figura 305. PF-08 — Validación local: severidad Critical recibida de la API y presentada coherentemente en el contexto.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents-unsafe.png" alt="PF-09a. Incidente local asignado, con condición insegura y resolución aún no disponible." width="85%">
   <br>
-  <strong>Figura PF-09a. Incidente local asignado, con condición insegura y resolución aún no disponible.</strong>
+  <strong>Figura 306. PF-09a — Incidente local asignado, con condición insegura y resolución aún no disponible.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-09-incidents.png" alt="PF-09b. Incidente cerrado y consultado después de recargar, con evidencia original conservada." width="85%">
   <br>
-  <strong>Figura PF-09b. Incidente cerrado y consultado después de recargar, con evidencia original conservada.</strong>
+  <strong>Figura 307. PF-09b — Incidente cerrado y consultado después de recargar, con evidencia original conservada.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics-temperature.png" alt="PF-10a. Analítica de temperatura antes del cambio de variable." width="85%">
   <br>
-  <strong>Figura PF-10a. Analítica de temperatura antes del cambio de variable.</strong>
+  <strong>Figura 308. PF-10a — Analítica de temperatura antes del cambio de variable.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-10-analytics.png" alt="PF-10b. Analítica filtrada por humedad, con serie, tabla y unidades actualizadas." width="85%">
   <br>
-  <strong>Figura PF-10b. Analítica filtrada por humedad, con serie, tabla y unidades actualizadas.</strong>
+  <strong>Figura 309. PF-10b — Analítica filtrada por humedad, con serie, tabla y unidades actualizadas.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-11-data-persistence.png" alt="PF-11. Edificio y relaciones conservados después de recargar la aplicación." width="85%">
   <br>
-  <strong>Figura PF-11. Edificio y relaciones conservados después de recargar la aplicación.</strong>
+  <strong>Figura 310. PF-11 — Edificio y relaciones conservados después de recargar la aplicación.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-12-api-validation.png" alt="PF-12. Respuesta HTTP 200 real del dispositivo local en Swagger, sin token visible." width="85%">
   <br>
-  <strong>Figura PF-12. Respuesta HTTP 200 real del dispositivo local en Swagger, sin token visible.</strong>
+  <strong>Figura 311. PF-12 — Respuesta HTTP 200 real del dispositivo local en Swagger, sin token visible.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-13-dashboard-responsive.png" alt="PF-13. Dashboard desplegado en viewport móvil de 390 × 844." width="30%">
   <br>
-  <strong>Figura PF-13. Dashboard desplegado en viewport móvil de 390 × 844.</strong>
+  <strong>Figura 312. PF-13 — Dashboard desplegado en viewport móvil de 390 × 844.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-14-devices-responsive.png" alt="PF-14. Registro del dispositivo local consultado en viewport móvil." width="30%">
   <br>
-  <strong>Figura PF-14. Registro del dispositivo local consultado en viewport móvil.</strong>
+  <strong>Figura 313. PF-14 — Registro del dispositivo local consultado en viewport móvil.</strong>
 </p>
 
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/functional-testing-sprint3/pf-15-incidents-responsive.png" alt="PF-15. Estado y guía del incidente cerrado en viewport móvil." width="30%">
   <br>
-  <strong>Figura PF-15. Estado y guía del incidente cerrado en viewport móvil.</strong>
+  <strong>Figura 314. PF-15 — Estado y guía del incidente cerrado en viewport móvil.</strong>
 </p>
 
 **Consolidado de resultados**
@@ -10386,7 +10391,7 @@ Las mediciones de esta demostración se generaron con un simulador conectado al 
 ![Recorrido de ejecución de ResQ presentado en About-the-Product](assets/images/chapter-06-product-implementation-validation-deployment/AboutTheProduct_ResQ.png)
 
 <p align="center">
-  <strong>Figura EV-01. Dashboard de ResQ con indicadores y mediciones ambientales.</strong>
+  <strong>Figura 315. EV-01 — Dashboard de ResQ con indicadores y mediciones ambientales.</strong>
 </p>
 
 | Recurso | Enlace |
@@ -10408,7 +10413,7 @@ La demostración muestra la navegación por las vistas de la OLED mediante un bo
 ![Prototipo físico de ResQ con la OLED en MODO DEMO y el indicador rojo encendido](assets/images/chapter-06-product-implementation-validation-deployment/iot-integration-sprint-3.png)
 
 <p align="center">
-  <strong>Figura EV-02. Prototipo físico durante la simulación de gas en modo DEMO, en el instante 01:54 del video.</strong>
+  <strong>Figura 316. EV-02 — Prototipo físico durante la simulación de gas en modo DEMO, en el instante 01:54 del video.</strong>
 </p>
 
 | Información | Detalle |
@@ -10494,7 +10499,7 @@ La interacción de solo lectura en el Swagger desplegado devolvió 401 para <cod
 </p>
 
 <p align="center">
-  <strong>Figura 298. Operación GET de Incidents y parámetro zoneId en Swagger al cierre de TB2.</strong>
+  <strong>Figura 317. Operación GET de Incidents y parámetro zoneId en Swagger al cierre de TB2.</strong>
 </p>
 
 <p align="justify">
@@ -10506,7 +10511,7 @@ Se contrastaron las operaciones con el <a href="https://resq-api-79xy.onrender.c
 </p>
 
 <p align="center">
-  <strong>Figura 299. Solicitud de consulta de edificaciones en Swagger y respuesta 401 al omitir la autenticación.</strong>
+  <strong>Figura 318. Solicitud de consulta de edificaciones en Swagger y respuesta 401 al omitir la autenticación.</strong>
 </p>
 
 <p align="center">
@@ -10514,11 +10519,11 @@ Se contrastaron las operaciones con el <a href="https://resq-api-79xy.onrender.c
 </p>
 
 <p align="center">
-  <strong>Figura 300. Consulta pública del prototipo en Swagger y respuesta 404 del despliegue de referencia.</strong>
+  <strong>Figura 319. Consulta pública del prototipo en Swagger y respuesta 404 del despliegue de referencia.</strong>
 </p>
 
 <p align="justify">
-El 29 de noviembre de 2026 se ejecutó en Swagger la consulta autenticada <code>GET /api/v1/monitoring/devices/{deviceId}/measurements/history?limit=5</code> para el dispositivo ESP32 del inventario. Monitoring devolvió HTTP 200 con cinco mediciones almacenadas. La figura 301 muestra el registro <code>ALERT_FLAG</code> con <code>value=1</code>, <code>unit=BOOLEAN</code> y <code>measuredAt=2026-11-24T19:58:06+00:00</code>. La marca temporal corresponde a la medición registrada.
+El 29 de noviembre de 2026 se ejecutó en Swagger la consulta autenticada <code>GET /api/v1/monitoring/devices/{deviceId}/measurements/history?limit=5</code> para el dispositivo ESP32 del inventario. Monitoring devolvió HTTP 200 con cinco mediciones almacenadas. La figura 320 muestra el registro <code>ALERT_FLAG</code> con <code>value=1</code>, <code>unit=BOOLEAN</code> y <code>measuredAt=2026-11-24T19:58:06+00:00</code>. La marca temporal corresponde a la medición registrada.
 </p>
 
 <p align="center">
@@ -10526,11 +10531,11 @@ El 29 de noviembre de 2026 se ejecutó en Swagger la consulta autenticada <code>
 </p>
 
 <p align="center">
-  <strong>Figura 301. Consulta autenticada de historial del ESP32 en Swagger con HTTP 200 y mediciones almacenadas en Monitoring.</strong>
+  <strong>Figura 320. Consulta autenticada de historial del ESP32 en Swagger con HTTP 200 y mediciones almacenadas en Monitoring.</strong>
 </p>
 
 <p align="justify">
-Las capturas desde la figura 302 hasta la figura 306 reúnen ejecuciones recuperadas de Swagger en Render y en el entorno local. Su procedencia es histórica y las consultas de TB2 registradas arriba corresponden a la revisión de solo lectura. En Building Management, el GET consulta las zonas de una edificación con <code>administrativeStatus=active</code>, <code>page=0</code> y <code>size=20</code>. El POST registra una zona con código, nombre, descripción y piso. Su respuesta muestra la edificación con la zona incorporada.
+Las capturas desde la figura 321 hasta la figura 325 reúnen ejecuciones recuperadas de Swagger en Render y en el entorno local. Su procedencia es histórica y las consultas de TB2 registradas arriba corresponden a la revisión de solo lectura. En Building Management, el GET consulta las zonas de una edificación con <code>administrativeStatus=active</code>, <code>page=0</code> y <code>size=20</code>. El POST registra una zona con código, nombre, descripción y piso. Su respuesta muestra la edificación con la zona incorporada.
 </p>
 
 <p align="justify">
@@ -10542,7 +10547,7 @@ En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <co
 </p>
 
 <p align="center">
-  <strong>Figura 302. Ejecución histórica de GET de zonas en Render con HTTP 200 y una zona activa en la primera página.</strong>
+  <strong>Figura 321. Ejecución histórica de GET de zonas en Render con HTTP 200 y una zona activa en la primera página.</strong>
 </p>
 
 <p align="center">
@@ -10550,7 +10555,7 @@ En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <co
 </p>
 
 <p align="center">
-  <strong>Figura 303. Ejecución histórica de POST de registro de zona en Render con HTTP 201 y la zona creada dentro de la edificación.</strong>
+  <strong>Figura 322. Ejecución histórica de POST de registro de zona en Render con HTTP 201 y la zona creada dentro de la edificación.</strong>
 </p>
 
 <p align="center">
@@ -10558,7 +10563,7 @@ En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <co
 </p>
 
 <p align="center">
-  <strong>Figura 304. Ejecución histórica de PUT de perfil de Monitoring en Swagger local con HTTP 200 y reglas específicas de zona.</strong>
+  <strong>Figura 323. Ejecución histórica de PUT de perfil de Monitoring en Swagger local con HTTP 200 y reglas específicas de zona.</strong>
 </p>
 
 <p align="center">
@@ -10566,7 +10571,7 @@ En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <co
 </p>
 
 <p align="center">
-  <strong>Figura 305. Ejecución histórica de GET de alertas en Swagger local con HTTP 200 y una lista vacía para la consulta.</strong>
+  <strong>Figura 324. Ejecución histórica de GET de alertas en Swagger local con HTTP 200 y una lista vacía para la consulta.</strong>
 </p>
 
 <p align="center">
@@ -10574,15 +10579,15 @@ En el entorno local, el PUT de perfil identifica la zona por UUID y devuelve <co
 </p>
 
 <p align="center">
-  <strong>Figura 306. Ejecución histórica de GET de inventario en Render con HTTP 200 y un dispositivo en estado administrativo inactivo.</strong>
+  <strong>Figura 325. Ejecución histórica de GET de inventario en Render con HTTP 200 y un dispositivo en estado administrativo inactivo.</strong>
 </p>
 
 <p align="justify">
-La figura 307, recuperada del chat grupal de SecurityBear, muestra la pestaña <em>Monitoring Configuration</em> de LAB4 en la aplicación desplegada. El perfil indica <code>ZONE_OVERRIDE</code> y presenta dos reglas <code>TEMP_DEMO_LAB4</code> para <code>TEMPERATURE_C</code>. La regla de advertencia usa un umbral de 27 °C y la crítica de 28,5 °C, ambas con el operador mayor o igual. En el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/spaces/spaces.pages.ts">flujo de la interfaz</a>, el PUT guarda la configuración y el GET del mismo recurso carga las reglas efectivas que se muestran en pantalla.
+La figura 326, recuperada del chat grupal de SecurityBear, muestra la pestaña <em>Monitoring Configuration</em> de LAB4 en la aplicación desplegada. El perfil indica <code>ZONE_OVERRIDE</code> y presenta dos reglas <code>TEMP_DEMO_LAB4</code> para <code>TEMPERATURE_C</code>. La regla de advertencia usa un umbral de 27 °C y la crítica de 28,5 °C, ambas con el operador mayor o igual. En el <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend/blob/2240171/src/app/features/spaces/spaces.pages.ts">flujo de la interfaz</a>, el PUT guarda la configuración y el GET del mismo recurso carga las reglas efectivas que se muestran en pantalla.
 </p>
 
 <p align="justify">
-La figura 304 documenta un PUT en Swagger local para otro identificador de zona, con reglas <code>HIGH_TEMPERATURE</code> y umbrales de 30 °C y 35 °C. La coincidencia de <code>ZONE_OVERRIDE</code> y de la estructura del perfil permite relacionar la operación de escritura con la representación del recurso en el frontend. Cada captura corresponde a un perfil distinto.
+La figura 323 documenta un PUT en Swagger local para otro identificador de zona, con reglas <code>HIGH_TEMPERATURE</code> y umbrales de 30 °C y 35 °C. La coincidencia de <code>ZONE_OVERRIDE</code> y de la estructura del perfil permite relacionar la operación de escritura con la representación del recurso en el frontend. Cada captura corresponde a un perfil distinto.
 </p>
 
 <p align="center">
@@ -10590,7 +10595,7 @@ La figura 304 documenta un PUT en Swagger local para otro identificador de zona,
 </p>
 
 <p align="center">
-  <strong>Figura 307. Evidencia histórica del perfil específico de Monitoring para LAB4 en la aplicación desplegada.</strong>
+  <strong>Figura 326. Evidencia histórica del perfil específico de Monitoring para LAB4 en la aplicación desplegada.</strong>
 </p>
 
 #### 6.2.3.8. Software Deployment Evidence for Sprint Review.
@@ -10602,7 +10607,7 @@ Durante el Sprint 3 se documentó la disponibilidad de los tres productos digita
 **Landing Page**
 
 <p align="justify">
-La Landing Page presenta la propuesta de valor de ResQ, sus beneficios y el acceso a la aplicación. La Figura 308 muestra la página publicada bajo el dominio de GitHub Pages utilizado en esta entrega.
+La Landing Page presenta la propuesta de valor de ResQ, sus beneficios y el acceso a la aplicación. La Figura 327 muestra la página publicada bajo el dominio de GitHub Pages utilizado en esta entrega.
 </p>
 
 **Enlace vigente:** [Landing Page de ResQ](https://upc-1asi0572-202620-16518-resq.github.io/resq-landing-page/)
@@ -10610,13 +10615,13 @@ La Landing Page presenta la propuesta de valor de ResQ, sus beneficios y el acce
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/landing-page-deployment.png" alt="Landing Page de ResQ en GitHub Pages" width="85%">
   <br>
-  <strong>Figura 308. Landing Page de ResQ desplegada en GitHub Pages durante el Sprint 3.</strong>
+  <strong>Figura 327. Landing Page de ResQ desplegada en GitHub Pages durante el Sprint 3.</strong>
 </p>
 
 **Web Application**
 
 <p align="justify">
-La aplicación web responsive se encuentra publicada en Cloudflare Workers. La Figura 309 muestra el dashboard en una sesión autenticada, con las mediciones de temperatura, humedad, gas en unidades ADC y movimiento asociadas al dispositivo ESP32 ResQ. La interfaz presenta los estados de monitoreo y conectividad reportados por la aplicación.
+La aplicación web responsive se encuentra publicada en Cloudflare Workers. La Figura 328 muestra el dashboard en una sesión autenticada, con las mediciones de temperatura, humedad, gas en unidades ADC y movimiento asociadas al dispositivo ESP32 ResQ. La interfaz presenta los estados de monitoreo y conectividad reportados por la aplicación.
 </p>
 
 **Enlace:** https://resq-frontend.ffaaliceht2003.workers.dev/login
@@ -10624,13 +10629,13 @@ La aplicación web responsive se encuentra publicada en Cloudflare Workers. La F
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/web-application-deployment.png" alt="Dashboard de ResQ desplegado en Cloudflare Workers" width="85%">
   <br>
-  <strong>Figura 309. Dashboard de monitoreo de ResQ desplegado en Cloudflare Workers.</strong>
+  <strong>Figura 328. Dashboard de monitoreo de ResQ desplegado en Cloudflare Workers.</strong>
 </p>
 
 **Backend Web Services**
 
 <p align="justify">
-Los servicios REST de ResQ se alojan en Render mediante la configuración Docker del backend ASP.NET Core. La Figura 310 muestra la documentación Swagger UI de ResQ.API v1, incluidos los recursos de autenticación y usuarios disponibles para consulta.
+Los servicios REST de ResQ se alojan en Render mediante la configuración Docker del backend ASP.NET Core. La Figura 329 muestra la documentación Swagger UI de ResQ.API v1, incluidos los recursos de autenticación y usuarios disponibles para consulta.
 </p>
 
 **Enlace:** https://resq-api-79xy.onrender.com/swagger/index.html
@@ -10638,7 +10643,7 @@ Los servicios REST de ResQ se alojan en Render mediante la configuración Docker
 <p align="center">
   <img src="assets/images/chapter-06-product-implementation-validation-deployment/deployment-sprint3/backend-api-deployment.png" alt="Swagger UI de ResQ.API desplegado en Render" width="85%">
   <br>
-  <strong>Figura 310. Documentación Swagger UI de ResQ.API desplegada en Render.</strong>
+  <strong>Figura 329. Documentación Swagger UI de ResQ.API desplegada en Render.</strong>
 </p>
 
 <p align="justify">
@@ -10718,7 +10723,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 311. GitHub Insights · Backend · Contributors al corte TB2.</strong>
+  <strong>Figura 330. GitHub Insights · Backend · Contributors al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10726,7 +10731,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 312. GitHub Insights · Backend · Commits al corte TB2.</strong>
+  <strong>Figura 331. GitHub Insights · Backend · Commits al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10734,7 +10739,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 313. GitHub Insights · Frontend · Contributors al corte TB2.</strong>
+  <strong>Figura 332. GitHub Insights · Frontend · Contributors al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10742,7 +10747,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 314. GitHub Insights · Frontend · Commits al corte TB2.</strong>
+  <strong>Figura 333. GitHub Insights · Frontend · Commits al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10750,7 +10755,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 315. GitHub Insights · Landing Page · Contributors al corte TB2.</strong>
+  <strong>Figura 334. GitHub Insights · Landing Page · Contributors al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10758,7 +10763,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 316. GitHub Insights · Landing Page · Commits al corte TB2.</strong>
+  <strong>Figura 335. GitHub Insights · Landing Page · Commits al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10766,7 +10771,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 317. GitHub Insights · Firmware · Contributors al corte TB2.</strong>
+  <strong>Figura 336. GitHub Insights · Firmware · Contributors al corte TB2.</strong>
 </p>
 
 <p align="center">
@@ -10774,7 +10779,7 @@ Las capturas del 2 de diciembre de 2026 corresponden a Contributors y Commits en
 </p>
 
 <p align="center">
-  <strong>Figura 318. GitHub Insights · Firmware · Commits al corte TB2.</strong>
+  <strong>Figura 337. GitHub Insights · Firmware · Commits al corte TB2.</strong>
 </p>
 
 ## 6.3. Validation Interviews
@@ -10884,7 +10889,7 @@ Las preguntas se formularon durante y después de la interacción con ResQ, con 
 ![Entrevista Andrea Roncal Vargas](assets/Validation/S1E1.png)
 
 <p align="center">
-  <strong>Figura 319. Entrevista 1 - Andrea Roncal Vargas.</strong>
+  <strong>Figura 338. Entrevista 1 - Andrea Roncal Vargas.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -10912,7 +10917,7 @@ Andrea Roncal Vargas, de 32 años, es copropietaria y administradora de un edifi
 ![Entrevista Christian Dayer Vargas](assets/Validation/S1E2.png)
 
 <p align="center">
-  <strong>Figura 320. Entrevista 2 - Christian Dayer Vargas.</strong>
+  <strong>Figura 339. Entrevista 2 - Christian Dayer Vargas.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -10940,7 +10945,7 @@ Christian Dayer Vargas es un administrador de edificio residencial de 37 años. 
 ![Entrevista Andrés Coca Lavado](assets/Validation/S1E3.png)
 
 <p align="center">
-  <strong>Figura 321. Entrevista 3 - Andrés Coca Lavado.</strong>
+  <strong>Figura 340. Entrevista 3 - Andrés Coca Lavado.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -10970,7 +10975,7 @@ Andrés Coca Lavado, Facility Manager corporativo de 30 años, destacó la gesti
 ![Entrevista Cesar Vargas Ascue](assets/Validation/S2E1.png)
 
 <p align="center">
-  <strong>Figura 322. Entrevista 4 - Cesar Vargas Ascue.</strong>
+  <strong>Figura 341. Entrevista 4 - Cesar Vargas Ascue.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -10998,7 +11003,7 @@ Cesar Vargas Ascue es un Gerente Técnico de 42 años. Al revisar ResQ (tareas C
 ![Entrevista Juan Jose Meza Huanacune](assets/Validation/S2E2.png)
 
 <p align="center">
-  <strong>Figura 323. Entrevista 5 - Juan Jose Meza Huanacune.</strong>
+  <strong>Figura 342. Entrevista 5 - Juan Jose Meza Huanacune.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -11026,7 +11031,7 @@ Juan Jose Meza Huanacune, Ingeniero de Proyectos IoT de 26 años, destacó la op
 ![Entrevista Alvaro Cristian Gonzales Yupanqui](assets/Validation/S2E3.png)
 
 <p align="center">
-  <strong>Figura 324. Entrevista 6 - Alvaro Cristian Gonzales Yupanqui.</strong>
+  <strong>Figura 343. Entrevista 6 - Alvaro Cristian Gonzales Yupanqui.</strong>
 </p>
 
 **Resumen de la entrevista**
@@ -11122,7 +11127,7 @@ En el listado de alertas, el acceso al detalle se realiza mediante la selección
 ![Listado de alertas de ResQ con su última columna de flecha sin etiqueta de acción](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h01-alerta-acceso-detalle.png)
 
 <p align="center">
-  <strong>Figura 325. Tabla de alertas con acceso al detalle representado por una flecha sin etiqueta textual.</strong>
+  <strong>Figura 344. Tabla de alertas con acceso al detalle representado por una flecha sin etiqueta textual.</strong>
 </p>
 
 **Recomendación:** Incorporar una columna con el encabezado *Actions* y un enlace o botón visible *View details* para cada fila. Conservar la posibilidad de seleccionar la fila completa como mecanismo complementario, procurando que el control principal comunique inequívocamente su propósito.
@@ -11142,7 +11147,7 @@ El Dashboard utiliza expresiones como <em>“Live space status”</em> para pres
 ![Dashboard de ResQ con el estado Live y los indicadores de monitoreo](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h02-dashboard-datos-simulados.png)
 
 <p align="center">
-  <strong>Figura 326. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.</strong>
+  <strong>Figura 345. Indicadores de monitoreo del Dashboard y ausencia de identificación visible del origen de los datos.</strong>
 </p>
 
 **Recomendación:** Identificar de forma persistente el modo de operación, indicar si la fuente contiene datos simulados o lecturas actualizadas y mostrar la última fecha de actualización. Reservar la denominación <em>Live</em> para flujos conectados a fuentes efectivamente actualizadas y diferenciarlos de los ejemplos estáticos o simulados.
@@ -11162,7 +11167,7 @@ En el listado de incidentes, el campo de búsqueda está contenido dentro de una
 ![Listado de incidentes cargado con icono y texto de ayuda en el campo de búsqueda](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h03-busqueda-incidentes-accesibilidad.png)
 
 <p align="center">
-  <strong>Figura 327. Captura histórica del listado de incidentes cargado, con el campo de búsqueda visible.</strong>
+  <strong>Figura 346. Captura histórica del listado de incidentes cargado, con el campo de búsqueda visible.</strong>
 </p>
 
 **Recomendación:** Agregar un nombre programático explícito mediante una etiqueta textual asociada al campo o un atributo <code>aria-label</code> adecuado, y conservar la descripción del tipo de información admitida como ayuda adicional. Comprobar su lectura con navegación por teclado y lector de pantalla.
@@ -11182,7 +11187,7 @@ La implementación de autenticación mediante el adaptador simulado verifica el 
 ![Pantalla de Login de ResQ tras introducir credenciales incorrectas sin presentar un aviso de error](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h04-login-mensaje-error.png)
 
 <p align="center">
-  <strong>Figura 328. Pantalla de acceso después de un intento fallido, sin retroalimentación visible de autenticación.</strong>
+  <strong>Figura 347. Pantalla de acceso después de un intento fallido, sin retroalimentación visible de autenticación.</strong>
 </p>
 
 **Recomendación:** Conservar el error de autenticación hasta que la interfaz lo presente o el usuario inicie una nueva operación, desacoplando la limpieza de sesión del borrado del estado de error. Mostrar un mensaje genérico que no revele si el identificador o la contraseña fueron incorrectos y acompañarlo de un anuncio accesible mediante <code>role="alert"</code> o una región <code>aria-live</code>. Comprobar el resultado con credenciales válidas, inválidas y campos incompletos.
@@ -11202,7 +11207,7 @@ El servicio de idiomas del Landing Page inicia en español cuando no existe una 
 ![Comparación de la interfaz inicial del Landing Page en español y la aplicación en inglés](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h05-idiomas-landing-aplicacion.png)
 
 <p align="center">
-  <strong>Figura 329. Diferencia entre el idioma inicial del Landing Page y el de la Web Application.</strong>
+  <strong>Figura 348. Diferencia entre el idioma inicial del Landing Page y el de la Web Application.</strong>
 </p>
 
 **Recomendación:** Unificar el idioma inicial conforme a las convenciones del proyecto, hacer visible la selección de idioma y conservar la preferencia al continuar desde el Landing Page hacia la aplicación. Probar expresamente los recorridos con las configuraciones <code>en_US</code> y <code>es_419</code>.
@@ -11222,7 +11227,7 @@ Los controles de selección de métricas ambientales y períodos de análisis de
 ![Controles del Dashboard con estado activo visible y atributos de accesibilidad inspeccionados](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h06-dashboard-estado-filtros.png)
 
 <p align="center">
-  <strong>Figura 330. Selección de métricas y períodos en el Dashboard.</strong>
+  <strong>Figura 349. Selección de métricas y períodos en el Dashboard.</strong>
 </p>
 
 **Recomendación:** Añadir un estado programático coherente con el patrón de interacción seleccionado, mantener una indicación visual del control activo y verificar que el resultado del cambio de métrica o período sea comprensible por teclado y lector de pantalla.
@@ -11242,7 +11247,7 @@ La vista de incidentes presenta el mismo estado vacío cuando el listado filtrad
 ![Búsqueda XYZ999 sin coincidencias, con contadores de incidentes visibles](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h07-incidentes-estado-vacio.png)
 
 <p align="center">
-  <strong>Figura 331. Captura histórica de una búsqueda de incidentes sin coincidencias para XYZ999.</strong>
+  <strong>Figura 350. Captura histórica de una búsqueda de incidentes sin coincidencias para XYZ999.</strong>
 </p>
 
 **Recomendación:** Distinguir los estados <em>sin incidentes registrados</em>, <em>sin coincidencias para los filtros</em> y <em>error de carga</em>. Ofrecer una acción contextual para restablecer filtros únicamente cuando exista una selección activa y conservar un mensaje específico para la ausencia de datos.
@@ -11262,7 +11267,7 @@ La pantalla de autenticación presenta valores numéricos fijos relacionados con
 ![Pantalla de Login de ResQ con indicadores numéricos de dispositivos y disponibilidad](assets/images/chapter-06-product-implementation-validation-deployment/heuristic-evaluation/h08-login-indicadores-estaticos.png)
 
 <p align="center">
-  <strong>Figura 332. Indicadores operativos presentados en la pantalla de autenticación.</strong>
+  <strong>Figura 351. Indicadores operativos presentados en la pantalla de autenticación.</strong>
 </p>
 
 **Recomendación:** Identificar explícitamente las cifras como demostrativas, sustituirlas por métricas obtenidas de una fuente verificable cuando exista integración o prescindir de valores numéricos que no cuenten con sustento. Mantener la diferenciación entre contenido promocional, datos de ejemplo e indicadores operativos.
@@ -11347,7 +11352,7 @@ I03 queda fuera del alcance porque requiere un ESP32 y la observación del LED, 
 </p>
 
 <p align="justify">
-La figura 333 documenta la acción en el entorno local con una alerta de desconexión. La figura 334, recuperada del chat grupal de SecurityBear, muestra el mismo indicador visual en la aplicación desplegada, en dos filas de LAB4 con severidad <em>Warning</em> y estado <em>Active</em>. El panel abierto presenta dos notificaciones dentro de la aplicación y las filas muestran <em>No Deliveries</em> en la columna de entrega. En la parte superior se observan mediciones almacenadas con fecha del 12 de noviembre de 2026.
+La figura 352 documenta la acción en el entorno local con una alerta de desconexión. La figura 353, recuperada del chat grupal de SecurityBear, muestra el mismo indicador visual en la aplicación desplegada, en dos filas de LAB4 con severidad <em>Warning</em> y estado <em>Active</em>. El panel abierto presenta dos notificaciones dentro de la aplicación y las filas muestran <em>No Deliveries</em> en la columna de entrega. En la parte superior se observan mediciones almacenadas con fecha del 12 de noviembre de 2026.
 </p>
 
 <p align="center">
@@ -11355,7 +11360,7 @@ La figura 333 documenta la acción en el entorno local con una alerta de descone
 </p>
 
 <p align="center">
-  <strong>Figura 333. Captura histórica de Alerts en el entorno local, con una alerta de desconexión y una flecha sin texto al final de la fila.</strong>
+  <strong>Figura 352. Captura histórica de Alerts en el entorno local, con una alerta de desconexión y una flecha sin texto al final de la fila.</strong>
 </p>
 
 <p align="center">
@@ -11363,11 +11368,11 @@ La figura 333 documenta la acción en el entorno local con una alerta de descone
 </p>
 
 <p align="center">
-  <strong>Figura 334. Evidencia histórica de Alerts en la aplicación desplegada con mediciones almacenadas y dos alertas activas de LAB4 visibles en el listado y en el panel de notificaciones.</strong>
+  <strong>Figura 353. Evidencia histórica de Alerts en la aplicación desplegada con mediciones almacenadas y dos alertas activas de LAB4 visibles en el listado y en el panel de notificaciones.</strong>
 </p>
 
 <p align="justify">
-En la prueba autenticada de la figura 343, las pulsaciones de Tab llevaron el foco a una fila de LAB4. El elemento activo fue la fila y Chromium informó el rol <code>row</code>, el foco y el nombre «Open TEMP DEMO LAB4 critical alert». Se observó un fondo diferenciado y el estilo calculado de la fila incluyó una sombra interna de 3 px.
+En la prueba autenticada de la figura 362, las pulsaciones de Tab llevaron el foco a una fila de LAB4. El elemento activo fue la fila y Chromium informó el rol <code>row</code>, el foco y el nombre «Open TEMP DEMO LAB4 critical alert». Se observó un fondo diferenciado y el estilo calculado de la fila incluyó una sombra interna de 3 px.
 </p>
 
 ##### H02. Procedencia sintética de lecturas sin identificación en el Dashboard
@@ -11381,7 +11386,7 @@ En la prueba autenticada de la figura 343, las pulsaciones de Tab llevaron el fo
 </p>
 
 <p align="justify">
-La figura 335 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. En la prueba autenticada de la figura 344 se contrastaron diez entradas del Dashboard con Monitoring por dispositivo, variable, valor, unidad y hora visible. Para el ESP32 <code>b4dbe062-1236-4ff9-9ce4-eddd0e244f4d</code>, Monitoring devolvió <strong>26,2 °C</strong> a las <code>2026-11-24T19:58:06+00:00</code> y el panel mostró esa temperatura a las 14:58, hora de Lima. La atribución a una prueba controlada o a un sensor físico requiere un registro independiente de la muestra.
+La figura 354 muestra las leyendas de Monitoring, las unidades, las marcas temporales y el gráfico de temperatura. Las leyendas identifican la fuente que reporta las lecturas en la interfaz. En la prueba autenticada de la figura 363 se contrastaron diez entradas del Dashboard con Monitoring por dispositivo, variable, valor, unidad y hora visible. Para el ESP32 <code>b4dbe062-1236-4ff9-9ce4-eddd0e244f4d</code>, Monitoring devolvió <strong>26,2 °C</strong> a las <code>2026-11-24T19:58:06+00:00</code> y el panel mostró esa temperatura a las 14:58, hora de Lima. La atribución a una prueba controlada o a un sensor físico requiere un registro independiente de la muestra.
 </p>
 
 <p align="center">
@@ -11389,7 +11394,7 @@ La figura 335 muestra las leyendas de Monitoring, las unidades, las marcas tempo
 </p>
 
 <p align="center">
-  <strong>Figura 335. Captura histórica del Dashboard local con actividad de respuesta y un resumen ambiental identificado como historial de Monitoring.</strong>
+  <strong>Figura 354. Captura histórica del Dashboard local con actividad de respuesta y un resumen ambiental identificado como historial de Monitoring.</strong>
 </p>
 
 ##### H03. Buscador de incidentes con nombre accesible dependiente del marcado
@@ -11403,7 +11408,7 @@ La figura 335 muestra las leyendas de Monitoring, las unidades, las marcas tempo
 </p>
 
 <p align="justify">
-La figura 357, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. En la sesión autenticada de la figura 336, el protocolo de herramientas de desarrollo de Chromium informó el rol <code>textbox</code> con nombre accesible calculado vacío. El campo presenta el placeholder «Search incidents, type or zone...» y una etiqueta HTML envolvente con un icono. Los atributos <code>aria-label</code> y <code>aria-labelledby</code> están ausentes.
+La figura 346, recuperada del registro histórico de la evaluación inicial, muestra el listado cargado con el icono y el texto de ayuda dentro del campo. En la sesión autenticada de la figura 355, el protocolo de herramientas de desarrollo de Chromium informó el rol <code>textbox</code> con nombre accesible calculado vacío. El campo presenta el placeholder «Search incidents, type or zone...» y una etiqueta HTML envolvente con un icono. Los atributos <code>aria-label</code> y <code>aria-labelledby</code> están ausentes.
 </p>
 
 <p align="center">
@@ -11411,7 +11416,7 @@ La figura 357, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 336. Campo de búsqueda de incidentes en una sesión autenticada e inspeccionado mediante el árbol de accesibilidad de Chromium.</strong>
+  <strong>Figura 355. Campo de búsqueda de incidentes en una sesión autenticada e inspeccionado mediante el árbol de accesibilidad de Chromium.</strong>
 </p>
 
 ##### H04. Formulario de acceso sin mensaje tras la respuesta 401
@@ -11429,7 +11434,7 @@ La figura 357, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 337. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
+  <strong>Figura 356. Pantalla de acceso tras un intento con datos ficticios rechazado por el servidor.</strong>
 </p>
 
 ##### H05. Cambio de idioma entre la Landing Page y el acceso
@@ -11447,7 +11452,7 @@ La figura 357, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 338. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
+  <strong>Figura 357. Idioma inicial de la Landing Page en su despliegue de referencia.</strong>
 </p>
 
 <p align="center">
@@ -11455,7 +11460,7 @@ La figura 357, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="center">
-  <strong>Figura 339. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
+  <strong>Figura 358. Idioma inicial e indicadores de la pantalla de acceso desplegada.</strong>
 </p>
 
 ##### H06. Métricas y periodos sin estado seleccionado accesible
@@ -11469,7 +11474,7 @@ La figura 357, recuperada del registro histórico de la evaluación inicial, mue
 </p>
 
 <p align="justify">
-La figura 340 documenta la selección visual de Temperatura. En la prueba autenticada se seleccionó Humedad con un clic y se observó su gráfico histórico en la figura 345. Chromium indicó el rol <code>button</code>, el nombre «Humedad» y el foco. La selección visual se aplicó mediante la clase <code>active</code>. El árbol carecía de estado de selección o pulsación y los atributos <code>aria-selected</code> y <code>aria-pressed</code> estaban ausentes.
+La figura 359 documenta la selección visual de Temperatura. En la prueba autenticada se seleccionó Humedad con un clic y se observó su gráfico histórico en la figura 364. Chromium indicó el rol <code>button</code>, el nombre «Humedad» y el foco. La selección visual se aplicó mediante la clase <code>active</code>. El árbol carecía de estado de selección o pulsación y los atributos <code>aria-selected</code> y <code>aria-pressed</code> estaban ausentes.
 </p>
 
 <p align="center">
@@ -11477,7 +11482,7 @@ La figura 340 documenta la selección visual de Temperatura. En la prueba autent
 </p>
 
 <p align="center">
-  <strong>Figura 340. Captura histórica del Dashboard desplegado con la métrica Temperatura resaltada en el resumen ambiental.</strong>
+  <strong>Figura 359. Captura histórica del Dashboard desplegado con la métrica Temperatura resaltada en el resumen ambiental.</strong>
 </p>
 
 ##### H07. El estado vacío atribuye siempre la falta de incidentes a los filtros
@@ -11491,11 +11496,11 @@ La figura 340 documenta la selección visual de Temperatura. En la prueba autent
 </p>
 
 <p align="justify">
-La figura 361 documenta la búsqueda histórica de <code>XYZ999</code>. El listado muestra «No incidents found» mientras los contadores mantienen registros. La figura 341 documenta una prueba autenticada con ResQ ejecutado localmente y una organización de prueba aislada. <code>GET /api/v1/incidents</code> devolvió HTTP 200 con <code>[]</code>. La vista muestra los contadores en cero, el buscador en blanco y los selectores en «All statuses» y «All types». En ambos casos, el mensaje sugiere cambiar los filtros, incluso cuando el inventario está vacío.
+La figura 350 documenta la búsqueda histórica de <code>XYZ999</code>. El listado muestra «No incidents found» mientras los contadores mantienen registros. La figura 360 documenta una prueba autenticada con ResQ ejecutado localmente y una organización de prueba aislada. <code>GET /api/v1/incidents</code> devolvió HTTP 200 con <code>[]</code>. La vista muestra los contadores en cero, el buscador en blanco y los selectores en «All statuses» y «All types». En ambos casos, el mensaje sugiere cambiar los filtros, incluso cuando el inventario está vacío.
 </p>
 
 <p align="justify">
-En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026 devolvió HTTP 500. La figura 336 conserva la evidencia visual del error de carga. En un esquema MySQL aislado se reprodujo un fallo de consulta porque Entity Framework solicitaba <code>IncidentId</code> en dos tablas relacionadas que definen <code>incident_id</code>. La corrección del mapeo permitió recuperar la lista vacía en la prueba local. Tras integrar la corrección, el equipo comprobó la consulta autenticada con HTTP 200 en Render. El mensaje del estado vacío conserva su limitación de usabilidad. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pull/18">Corrección del backend y verificación</a>.
+En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026 devolvió HTTP 500. La figura 355 conserva la evidencia visual del error de carga. En un esquema MySQL aislado se reprodujo un fallo de consulta porque Entity Framework solicitaba <code>IncidentId</code> en dos tablas relacionadas que definen <code>incident_id</code>. La corrección del mapeo permitió recuperar la lista vacía en la prueba local. Tras integrar la corrección, el equipo comprobó la consulta autenticada con HTTP 200 en Render. El mensaje del estado vacío conserva su limitación de usabilidad. <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend/pull/18">Corrección del backend y verificación</a>.
 </p>
 
 <p align="center">
@@ -11503,7 +11508,7 @@ En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026
 </p>
 
 <p align="center">
-  <strong>Figura 341. Estado vacío de Incidents en una organización de prueba aislada con ResQ en ejecución local.</strong>
+  <strong>Figura 360. Estado vacío de Incidents en una organización de prueba aislada con ResQ en ejecución local.</strong>
 </p>
 
 ##### H08. Cifras estáticas en el acceso que parecen métricas operativas
@@ -11531,7 +11536,7 @@ En el entorno desplegado, la repetición autenticada del 29 de noviembre de 2026
 </p>
 
 <p align="center">
-  <strong>Figura 342. Vista del prototipo con la consulta pública de telemetría deshabilitada en el backend.</strong>
+  <strong>Figura 361. Vista del prototipo con la consulta pública de telemetría deshabilitada en el backend.</strong>
 </p>
 
 <p align="justify">
@@ -11543,7 +11548,7 @@ La línea base agrupó cuatro hallazgos de severidad 3 y cinco de severidad 2. L
 </p>
 
 <p align="center">
-  <strong>Figura 343. Fila de una alerta de LAB4 enfocada con Tab en la aplicación desplegada.</strong>
+  <strong>Figura 362. Fila de una alerta de LAB4 enfocada con Tab en la aplicación desplegada.</strong>
 </p>
 
 <p align="center">
@@ -11551,7 +11556,7 @@ La línea base agrupó cuatro hallazgos de severidad 3 y cinco de severidad 2. L
 </p>
 
 <p align="center">
-  <strong>Figura 344. Correspondencia entre las lecturas de Monitoring y el historial mostrado en el Dashboard autenticado.</strong>
+  <strong>Figura 363. Correspondencia entre las lecturas de Monitoring y el historial mostrado en el Dashboard autenticado.</strong>
 </p>
 
 <p align="center">
@@ -11559,7 +11564,7 @@ La línea base agrupó cuatro hallazgos de severidad 3 y cinco de severidad 2. L
 </p>
 
 <p align="center">
-  <strong>Figura 345. Selección de Humedad junto con su gráfico histórico tras una interacción real en el Dashboard.</strong>
+  <strong>Figura 364. Selección de Humedad junto con su gráfico histórico tras una interacción real en el Dashboard.</strong>
 </p>
 
 
@@ -11581,7 +11586,7 @@ A lo largo del video se recorre el Landing Page y la Frontend Web Application en
 ![AboutTheProduct-ResQ](assets/images/chapter-06-product-implementation-validation-deployment/AboutTheProduct_ResQ.png)
 
 <p align="center">
-  <strong>Figura 346. Video About-the-Product de ResQ.</strong>
+  <strong>Figura 365. Video About-the-Product de ResQ.</strong>
 </p>
 
 <p align="justify">
@@ -11593,7 +11598,7 @@ El <a href="https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page/
 </p>
 
 <p align="center">
-  <strong>Figura 347. Reproductor de About-the-Product integrado en la Landing Page pública de ResQ.</strong>
+  <strong>Figura 366. Reproductor de About-the-Product integrado en la Landing Page pública de ResQ.</strong>
 </p>
 
 | Información | Detalle |
@@ -11621,7 +11626,7 @@ Mediante el enfoque Lean UX, se elaboraron los Problem Statements, Assumptions, 
 ![LeanUXCanvas-ResQ](./assets/images/chapter-01-introduction/LeanUXCanvas-ResQ.png)
 
 <p align="center">
-  <strong>Figura 348. Lean UX Canvas de ResQ.</strong>
+  <strong>Figura 367. Lean UX Canvas de ResQ.</strong>
 </p>
 
 ## Etapa 2. Elicitación, análisis y especificación de requisitos
@@ -11635,7 +11640,7 @@ Esta información permitió elaborar las User Stories, el Impact Mapping y el Pr
 ![Entrevistas-ResQ](./assets/images/conclusions/Entrevistas-ResQ.png)
 
 <p align="center">
-  <strong>Figura 349. Entrevistas a usuarios objetivos.</strong>
+  <strong>Figura 368. Entrevistas a usuarios objetivos.</strong>
 </p>
 
 ## Etapa 3. Diseño de la arquitectura y modelado del dominio
@@ -11649,7 +11654,7 @@ Asimismo, se elaboraron diagramas de arquitectura siguiendo el modelo C4, comple
 ![Entrevistas-ResQ](./assets/images/conclusions/BigPictureEventStorming-ResQ.png)
 
 <p align="center">
-  <strong>Figura 350. Big Picture EventStorming de ResQ.</strong>
+  <strong>Figura 369. Big Picture EventStorming de ResQ.</strong>
 </p>
 
 ## Etapa 4. Diseño de la experiencia de usuario y del dispositivo IoT
@@ -11663,7 +11668,7 @@ En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, consideran
 ![Mockups-ResQ](./assets/images/conclusions/Mockups-ResQ.png)
 
 <p align="center">
-  <strong>Figura 351. Diseño de las interfaces digitales de ResQ.</strong>
+  <strong>Figura 370. Diseño de las interfaces digitales de ResQ.</strong>
 </p>
 
 <br>
@@ -11671,7 +11676,7 @@ En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, consideran
 ![Cirkit-ResQ](./assets/images/conclusions/Cirkit-ResQ.png)
 
 <p align="center">
-  <strong>Figura 352. Diseño electrónico del dispositivo IoT en Cirkit Designer.</strong>
+  <strong>Figura 371. Diseño electrónico del dispositivo IoT en Cirkit Designer.</strong>
 </p>
 
 <br>
@@ -11679,7 +11684,7 @@ En paralelo, se diseñó el dispositivo IoT mediante Cirkit Designer, consideran
 ![ComponentesSeleccionados-ResQ](./assets/images/conclusions/ComponentesSeleccionados-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 353. Componentes electrónicos seleccionados para la construcción del prototipo.</strong>
+  <strong>Figura 372. Componentes electrónicos seleccionados para la construcción del prototipo.</strong>
 </p>
 
 ## Etapa 5. Implementación incremental de la solución
@@ -11693,7 +11698,7 @@ Durante el Sprint 1 (TB1), se desarrollaron las primeras versiones de la Landing
 ![PrimeraVersion-ResQ](./assets/images/conclusions/PrimeraVersion-ResQ.png)
 
 <p align="center">
-  <strong>Figura 354. Primeras versiones de los productos digitales de ResQ.</strong>
+  <strong>Figura 373. Primeras versiones de los productos digitales de ResQ.</strong>
 </p>
 
 <p align="justify">
@@ -11705,7 +11710,7 @@ La construcción del prototipo comenzó con el montaje de los componentes sobre 
 ![MontajeInicial-ResQ](./assets/images/conclusions/MontajeInicial-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 355. Montaje inicial del circuito electrónico.</strong>
+  <strong>Figura 374. Montaje inicial del circuito electrónico.</strong>
 </p>
 
 <br>
@@ -11713,7 +11718,7 @@ La construcción del prototipo comenzó con el montaje de los componentes sobre 
 ![PrototipoEnsamblado-ResQ](./assets/images/conclusions/PrototipoEnsamblado-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 356. Integración de los componentes del prototipo IoT.</strong>
+  <strong>Figura 375. Integración de los componentes del prototipo IoT.</strong>
 </p>
 
 <p align="justify">
@@ -11733,7 +11738,7 @@ Durante las pruebas en modo de simulación, se verificó la presentación de las
 ![PantallaOled-ResQ](./assets/images/conclusions/PantallaOled-ResQ.jpg)
 
 <p align="center">
-  <strong>Figura 357. Pantalla OLED del dispositivo.</strong>
+  <strong>Figura 376. Pantalla OLED del dispositivo.</strong>
 </p>
 
 <br>
@@ -11741,7 +11746,7 @@ Durante las pruebas en modo de simulación, se verificó la presentación de las
 ![iot-thingspeak-graficos](./assets/images/conclusions/iot-thingspeak-graficos.png)
 
 <p align="center">
-  <strong>Figura 358. Registro y visualización de telemetría mediante ThingSpeak.</strong>
+  <strong>Figura 377. Registro y visualización de telemetría mediante ThingSpeak.</strong>
 </p>
 
 <p align="justify">
@@ -11761,7 +11766,7 @@ Los resultados obtenidos sirvieron como retroalimentación para la evolución de
 ![TestsBackend-ResQ](./assets/images/conclusions/TestsBackend-ResQ.png)
 
 <p align="center">
-  <strong>Figura 359. Ejecución de las pruebas automatizadas del backend.</strong>
+  <strong>Figura 378. Ejecución de las pruebas automatizadas del backend.</strong>
 </p>
 
 <br>
@@ -11769,7 +11774,7 @@ Los resultados obtenidos sirvieron como retroalimentación para la evolución de
 ![iot-alarma-local](./assets/images/conclusions/iot-alarma-local.png)
 
 <p align="center">
-  <strong>Figura 360. Prueba de señalización local ante una condición de riesgo simulada.</strong>
+  <strong>Figura 379. Prueba de señalización local ante una condición de riesgo simulada.</strong>
 </p>
 
 ## Etapa 8. Despliegue de los productos digitales
@@ -11785,7 +11790,7 @@ Estas actividades permitieron disponer de productos digitales accesibles desde I
 ![Deployments-ResQ](./assets/images/conclusions/Deployments-ResQ.png)
 
 <p align="center">
-  <strong>Figura 361. Evidencias de despliegue de los productos digitales de ResQ.</strong>
+  <strong>Figura 380. Evidencias de despliegue de los productos digitales de ResQ.</strong>
 </p>
 
 
@@ -11802,7 +11807,7 @@ Esta experiencia fortaleció las capacidades de comunicación, liderazgo compart
 ![Contributors-ResQ](./assets/images/conclusions/Contributors-ResQ.png)
 
 <p align="center">
-  <strong>Figura 362. Evidencias de colaboración y contribuciones del equipo en GitHub.</strong>
+  <strong>Figura 381. Evidencias de colaboración y contribuciones del equipo en GitHub.</strong>
 </p>
 
 ## Conclusión general del ciclo de vida
@@ -12038,7 +12043,7 @@ La retrospectiva se relacionó con el <a href="#student-outcome">ABET – EAC St
 </p>
 
 <p align="center">
-  <strong>Figura 363. Portada del video final About-the-Team de SecurityBear para TB2.</strong>
+  <strong>Figura 382. Portada del video final About-the-Team de SecurityBear para TB2.</strong>
 </p>
 
 | Información | Detalle |
@@ -12077,44 +12082,45 @@ El video se integró debajo de las fotografías del equipo, junto a las tarjetas
 </p>
 
 <p align="center">
-  <strong>Figura 364. Reproducción de About-the-Team en la sección Sobre nosotros de la Landing Page pública de ResQ.</strong>
+  <strong>Figura 383. Reproducción de About-the-Team en la sección Sobre nosotros de la Landing Page pública de ResQ.</strong>
 </p>
 
 # Bibliografía
 
-Brown, S. (s. f.). <em>The C4 model for visualising software architecture</em>. https://c4model.com/
-
-Espressif Systems. (s. f.). <em>ESP32 series datasheet</em>. https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
-
-Evans, E. (2003). <em>Domain-Driven Design: Tackling complexity in the heart of software</em>. Addison-Wesley.
-
-Gothelf, J., & Seiden, J. (2021). <em>Lean UX: Creating great products with agile teams</em> (3.ª ed.). O'Reilly Media.
-
-Instituto Nacional de Defensa Civil (INDECI). (2024). <em>Compendio Estadístico de la Gestión Reactiva 2024</em>. https://cdn.www.gob.pe/uploads/document/file/7186480/6158260-compendio-estadistico-2024.pdf
-
-Microsoft. (s. f.). <em>ASP.NET Core documentation</em>. https://learn.microsoft.com/aspnet/core/
-
-Nielsen, J. (1994). <em>10 usability heuristics for user interface design</em>. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/
-
-Schwaber, K., & Sutherland, J. (2020). <em>The Scrum Guide</em>. https://scrumguides.org/scrum-guide.html
-
 Angular. (s. f.). <em>Angular documentation</em>. https://angular.dev/overview
+
+Brown, S. (s. f.). <em>The C4 model for visualising software architecture</em>. https://c4model.com/
 
 Docker. (s. f.). <em>Docker documentation</em>. https://docs.docker.com/
 
-Espressif Systems. (s. f.). <em>Arduino ESP32 documentation</em>. https://docs.espressif.com/projects/arduino-esp32/en/latest/
+Espressif Systems. (s. f.-a). <em>Arduino ESP32 documentation</em>. https://docs.espressif.com/projects/arduino-esp32/en/latest/
+
+Espressif Systems. (s. f.-b). <em>ESP32 series datasheet</em>. https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+
+Evans, E. (2003). <em>Domain-driven design: Tackling complexity in the heart of software</em>. Addison-Wesley.
 
 Fagan, M., Megas, K. N., Scarfone, K., & Smith, M. (2020). <em>IoT device cybersecurity capability core baseline</em> (NISTIR 8259A). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.IR.8259A
 
+Gothelf, J., & Seiden, J. (2021). <em>Lean UX: Designing great products with agile teams</em> (3.ª ed.). O'Reilly Media.
+
+Instituto Nacional de Defensa Civil. (2024). <em>Compendio estadístico de la gestión reactiva 2024</em>. https://cdn.www.gob.pe/uploads/document/file/7186480/6158260-compendio-estadistico-2024.pdf
+
 MathWorks. (s. f.). <em>ThingSpeak</em>. https://www.mathworks.com/products/thingspeak.html
 
-Microsoft. (s. f.). <em>Overview of Entity Framework Core</em>. https://learn.microsoft.com/en-us/ef/core/
+Microsoft. (s. f.-a). <em>ASP.NET Core documentation</em>. https://learn.microsoft.com/aspnet/core/
+
+Microsoft. (s. f.-b). <em>Overview of Entity Framework Core</em>. https://learn.microsoft.com/en-us/ef/core/
+
+Nielsen, J. (1994, 24 de abril). <em>10 usability heuristics for user interface design</em>. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/
 
 Oracle. (s. f.). <em>MySQL 8.0 reference manual</em>. https://dev.mysql.com/doc/refman/8.0/en/
 
 Render. (s. f.). <em>Deploying on Render</em>. https://render.com/docs/deploys
 
-Shi, W., Cao, J., Zhang, Q., Li, Y., & Xu, L. (2016). Edge computing: Vision and challenges. <em>IEEE Internet of Things Journal, 3</em>(5), 637–646. https://doi.org/10.1109/JIOT.2016.2579198
+Schwaber, K., & Sutherland, J. (2020). <em>The Scrum guide</em>. https://scrumguides.org/scrum-guide.html
+
+Shi, W., Cao, J., Zhang, Q., Li, Y., & Xu, L. (2016). Edge computing: Vision and challenges. <em>IEEE Internet of Things Journal</em>, <em>3</em>(5), 637–646. https://doi.org/10.1109/JIOT.2016.2579198
+
 
 # Anexos
 
@@ -12125,7 +12131,7 @@ Shi, W., Cao, J., Zhang, Q., Li, Y., & Xu, L. (2016). Edge computing: Vision and
 ![Video de exposición AV1](assets/images/general/collaboration/av1-sprint-review.png)
 
 <p align="center">
-  <strong>Figura 365. Video de exposición correspondiente a la entrega AV1.</strong>
+  <strong>Figura 384. Video de exposición correspondiente a la entrega AV1.</strong>
 </p>
 
 **URL:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQCm8NIQa-7hSJu5uKB_dQbpAf0R6cugKBeBCTA1hMliXKs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3OfZUl)
@@ -12143,7 +12149,7 @@ En este apartado se presenta el video de exposición correspondiente al Trabajo 
 ![Video Exposicion TB1](assets/images/annexes/tb1-video-exposicion.png)
 
 <p align="center">
-  <strong>Figura 366. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
+  <strong>Figura 385. Video de exposición correspondiente a la entrega TB1 – Stage Review.</strong>
 </p>
 
 <p align="justify">
@@ -12180,7 +12186,7 @@ La exposición abordó la aplicación web y su panel principal, el diseño y mon
 ![Video de exposición TB2](assets/images/annexes/tb2-video-exposicion.png)
 
 <p align="center">
-  <strong>Figura 367. Video de exposición correspondiente a la entrega TB2 – Release Review.</strong>
+  <strong>Figura 386. Video de exposición correspondiente a la entrega TB2 – Release Review.</strong>
 </p>
 
 **URL:** [Video de exposición TB2 en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320442_upc_edu_pe/IQDA6FX-jsEOQZAZ7cN6vanKAQZoayiMkVDaqYZxD5xLF_4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbEZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=nIYnQ4)
