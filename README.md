@@ -91,6 +91,7 @@ INGENIERÍA DE SOFTWARE
 | 1.28 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Registro de los cinco asistentes a la reunión de planificación del Sprint 3 según la confirmación del equipo. |
 | 1.29 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Refinamiento de la redacción de los aportes individuales y las conclusiones de TB2 para ambos criterios del Student Outcome ABET 5. |
 | 1.30 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Auditoría editorial de TB2, numeración global de las figuras y corrección de referencias cruzadas, bibliografía, distinción entre escenarios de diseño y alcance de las pruebas. |
+| 1.31 | 02/12/2026 | Quispe Barzola, Fabricio Fabian | Corrección de los nombres y enlaces de los repositorios oficiales en Source Code Management. |
 
 
 # Project Report Collaboration Insights
@@ -8570,11 +8571,11 @@ La gestión del código fuente de <strong>ResQ</strong> se centraliza en la orga
 
 | Producto / Componente | Repositorio | URL |
 |---|---|---|
-| **Project Report** | `resq-project-report` | `https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report` |
-| **Landing Page** | `[nombre-repo-landing]` | `https://github.com/UPC-1ASI0572-202620-16518-ResQ/[nombre-repo-landing]` |
-| **Frontend Web Application** | `[nombre-repo-frontend]` | `https://github.com/UPC-1ASI0572-202620-16518-ResQ/[nombre-repo-frontend]` |
-| **Backend Web Services** | `[nombre-repo-backend]` | `https://github.com/UPC-1ASI0572-202620-16518-ResQ/[nombre-repo-backend]` |
-| **Firmware / Nodo IoT (ESP32)** | `[nombre-repo-firmware]` | `https://github.com/UPC-1ASI0572-202620-16518-ResQ/[nombre-repo-firmware]` |
+| **Project Report** | `resq-project-report` | <https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-project-report> |
+| **Landing Page** | `resq-landing-page` | <https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-landing-page> |
+| **Frontend Web Application** | `resq-frontend` | <https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-frontend> |
+| **Backend Web Services** | `resq-backend` | <https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-backend> |
+| **Firmware / Nodo IoT (ESP32)** | `resq-firmware` | <https://github.com/UPC-1ASI0572-202620-16518-ResQ/resq-firmware> |
 
 #### Estrategia de Ramas y Flujo de Integración
 
